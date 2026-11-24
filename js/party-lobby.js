@@ -46,6 +46,7 @@
       ["quiz1","First Slides Practice"],
       ["quiz2","5a & 5b Practice"],
       ["quiz3","Operating System Support Review"],
+      ["quiz4","RISC Review"],
       ["test1","Midterm Practice"],
       ["binary","Binary Quiz"],
       ["hexadecimal","Hexadecimal Quiz"]
