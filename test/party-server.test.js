@@ -6,12 +6,12 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const WebSocket = require("ws");
 
-function waitForMessage(socket, type, predicate = () => true) {
+function waitForMessage(socket, type, predicate = () => true, timeoutMs = 3000) {
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       socket.off("message", onMessage);
       reject(new Error(`Timed out waiting for ${type}.`));
-    }, 3000);
+    }, timeoutMs);
     function onMessage(data) {
       const message = JSON.parse(data.toString());
       if (message.type !== type || !predicate(message)) return;
@@ -1833,11 +1833,16 @@ test("Competition Mode rank scoring scales to two players and Top Thief swaps aw
   );
 });
 
-test("Competition Mode scores All In and validates powerups including Switch, Bounty, Jinx, Copycat, and Icey", async (t) => {
+test("Competition Mode validates Switch, Bounty, Jinx, Copycat, Icey, and Captcha powerups", async (t) => {
   const port = 19080 + Math.floor(Math.random() * 1000);
   const server = spawn(process.execPath, ["server.js"], {
     cwd: process.cwd(),
-    env: { ...process.env, PORT: String(port) },
+    env: {
+      ...process.env,
+      NODE_ENV: "test",
+      PORT: String(port),
+      QUIZHUB_TEST_CAPTCHA_TIMEOUT_MS: "3000"
+    },
     stdio: ["ignore", "pipe", "pipe"]
   });
   let serverOutput = "";
@@ -2521,6 +2526,7 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
     member.id !== otherJoin.playerId && !member.host && member.score > 0
   );
   assert.ok(thiefTarget, "Thief requires an opponent with points to steal.");
+  assert.ok(thiefTarget.score > 10, "Thief must allow stealing more than 10 points.");
   const otherScoreBeforeThief = drainedState.room.players.find(
     (member) => member.id === otherJoin.playerId
   );
@@ -2567,21 +2573,21 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
   );
   const thiefRoomState = waitForMessage(host, "room-state", (message) =>
     message.room.players.find((member) => member.id === otherJoin.playerId)
-      ?.competitionCharge === 19
+      ?.competitionCharge === 3
   );
   send(otherPlayer, {
     type: "competition-powerup",
     code: hosted.room.code,
     powerup: "thief",
     targetPlayerId: thiefTarget.id,
-    amount: 3
+    amount: 11
   });
   const thiefResult = await thiefResultPromise;
   const stolenNotice = await thiefTargetNotice;
   const thiefPopup = await thiefAnnouncement;
   const afterThief = await thiefRoomState;
   assert.equal(thiefResult.targetPlayerId, thiefTarget.id);
-  assert.equal(thiefResult.amount, 3);
+  assert.equal(thiefResult.amount, 11);
   assert.equal(stolenNotice.playerId, otherJoin.playerId);
   assert.equal(stolenNotice.amount, thiefResult.amount);
   assert.equal(thiefPopup.amount, thiefResult.amount);
@@ -2911,6 +2917,15 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
     roomWithTwoBounties.room.bounties.map((bounty) => bounty.id).sort(),
     [firstBounty.bountyId, secondBounty.bountyId].sort()
   );
+  const oppositeBountyBetError = waitForMessage(thirdPlayer, "error");
+  send(thirdPlayer, {
+    type: "bounty-bet",
+    code: hosted.room.code,
+    bountyId: firstBounty.bountyId,
+    prediction: "wrong",
+    amount: 10
+  });
+  assert.match((await oppositeBountyBetError).message, /match the selected prediction/i);
   const bountyBetPlaced = waitForMessage(thirdPlayer, "bounty-bet-placed");
   const bountyStateAfterBet = waitForMessage(host, "room-state", (message) =>
     message.room.bounties?.find((bounty) => bounty.id === firstBounty.bountyId)
@@ -2928,6 +2943,11 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
     { prediction: "correct", amount: 10 }
   );
   const bountyStateWithBet = await bountyStateAfterBet;
+  assert.equal(
+    bountyStateWithBet.room.bounties.find((bounty) => bounty.id === firstBounty.bountyId)
+      .bets.reduce((total, bet) => total + bet.amount, 0),
+    20
+  );
   assert.equal(
     bountyStateWithBet.room.players.find((entry) => entry.id === thirdJoin.playerId)
       .competitionCharge,
@@ -3057,6 +3077,207 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
       .competitionStreakBonus,
     false
   );
+  await nextQuestion(21);
+  const insufficientCaptchaCharge = waitForMessage(otherPlayer, "error");
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 49
+  });
+  await waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 49
+  );
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "captcha"
+  });
+  assert.match((await insufficientCaptchaCharge).message, /not have enough charge/i);
+  const captchaChargeReady = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 50
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 50
+  });
+  await captchaChargeReady;
+  const displayCaptcha = waitForMessage(displayPlayer, "player-captcha");
+  const thirdCaptcha = waitForMessage(thirdPlayer, "player-captcha");
+  const activeCaptchaState = waitForMessage(host, "room-state", (message) =>
+    message.room.captchaPlayerIds?.length === 2
+  );
+  const captchaForfeits = [
+    waitForMessage(thirdPlayer, "captcha-forfeited", () => true, 5000),
+    waitForMessage(host, "reveal", () => true, 5000)
+  ];
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "captcha"
+  });
+  const [displayChallenge, thirdChallenge, captchaState] = await Promise.all([
+    displayCaptcha,
+    thirdCaptcha,
+    activeCaptchaState
+  ]);
+  assert.equal(displayChallenge.deadline > Date.now(), true);
+  assert.equal(captchaState.room.captchaPlayerIds.includes(otherJoin.playerId), false);
+  assert.equal(
+    captchaState.room.players.find((player) => player.id === otherJoin.playerId)
+      .competitionCharge,
+    0
+  );
+  assert.deepEqual(
+    captchaState.room.captchaDeadlines.map(([playerId, deadline]) => [
+      playerId,
+      Number.isFinite(deadline)
+    ]).sort(([first], [second]) => first.localeCompare(second)),
+    [
+      [displayJoin.playerId, true],
+      [thirdJoin.playerId, true]
+    ].sort(([first], [second]) => first.localeCompare(second))
+  );
+  const displayScoreBeforeCaptcha = captchaState.room.players.find(
+    (member) => member.id === displayJoin.playerId
+  ).score;
+  const thirdScoreBeforeCaptcha = captchaState.room.players.find(
+    (member) => member.id === thirdJoin.playerId
+  ).score;
+  const captchaAnswerBlocked = waitForMessage(displayPlayer, "error");
+  send(displayPlayer, {
+    type: "answer",
+    code: hosted.room.code,
+    questionNumber: 21,
+    answerIndex: 2
+  });
+  assert.match((await captchaAnswerBlocked).message, /solve the captcha/i);
+  const wrongCaptchaChallenge = waitForMessage(
+    displayPlayer,
+    "player-captcha",
+    (message) => message.pointsLost === 10
+  );
+  const captchaPenaltyState = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((member) => member.id === displayJoin.playerId)
+      ?.score === displayScoreBeforeCaptcha - 10
+  );
+  send(displayPlayer, {
+    type: "captcha-solved",
+    code: hosted.room.code,
+    challengeId: displayChallenge.challengeId,
+    puzzleId: displayChallenge.puzzleId,
+    captchaNumber: displayChallenge.captchaNumber,
+    selectedIndexes: []
+  });
+  const [replacementChallenge, penalizedState] = await Promise.all([
+    wrongCaptchaChallenge,
+    captchaPenaltyState
+  ]);
+  assert.equal(replacementChallenge.challengeId, displayChallenge.challengeId);
+  assert.notEqual(replacementChallenge.puzzleId, displayChallenge.puzzleId);
+  assert.equal(replacementChallenge.captchaNumber, 1);
+  assert.equal(
+    penalizedState.room.players.find((member) => member.id === displayJoin.playerId)
+      .overallScore,
+    captchaState.room.players.find((member) => member.id === displayJoin.playerId)
+      .overallScore - 10
+  );
+  const secondCaptchaPromise = waitForMessage(
+    displayPlayer,
+    "player-captcha",
+    (message) => message.captchaNumber === 2
+  );
+  const firstCorrectIndexes = replacementChallenge.tiles
+    .map((symbol, index) =>
+      symbol === replacementChallenge.targetSymbol ? index : -1
+    )
+    .filter((index) => index >= 0);
+  send(displayPlayer, {
+    type: "captcha-solved",
+    code: hosted.room.code,
+    challengeId: replacementChallenge.challengeId,
+    puzzleId: replacementChallenge.puzzleId,
+    captchaNumber: replacementChallenge.captchaNumber,
+    selectedIndexes: firstCorrectIndexes
+  });
+  const secondCaptcha = await secondCaptchaPromise;
+  assert.equal(secondCaptcha.completedCount, 1);
+  const thirdCaptchaPromise = waitForMessage(
+    displayPlayer,
+    "player-captcha",
+    (message) => message.captchaNumber === 3
+  );
+  const secondCorrectIndexes = secondCaptcha.tiles
+    .map((symbol, index) =>
+      symbol === secondCaptcha.targetSymbol ? index : -1
+    )
+    .filter((index) => index >= 0);
+  send(displayPlayer, {
+    type: "captcha-solved",
+    code: hosted.room.code,
+    challengeId: secondCaptcha.challengeId,
+    puzzleId: secondCaptcha.puzzleId,
+    captchaNumber: secondCaptcha.captchaNumber,
+    selectedIndexes: secondCorrectIndexes
+  });
+  const finalCaptcha = await thirdCaptchaPromise;
+  assert.equal(finalCaptcha.completedCount, 2);
+  assert.equal(finalCaptcha.tiles.length, 16);
+  const captchaCleared = waitForMessage(displayPlayer, "captcha-cleared");
+  const finalCorrectIndexes = finalCaptcha.tiles
+    .map((symbol, index) =>
+      symbol === finalCaptcha.targetSymbol ? index : -1
+    )
+    .filter((index) => index >= 0);
+  send(displayPlayer, {
+    type: "captcha-solved",
+    code: hosted.room.code,
+    challengeId: finalCaptcha.challengeId,
+    puzzleId: finalCaptcha.puzzleId,
+    captchaNumber: finalCaptcha.captchaNumber,
+    selectedIndexes: finalCorrectIndexes
+  });
+  assert.equal((await captchaCleared).completedCount, 3);
+  await answer(displayPlayer, displayJoin.playerId, 21, 2);
+  await answer(otherPlayer, otherJoin.playerId, 21, 2);
+  const [thirdForfeit, captchaReveal] = await Promise.all(captchaForfeits);
+  assert.equal(thirdForfeit.playerId, thirdJoin.playerId);
+  assert.equal(thirdForfeit.missedCount, 3);
+  assert.equal(thirdForfeit.pointsLost, Math.min(30, thirdScoreBeforeCaptcha));
+  assert.equal(
+    captchaReveal.answers.find((entry) => entry.playerId === thirdJoin.playerId)
+      .selectedIndex,
+    null
+  );
+  assert.equal(
+    captchaReveal.answers.find((entry) => entry.playerId === displayJoin.playerId)
+      .selectedIndex,
+    2
+  );
+  const displayCaptchaResult = captchaReveal.answers.find(
+    (entry) => entry.playerId === displayJoin.playerId
+  );
+  assert.equal(
+    displayCaptchaResult.score,
+    Math.max(0, displayScoreBeforeCaptcha - 10) +
+      displayCaptchaResult.pointsEarned
+  );
+  const thirdCaptchaResult = captchaReveal.answers.find(
+    (entry) => entry.playerId === thirdJoin.playerId
+  );
+  assert.equal(
+    thirdCaptchaResult.score,
+    Math.max(0, thirdScoreBeforeCaptcha - 30) + thirdCaptchaResult.pointsEarned
+  );
+  assert.equal(
+    captchaReveal.answers.find((entry) => entry.playerId === otherJoin.playerId)
+      .competitionCharge,
+    1
+  );
   const hiddenSnapshotSocket = await connect();
   const hiddenSnapshotPromise = waitForMessage(hiddenSnapshotSocket, "joined");
   send(hiddenSnapshotSocket, {
@@ -3074,7 +3295,7 @@ test("Competition Mode scores All In and validates powerups including Switch, Bo
   assert.equal(
     finalResults.players.find((player) => player.id === otherJoin.playerId)
       .competitionPowerupsUsed,
-    13
+    14
   );
 
   const incompatibleHost = await connect();

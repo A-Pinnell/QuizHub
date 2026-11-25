@@ -20,6 +20,14 @@ const roomLifetimeMs = 2 * 60 * 60 * 1000;
 const playerHandoffGraceMs = 60 * 1000;
 const maxRoomPlayers = 50;
 const maxQuizQuestions = 5000;
+const testCaptchaTimeoutMs =
+  process.env.NODE_ENV === "test"
+    ? Number(process.env.QUIZHUB_TEST_CAPTCHA_TIMEOUT_MS)
+    : NaN;
+const competitionCaptchaTimeoutMs =
+  Number.isSafeInteger(testCaptchaTimeoutMs) && testCaptchaTimeoutMs >= 1
+    ? testCaptchaTimeoutMs
+    : 30_000;
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -612,6 +620,8 @@ function publicRoom(room) {
     allInLocked: [...(room.allInDecisions || new Map()).keys()],
     iceyPlayerIds: [...(room.iceyPlayerIds || new Set())],
     jinxPlayerIds: [...(room.jinxPlayerIds || new Set())],
+    captchaPlayerIds: [...(room.captchaPlayerIds || new Set())],
+    captchaDeadlines: [...(room.captchaDeadlines || new Map()).entries()],
     switchRequests: [...(room.switchRequests || new Map()).entries()].map(([playerId, targetPlayerId]) => ({
       playerId,
       targetPlayerId
@@ -776,8 +786,145 @@ function isCompetitionMode(room) {
 
 function canRevealRoomAnswers(room) {
   return Boolean(
-    room.question && !room.reveal && room.answers.size === room.players.size
+    room.question && !room.reveal && room.answers.size === room.players.size &&
+    (room.captchaPlayerIds?.size || 0) === 0
   );
+}
+
+function clearCompetitionCaptchaPlayer(room, playerId) {
+  const timer = room.captchaTimers?.get(playerId);
+  if (timer) clearTimeout(timer);
+  room.captchaTimers?.delete(playerId);
+  room.captchaPlayerIds?.delete(playerId);
+  room.captchaDeadlines?.delete(playerId);
+  room.captchaChallenges?.delete(playerId);
+  room.captchaSolvedCounts?.delete(playerId);
+}
+
+function clearCompetitionCaptcha(room) {
+  for (const timer of room.captchaTimers?.values() || []) clearTimeout(timer);
+  room.captchaTimers?.clear();
+  room.captchaPlayerIds?.clear();
+  room.captchaDeadlines?.clear();
+  room.captchaChallenges?.clear();
+  room.captchaSolvedCounts?.clear();
+}
+
+function createCompetitionCaptchaChallenge(captchaNumber, challengeId = randomUUID()) {
+  const isFinalCaptcha = captchaNumber === 3;
+  const symbols = isFinalCaptcha
+    ? ["▲", "△", "▶", "▼", "◆", "◇", "■", "□"]
+    : ["▲", "●", "■", "◆"];
+  const targetSymbol = symbols[randomInt(symbols.length)];
+  const gridSize = isFinalCaptcha ? 4 : 3;
+  const tileCount = gridSize * gridSize;
+  const matchCount = isFinalCaptcha ? 5 + randomInt(3) : 3 + randomInt(3);
+  const matchingIndexes = new Set();
+  while (matchingIndexes.size < matchCount) {
+    matchingIndexes.add(randomInt(tileCount));
+  }
+  const tiles = Array.from({ length: tileCount }, (_, index) =>
+    matchingIndexes.has(index)
+      ? targetSymbol
+      : symbols.filter((symbol) => symbol !== targetSymbol)[
+          randomInt(symbols.length - 1)
+        ]
+  );
+  return {
+    id: challengeId,
+    puzzleId: randomUUID(),
+    captchaNumber,
+    gridSize,
+    targetSymbol,
+    tiles,
+    correctIndexes: [...matchingIndexes].sort((a, b) => a - b)
+  };
+}
+
+function sendCompetitionCaptcha(room, playerId, challenge, details = {}) {
+  const player = room.players.get(playerId);
+  if (player?.socket?.readyState !== WebSocket.OPEN) return;
+  send(player.socket, {
+    type: "player-captcha",
+    challengeId: challenge.id,
+    puzzleId: challenge.puzzleId,
+    captchaNumber: challenge.captchaNumber,
+    completedCount: room.captchaSolvedCounts.get(playerId) || 0,
+    targetSymbol: challenge.targetSymbol,
+    tiles: challenge.tiles,
+    deadline: room.captchaDeadlines.get(playerId) ?? null,
+    ...details
+  });
+}
+
+function applyCaptchaPenalty(player, missedCount) {
+  const requestedPenalty = missedCount * 10;
+  const previousScore = Math.max(0, Number(player.score) || 0);
+  const previousOverallScore = Math.max(0, Number(player.overallScore) || 0);
+  player.score = Math.max(0, previousScore - requestedPenalty);
+  player.overallScore = Math.max(0, previousOverallScore - requestedPenalty);
+  return previousScore - player.score;
+}
+
+function forfeitCompetitionCaptcha(room, playerId, challengeId) {
+  if (room.captchaChallenges?.get(playerId)?.id !== challengeId ||
+      room.reveal || room.stage !== "quiz") {
+    return;
+  }
+  const missedCount = 3 - (room.captchaSolvedCounts.get(playerId) || 0);
+  const player = room.players.get(playerId);
+  const pointsLost = player ? applyCaptchaPenalty(player, missedCount) : 0;
+  clearCompetitionCaptchaPlayer(room, playerId);
+  room.answers.set(playerId, null);
+  if (!room.answersLocked.includes(playerId)) room.answersLocked.push(playerId);
+  room.activity?.set(playerId, "answered");
+  if (room.firstCorrectPlayerId === playerId) {
+    room.firstCorrectPlayerId = [...room.answers.entries()]
+      .find(([, answerIndex]) => answerIndex === room.question.correctIndex)?.[0] || null;
+  }
+  if (player) rememberPlayerScore(room, player);
+  if (player?.socket?.readyState === WebSocket.OPEN) {
+    send(player.socket, {
+      type: "captcha-forfeited",
+      playerId,
+      missedCount,
+      pointsLost
+    });
+  }
+  broadcast(room, {
+    type: "answer-locked",
+    ...(room.partyOptions?.showLockedAnswers ? { playerId } : {}),
+    lockedCount: room.answers.size
+  });
+  defaultUnchosenWagers(room);
+  broadcastRoom(room);
+  revealIfReady(room);
+}
+
+function forfeitActiveCompetitionCaptchas(room) {
+  const forfeitedPlayerIds = [...(room.captchaPlayerIds || new Set())];
+  for (const playerId of forfeitedPlayerIds) {
+    const player = room.players.get(playerId);
+    const missedCount = 3 - (room.captchaSolvedCounts.get(playerId) || 0);
+    const pointsLost = player ? applyCaptchaPenalty(player, missedCount) : 0;
+    if (player) rememberPlayerScore(room, player);
+    room.answers.set(playerId, null);
+    if (!room.answersLocked.includes(playerId)) room.answersLocked.push(playerId);
+    room.activity?.set(playerId, "answered");
+    if (player?.socket?.readyState === WebSocket.OPEN) {
+      send(player.socket, {
+        type: "captcha-forfeited",
+        playerId,
+        missedCount,
+        pointsLost
+      });
+    }
+  }
+  if (forfeitedPlayerIds.includes(room.firstCorrectPlayerId)) {
+    room.firstCorrectPlayerId = [...room.answers.entries()]
+      .find(([, answerIndex]) => answerIndex === room.question.correctIndex)?.[0] || null;
+  }
+  clearCompetitionCaptcha(room);
 }
 
 function getAllInChainCount(room) {
@@ -974,6 +1121,7 @@ function removePlayerBounties(room, departingPlayer) {
 
 function revealRoomAnswers(room) {
   if (!canRevealRoomAnswers(room)) return;
+  clearCompetitionCaptcha(room);
   settleBounties(room);
   const competitionRankPoints = getCompetitionRankPoints(room);
   if (room.question.procedural) {
@@ -1078,6 +1226,7 @@ function removePlayer(room, player) {
   rememberPlayerScore(room, player);
   room.players.delete(player.id);
   room.answers?.delete(player.id);
+  clearCompetitionCaptchaPlayer(room, player.id);
   room.ghostRequests?.delete(player.id);
   room.ghostRequests?.forEach((requesters, targetId) => {
     requesters.delete(player.id);
@@ -1088,6 +1237,7 @@ function removePlayer(room, player) {
   room.splitAnswers?.delete(player.id);
   room.iceyPlayerIds?.delete(player.id);
   room.jinxPlayerIds?.delete(player.id);
+  clearCompetitionCaptchaPlayer(room, player.id);
   room.switchRequests?.delete(player.id);
   room.switchRequests?.forEach((targetId, requesterId) => {
     if (targetId === player.id) room.switchRequests.delete(requesterId);
@@ -1095,6 +1245,7 @@ function removePlayer(room, player) {
   room.copycatRequests?.delete(player.id);
   room.scrambleRemaining?.delete(player.id);
   if (player.host) {
+    clearCompetitionCaptcha(room);
     for (const [playerId, member] of room.players) {
       if (!member.fakePlayer) continue;
       room.players.delete(playerId);
@@ -1187,6 +1338,11 @@ function handleMessage(socket, rawMessage) {
         ghostRequests: new Map(),
         iceyPlayerIds: new Set(),
         jinxPlayerIds: new Set(),
+        captchaPlayerIds: new Set(),
+        captchaDeadlines: new Map(),
+        captchaChallenges: new Map(),
+        captchaSolvedCounts: new Map(),
+        captchaTimers: new Map(),
         switchRequests: new Map(),
         copycatRequests: new Set(),
         bounties: [],
@@ -1354,6 +1510,66 @@ function handleMessage(socket, rawMessage) {
   }
 
   switch (message.type) {
+    case "captcha-request": {
+      const challenge = room.captchaChallenges?.get(player.id);
+      if (!room.captchaPlayerIds?.has(player.id) || !challenge || room.reveal) {
+        return sendError(socket, "There is no active Captcha to resume.");
+      }
+      sendCompetitionCaptcha(room, player.id, challenge);
+      break;
+    }
+    case "captcha-solved": {
+      const challenge = room.captchaChallenges?.get(player.id);
+      if (!room.captchaPlayerIds?.has(player.id) || !challenge || room.reveal ||
+          message.challengeId !== challenge.id ||
+          message.puzzleId !== challenge.puzzleId ||
+          message.captchaNumber !== challenge.captchaNumber) {
+        return sendError(socket, "That Captcha is no longer active.");
+      }
+      const selectedIndexes = message.selectedIndexes;
+      if (!Array.isArray(selectedIndexes) ||
+          selectedIndexes.length > challenge.tiles.length ||
+          !selectedIndexes.every((index) =>
+            Number.isInteger(index) && index >= 0 && index < challenge.tiles.length
+          ) ||
+          new Set(selectedIndexes).size !== selectedIndexes.length) {
+        return sendError(socket, "Select a valid set of Captcha tiles.");
+      }
+      const selected = [...selectedIndexes].sort((a, b) => a - b);
+      if (selected.length !== challenge.correctIndexes.length ||
+          selected.some((index, position) => index !== challenge.correctIndexes[position])) {
+        const pointsLost = applyCaptchaPenalty(player, 1);
+        rememberPlayerScore(room, player);
+        const nextChallenge = createCompetitionCaptchaChallenge(
+          challenge.captchaNumber,
+          challenge.id
+        );
+        room.captchaChallenges.set(player.id, nextChallenge);
+        sendCompetitionCaptcha(room, player.id, nextChallenge, { pointsLost });
+        broadcastRoom(room);
+        break;
+      }
+      const completedCount = (room.captchaSolvedCounts.get(player.id) || 0) + 1;
+      room.captchaSolvedCounts.set(player.id, completedCount);
+      if (completedCount < 3) {
+        const nextChallenge = createCompetitionCaptchaChallenge(
+          completedCount + 1,
+          challenge.id
+        );
+        room.captchaChallenges.set(player.id, nextChallenge);
+        sendCompetitionCaptcha(room, player.id, nextChallenge);
+        break;
+      }
+      clearCompetitionCaptchaPlayer(room, player.id);
+      send(socket, {
+        type: "captcha-cleared",
+        playerId: player.id,
+        completedCount
+      });
+      broadcastRoom(room);
+      revealIfReady(room);
+      break;
+    }
     case "host-display-music": {
       const selectedDisplayPlayer = room.hostDisplay
         ? findPlayer(room, room.hostDisplayPlayerId)
@@ -1632,6 +1848,7 @@ function handleMessage(socket, rawMessage) {
       room.topThiefPlayerId = null;
       room.iceyPlayerIds.clear();
       room.jinxPlayerIds.clear();
+      clearCompetitionCaptcha(room);
       room.switchRequests.clear();
       room.copycatRequests.clear();
       room.bounties = [];
@@ -1678,6 +1895,7 @@ function handleMessage(socket, rawMessage) {
       room.topThiefPlayerId = null;
       room.iceyPlayerIds.clear();
       room.jinxPlayerIds?.clear();
+      clearCompetitionCaptcha(room);
       room.switchRequests?.clear();
       room.copycatRequests?.clear();
       room.bounties = [];
@@ -1898,6 +2116,7 @@ function handleMessage(socket, rawMessage) {
       const scrambledPlayerIds = getScrambledPlayerIds(room);
       room.iceyPlayerIds.clear();
        room.jinxPlayerIds?.clear();
+       clearCompetitionCaptcha(room);
        room.switchRequests?.clear();
        room.copycatRequests?.clear();
        room.bounties = [];
@@ -1916,6 +2135,7 @@ function handleMessage(socket, rawMessage) {
       room.splitAnswers = new Map();
       room.topThiefPlayerId = null;
       room.ghostRequests.clear();
+      clearCompetitionCaptcha(room);
       const hostDisplayHost = [...room.players.values()].find((member) => member.host);
       if (room.hostDisplay && hostDisplayHost) {
         room.answers.set(hostDisplayHost.id, null);
@@ -1973,6 +2193,18 @@ function handleMessage(socket, rawMessage) {
       }
       if (message.questionNumber !== room.questionNumber) return sendError(socket, "That question is no longer open.");
       if (room.answers.has(player.id)) return sendError(socket, "Your answer is already locked in.");
+      if (room.captchaPlayerIds?.has(player.id)) {
+        if (message.answerIndex === null) {
+          const challenge = room.captchaChallenges?.get(player.id);
+          if (!challenge) {
+            return sendError(socket, "Your Captcha challenge is unavailable.");
+          }
+          forfeitCompetitionCaptcha(room, player.id, challenge.id);
+          send(socket, { type: "answer-confirmed" });
+          break;
+        }
+        return sendError(socket, "Solve the Captcha before locking in your answer.");
+      }
       if (room.question.procedural) {
         if (typeof message.answer !== "string" || message.answer.length > 24) {
           return sendError(socket, "Enter a valid answer.");
@@ -2117,6 +2349,7 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Powerups must be used before you lock your answer.");
       }
       const costs = {
+        captcha: 50,
         icey: 5,
         split: 10,
         shield: 10,
@@ -2175,6 +2408,48 @@ function handleMessage(socket, rawMessage) {
           targetPlayerId: target.id
         });
         announcePowerup(room, player, "jinx", [target]);
+      } else if (message.powerup === "captcha") {
+        if (room.captchaPlayerIds.size > 0) {
+          return sendError(socket, "Captcha is already active this question.");
+        }
+        const targets = [...room.players.values()].filter((target) =>
+          target.id !== player.id &&
+          !target.host &&
+          !target.fakePlayer &&
+          target.socket?.readyState === WebSocket.OPEN
+        );
+        if (targets.length === 0) {
+          return sendError(socket, "There are no connected opponents to Captcha.");
+        }
+        const hasQuestionTimer =
+          Number.isInteger(room.quizConfig?.perQuestionTimeMinutes) &&
+          room.quizConfig.perQuestionTimeMinutes > 0;
+        for (const target of targets) {
+          const challenge = createCompetitionCaptchaChallenge(1);
+          room.captchaPlayerIds.add(target.id);
+          room.captchaChallenges.set(target.id, challenge);
+          room.captchaSolvedCounts.set(target.id, 0);
+          if (!hasQuestionTimer) {
+            const playerDeadline = Date.now() + competitionCaptchaTimeoutMs;
+            room.captchaDeadlines.set(target.id, playerDeadline);
+            const timer = setTimeout(
+              () => forfeitCompetitionCaptcha(room, target.id, challenge.id),
+              competitionCaptchaTimeoutMs,
+            );
+            timer.unref();
+            room.captchaTimers.set(target.id, timer);
+          } else {
+            room.captchaDeadlines.set(target.id, null);
+          }
+          sendCompetitionCaptcha(room, target.id, challenge);
+        }
+        player.competitionCharge -= powerupCost;
+        send(player.socket, {
+          type: "powerup-applied",
+          powerup: "captcha",
+          targetPlayerIds: targets.map((target) => target.id)
+        });
+        announcePowerup(room, player, "captcha", targets);
       } else if (message.powerup === "copycat") {
         if (room.copycatRequests.has(player.id)) {
           return sendError(socket, "Copycat is already active this question.");
@@ -2334,7 +2609,7 @@ function handleMessage(socket, rawMessage) {
         }
         const stolen = message.amount;
         if (!Number.isSafeInteger(stolen) || stolen < 1 ||
-            stolen > Math.min(10, Math.max(0, target.score || 0))) {
+            stolen > Math.max(0, target.score || 0)) {
           return sendError(socket, "Choose a valid number of points to steal.");
         }
         const thiefCost = stolen * 2;
@@ -2460,6 +2735,9 @@ function handleMessage(socket, rawMessage) {
       if (!["correct", "wrong"].includes(prediction)) {
         return sendError(socket, "Choose to bet on correct or wrong.");
       }
+      if (prediction !== bounty.prediction) {
+        return sendError(socket, "Bounty bets must match the selected prediction.");
+      }
       if (![10, 20, 50].includes(amount)) {
         return sendError(socket, "Bounty bets must add 10, 20, or 50 charges.");
       }
@@ -2509,6 +2787,7 @@ function handleMessage(socket, rawMessage) {
       if (message.questionNumber !== room.questionNumber) {
         return sendError(socket, "That question is no longer open.");
       }
+      forfeitActiveCompetitionCaptchas(room);
       room.players.forEach((member) => {
         if (!room.answers.has(member.id)) room.answers.set(member.id, null);
       });
@@ -2521,6 +2800,7 @@ function handleMessage(socket, rawMessage) {
       if (!player.host || room.stage !== "quiz" || !room.question) {
         return sendError(socket, "Only the host can time out the question.");
       }
+      forfeitActiveCompetitionCaptchas(room);
       room.players.forEach((member) => {
         if (!room.answers.has(member.id)) room.answers.set(member.id, null);
       });
@@ -2535,6 +2815,7 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Only the host or selected Host Display player can advance after answers are revealed.");
       }
       if (room.questionNumber + 1 >= room.quizConfig.questionSequence.length) {
+        clearCompetitionCaptcha(room);
         room.stage = "results";
         broadcast(room, { type: "game-over", players: publicRoom(room).players });
       } else {
@@ -2550,6 +2831,7 @@ function handleMessage(socket, rawMessage) {
       if ((!player.host && !isDisplayPlayer) || room.stage !== "quiz") {
         return sendError(socket, "Only the host or selected Host Display player can end the quiz.");
       }
+      clearCompetitionCaptcha(room);
       room.stage = "results";
       broadcast(room, {
         type: "game-over",

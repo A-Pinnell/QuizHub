@@ -639,6 +639,7 @@ if (networkPartyActive) {
 	document.body.appendChild(roomCodeBadge);
 }
 let competitionBountyBadge = null;
+let competitionBountyDismissed = false;
 if (networkPartyActive) {
 	competitionBountyBadge = document.createElement("aside");
 	competitionBountyBadge.className = "competition-bounty-badge";
@@ -907,6 +908,16 @@ let competitionRevealedPlayers = false;
 let competitionRoomSnapshot = null;
 let networkAnswerPending = false;
 let competitionIceyTimeout = null;
+let competitionCaptchaChallengeId = null;
+let competitionCaptchaPuzzleId = null;
+let competitionCaptchaNumber = 0;
+let competitionCaptchaCompletedCount = 0;
+let competitionCaptchaTargetSymbol = "";
+let competitionCaptchaTiles = [];
+let competitionCaptchaDeadline = null;
+let competitionCaptchaTimer = null;
+let competitionCaptchaRequestPending = false;
+let competitionCaptchaSubmitting = false;
 if (partyModeRequested) {
 	try {
 		const savedPartyPlayers = JSON.parse(
@@ -1029,6 +1040,24 @@ const competitionPowerupsBalance = document.getElementById(
 const competitionActivePowerups = document.getElementById(
 	"competitionActivePowerups",
 );
+const competitionCaptchaOverlay = document.getElementById(
+	"competitionCaptchaOverlay",
+);
+const competitionCaptchaPrompt = document.getElementById(
+	"competitionCaptchaPrompt",
+);
+const competitionCaptchaTimerText = document.getElementById(
+	"competitionCaptchaTimer",
+);
+const competitionCaptchaGrid = document.getElementById(
+	"competitionCaptchaGrid",
+);
+const competitionCaptchaStatus = document.getElementById(
+	"competitionCaptchaStatus",
+);
+const competitionCaptchaVerify = document.getElementById(
+	"competitionCaptchaVerify",
+);
 const competitionPointsToast = document.getElementById(
 	"competitionPointsToast",
 );
@@ -1087,9 +1116,30 @@ function renderCompetitionBounty(bounties) {
 			? [bounties]
 			: [];
 	if (!activeBounties.length) {
+		competitionBountyDismissed = false;
 		competitionBountyBadge.hidden = true;
 		competitionBountyBadge.replaceChildren();
 		return;
+	}
+	if (competitionBountyDismissed) {
+		competitionBountyBadge.hidden = true;
+		return;
+	}
+	const closeButton =
+		!partyHostDisplay &&
+		!document.body.classList.contains("host-display-active")
+			? document.createElement("button")
+			: null;
+	if (closeButton) {
+		closeButton.type = "button";
+		closeButton.className = "competition-bounty-close";
+		closeButton.setAttribute("aria-label", "Close bounty popup");
+		closeButton.title = "Close bounty popup";
+		closeButton.textContent = "×";
+		closeButton.addEventListener("click", () => {
+			competitionBountyDismissed = true;
+			competitionBountyBadge.hidden = true;
+		});
 	}
 	const cards = activeBounties.map((bounty) => {
 		const target = partyPlayers.find(
@@ -1099,6 +1149,10 @@ function renderCompetitionBounty(bounties) {
 			(player) => player.id === bounty.playerId,
 		);
 		const ownBet = bounty.bets?.find((bet) => bet.playerId === partyPlayerId);
+		const totalBet = (bounty.bets || []).reduce(
+			(total, bet) => total + (Number(bet.amount) || 0),
+			0,
+		);
 		const card = document.createElement("section");
 		card.className = "competition-bounty-card";
 		const heading = document.createElement("div");
@@ -1115,7 +1169,9 @@ function renderCompetitionBounty(bounties) {
 		title.append(titleLabel, targetLabel);
 		heading.append(image, title);
 		const detail = document.createElement("small");
-		detail.textContent = `${creator?.name || "A player"} started at ${bounty.stake} charges`;
+		detail.textContent =
+			`${creator?.name || "A player"} started with ${bounty.stake} charges · ` +
+			`Total bet: ${totalBet} charges`;
 		card.append(heading, detail);
 		if (
 			!ownBet &&
@@ -1126,26 +1182,25 @@ function renderCompetitionBounty(bounties) {
 		) {
 			const actions = document.createElement("div");
 			actions.className = "competition-bounty-actions";
-			for (const prediction of ["correct", "wrong"]) {
-				for (const amount of [10, 20, 50]) {
-					const button = document.createElement("button");
-					button.type = "button";
-					button.textContent = `${prediction === "correct" ? "Right" : "Wrong"} +${amount} charges`;
-					button.addEventListener("click", () => {
-						partyConnection
-							.send({
-								type: "bounty-bet",
-								code: partyRoomCode,
-								bountyId: bounty.id,
-								prediction,
-								amount,
-							})
-							.catch((error) => {
-								competitionStatus.textContent = `Could not place bounty bet: ${error.message}`;
-							});
-					});
-					actions.append(button);
-				}
+			for (const amount of [10, 20, 50]) {
+				const button = document.createElement("button");
+				button.type = "button";
+				button.textContent =
+					`Back ${bounty.prediction === "correct" ? "correct" : "incorrect"} +${amount} charges`;
+				button.addEventListener("click", () => {
+					partyConnection
+						.send({
+							type: "bounty-bet",
+							code: partyRoomCode,
+							bountyId: bounty.id,
+							prediction: bounty.prediction,
+							amount,
+						})
+						.catch((error) => {
+							competitionStatus.textContent = `Could not place bounty bet: ${error.message}`;
+						});
+				});
+				actions.append(button);
 			}
 			card.append(actions);
 		} else if (ownBet) {
@@ -1155,9 +1210,74 @@ function renderCompetitionBounty(bounties) {
 		}
 		return card;
 	});
-	competitionBountyBadge.replaceChildren(...cards);
+	const bountyList = document.createElement("div");
+	bountyList.className = "competition-bounty-list";
+	bountyList.append(...cards);
+	competitionBountyBadge.replaceChildren(
+		...(closeButton ? [closeButton] : []),
+		bountyList,
+	);
 	competitionBountyBadge.hidden = false;
+	positionCompetitionBountyBadge();
 }
+
+function positionCompetitionBountyBadge() {
+	if (!competitionBountyBadge || competitionBountyBadge.hidden) return;
+	const chargeSector = competitionCharge?.closest(".competition-charge");
+	if (chargeSector && competitionControls && !competitionControls.hidden) {
+		const chargeBounds = chargeSector.getBoundingClientRect();
+		const bountyList = competitionBountyBadge.querySelector(
+			".competition-bounty-list",
+		);
+		const hasCloseButton = Boolean(
+			competitionBountyBadge.querySelector(".competition-bounty-close"),
+		);
+		const horizontalPadding = 12;
+		const rightPadding = hasCloseButton ? 20 : horizontalPadding;
+		const width = Math.min(
+			chargeBounds.width,
+			window.innerWidth - horizontalPadding - rightPadding,
+		);
+		const availableHeight = Math.max(0, chargeBounds.top - 44);
+		bountyList.style.maxHeight = `${Math.min(
+			500,
+			window.innerHeight * 0.6,
+			availableHeight,
+		)}px`;
+		competitionBountyBadge.style.width = `${width}px`;
+		const badgeBounds = competitionBountyBadge.getBoundingClientRect();
+		const maxLeft = Math.max(
+			horizontalPadding,
+			window.innerWidth - badgeBounds.width - rightPadding,
+		);
+		const left = Math.max(
+			horizontalPadding,
+			Math.min(chargeBounds.left, maxLeft),
+		);
+		const top = Math.max(
+			hasCloseButton ? 18 : horizontalPadding,
+			chargeBounds.top - badgeBounds.height - 10,
+		);
+		competitionBountyBadge.style.left = `${left}px`;
+		competitionBountyBadge.style.right = "auto";
+		competitionBountyBadge.style.top = `${top}px`;
+		competitionBountyBadge.style.bottom = "auto";
+		return;
+	}
+	competitionBountyBadge.style.left = "auto";
+	competitionBountyBadge.style.right =
+		"calc(14px + env(safe-area-inset-right, 0px))";
+	competitionBountyBadge.style.top = "auto";
+	competitionBountyBadge.style.bottom =
+		"calc(82px + env(safe-area-inset-bottom, 0px))";
+	competitionBountyBadge.style.width = "";
+	const bountyList = competitionBountyBadge.querySelector(
+		".competition-bounty-list",
+	);
+	if (bountyList) bountyList.style.maxHeight = "";
+}
+window.addEventListener("resize", positionCompetitionBountyBadge);
+window.addEventListener("scroll", positionCompetitionBountyBadge, true);
 const statisticsSetBuilder = document.getElementById("statisticsSetBuilder");
 const statisticsSetInputs = [
 	...statisticsSetBuilder.querySelectorAll("[data-statistics-value]"),
@@ -2647,6 +2767,7 @@ function renderCompetitionControls() {
 		!answersEl.hidden &&
 		answerCount >= 2;
 	competitionControls.hidden = !visible;
+	positionCompetitionBountyBadge();
 	if (!visible) return;
 	const ownPlayer = partyPlayers.find((player) => player.id === partyPlayerId);
 	const playerCharge = Number(ownPlayer?.competitionCharge);
@@ -2674,6 +2795,7 @@ function renderCompetitionControls() {
 		(competitionRoomSnapshot?.scrambledPlayers?.length || 0) > 0 ||
 		(competitionRoomSnapshot?.question?.scrambledPlayerIds?.length || 0) > 0;
 	const powerupCosts = {
+		captcha: 50,
 		icey: 5,
 		split: 10,
 		shield: 10,
@@ -2691,6 +2813,8 @@ function renderCompetitionControls() {
 		bounty: 0,
 	};
 	const canUsePowerup = !answered && !competitionPowerupPending;
+	const captchaActive =
+		(competitionRoomSnapshot?.captchaPlayerIds?.length || 0) > 0;
 	competitionPowerupCatalog
 		.querySelectorAll("[data-use-powerup]")
 		.forEach((button) => {
@@ -2714,6 +2838,8 @@ function renderCompetitionControls() {
 					competitionRoomSnapshot?.topThiefPlayerId) ||
 				(powerup === "switch" && targets.length === 0) ||
 				(powerup === "jinx" && targets.length === 0) ||
+				(powerup === "captcha" &&
+					(captchaActive || targets.length === 0)) ||
 				(powerup === "copycat" &&
 					competitionRoomSnapshot?.copycatPlayerIds?.includes(partyPlayerId)) ||
 				(powerup === "reveal-players" &&
@@ -2757,10 +2883,190 @@ function renderCompetitionActivePowerups() {
 			`Scramble: ${player?.name || "A player"} (${remaining} question${remaining === 1 ? "" : "s"} remaining)`,
 		);
 	}
+	for (const playerId of competitionRoomSnapshot?.captchaPlayerIds || []) {
+		const player = partyPlayers.find((candidate) => candidate.id === playerId);
+		active.push(`Captcha: ${player?.name || "A player"}`);
+	}
 	competitionActivePowerups.textContent = active.length
 		? `In effect: ${active.join("; ")}`
 		: "No powerups currently in effect.";
 }
+
+function stopCompetitionCaptcha() {
+	if (competitionCaptchaTimer !== null) {
+		clearInterval(competitionCaptchaTimer);
+		competitionCaptchaTimer = null;
+	}
+	if (competitionCaptchaOverlay.open) competitionCaptchaOverlay.close();
+	competitionCaptchaChallengeId = null;
+	competitionCaptchaPuzzleId = null;
+	competitionCaptchaNumber = 0;
+	competitionCaptchaCompletedCount = 0;
+	competitionCaptchaTargetSymbol = "";
+	competitionCaptchaTiles = [];
+	competitionCaptchaDeadline = null;
+	competitionCaptchaRequestPending = false;
+	competitionCaptchaSubmitting = false;
+	competitionCaptchaOverlay.hidden = true;
+	competitionCaptchaGrid.replaceChildren();
+	competitionCaptchaVerify.disabled = false;
+}
+
+function updateCompetitionCaptchaTimer() {
+	if (competitionCaptchaDeadline !== null) {
+		const seconds = Math.max(
+			0,
+			Math.ceil((competitionCaptchaDeadline - Date.now()) / 1000),
+		);
+		competitionCaptchaTimerText.hidden = false;
+		competitionCaptchaTimerText.textContent = `Time left: ${formatTime(seconds)}`;
+	} else if (remainingQuestionSeconds !== null) {
+		competitionCaptchaTimerText.hidden = false;
+		competitionCaptchaTimerText.textContent =
+			`Question timer: ${formatTime(remainingQuestionSeconds)}`;
+	} else {
+		competitionCaptchaTimerText.hidden = true;
+	}
+}
+
+function startCompetitionCaptcha(message) {
+	if (
+		typeof message.challengeId !== "string" ||
+		typeof message.puzzleId !== "string" ||
+		!Number.isInteger(message.captchaNumber) ||
+		message.captchaNumber < 1 ||
+		message.captchaNumber > 3 ||
+		!Number.isInteger(message.completedCount) ||
+		message.completedCount < 0 ||
+		message.completedCount > 2 ||
+		typeof message.targetSymbol !== "string" ||
+		!Array.isArray(message.tiles) ||
+		![9, 16].includes(message.tiles.length) ||
+		!message.tiles.every((tile) => typeof tile === "string")
+	) {
+		setupError.textContent = "The Captcha puzzle data was invalid.";
+		return;
+	}
+	competitionCaptchaRequestPending = false;
+	if (
+		competitionCaptchaChallengeId === message.challengeId &&
+		competitionCaptchaPuzzleId === message.puzzleId
+	) {
+		competitionCaptchaDeadline =
+			typeof message.deadline === "number" &&
+			Number.isFinite(message.deadline)
+				? message.deadline
+				: null;
+		updateCompetitionCaptchaTimer();
+		return;
+	}
+	stopCompetitionCaptcha();
+	competitionCaptchaChallengeId = message.challengeId;
+	competitionCaptchaPuzzleId = message.puzzleId;
+	competitionCaptchaNumber = message.captchaNumber;
+	competitionCaptchaCompletedCount = message.completedCount;
+	competitionCaptchaTargetSymbol = message.targetSymbol;
+	competitionCaptchaTiles = message.tiles.slice();
+	competitionCaptchaDeadline =
+		typeof message.deadline === "number" && Number.isFinite(message.deadline)
+			? message.deadline
+			: null;
+	document.getElementById("competitionCaptchaTitle").textContent =
+		competitionCaptchaNumber === 3
+			? "Final Captcha - 3 of 3"
+			: `Captcha ${competitionCaptchaNumber} of 3`;
+	competitionCaptchaPrompt.textContent =
+		competitionCaptchaNumber === 3
+			? `Final puzzle: identify every ${competitionCaptchaTargetSymbol} in the 4x4 grid. Similar shapes are included.`
+			: `Select every tile showing ${competitionCaptchaTargetSymbol}.`;
+	competitionCaptchaStatus.textContent =
+		Number.isFinite(message.pointsLost)
+			? `Incorrect. ${message.pointsLost} points lost. A new random puzzle is ready.`
+			: `${competitionCaptchaCompletedCount} of 3 Captchas completed.`;
+	competitionCaptchaGrid.style.setProperty(
+		"--captcha-grid-columns",
+		String(Math.sqrt(competitionCaptchaTiles.length)),
+	);
+	competitionCaptchaGrid.replaceChildren(
+		...competitionCaptchaTiles.map((symbol, index) => {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.dataset.index = String(index);
+			button.textContent = symbol;
+			button.setAttribute("aria-label", `Tile ${index + 1}: ${symbol}`);
+			button.setAttribute("aria-pressed", "false");
+			button.addEventListener("click", () => {
+				if (competitionCaptchaSubmitting) return;
+				button.setAttribute(
+					"aria-pressed",
+					button.getAttribute("aria-pressed") !== "true" ? "true" : "false",
+				);
+				competitionCaptchaVerify.textContent =
+					`VERIFY ${competitionCaptchaNumber} OF 3`;
+			});
+			return button;
+		}),
+	);
+	competitionCaptchaVerify.disabled = false;
+	competitionCaptchaOverlay.hidden = false;
+	if (!competitionCaptchaOverlay.open) competitionCaptchaOverlay.showModal();
+	updateCompetitionCaptchaTimer();
+	if (competitionCaptchaTimer === null) {
+		competitionCaptchaTimer = window.setInterval(
+			updateCompetitionCaptchaTimer,
+			250,
+		);
+	}
+}
+
+function syncCompetitionCaptcha(roomSnapshot) {
+	if (!roomSnapshot?.captchaPlayerIds?.includes(partyPlayerId)) {
+		if (
+			competitionCaptchaChallengeId ||
+			competitionCaptchaRequestPending ||
+			!competitionCaptchaOverlay.hidden
+		) {
+			stopCompetitionCaptcha();
+		}
+		return;
+	}
+	if (competitionCaptchaChallengeId || competitionCaptchaRequestPending) return;
+	competitionCaptchaRequestPending = true;
+	partyConnection
+		.send({ type: "captcha-request", code: partyRoomCode })
+		.catch((error) => {
+			competitionCaptchaRequestPending = false;
+			setupError.textContent = `Could not resume the Captcha puzzle: ${error.message}`;
+		});
+}
+
+competitionCaptchaVerify.addEventListener("click", () => {
+	if (!competitionCaptchaChallengeId || competitionCaptchaSubmitting) return;
+	const selectedIndexes = [
+		...competitionCaptchaGrid.querySelectorAll('[aria-pressed="true"]'),
+	].map((button) => Number(button.dataset.index));
+	competitionCaptchaSubmitting = true;
+	competitionCaptchaVerify.disabled = true;
+	competitionCaptchaStatus.textContent = "Checking your selection…";
+	partyConnection
+		.send({
+			type: "captcha-solved",
+			code: partyRoomCode,
+			challengeId: competitionCaptchaChallengeId,
+			puzzleId: competitionCaptchaPuzzleId,
+			captchaNumber: competitionCaptchaNumber,
+			selectedIndexes,
+		})
+		.catch((error) => {
+			competitionCaptchaSubmitting = false;
+			competitionCaptchaVerify.disabled = false;
+			competitionCaptchaStatus.textContent =
+				`Could not verify the Captcha: ${error.message}`;
+		});
+});
+competitionCaptchaOverlay.addEventListener("cancel", (event) => {
+		event.preventDefault();
+});
 
 function showCompetitionPointsToast(points) {
 	if (!partyCompetitionMode || !Number.isFinite(points)) return;
@@ -3080,7 +3386,6 @@ function updateCompetitionThiefLimit() {
 				?.competitionCharge,
 		) || 0;
 	const limit = Math.min(
-		10,
 		Math.max(0, Number(target?.score) || 0),
 		Math.floor(charge / 2),
 	);
@@ -3138,6 +3443,7 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 	competitionRemovedAnswers = [];
 	competitionRevealedPlayers = false;
 	networkAnswerPending = false;
+	stopCompetitionCaptcha();
 	updatePartyScoreDisplay();
 	if (Array.isArray(config.reviewSections) && socIndiReviewSections) {
 		selectedReviewSections = config.reviewSections.filter((section) =>
@@ -3172,6 +3478,7 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 	if (roomSnapshot?.question) {
 		const question = roomSnapshot.question;
 		displayNetworkQuestion(question);
+		syncCompetitionCaptcha(roomSnapshot);
 		if (roomSnapshot.iceyPlayerIds?.includes(partyPlayerId)) {
 			startCompetitionIcey();
 		}
@@ -3245,6 +3552,7 @@ function displayNetworkQuestion(message) {
 		currentQuestionIndex !== message.questionIndex ||
 		questionNumber !== message.questionNumber + 1;
 	if (isNewQuestion) {
+		stopCompetitionCaptcha();
 		competitionDecisionLocked = false;
 		competitionDecisionPending = false;
 		competitionPowerupPending = false;
@@ -3284,6 +3592,7 @@ function displayNetworkQuestion(message) {
 		? message.scrambledPlayerIds
 		: [];
 	renderQuestion(answerOrder, scrambledPlayerIds.includes(partyPlayerId));
+	syncCompetitionCaptcha(competitionRoomSnapshot);
 	if (message.iceyPlayerIds?.includes(partyPlayerId)) {
 		startCompetitionIcey();
 	}
@@ -3396,6 +3705,7 @@ function skipNetworkQuestion() {
 
 function revealNetworkQuestion(message) {
 	if (!current || !Array.isArray(message.answers)) return;
+	stopCompetitionCaptcha();
 	stopCompetitionIcey();
 	skipQuestionPending = false;
 	stopQuestionTimer();
@@ -5689,6 +5999,7 @@ function quit() {
 }
 
 function handleNetworkGameOver(message) {
+	stopCompetitionCaptcha();
 	if (message.departedPlayerId === partyPlayerId) {
 		location.replace("index.html");
 		return;
@@ -6223,6 +6534,9 @@ if (networkPartyActive) {
 				(player) => player.id === message.targetPlayerId,
 			);
 			competitionStatus.textContent = `Jinxed ${target?.name || "your opponent"} for this question.`;
+		} else if (message.powerup === "captcha") {
+			competitionStatus.textContent =
+				"Captcha is active on every opponent; they must solve it before answering.";
 		} else if (message.powerup === "copycat") {
 			competitionStatus.textContent =
 				"Copycat is watching: the next positive powerup used will be copied.";
@@ -6235,6 +6549,7 @@ if (networkPartyActive) {
 		renderCompetitionControls();
 	});
 	partyConnection.on("bounty-created", (message) => {
+		competitionBountyDismissed = false;
 		const bounty = {
 			id: message.bountyId,
 			playerId: message.playerId,
@@ -6344,6 +6659,7 @@ if (networkPartyActive) {
 			"streak-bonus": "Streak Bonus",
 			"streak-keeper": "Streak Keeper",
 			"charge-drain": "Charge Drainer",
+			captcha: "Captcha",
 			thief: "Thief",
 			"top-thief": "Top Thief",
 			"reveal-players": "Reveal Players",
@@ -6374,6 +6690,33 @@ if (networkPartyActive) {
 		startQuestionTimer(duration, true);
 		renderCompetitionControls();
 	});
+	partyConnection.on("player-captcha", startCompetitionCaptcha);
+	partyConnection.on("captcha-cleared", () => {
+		stopCompetitionCaptcha();
+		competitionStatus.textContent =
+			"All three Captchas solved. You can now submit your answer.";
+	});
+	partyConnection.on("captcha-forfeited", (message) => {
+		stopCompetitionCaptcha();
+		answered = true;
+		networkAnswerPending = false;
+		partyChoices = partyChoices.filter(
+			(choice) => choice.playerId !== partyPlayerId,
+		);
+		stopQuestionTimer();
+		answersEl.querySelectorAll(".answer").forEach((button) => {
+			button.disabled = true;
+			updatePartyAnswerMarker(button);
+		});
+		skipButton.disabled = true;
+		nextButton.disabled = true;
+		feedback.textContent =
+			`Time ran out. ${message.missedCount} Captcha` +
+			(message.missedCount === 1 ? "" : "s") +
+			` missed; ${message.pointsLost} points lost. Your answer was forfeited.`;
+		feedback.className = "motivation visible";
+		renderCompetitionControls();
+	});
 	partyConnection.on("reveal", revealNetworkQuestion);
 	partyConnection.on("next-question", () => {
 		if (partyHost) {
@@ -6393,6 +6736,7 @@ if (networkPartyActive) {
 			message.room.answeredPlayerIds || message.room.answersLocked || [],
 		);
 		renderCompetitionBounty(message.room.bounties);
+		syncCompetitionCaptcha(message.room);
 		syncHostDisplayControls(message.room);
 		updateNetworkPlayers(message.room.players);
 		renderCompetitionControls();
@@ -6435,6 +6779,18 @@ if (networkPartyActive) {
 	partyConnection.on("error", (message) => {
 		competitionDecisionPending = false;
 		competitionPowerupPending = false;
+		if (competitionCaptchaSubmitting) {
+			const captchaError =
+				message.message || "Captcha verification failed. Try again.";
+			competitionCaptchaSubmitting = false;
+			if (/no longer active|unavailable/i.test(captchaError)) {
+				stopCompetitionCaptcha();
+				syncCompetitionCaptcha(competitionRoomSnapshot);
+			} else {
+				competitionCaptchaVerify.disabled = false;
+				competitionCaptchaStatus.textContent = captchaError;
+			}
+		}
 		if (networkAnswerPending) {
 			networkAnswerPending = false;
 			answered = false;
@@ -6526,7 +6882,6 @@ if (networkPartyActive) {
 						?.competitionCharge,
 				) || 0;
 			const maxAmount = Math.min(
-				10,
 				Number(target?.score) || 0,
 				Math.floor(charge / 2),
 			);

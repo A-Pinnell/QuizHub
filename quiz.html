@@ -52,7 +52,7 @@
 				document.documentElement.classList.add("native-app");
 			}
 		</script>
-		<link rel="stylesheet" href="css/quiz.css?v=correct-celebration-v2" />
+		<link rel="stylesheet" href="css/quiz.css?v=competition-captcha-v2" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/quiz-music-picker.css" />
@@ -78,7 +78,7 @@
 		<script
 			type="module"
 			src="./js/semantic-short-answer-runtime.js?v=semantic-local-7"></script>
-		<script src="./js/quiz-bootstrap.js?v=competition-bounty-charges-v1" defer></script>
+		<script src="./js/quiz-bootstrap.js?v=competition-captcha-v2" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
@@ -1073,6 +1073,29 @@
 									</article>
 									<article
 										class="competition-powerup-card"
+										data-powerup-card="captcha">
+										<div>
+											<h3>Captcha</h3>
+											<p>
+												Cover every opponent's screen with three random
+												puzzles. Every mistake costs 10 points and gives a
+												new puzzle; three must be solved correctly. The final
+												puzzle is harder. Without a question timer, they have
+												30 seconds to solve them.
+											</p>
+										</div>
+										<span class="competition-powerup-price"
+											><span
+												class="competition-charge-orb"
+												aria-hidden="true"></span
+											>50</span
+										>
+										<button type="button" data-use-powerup="captcha">
+											Use
+										</button>
+									</article>
+									<article
+										class="competition-powerup-card"
 										data-powerup-card="copycat">
 										<div>
 											<h3>Copycat</h3>
@@ -1331,6 +1354,37 @@
 			<canvas id="aiCorrectCanvas" hidden></canvas>
 			<img src="assets/fuckyeah.gif?v=correct-celebration-v4" alt="" />
 		</div>
+		<dialog
+			class="competition-captcha-overlay"
+			id="competitionCaptchaOverlay"
+			aria-labelledby="competitionCaptchaTitle"
+			hidden>
+			<div class="competition-captcha-panel">
+				<h2 id="competitionCaptchaTitle">Captcha!</h2>
+				<p id="competitionCaptchaPrompt"></p>
+				<p
+					class="competition-captcha-timer"
+					id="competitionCaptchaTimer"
+					role="timer"
+					aria-live="off"
+					hidden></p>
+				<div
+					class="competition-captcha-grid"
+					id="competitionCaptchaGrid"
+					aria-label="Captcha puzzle tiles"></div>
+				<p
+					class="competition-captcha-status"
+					id="competitionCaptchaStatus"
+					role="status"
+					aria-live="polite"></p>
+				<button
+					class="competition-captcha-verify"
+					id="competitionCaptchaVerify"
+					type="button">
+					VERIFY
+				</button>
+			</div>
+		</dialog>
 		<div class="fade" id="fade"></div>
 	</body>
 </html>
