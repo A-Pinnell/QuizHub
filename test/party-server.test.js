@@ -1833,7 +1833,7 @@ test("Competition Mode rank scoring scales to two players and Top Thief swaps aw
   );
 });
 
-test("Competition Mode scores All In and validates Split and Icey powerups", async (t) => {
+test("Competition Mode scores All In and validates powerups including Switch, Bounty, Jinx, Copycat, and Icey", async (t) => {
   const port = 19080 + Math.floor(Math.random() * 1000);
   const server = spawn(process.execPath, ["server.js"], {
     cwd: process.cwd(),
@@ -2048,6 +2048,26 @@ test("Competition Mode scores All In and validates Split and Icey powerups", asy
   }
 
   await openQuestion(0);
+  const zeroStakeBountyError = waitForMessage(otherPlayer, "error");
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "bounty",
+    targetPlayerId: displayJoin.playerId,
+    prediction: "wrong",
+    stake: 0
+  });
+  assert.match((await zeroStakeBountyError).message, /10, 20, or 50 charges/i);
+  const unaffordableBountyError = waitForMessage(otherPlayer, "error");
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "bounty",
+    targetPlayerId: displayJoin.playerId,
+    prediction: "wrong",
+    stake: 10
+  });
+  assert.match((await unaffordableBountyError).message, /not have enough charges/i);
   const zeroScoreAllInError = waitForMessage(displayPlayer, "error");
   send(displayPlayer, {
     type: "all-in-decision",
@@ -2639,6 +2659,17 @@ test("Competition Mode scores All In and validates Split and Icey powerups", asy
     charge: 25
   });
   await chargesForIcey;
+  const displayChargeForPowerups = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === displayJoin.playerId)
+      ?.competitionCharge === 45
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: displayJoin.playerId,
+    charge: 45
+  });
+  await displayChargeForPowerups;
   const renewedShield = waitForMessage(thirdPlayer, "powerup-applied", (message) =>
     message.powerup === "shield"
   );
@@ -2648,11 +2679,32 @@ test("Competition Mode scores All In and validates Split and Icey powerups", asy
     powerup: "shield"
   });
   await renewedShield;
+  const hiddenNextQuestionLock = waitForMessage(host, "answer-locked");
+  await answer(thirdPlayer, thirdJoin.playerId, 20, 2);
+  const hiddenNextQuestion = await hiddenNextQuestionLock;
+  assert.equal(Object.hasOwn(hiddenNextQuestion, "playerId"), false);
+  assert.equal(Object.hasOwn(hiddenNextQuestion, "answerIndex"), false);
+
+  const iceyInitialCharge = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 45
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 45
+  });
+  await iceyInitialCharge;
   const blockedIceyApplied = waitForMessage(otherPlayer, "powerup-applied", (message) =>
     message.powerup === "icey"
   );
   const blockedIceyAnnouncement = waitForMessage(host, "powerup-used", (message) =>
     message.powerup === "icey"
+  );
+  const iceyBlockedCharge = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 40
   );
   send(otherPlayer, {
     type: "competition-powerup",
@@ -2666,11 +2718,345 @@ test("Competition Mode scores All In and validates Split and Icey powerups", asy
     blocked: true
   }]);
   assert.equal((await blockedIceyAnnouncement).targets[0].blocked, true);
-  const hiddenNextQuestionLock = waitForMessage(host, "answer-locked");
-  await answer(thirdPlayer, thirdJoin.playerId, 20, 2);
-  const hiddenNextQuestion = await hiddenNextQuestionLock;
-  assert.equal(Object.hasOwn(hiddenNextQuestion, "playerId"), false);
-  assert.equal(Object.hasOwn(hiddenNextQuestion, "answerIndex"), false);
+  await iceyBlockedCharge;
+
+  const copycatArmed = waitForMessage(displayPlayer, "powerup-applied", (message) =>
+    message.powerup === "copycat"
+  );
+  send(displayPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "copycat"
+  });
+  await copycatArmed;
+  const copiedStreakBonus = waitForMessage(displayPlayer, "powerup-applied", (message) =>
+    message.powerup === "streak-bonus" && message.copied === true
+  );
+  const sourceStreakBonus = waitForMessage(otherPlayer, "powerup-applied", (message) =>
+    message.powerup === "streak-bonus" && message.copied !== true
+  );
+  const copiedStreakState = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === displayJoin.playerId)
+      ?.competitionStreakBonus === true
+  );
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "streak-bonus"
+  });
+  await Promise.all([copiedStreakBonus, sourceStreakBonus, copiedStreakState]);
+
+  const jinxChargeFifteen = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 15
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 15
+  });
+  await jinxChargeFifteen;
+  const insufficientJinxCharge = waitForMessage(otherPlayer, "error");
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "jinx",
+    targetPlayerId: displayJoin.playerId
+  });
+  assert.match((await insufficientJinxCharge).message, /not have enough charge/i);
+  const jinxChargeTwenty = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 20
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 20
+  });
+  await jinxChargeTwenty;
+
+  const jinxApplied = waitForMessage(otherPlayer, "powerup-applied", (message) =>
+    message.powerup === "jinx"
+  );
+  const jinxTargeted = waitForMessage(displayPlayer, "player-jinx");
+  const jinxRoomState = waitForMessage(host, "room-state", (message) =>
+    message.room.jinxPlayerIds.includes(displayJoin.playerId)
+  );
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "jinx",
+    targetPlayerId: displayJoin.playerId
+  });
+  const [jinxResult, targetedJinx, jinxState] = await Promise.all([
+    jinxApplied,
+    jinxTargeted,
+    jinxRoomState
+  ]);
+  assert.equal(jinxResult.targetPlayerId, displayJoin.playerId);
+  assert.equal(targetedJinx.playerId, displayJoin.playerId);
+  assert.equal(
+    jinxState.room.jinxPlayerIds.includes(otherJoin.playerId),
+    false
+  );
+  assert.equal(
+    jinxState.room.players.find((player) => player.id === otherJoin.playerId)
+      .competitionCharge,
+    0
+  );
+
+  const creatorChargeReady = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === otherJoin.playerId)
+      ?.competitionCharge === 20
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: otherJoin.playerId,
+    charge: 20
+  });
+  await creatorChargeReady;
+  const secondCreatorChargeReady = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === thirdJoin.playerId)
+      ?.competitionCharge === 30
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: thirdJoin.playerId,
+    charge: 30
+  });
+  await secondCreatorChargeReady;
+  const bettorChargeReady = waitForMessage(host, "room-state", (message) =>
+    message.room.players.find((player) => player.id === displayJoin.playerId)
+      ?.competitionCharge === 30
+  );
+  send(host, {
+    type: "dev-set-competition-charge",
+    code: hosted.room.code,
+    playerId: displayJoin.playerId,
+    charge: 30
+  });
+  await bettorChargeReady;
+
+  const bountyCreated = waitForMessage(host, "bounty-created");
+  const bountyCreatedState = waitForMessage(host, "room-state", (message) =>
+    message.room.bounties?.some(
+      (bounty) => bounty.targetPlayerId === displayJoin.playerId
+    )
+  );
+  const creatorScoreBeforeBounty = jinxState.room.players.find(
+    (entry) => entry.id === otherJoin.playerId
+  ).score;
+  const creatorChargeBeforeBounty = 20;
+  const answeredBountyTarget = waitForMessage(otherPlayer, "error");
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "bounty",
+    targetPlayerId: thirdJoin.playerId,
+    prediction: "correct",
+    stake: 10
+  });
+  assert.match((await answeredBountyTarget).message, /must not have answered/i);
+  const bountyApplied = waitForMessage(otherPlayer, "powerup-applied", (message) =>
+    message.powerup === "bounty"
+  );
+  send(otherPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "bounty",
+    targetPlayerId: displayJoin.playerId,
+    prediction: "correct",
+    stake: 10
+  });
+  assert.equal((await bountyApplied).stake, 10);
+  const firstBounty = await bountyCreated;
+  assert.equal(firstBounty.targetPlayerId, displayJoin.playerId);
+  const bountyStateBeforeBet = await bountyCreatedState;
+  const creatorAfterStartingBounty = bountyStateBeforeBet.room.players.find(
+    (entry) => entry.id === otherJoin.playerId
+  );
+  assert.equal(creatorAfterStartingBounty.competitionCharge, creatorChargeBeforeBounty - 10);
+  assert.equal(creatorAfterStartingBounty.score, creatorScoreBeforeBounty);
+  const secondBountyCreated = waitForMessage(
+    host,
+    "bounty-created",
+    (message) => message.playerId === thirdJoin.playerId
+  );
+  const secondBountyApplied = waitForMessage(
+    thirdPlayer,
+    "powerup-applied",
+    (message) => message.powerup === "bounty"
+  );
+  const roomWithTwoBountiesPromise = waitForMessage(
+    host,
+    "room-state",
+    (message) => message.room.bounties?.length === 2
+  );
+  send(thirdPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "bounty",
+    targetPlayerId: otherJoin.playerId,
+    prediction: "correct",
+    stake: 10
+  });
+  const secondBounty = await secondBountyCreated;
+  assert.equal((await secondBountyApplied).bountyId, secondBounty.bountyId);
+  const roomWithTwoBounties = await roomWithTwoBountiesPromise;
+  assert.deepEqual(
+    roomWithTwoBounties.room.bounties.map((bounty) => bounty.id).sort(),
+    [firstBounty.bountyId, secondBounty.bountyId].sort()
+  );
+  const bountyBetPlaced = waitForMessage(thirdPlayer, "bounty-bet-placed");
+  const bountyStateAfterBet = waitForMessage(host, "room-state", (message) =>
+    message.room.bounties?.find((bounty) => bounty.id === firstBounty.bountyId)
+      ?.bets.some((bet) => bet.playerId === thirdJoin.playerId && bet.amount === 10)
+  );
+  send(thirdPlayer, {
+    type: "bounty-bet",
+    code: hosted.room.code,
+    bountyId: firstBounty.bountyId,
+    prediction: "correct",
+    amount: 10
+  });
+  assert.deepEqual(
+    { prediction: (await bountyBetPlaced).prediction, amount: 10 },
+    { prediction: "correct", amount: 10 }
+  );
+  const bountyStateWithBet = await bountyStateAfterBet;
+  assert.equal(
+    bountyStateWithBet.room.players.find((entry) => entry.id === thirdJoin.playerId)
+      .competitionCharge,
+    roomWithTwoBounties.room.players.find((entry) => entry.id === thirdJoin.playerId)
+      .competitionCharge - 10
+  );
+
+  const invalidSwitch = waitForMessage(displayPlayer, "error");
+  send(displayPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "switch",
+    targetPlayerId: otherJoin.playerId
+  });
+  assert.match((await invalidSwitch).message, /already answered/i);
+  const pendingSwitch = waitForMessage(displayPlayer, "powerup-applied", (message) =>
+    message.powerup === "switch"
+  );
+  const switchedAnnouncement = waitForMessage(host, "powerup-used", (message) =>
+    message.powerup === "switch"
+  );
+  send(displayPlayer, {
+    type: "competition-powerup",
+    code: hosted.room.code,
+    powerup: "switch",
+    targetPlayerId: thirdJoin.playerId
+  });
+  assert.equal((await pendingSwitch).targetPlayerId, thirdJoin.playerId);
+  assert.equal((await switchedAnnouncement).targets[0].id, thirdJoin.playerId);
+
+  const switchNotice = waitForMessage(host, "switch-applied");
+  const bountySettled = waitForMessage(
+    host,
+    "bounty-settled",
+    (message) => message.bountyId === firstBounty.bountyId
+  );
+  const secondBountySettled = waitForMessage(
+    host,
+    "bounty-settled",
+    (message) => message.bountyId === secondBounty.bountyId
+  );
+  await answer(displayPlayer, displayJoin.playerId, 20, 0);
+  assert.equal((await switchNotice).selectedIndex, 2);
+  const secondBountyBetPlaced = waitForMessage(displayPlayer, "bounty-bet-placed");
+  const bountyStateAfterSecondBet = waitForMessage(host, "room-state", (message) =>
+    message.room.bounties?.find((bounty) => bounty.id === secondBounty.bountyId)
+      ?.bets.some((bet) => bet.playerId === displayJoin.playerId && bet.amount === 10)
+  );
+  send(displayPlayer, {
+    type: "bounty-bet",
+    code: hosted.room.code,
+    bountyId: secondBounty.bountyId,
+    prediction: "correct",
+    amount: 10
+  });
+  assert.equal((await secondBountyBetPlaced).bountyId, secondBounty.bountyId);
+  const bountyStateWithBothBets = await bountyStateAfterSecondBet;
+  const revealWithNewPowerupsPromise = waitForMessage(host, "reveal");
+  await answer(otherPlayer, otherJoin.playerId, 20, 2);
+  const revealWithNewPowerups = await revealWithNewPowerupsPromise;
+  const settled = await bountySettled;
+  const secondSettled = await secondBountySettled;
+  assert.equal(settled.correct, true);
+  assert.deepEqual(
+    settled.results.filter((result) => result.won).map((result) => result.playerId).sort(),
+    [thirdJoin.playerId, otherJoin.playerId].sort()
+  );
+  assert.equal(secondSettled.correct, true);
+  assert.deepEqual(
+    secondSettled.results.filter((result) => result.won).map((result) => result.playerId).sort(),
+    [thirdJoin.playerId, displayJoin.playerId].sort()
+  );
+  const creatorAfterBounty = revealWithNewPowerups.answers.find(
+    (entry) => entry.playerId === otherJoin.playerId
+  );
+  const bettorAfterBounty = revealWithNewPowerups.answers.find(
+    (entry) => entry.playerId === thirdJoin.playerId
+  );
+  const creatorBeforeSettlement = bountyStateBeforeBet.room.players.find(
+    (entry) => entry.id === otherJoin.playerId
+  );
+  const bettorBeforeSettlement = bountyStateWithBothBets.room.players.find(
+    (entry) => entry.id === thirdJoin.playerId
+  );
+  const displayBeforeSettlement = bountyStateWithBothBets.room.players.find(
+    (entry) => entry.id === displayJoin.playerId
+  );
+  assert.equal(
+    creatorAfterBounty.competitionCharge,
+    creatorBeforeSettlement.competitionCharge + 21
+  );
+  assert.equal(
+    creatorAfterBounty.score,
+    creatorBeforeSettlement.score + creatorAfterBounty.pointsEarned
+  );
+  assert.equal(
+    bettorAfterBounty.competitionCharge,
+    bettorBeforeSettlement.competitionCharge + 40
+  );
+  assert.equal(
+    bettorAfterBounty.score,
+    bettorBeforeSettlement.score + bettorAfterBounty.pointsEarned
+  );
+  const displayAfterBounty = revealWithNewPowerups.answers.find(
+    (entry) => entry.playerId === displayJoin.playerId
+  );
+  assert.equal(
+    displayAfterBounty.competitionCharge,
+    displayBeforeSettlement.competitionCharge + 21
+  );
+  assert.equal(
+    displayAfterBounty.score,
+    displayBeforeSettlement.score + displayAfterBounty.pointsEarned
+  );
+  assert.equal(
+    revealWithNewPowerups.answers.find((entry) => entry.playerId === thirdJoin.playerId)
+      .selectedIndex,
+    0
+  );
+  assert.equal(
+    revealWithNewPowerups.answers.find((entry) => entry.playerId === displayJoin.playerId)
+      .selectedIndex,
+    2
+  );
+  assert.equal(
+    revealWithNewPowerups.answers.find((entry) => entry.playerId === displayJoin.playerId)
+      .competitionStreakBonus,
+    false
+  );
   const hiddenSnapshotSocket = await connect();
   const hiddenSnapshotPromise = waitForMessage(hiddenSnapshotSocket, "joined");
   send(hiddenSnapshotSocket, {
@@ -2688,7 +3074,7 @@ test("Competition Mode scores All In and validates Split and Icey powerups", asy
   assert.equal(
     finalResults.players.find((player) => player.id === otherJoin.playerId)
       .competitionPowerupsUsed,
-    10
+    13
   );
 
   const incompatibleHost = await connect();

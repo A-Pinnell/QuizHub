@@ -33,7 +33,7 @@
 
 		await new Promise((resolve, reject) => {
 			const script = document.createElement("script");
-			script.src = "./js/quiz.js?v=quick-play-bank-v4";
+			script.src = "./js/quiz.js?v=competition-bounty-charges-v1";
 			script.addEventListener("load", resolve, { once: true });
 			script.addEventListener(
 				"error",

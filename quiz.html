@@ -78,7 +78,7 @@
 		<script
 			type="module"
 			src="./js/semantic-short-answer-runtime.js?v=semantic-local-7"></script>
-		<script src="./js/quiz-bootstrap.js?v=quick-play-bank-v4" defer></script>
+		<script src="./js/quiz-bootstrap.js?v=competition-bounty-charges-v1" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
@@ -1015,6 +1015,83 @@
 									</article>
 									<article
 										class="competition-powerup-card"
+										data-powerup-card="switch">
+										<div>
+											<h3>Switch</h3>
+											<p>
+												Use this player's locked answer as your own, and give
+												them the answer you lock.
+											</p>
+										</div>
+										<span class="competition-powerup-price"
+											><span
+												class="competition-charge-orb"
+												aria-hidden="true"></span
+											>20</span
+										>
+										<button type="button" data-use-powerup="switch">
+											Choose answered player
+										</button>
+									</article>
+									<article
+										class="competition-powerup-card"
+										data-powerup-card="bounty">
+										<div>
+											<h3>Bounty</h3>
+											<p>
+												Predict whether a player is right or wrong, then start
+												a charge bet for others to join. Requires at least 10
+												charges to start.
+											</p>
+										</div>
+										<span class="competition-powerup-price"
+											>10 / 20 / 50 charges</span
+										>
+										<button type="button" data-use-powerup="bounty">
+											Set bounty
+										</button>
+									</article>
+									<article
+										class="competition-powerup-card"
+										data-powerup-card="jinx">
+										<div>
+											<h3>Jinx</h3>
+											<p>
+												Cut an opponent's timer to 8 seconds, or give them a
+												10-second timer when timers are off.
+											</p>
+										</div>
+										<span class="competition-powerup-price"
+											><span
+												class="competition-charge-orb"
+												aria-hidden="true"></span
+											>20</span
+										>
+										<button type="button" data-use-powerup="jinx">
+											Choose player
+										</button>
+									</article>
+									<article
+										class="competition-powerup-card"
+										data-powerup-card="copycat">
+										<div>
+											<h3>Copycat</h3>
+											<p>
+												Copy the next positive powerup another player activates.
+											</p>
+										</div>
+										<span class="competition-powerup-price"
+											><span
+												class="competition-charge-orb"
+												aria-hidden="true"></span
+											>15</span
+										>
+										<button type="button" data-use-powerup="copycat">
+											Use
+										</button>
+									</article>
+									<article
+										class="competition-powerup-card"
 										data-powerup-card="reveal-players"
 										hidden>
 										<div>
@@ -1064,6 +1141,15 @@
 										value="1" />
 									<span id="competitionThiefLimit"></span>
 									<span id="competitionThiefCost" aria-live="polite"></span>
+								</div>
+								<div class="competition-bounty-options" id="competitionBountyOptions" hidden>
+									<p>Predict the selected player's result</p>
+									<label><input type="radio" name="bountyPrediction" value="correct" checked /> Will be correct</label>
+									<label><input type="radio" name="bountyPrediction" value="wrong" /> Will be wrong</label>
+									<p>Starting charge bet</p>
+									<label><input type="radio" name="bountyStake" value="10" checked /> +10 charges</label>
+									<label><input type="radio" name="bountyStake" value="20" /> +20 charges</label>
+									<label><input type="radio" name="bountyStake" value="50" /> +50 charges</label>
 								</div>
 								<button type="button" id="competitionPowerupConfirm">
 									USE POWERUP

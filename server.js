@@ -611,6 +611,24 @@ function publicRoom(room) {
       : [],
     allInLocked: [...(room.allInDecisions || new Map()).keys()],
     iceyPlayerIds: [...(room.iceyPlayerIds || new Set())],
+    jinxPlayerIds: [...(room.jinxPlayerIds || new Set())],
+    switchRequests: [...(room.switchRequests || new Map()).entries()].map(([playerId, targetPlayerId]) => ({
+      playerId,
+      targetPlayerId
+    })),
+    copycatPlayerIds: [...(room.copycatRequests || new Set())],
+    bounties: (room.bounties || []).map((bounty) => ({
+      id: bounty.id,
+      playerId: bounty.playerId,
+      targetPlayerId: bounty.targetPlayerId,
+      prediction: bounty.prediction,
+      stake: bounty.stake,
+      bets: [...bounty.bets.entries()].map(([bettorId, bet]) => ({
+        playerId: bettorId,
+        prediction: bet.prediction,
+        amount: bet.amount
+      }))
+    })),
     scrambledPlayers: getActiveScrambles(room),
     activity: [...(room.activity || new Map()).entries()].map(([playerId, status]) => ({ playerId, status })),
     reveal: room.reveal,
@@ -779,6 +797,48 @@ function defaultUnchosenWagers(room) {
   }
 }
 
+function copyPositivePowerup(room, sourcePlayer, powerup) {
+  if (!["split", "shield", "streak-bonus", "streak-keeper", "top-thief", "reveal-players"].includes(powerup)) {
+    return;
+  }
+  for (const copycatId of [...(room.copycatRequests || new Set())]) {
+    if (copycatId === sourcePlayer.id) continue;
+    const copycat = room.players.get(copycatId);
+    if (!copycat) continue;
+    if (powerup === "split") {
+      const wrongAnswers = room.question.answerOrder.filter(
+        (answerIndex) => answerIndex !== room.question.correctIndex
+      );
+      if (wrongAnswers.length >= 2 && !room.splitAnswers.has(copycatId)) {
+        const removedAnswers = [];
+        while (removedAnswers.length < 2) {
+          const [removed] = wrongAnswers.splice(randomInt(wrongAnswers.length), 1);
+          removedAnswers.push(removed);
+        }
+        room.splitAnswers.set(copycatId, removedAnswers);
+        send(copycat.socket, { type: "powerup-applied", powerup: "split", removedAnswers, copied: true });
+      }
+    } else if (powerup === "shield") {
+      copycat.competitionShield = true;
+      send(copycat.socket, { type: "powerup-applied", powerup: "shield", copied: true });
+    } else if (powerup === "streak-bonus") {
+      copycat.competitionStreakBonus = true;
+      send(copycat.socket, { type: "powerup-applied", powerup: "streak-bonus", copied: true });
+    } else if (powerup === "streak-keeper") {
+      copycat.competitionStreakKeeper = true;
+      send(copycat.socket, { type: "powerup-applied", powerup: "streak-keeper", copied: true });
+    } else if (powerup === "top-thief") {
+      room.topThiefPlayerId = copycatId;
+      send(copycat.socket, { type: "powerup-applied", powerup: "top-thief", copied: true });
+    } else if (powerup === "reveal-players") {
+      room.revealPlayersUsed = true;
+      broadcast(room, { type: "reveal-players-activated", answeredPlayers: getAnsweredPlayers(room), copiedBy: copycatId });
+      send(copycat.socket, { type: "powerup-applied", powerup: "reveal-players", copied: true });
+    }
+  }
+  room.copycatRequests.clear();
+}
+
 function announcePowerup(room, player, powerup, targetPlayers = [], blockedPlayerIds = [], details = {}) {
   broadcast(room, {
     type: "powerup-used",
@@ -847,8 +907,74 @@ function getCompetitionPoints(room, member, correct, regularPoints, rankPoints) 
   return -Math.max(0, member.score);
 }
 
+function settleBounties(room) {
+  const bounties = room.bounties || [];
+  room.bounties = [];
+  for (const bounty of bounties) {
+    const target = room.players.get(bounty.targetPlayerId);
+    const selected = target ? room.answers.get(target.id) : undefined;
+    if (selected === undefined) {
+      refundBounty(room, bounty);
+      broadcast(room, { type: "bounty-cancelled", bountyId: bounty.id });
+      continue;
+    }
+    const correct = room.question.procedural
+      ? typeof selected === "string" && selected === room.question.correctAnswer
+      : selected === room.question.correctIndex;
+    const winningPrediction = correct ? "correct" : "wrong";
+    const results = [];
+    for (const [playerId, bet] of bounty.bets) {
+      const player = room.players.get(playerId);
+      if (!player) continue;
+      const won = bet.prediction === winningPrediction;
+      if (won) {
+        player.competitionCharge += bet.amount * 2;
+      }
+      rememberPlayerScore(room, player);
+      results.push({ playerId, amount: bet.amount, won });
+    }
+    broadcast(room, {
+      type: "bounty-settled",
+      bountyId: bounty.id,
+      targetPlayerId: bounty.targetPlayerId,
+      winningPrediction,
+      correct,
+      results
+    });
+  }
+}
+
+function refundBounty(room, bounty) {
+  for (const [playerId, bet] of bounty.bets) {
+    const player = room.players.get(playerId);
+    if (!player) continue;
+    player.competitionCharge += bet.amount;
+    rememberPlayerScore(room, player);
+  }
+}
+
+function removePlayerBounties(room, departingPlayer) {
+  const remaining = [];
+  for (const bounty of room.bounties || []) {
+    if (bounty.playerId === departingPlayer.id ||
+        bounty.targetPlayerId === departingPlayer.id) {
+      refundBounty(room, bounty);
+      broadcast(room, { type: "bounty-cancelled", bountyId: bounty.id });
+    } else {
+      const departingBet = bounty.bets.get(departingPlayer.id);
+      if (departingBet) {
+        departingPlayer.competitionCharge += departingBet.amount;
+        bounty.bets.delete(departingPlayer.id);
+      }
+      remaining.push(bounty);
+    }
+  }
+  room.bounties = remaining;
+}
+
 function revealRoomAnswers(room) {
   if (!canRevealRoomAnswers(room)) return;
+  settleBounties(room);
   const competitionRankPoints = getCompetitionRankPoints(room);
   if (room.question.procedural) {
     const normalizeAnswer = (answer) => {
@@ -948,6 +1074,7 @@ function removePlayer(room, player) {
   if (!player) return;
   if (room.players.get(player.id) !== player) return;
   if (player.expireTimer) clearTimeout(player.expireTimer);
+  removePlayerBounties(room, player);
   rememberPlayerScore(room, player);
   room.players.delete(player.id);
   room.answers?.delete(player.id);
@@ -960,6 +1087,12 @@ function removePlayer(room, player) {
   room.activity?.delete(player.id);
   room.splitAnswers?.delete(player.id);
   room.iceyPlayerIds?.delete(player.id);
+  room.jinxPlayerIds?.delete(player.id);
+  room.switchRequests?.delete(player.id);
+  room.switchRequests?.forEach((targetId, requesterId) => {
+    if (targetId === player.id) room.switchRequests.delete(requesterId);
+  });
+  room.copycatRequests?.delete(player.id);
   room.scrambleRemaining?.delete(player.id);
   if (player.host) {
     for (const [playerId, member] of room.players) {
@@ -1053,6 +1186,10 @@ function handleMessage(socket, rawMessage) {
         topThiefPlayerId: null,
         ghostRequests: new Map(),
         iceyPlayerIds: new Set(),
+        jinxPlayerIds: new Set(),
+        switchRequests: new Map(),
+        copycatRequests: new Set(),
+        bounties: [],
         scrambleRemaining: new Map(),
         revealPlayersUsed: false
       };
@@ -1494,6 +1631,10 @@ function handleMessage(socket, rawMessage) {
       room.splitAnswers = new Map();
       room.topThiefPlayerId = null;
       room.iceyPlayerIds.clear();
+      room.jinxPlayerIds.clear();
+      room.switchRequests.clear();
+      room.copycatRequests.clear();
+      room.bounties = [];
       room.scrambleRemaining.clear();
       room.revealPlayersUsed = false;
       room.players.forEach((member) => { member.competitionShield = false; });
@@ -1536,6 +1677,10 @@ function handleMessage(socket, rawMessage) {
       room.splitAnswers = new Map();
       room.topThiefPlayerId = null;
       room.iceyPlayerIds.clear();
+      room.jinxPlayerIds?.clear();
+      room.switchRequests?.clear();
+      room.copycatRequests?.clear();
+      room.bounties = [];
       room.reveal = null;
       room.firstCorrectPlayerId = null;
       room.players.forEach((member) => {
@@ -1628,6 +1773,10 @@ function handleMessage(socket, rawMessage) {
       });
       room.iceyPlayerIds.clear();
       room.scrambleRemaining.clear();
+      room.jinxPlayerIds?.clear();
+      room.switchRequests?.clear();
+      room.copycatRequests?.clear();
+      room.bounties = [];
       broadcast(room, {
         type: "quiz-start",
         config: room.quizConfig,
@@ -1748,6 +1897,10 @@ function handleMessage(socket, rawMessage) {
       }
       const scrambledPlayerIds = getScrambledPlayerIds(room);
       room.iceyPlayerIds.clear();
+       room.jinxPlayerIds?.clear();
+       room.switchRequests?.clear();
+       room.copycatRequests?.clear();
+       room.bounties = [];
       room.question = {
         questionNumber,
         questionIndex,
@@ -1862,6 +2015,24 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "That answer was removed by Split. Choose one of the remaining answers.");
       }
       room.answers.set(player.id, message.answerIndex);
+      const switchTargetId = room.switchRequests?.get(player.id);
+      let switchApplied = false;
+      if (switchTargetId && room.answers.has(switchTargetId) &&
+          Number.isInteger(room.answers.get(switchTargetId))) {
+        const targetAnswer = room.answers.get(switchTargetId);
+        room.answers.set(switchTargetId, message.answerIndex);
+        room.answers.set(player.id, targetAnswer);
+        room.switchRequests.delete(player.id);
+        switchApplied = true;
+        room.firstCorrectPlayerId = [...room.answers.entries()]
+          .find(([, answerIndex]) => answerIndex === room.question.correctIndex)?.[0] || null;
+        broadcast(room, {
+          type: "switch-applied",
+          playerId: player.id,
+          targetPlayerId: switchTargetId,
+          selectedIndex: targetAnswer
+        });
+      }
       const ghostRequesters = room.ghostRequests.get(player.id);
       if (ghostRequesters) {
         for (const requesterId of ghostRequesters) {
@@ -1888,9 +2059,18 @@ function handleMessage(socket, rawMessage) {
           : {}),
         lockedCount: room.answers.size,
         ...(room.partyOptions.showLockedAnswers || room.revealPlayersUsed
-          ? { answerIndex: message.answerIndex }
+          ? { answerIndex: room.answers.get(player.id) }
           : {})
       });
+      if (switchApplied &&
+          (room.partyOptions.showLockedAnswers || room.revealPlayersUsed)) {
+        broadcast(room, {
+          type: "answer-locked",
+          playerId: switchTargetId,
+          lockedCount: room.answers.size,
+          answerIndex: room.answers.get(switchTargetId)
+        });
+      }
       send(player.socket, { type: "answer-confirmed" });
       revealIfReady(room);
       break;
@@ -1932,7 +2112,8 @@ function handleMessage(socket, rawMessage) {
       if (room.hostDisplay && player.host) {
         return sendError(socket, "The Host Display cannot use powerups.");
       }
-      if (room.answers.has(player.id) || room.allInDecisions.has(player.id)) {
+      if ((room.answers.has(player.id) && message.powerup !== "bounty") ||
+          room.allInDecisions.has(player.id)) {
         return sendError(socket, "Powerups must be used before you lock your answer.");
       }
       const costs = {
@@ -1946,7 +2127,11 @@ function handleMessage(socket, rawMessage) {
         "charge-drain": 15,
         thief: 0,
         "top-thief": 30,
-        "reveal-players": 10
+        "reveal-players": 10,
+        switch: 20,
+        jinx: 20,
+        copycat: 15,
+        bounty: 0
       };
       if (!Object.hasOwn(costs, message.powerup)) {
         return sendError(socket, "Choose a valid powerup.");
@@ -1956,7 +2141,103 @@ function handleMessage(socket, rawMessage) {
           player.competitionCharge < powerupCost) {
         return sendError(socket, "You do not have enough charge for that powerup.");
       }
-      if (message.powerup === "split") {
+      if (message.powerup === "switch") {
+        const target = findPlayer(room, message.targetPlayerId);
+        if (!target || target.id === player.id || target.host || target.fakePlayer ||
+            target.socket?.readyState !== WebSocket.OPEN ||
+            !room.answers.has(target.id) || !Number.isInteger(room.answers.get(target.id))) {
+          return sendError(socket, "Switch requires another player who has already answered.");
+        }
+        if (room.switchRequests.has(player.id)) {
+          return sendError(socket, "Switch is already pending for this question.");
+        }
+        player.competitionCharge -= powerupCost;
+        room.switchRequests.set(player.id, target.id);
+        send(player.socket, {
+          type: "powerup-applied",
+          powerup: "switch",
+          targetPlayerId: target.id,
+          pending: true
+        });
+        announcePowerup(room, player, "switch", [target]);
+      } else if (message.powerup === "jinx") {
+        const target = findPlayer(room, message.targetPlayerId);
+        if (!target || target.id === player.id || target.host || target.fakePlayer ||
+            target.socket?.readyState !== WebSocket.OPEN) {
+          return sendError(socket, "Choose another connected player to Jinx.");
+        }
+        room.jinxPlayerIds.add(target.id);
+        player.competitionCharge -= powerupCost;
+        send(target.socket, { type: "player-jinx", playerId: target.id });
+        send(player.socket, {
+          type: "powerup-applied",
+          powerup: "jinx",
+          targetPlayerId: target.id
+        });
+        announcePowerup(room, player, "jinx", [target]);
+      } else if (message.powerup === "copycat") {
+        if (room.copycatRequests.has(player.id)) {
+          return sendError(socket, "Copycat is already active this question.");
+        }
+        room.copycatRequests.add(player.id);
+        player.competitionCharge -= powerupCost;
+        send(player.socket, {
+          type: "powerup-applied",
+          powerup: "copycat",
+          pending: true
+        });
+        announcePowerup(room, player, "copycat");
+      } else if (message.powerup === "bounty") {
+        const target = findPlayer(room, message.targetPlayerId);
+        const stake = message.stake;
+        const prediction = message.prediction;
+        if (!target || target.id === player.id || target.host || target.fakePlayer ||
+            target.socket?.readyState !== WebSocket.OPEN) {
+          return sendError(socket, "Choose another connected player for the bounty.");
+        }
+        if (room.answers.has(target.id)) {
+          return sendError(socket, "Bounty targets must not have answered yet.");
+        }
+        if (!["correct", "wrong"].includes(prediction)) {
+          return sendError(socket, "Choose whether the player will answer correctly or wrongly.");
+        }
+        if (![10, 20, 50].includes(stake)) {
+          return sendError(socket, "Choose a bounty stake of 10, 20, or 50 charges.");
+        }
+        if ((player.competitionCharge || 0) < stake) {
+          return sendError(socket, "You do not have enough charges for that bounty stake.");
+        }
+        player.competitionCharge -= stake;
+        const bounty = {
+          id: randomUUID(),
+          playerId: player.id,
+          targetPlayerId: target.id,
+          prediction,
+          stake,
+          bets: new Map([[player.id, { prediction, amount: stake }]])
+        };
+        room.bounties.push(bounty);
+        rememberPlayerScore(room, player);
+        send(player.socket, {
+          type: "powerup-applied",
+          powerup: "bounty",
+          bountyId: bounty.id,
+          targetPlayerId: target.id,
+          prediction,
+          stake
+        });
+        broadcast(room, {
+          type: "bounty-created",
+          bountyId: bounty.id,
+          playerId: player.id,
+          playerName: player.name,
+          targetPlayerId: target.id,
+          targetName: target.name,
+          prediction,
+          stake
+        });
+        announcePowerup(room, player, "bounty", [target], [], { prediction, stake });
+      } else if (message.powerup === "split") {
         const wrongAnswers = room.question.answerOrder.filter(
           (answerIndex) => answerIndex !== room.question.correctIndex
         );
@@ -2156,8 +2437,55 @@ function handleMessage(socket, rawMessage) {
       } else {
         return sendError(socket, "Choose a valid powerup.");
       }
+      copyPositivePowerup(room, player, message.powerup);
       player.competitionPowerupsUsed = (player.competitionPowerupsUsed || 0) + 1;
       rememberPlayerScore(room, player);
+      broadcastRoom(room);
+      break;
+    }
+    case "bounty-bet": {
+      if (!isCompetitionMode(room) || room.stage !== "quiz" || !room.question ||
+          room.reveal || !Array.isArray(room.bounties)) {
+        return sendError(socket, "There is no active bounty to bet on.");
+      }
+      const bounty = room.bounties.find((entry) => entry.id === message.bountyId);
+      if (!bounty) {
+        return sendError(socket, "That bounty is no longer active.");
+      }
+      if (player.host || player.fakePlayer) {
+        return sendError(socket, "Choose a player account to place a bounty bet.");
+      }
+      const prediction = message.prediction;
+      const amount = message.amount;
+      if (!["correct", "wrong"].includes(prediction)) {
+        return sendError(socket, "Choose to bet on correct or wrong.");
+      }
+      if (![10, 20, 50].includes(amount)) {
+        return sendError(socket, "Bounty bets must add 10, 20, or 50 charges.");
+      }
+      if ((player.competitionCharge || 0) < amount) {
+        return sendError(socket, "You do not have enough charges for that bounty bet.");
+      }
+      if (bounty.bets.has(player.id)) {
+        return sendError(socket, "You have already placed a bounty bet.");
+      }
+      player.competitionCharge -= amount;
+      bounty.bets.set(player.id, { prediction, amount });
+      rememberPlayerScore(room, player);
+      send(player.socket, {
+        type: "bounty-bet-placed",
+        bountyId: bounty.id,
+        prediction,
+        amount
+      });
+      broadcast(room, {
+        type: "bounty-bet",
+        bountyId: bounty.id,
+        playerId: player.id,
+        playerName: player.name,
+        prediction,
+        amount
+      });
       broadcastRoom(room);
       break;
     }

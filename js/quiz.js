@@ -638,6 +638,14 @@ if (networkPartyActive) {
 	roomCodeBadge.append(roomCodeLabel, roomCodeText);
 	document.body.appendChild(roomCodeBadge);
 }
+let competitionBountyBadge = null;
+if (networkPartyActive) {
+	competitionBountyBadge = document.createElement("aside");
+	competitionBountyBadge.className = "competition-bounty-badge";
+	competitionBountyBadge.setAttribute("aria-live", "polite");
+	competitionBountyBadge.hidden = true;
+	document.body.appendChild(competitionBountyBadge);
+}
 let hostDisplayAnswerer =
 	hostDisplayEnabled && partyPlayerId === hostDisplayPlayerId;
 let canControlPartyQuiz =
@@ -1050,6 +1058,9 @@ const competitionThiefPoints = document.getElementById(
 );
 const competitionThiefLimit = document.getElementById("competitionThiefLimit");
 const competitionThiefCost = document.getElementById("competitionThiefCost");
+const competitionBountyOptions = document.getElementById(
+	"competitionBountyOptions",
+);
 const competitionAnnouncement = document.createElement("div");
 competitionAnnouncement.className = "competition-announcement";
 competitionAnnouncement.setAttribute("role", "status");
@@ -1067,6 +1078,85 @@ function showCompetitionAnnouncement(text) {
 		competitionAnnouncement.hidden = true;
 		competitionAnnouncementTimeout = null;
 	}, 5000);
+}
+function renderCompetitionBounty(bounties) {
+	if (!competitionBountyBadge) return;
+	const activeBounties = Array.isArray(bounties)
+		? bounties
+		: bounties
+			? [bounties]
+			: [];
+	if (!activeBounties.length) {
+		competitionBountyBadge.hidden = true;
+		competitionBountyBadge.replaceChildren();
+		return;
+	}
+	const cards = activeBounties.map((bounty) => {
+		const target = partyPlayers.find(
+			(player) => player.id === bounty.targetPlayerId,
+		);
+		const creator = partyPlayers.find(
+			(player) => player.id === bounty.playerId,
+		);
+		const ownBet = bounty.bets?.find((bet) => bet.playerId === partyPlayerId);
+		const card = document.createElement("section");
+		card.className = "competition-bounty-card";
+		const heading = document.createElement("div");
+		heading.className = "competition-bounty-heading";
+		const image = document.createElement("span");
+		image.className = "competition-bounty-image";
+		image.setAttribute("aria-hidden", "true");
+		image.textContent = "🎯";
+		const title = document.createElement("div");
+		const titleLabel = document.createElement("strong");
+		titleLabel.textContent = "BOUNTY";
+		const targetLabel = document.createElement("div");
+		targetLabel.textContent = `${target?.name || "A player"} - ${bounty.prediction === "correct" ? "correct" : "wrong"}`;
+		title.append(titleLabel, targetLabel);
+		heading.append(image, title);
+		const detail = document.createElement("small");
+		detail.textContent = `${creator?.name || "A player"} started at ${bounty.stake} charges`;
+		card.append(heading, detail);
+		if (
+			!ownBet &&
+			bounty.playerId !== partyPlayerId &&
+			!partyHost &&
+			!partyHostDisplay &&
+			!partyPlayers.find((player) => player.id === partyPlayerId)?.host
+		) {
+			const actions = document.createElement("div");
+			actions.className = "competition-bounty-actions";
+			for (const prediction of ["correct", "wrong"]) {
+				for (const amount of [10, 20, 50]) {
+					const button = document.createElement("button");
+					button.type = "button";
+					button.textContent = `${prediction === "correct" ? "Right" : "Wrong"} +${amount} charges`;
+					button.addEventListener("click", () => {
+						partyConnection
+							.send({
+								type: "bounty-bet",
+								code: partyRoomCode,
+								bountyId: bounty.id,
+								prediction,
+								amount,
+							})
+							.catch((error) => {
+								competitionStatus.textContent = `Could not place bounty bet: ${error.message}`;
+							});
+					});
+					actions.append(button);
+				}
+			}
+			card.append(actions);
+		} else if (ownBet) {
+			const placed = document.createElement("small");
+			placed.textContent = `Bet locked: ${ownBet.prediction} / ${ownBet.amount} charges`;
+			card.append(placed);
+		}
+		return card;
+	});
+	competitionBountyBadge.replaceChildren(...cards);
+	competitionBountyBadge.hidden = false;
 }
 const statisticsSetBuilder = document.getElementById("statisticsSetBuilder");
 const statisticsSetInputs = [
@@ -1593,6 +1683,7 @@ let remainingSeconds = null;
 let timerInterval = null;
 let remainingQuestionSeconds = null;
 let questionTimerInterval = null;
+let competitionJinxTimerActive = false;
 let quizEnded = false;
 let questionTypingTimer = null;
 let feedbackTypingTimer = null;
@@ -2594,6 +2685,10 @@ function renderCompetitionControls() {
 		thief: 2,
 		"top-thief": 30,
 		"reveal-players": 10,
+		switch: 20,
+		jinx: 20,
+		copycat: 15,
+		bounty: 0,
 	};
 	const canUsePowerup = !answered && !competitionPowerupPending;
 	competitionPowerupCatalog
@@ -2601,7 +2696,7 @@ function renderCompetitionControls() {
 		.forEach((button) => {
 			const powerup = button.dataset.usePowerup;
 			const unavailable =
-				!canUsePowerup ||
+				(powerup === "bounty" ? competitionPowerupPending : !canUsePowerup) ||
 				charge < powerupCosts[powerup] ||
 				(powerup === "icey" && targets.length === 0) ||
 				(powerup === "split" &&
@@ -2617,6 +2712,10 @@ function renderCompetitionControls() {
 				(powerup === "thief" && (charge < 2 || thiefTargets.length === 0)) ||
 				(powerup === "top-thief" &&
 					competitionRoomSnapshot?.topThiefPlayerId) ||
+				(powerup === "switch" && targets.length === 0) ||
+				(powerup === "jinx" && targets.length === 0) ||
+				(powerup === "copycat" &&
+					competitionRoomSnapshot?.copycatPlayerIds?.includes(partyPlayerId)) ||
 				(powerup === "reveal-players" &&
 					(competitionRevealedPlayers || !partyHideLockedAnswers));
 			button.disabled = unavailable;
@@ -2736,6 +2835,9 @@ function stopCompetitionIcey() {
 	answersEl.querySelectorAll(".answer").forEach((button) => {
 		button.style.transition = "none";
 		button.style.removeProperty("transform");
+		button.style.removeProperty("will-change");
+		button.style.removeProperty("animation");
+		button.style.removeProperty("opacity");
 	});
 	void answersEl.offsetWidth;
 	answersEl.querySelectorAll(".answer").forEach((button) => {
@@ -2753,23 +2855,66 @@ function startCompetitionIcey() {
 	buttons.forEach((button) => {
 		button.style.animation = "none";
 		button.style.opacity = "1";
+		button.style.willChange = "transform";
 	});
+	const previousOffsets = new Map();
+	const targetCenters = [];
 	const slideButtons = () => {
 		buttons.forEach((button, index) => {
 			const rect = baseRects[index];
-			const slideRight = Math.random() < 0.5;
-			const x = slideRight
-				? window.innerWidth - rect.left + 32
-				: -(rect.right + 32);
-			const y = (Math.random() - 0.5) * window.innerHeight * 1.4;
-			const rotation = (Math.random() - 0.5) * 8;
-			const duration = 300 + Math.random() * 450;
-			button.style.transition = `transform ${duration.toFixed(0)}ms cubic-bezier(0.2, 0.75, 0.3, 1)`;
+			const previous = previousOffsets.get(button);
+			const leftLimit = Math.max(0, rect.left - 14);
+			const rightLimit = Math.max(0, window.innerWidth - rect.right - 14);
+			const topLimit = Math.max(0, rect.top - 14);
+			const bottomLimit = Math.max(0, window.innerHeight - rect.bottom - 14);
+			const horizontalLimit = Math.min(
+				window.innerWidth < 700 ? 75 : 130,
+				leftLimit,
+				rightLimit,
+			);
+			const verticalLimit = Math.min(
+				window.innerHeight < 700 ? 48 : 72,
+				topLimit,
+				bottomLimit,
+			);
+
+			let x = 0;
+			let y = 0;
+			for (let attempt = 0; attempt < 10; attempt += 1) {
+				const candidateX = (Math.random() * 2 - 1) * horizontalLimit;
+				const candidateY = (Math.random() * 2 - 1) * verticalLimit;
+				const previousDistance = previous
+					? Math.hypot(candidateX - previous.x, candidateY - previous.y)
+					: Number.POSITIVE_INFINITY;
+				const centerX = rect.left + rect.width / 2 + candidateX;
+				const centerY = rect.top + rect.height / 2 + candidateY;
+				const tooCloseToAnother = targetCenters.some(
+					(center) => Math.hypot(centerX - center.x, centerY - center.y) < 56,
+				);
+				if (
+					previousDistance >= 42 &&
+					!tooCloseToAnother &&
+					Math.hypot(candidateX, candidateY) >= 24
+				) {
+					x = candidateX;
+					y = candidateY;
+					break;
+				}
+			}
+
+			previousOffsets.set(button, { x, y });
+			targetCenters[index] = {
+				x: rect.left + rect.width / 2 + x,
+				y: rect.top + rect.height / 2 + y,
+			};
+			const duration = 420 + Math.random() * 180;
+			const rotation = (Math.random() - 0.5) * 2.4;
+			button.style.transition = `transform ${duration.toFixed(0)}ms cubic-bezier(0.3, 0.7, 0.35, 1)`;
 			button.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rotation.toFixed(1)}deg)`;
 		});
 		competitionIceyTimeout = window.setTimeout(
 			slideButtons,
-			550 + Math.random() * 450,
+			850 + Math.random() * 350,
 		);
 	};
 	slideButtons();
@@ -2802,6 +2947,8 @@ async function useCompetitionPowerup(
 	powerup,
 	targetPlayerId = null,
 	amount = null,
+	prediction = null,
+	stake = null,
 ) {
 	if (!networkPartyActive || competitionPowerupPending) return;
 	competitionPowerupPending = true;
@@ -2815,7 +2962,11 @@ async function useCompetitionPowerup(
 			...(["ghost", "charge-drain", "thief"].includes(powerup)
 				? { targetPlayerId }
 				: {}),
+			...(["switch", "jinx", "bounty"].includes(powerup)
+				? { targetPlayerId }
+				: {}),
 			...(powerup === "thief" ? { amount } : {}),
+			...(powerup === "bounty" ? { prediction, stake } : {}),
 		});
 	} catch (error) {
 		competitionPowerupPending = false;
@@ -2839,6 +2990,13 @@ function openCompetitionTargetPicker(powerup) {
 	);
 	competitionTargetDialog.dataset.powerup = powerup;
 	competitionThiefAmount.hidden = powerup !== "thief";
+	competitionBountyOptions.hidden = powerup !== "bounty";
+	if (powerup === "bounty") {
+		const defaultStake = "10";
+		competitionBountyOptions.querySelector(
+			`[name="bountyStake"][value="${defaultStake}"]`,
+		).checked = true;
+	}
 	competitionTargetTitle.textContent =
 		powerup === "icey"
 			? "Choose players for Icey"
@@ -2846,7 +3004,13 @@ function openCompetitionTargetPicker(powerup) {
 				? "Choose a player to inspect"
 				: powerup === "thief"
 					? "Choose a player to steal points from"
-					: "Choose a player to drain all charge from";
+					: powerup === "charge-drain"
+						? "Choose a player to drain all charge from"
+						: powerup === "switch"
+							? "Choose a player who has already answered"
+							: powerup === "jinx"
+								? "Choose a player to Jinx"
+								: "Choose a player who has not answered";
 	competitionPowerupConfirm.textContent =
 		powerup === "icey"
 			? "USE ICEY"
@@ -2854,7 +3018,13 @@ function openCompetitionTargetPicker(powerup) {
 				? "USE GHOST"
 				: powerup === "thief"
 					? "STEAL POINTS"
-					: "DRAIN ALL CHARGE";
+					: powerup === "charge-drain"
+						? "DRAIN ALL CHARGE"
+						: powerup === "switch"
+							? "USE SWITCH"
+							: powerup === "jinx"
+								? "USE JINX"
+								: "SET BOUNTY";
 	competitionTargetChoices.replaceChildren(
 		...targets.map((player) => {
 			const label = document.createElement("label");
@@ -2885,7 +3055,17 @@ function openCompetitionTargetPicker(powerup) {
 	competitionThiefPoints.disabled = true;
 	competitionThiefLimit.textContent = "";
 	competitionThiefCost.textContent = "";
-	if (targets.length) competitionTargetDialog.showModal();
+	if (!targets.length && powerup === "bounty") {
+		const emptyMessage = document.createElement("p");
+		emptyMessage.textContent =
+			"No eligible players are available to target right now.";
+		competitionTargetChoices.append(emptyMessage);
+	}
+	competitionPowerupConfirm.disabled =
+		powerup === "bounty" && targets.length === 0;
+	if (targets.length || powerup === "bounty") {
+		competitionTargetDialog.showModal();
+	}
 }
 
 function updateCompetitionThiefLimit() {
@@ -2995,10 +3175,15 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 		if (roomSnapshot.iceyPlayerIds?.includes(partyPlayerId)) {
 			startCompetitionIcey();
 		}
+		if (roomSnapshot.jinxPlayerIds?.includes(partyPlayerId)) {
+			startQuestionTimer(getCompetitionJinxDuration(), true);
+		}
 		if (roomSnapshot.revealPlayersActive) {
 			applyRevealedAnswers(roomSnapshot.revealedAnsweredPlayers);
 		}
-		competitionAnsweredPlayerIds = new Set(roomSnapshot.answersLocked || []);
+		competitionAnsweredPlayerIds = new Set(
+			roomSnapshot.answeredPlayerIds || roomSnapshot.answersLocked || [],
+		);
 		competitionDecisionLocked =
 			roomSnapshot.allInLocked?.includes(partyPlayerId) === true;
 		if (
@@ -3101,6 +3286,9 @@ function displayNetworkQuestion(message) {
 	renderQuestion(answerOrder, scrambledPlayerIds.includes(partyPlayerId));
 	if (message.iceyPlayerIds?.includes(partyPlayerId)) {
 		startCompetitionIcey();
+	}
+	if (message.jinxPlayerIds?.includes(partyPlayerId)) {
+		startQuestionTimer(getCompetitionJinxDuration(), true);
 	}
 	if (partyHostDisplay) {
 		answered = false;
@@ -4605,23 +4793,41 @@ function stopQuestionTimer() {
 		clearInterval(questionTimerInterval);
 		questionTimerInterval = null;
 	}
+	competitionJinxTimerActive = false;
 	remainingQuestionSeconds = null;
 	updateQuestionTimer();
 }
 
-function startQuestionTimer() {
+function getCompetitionJinxDuration() {
+	if (perQuestionTimeMinutes === null) return 10;
+	return Math.min(remainingQuestionSeconds ?? 8, 8);
+}
+
+function updateCompetitionJinxStatus() {
+	if (!competitionJinxTimerActive || remainingQuestionSeconds === null) return;
+	competitionStatus.textContent = `Jinxed! You have ${remainingQuestionSeconds} seconds left to answer this question.`;
+}
+
+function startQuestionTimer(secondsOverride = null, isJinxTimer = false) {
 	stopQuestionTimer();
 	if (partyHostDisplay) return;
-	if (perQuestionTimeMinutes === null) {
+	competitionJinxTimerActive = isJinxTimer;
+	const duration =
+		secondsOverride ??
+		(perQuestionTimeMinutes === null ? null : perQuestionTimeMinutes * 60);
+	if (duration === null) {
+		competitionJinxTimerActive = false;
 		remainingQuestionSeconds = null;
 		updateQuestionTimer();
 		return;
 	}
-	remainingQuestionSeconds = perQuestionTimeMinutes * 60;
+	remainingQuestionSeconds = duration;
 	updateQuestionTimer();
+	updateCompetitionJinxStatus();
 	questionTimerInterval = setInterval(() => {
 		remainingQuestionSeconds--;
 		updateQuestionTimer();
+		updateCompetitionJinxStatus();
 		if (remainingQuestionSeconds <= 0) {
 			stopQuestionTimer();
 			playSound("popup");
@@ -5869,6 +6075,10 @@ if (networkPartyActive) {
 	partyConnection.on("joined", (message) => {
 		syncHostDisplayControls(message.room);
 		competitionRoomSnapshot = message.room;
+		competitionAnsweredPlayerIds = new Set(
+			message.room.answeredPlayerIds || message.room.answersLocked || [],
+		);
+		renderCompetitionBounty(message.room.bounties);
 		updateNetworkPlayers(message.room.players);
 		updatePartySettingsSummary(message.room.quizConfig);
 		partyHideLockedAnswers =
@@ -5905,6 +6115,7 @@ if (networkPartyActive) {
 		if (typeof message.playerId === "string") {
 			competitionAnsweredPlayerIds.add(message.playerId);
 		}
+		renderCompetitionControls();
 		if (Number.isInteger(message.answerIndex)) {
 			const choice = partyChoices.find(
 				(entry) => entry.playerId === message.playerId,
@@ -6002,8 +6213,107 @@ if (networkPartyActive) {
 				(player) => player.id === message.targetPlayerId,
 			);
 			competitionStatus.textContent = `Stole ${message.amount} points from ${target?.name || "your opponent"}.`;
+		} else if (message.powerup === "switch") {
+			const target = partyPlayers.find(
+				(player) => player.id === message.targetPlayerId,
+			);
+			competitionStatus.textContent = `Switch is locked onto ${target?.name || "that player"}; your next answer will swap choices.`;
+		} else if (message.powerup === "jinx") {
+			const target = partyPlayers.find(
+				(player) => player.id === message.targetPlayerId,
+			);
+			competitionStatus.textContent = `Jinxed ${target?.name || "your opponent"} for this question.`;
+		} else if (message.powerup === "copycat") {
+			competitionStatus.textContent =
+				"Copycat is watching: the next positive powerup used will be copied.";
+		} else if (message.powerup === "bounty") {
+			const target = partyPlayers.find(
+				(player) => player.id === message.targetPlayerId,
+			);
+			competitionStatus.textContent = `Bounty set on ${target?.name || "that player"}: they will be ${message.prediction}, starting bet ${message.stake} charges.`;
 		}
 		renderCompetitionControls();
+	});
+	partyConnection.on("bounty-created", (message) => {
+		const bounty = {
+			id: message.bountyId,
+			playerId: message.playerId,
+			targetPlayerId: message.targetPlayerId,
+			prediction: message.prediction,
+			stake: message.stake,
+			bets: [
+				{
+					playerId: message.playerId,
+					prediction: message.prediction,
+					amount: message.stake,
+				},
+			],
+		};
+		const activeBounties = Array.isArray(competitionRoomSnapshot?.bounties)
+			? competitionRoomSnapshot.bounties
+			: [];
+		if (competitionRoomSnapshot) {
+			competitionRoomSnapshot.bounties = activeBounties;
+			competitionRoomSnapshot.bounties.push(bounty);
+			renderCompetitionBounty(competitionRoomSnapshot.bounties);
+		} else {
+			renderCompetitionBounty([...activeBounties, bounty]);
+		}
+		showCompetitionAnnouncement(
+			`${message.playerName || "A player"} set a ${message.stake}-charge Bounty on ${message.targetName || "a player"}.`,
+		);
+	});
+	partyConnection.on("bounty-bet", (message) => {
+		const bounty = competitionRoomSnapshot?.bounties?.find(
+			(entry) => entry.id === message.bountyId,
+		);
+		if (bounty) {
+			const existing = bounty.bets || [];
+			existing.push({
+				playerId: message.playerId,
+				prediction: message.prediction,
+				amount: message.amount,
+			});
+			renderCompetitionBounty(competitionRoomSnapshot.bounties);
+		}
+		showCompetitionAnnouncement(
+			`${message.playerName || "A player"} added ${message.amount} charges to the Bounty.`,
+		);
+	});
+	partyConnection.on("bounty-settled", (message) => {
+		if (Array.isArray(competitionRoomSnapshot?.bounties)) {
+			competitionRoomSnapshot.bounties =
+				competitionRoomSnapshot.bounties.filter(
+					(bounty) => bounty.id !== message.bountyId,
+				);
+		}
+		renderCompetitionBounty(competitionRoomSnapshot?.bounties);
+		const ownResult = message.results.find(
+			(result) => result.playerId === partyPlayerId,
+		);
+		if (ownResult) {
+			showCompetitionAnnouncement(
+				ownResult.won
+					? `Bounty won! +${ownResult.amount * 2} charges.`
+					: "Bounty lost.",
+			);
+		}
+	});
+	partyConnection.on("bounty-cancelled", (message) => {
+		if (Array.isArray(competitionRoomSnapshot?.bounties)) {
+			competitionRoomSnapshot.bounties =
+				competitionRoomSnapshot.bounties.filter(
+					(bounty) => bounty.id !== message.bountyId,
+				);
+		}
+		renderCompetitionBounty(competitionRoomSnapshot?.bounties);
+	});
+	partyConnection.on("switch-applied", (message) => {
+		if (message.playerId === partyPlayerId) {
+			competitionStatus.textContent =
+				"Switch complete: your answer has been exchanged.";
+			renderCompetitionControls();
+		}
 	});
 	partyConnection.on("thief-stolen", (message) => {
 		const thiefName =
@@ -6058,6 +6368,12 @@ if (networkPartyActive) {
 	partyConnection.on("player-icey", (message) => {
 		if (message.playerId === partyPlayerId) startCompetitionIcey();
 	});
+	partyConnection.on("player-jinx", (message) => {
+		if (message.playerId !== partyPlayerId) return;
+		const duration = getCompetitionJinxDuration();
+		startQuestionTimer(duration, true);
+		renderCompetitionControls();
+	});
 	partyConnection.on("reveal", revealNetworkQuestion);
 	partyConnection.on("next-question", () => {
 		if (partyHost) {
@@ -6073,6 +6389,10 @@ if (networkPartyActive) {
 	partyConnection.on("left", () => location.replace("index.html"));
 	partyConnection.on("room-state", (message) => {
 		competitionRoomSnapshot = message.room;
+		competitionAnsweredPlayerIds = new Set(
+			message.room.answeredPlayerIds || message.room.answersLocked || [],
+		);
+		renderCompetitionBounty(message.room.bounties);
 		syncHostDisplayControls(message.room);
 		updateNetworkPlayers(message.room.players);
 		renderCompetitionControls();
@@ -6154,7 +6474,17 @@ if (networkPartyActive) {
 		const button = event.target.closest("[data-use-powerup]");
 		if (!button || button.disabled) return;
 		const powerup = button.dataset.usePowerup;
-		if (["icey", "ghost", "charge-drain", "thief"].includes(powerup)) {
+		if (
+			[
+				"icey",
+				"ghost",
+				"charge-drain",
+				"thief",
+				"switch",
+				"jinx",
+				"bounty",
+			].includes(powerup)
+		) {
 			competitionPowerupsDialog.close();
 			openCompetitionTargetPicker(powerup);
 			return;
@@ -6211,11 +6541,41 @@ if (networkPartyActive) {
 				return;
 			}
 		}
+		let prediction = null;
+		let stake = null;
+		if (powerup === "bounty") {
+			prediction =
+				competitionBountyOptions.querySelector(
+					'[name="bountyPrediction"]:checked',
+				)?.value || null;
+			stake = Number(
+				competitionBountyOptions.querySelector('[name="bountyStake"]:checked')
+					?.value,
+			);
+			const ownCharge =
+				Number(
+					partyPlayers.find((player) => player.id === partyPlayerId)?.competitionCharge,
+				) || 0;
+			if (
+				!["correct", "wrong"].includes(prediction) ||
+				![10, 20, 50].includes(stake)
+			) {
+				competitionStatus.textContent =
+					"Choose a valid bounty prediction and starting bet.";
+				return;
+			}
+			if (ownCharge < stake) {
+				competitionStatus.textContent = `You need at least ${stake} charges to start that bounty.`;
+				return;
+			}
+		}
 		competitionTargetDialog.close();
 		useCompetitionPowerup(
 			powerup,
 			powerup === "icey" ? selectedTargets : selectedTargets[0],
 			amount,
+			prediction,
+			stake,
 		);
 	});
 	competitionTargetChoices.addEventListener(
