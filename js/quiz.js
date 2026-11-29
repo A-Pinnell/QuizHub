@@ -1291,6 +1291,35 @@ const numericAnswerInput = document.getElementById("numericAnswerInput");
 const numericAnswerStatus = document.getElementById("numericAnswerStatus");
 const numericAnswerSolution = document.getElementById("numericAnswerSolution");
 const numericAnswerSubmit = document.getElementById("numericAnswerSubmit");
+const multiSelectAnswerBuilder = document.getElementById(
+	"multiSelectAnswerBuilder",
+);
+const multiSelectAnswerOptions = document.getElementById(
+	"multiSelectAnswerOptions",
+);
+const multiSelectAnswerStatus = document.getElementById(
+	"multiSelectAnswerStatus",
+);
+const multiSelectAnswerSolution = document.getElementById(
+	"multiSelectAnswerSolution",
+);
+const multiSelectAnswerSubmit = document.getElementById(
+	"multiSelectAnswerSubmit",
+);
+const piskelPracticeBuilder = document.getElementById("piskelPracticeBuilder");
+const piskelPracticeGrid = document.getElementById("piskelPracticeGrid");
+const piskelPracticeStatus = document.getElementById("piskelPracticeStatus");
+const piskelPracticeSolution = document.getElementById("piskelPracticeSolution");
+const piskelPracticeSubmit = document.getElementById("piskelPracticeSubmit");
+const piskelPenTool = document.getElementById("piskelPenTool");
+const piskelEraserTool = document.getElementById("piskelEraserTool");
+const piskelResetTool = document.getElementById("piskelResetTool");
+const piskelPracticePalette = document.getElementById("piskelPracticePalette");
+let piskelPracticeTool = "pen";
+let piskelPracticeAttemptCount = 0;
+let piskelPracticeEditCount = 0;
+let piskelPracticePixels = new Map();
+let piskelPracticeColor = "#111111";
 const statisticsPracticeFocus = document.getElementById(
 	"statisticsPracticeFocus",
 );
@@ -4146,6 +4175,192 @@ function isNumericAnswerQuestion() {
 	);
 }
 
+function isMultiSelectAnswerQuestion() {
+	return (
+		current?.interaction?.type === "multi-select" &&
+		!partyModeActive &&
+		!networkPartyActive
+	);
+}
+
+let multiSelectAttemptCount = 0;
+
+function resetMultiSelectAnswerBuilder() {
+	multiSelectAttemptCount = 0;
+	multiSelectAnswerOptions.replaceChildren();
+	multiSelectAnswerStatus.textContent =
+		"Select all matching colors. You have 3 attempts.";
+	multiSelectAnswerSolution.hidden = true;
+	multiSelectAnswerSolution.textContent = "";
+	multiSelectAnswerSubmit.disabled = false;
+
+	const options = current?.interaction?.options || [];
+	options.forEach((option, index) => {
+		const label = document.createElement("label");
+		label.className = "multi-select-option";
+		const checkbox = document.createElement("input");
+		checkbox.type = "checkbox";
+		checkbox.value = option;
+		checkbox.dataset.optionIndex = String(index);
+		const text = document.createElement("span");
+		text.textContent = option;
+		label.append(checkbox, text);
+		multiSelectAnswerOptions.appendChild(label);
+	});
+}
+
+function isPiskelPracticeQuestion() {
+	return (
+		current?.interaction?.type === "piskel-practice" &&
+		!partyModeActive &&
+		!networkPartyActive
+	);
+}
+
+function getPiskelStartingPixels() {
+	const parsed = new Map();
+	const source = current?.interaction?.pixels || "";
+	if (source.includes("\n")) {
+		source.split("\n").forEach((row, y) => {
+			[...row].forEach((symbol, x) => {
+				if (symbol === "B") parsed.set(`${x},${y}`, "#0000ff");
+				if (symbol === "G") parsed.set(`${x},${y}`, "#00ff00");
+			});
+		});
+		return parsed;
+	}
+	source
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+		.forEach((coordinate) => {
+			const [x, y] = coordinate.split(",").map(Number);
+			if (Number.isInteger(x) && Number.isInteger(y)) {
+				parsed.set(`${x},${y}`, "#111111");
+			}
+		});
+	return parsed;
+}
+
+function resetPiskelPracticeBuilder() {
+	piskelPracticeAttemptCount = 0;
+	piskelPracticeEditCount = 0;
+	piskelPracticeTool = "pen";
+	piskelPracticePixels = getPiskelStartingPixels();
+	piskelPracticeStatus.textContent =
+		"Erase unwanted pixels or add a smoother pixel. You have 3 attempts.";
+	piskelPracticeSolution.hidden = true;
+	piskelPracticeSubmit.disabled = false;
+	piskelPenTool.disabled = false;
+	piskelEraserTool.disabled = false;
+	piskelResetTool.disabled = false;
+	piskelPracticePalette
+		.querySelectorAll(".piskel-practice-swatch")
+		.forEach((swatch) => (swatch.disabled = false));
+	piskelPenTool.classList.add("is-active");
+	piskelEraserTool.classList.remove("is-active");
+	piskelPenTool.setAttribute("aria-pressed", "true");
+	piskelEraserTool.setAttribute("aria-pressed", "false");
+	const palette = current?.interaction?.palette || [];
+	piskelPracticePalette.hidden = palette.length === 0;
+	piskelPracticePalette.replaceChildren();
+	if (palette.length) {
+		piskelPracticeColor = palette[0];
+		palette.forEach((color, index) => {
+			const swatch = document.createElement("button");
+			swatch.type = "button";
+			swatch.className = "piskel-practice-swatch";
+			swatch.style.setProperty("--swatch-color", color);
+			swatch.dataset.color = color;
+			swatch.setAttribute("aria-label", `Use color ${color}`);
+			swatch.classList.toggle("is-active", index === 0);
+			piskelPracticePalette.appendChild(swatch);
+		});
+	}
+	renderPiskelPracticeGrid();
+}
+
+function renderPiskelPracticeGrid() {
+	const width = current?.interaction?.width || 32;
+	const height = current?.interaction?.height || 32;
+	piskelPracticeGrid.replaceChildren();
+	piskelPracticeGrid.style.setProperty("--piskel-width", width);
+	piskelPracticeGrid.style.setProperty("--piskel-height", height);
+
+	for (let y = 0; y < height; y++) {
+		for (let x = 0; x < width; x++) {
+			const pixel = document.createElement("button");
+			pixel.type = "button";
+			pixel.className = "piskel-practice-pixel";
+			pixel.dataset.x = String(x);
+			pixel.dataset.y = String(y);
+			pixel.setAttribute("role", "gridcell");
+			pixel.setAttribute(
+				"aria-label",
+				`Pixel at column ${x + 1}, row ${y + 1}`,
+			);
+			const color = piskelPracticePixels.get(`${x},${y}`);
+			pixel.classList.toggle("is-ink", Boolean(color));
+			if (color) pixel.style.setProperty("--pixel-color", color);
+			piskelPracticeGrid.appendChild(pixel);
+		}
+	}
+}
+function finishMultiSelectAnswerResponse(
+	resultType,
+	isCorrect,
+	submitted = "",
+) {
+	isCorrect = shouldCountAsCorrect(resultType, isCorrect);
+	stopQuestionTimer();
+	answered = true;
+	const correctAnswer = current.interaction.correctAnswers.join(", ");
+	if (isCorrect) {
+		combo++;
+		longestCombo = Math.max(longestCombo, combo);
+		if (combo > 1 && !isStatisticsPracticeQuiz) showComboPopup();
+		score++;
+		playCorrectAnswerFeedback();
+		feedback.textContent = "Correct!";
+		feedback.className = "motivation visible right";
+		multiSelectAnswerStatus.textContent = "Correct answer.";
+	} else {
+		resetComboAfterIncorrectAnswer();
+		if (resultType === "answer") playSound("incorrect");
+		multiSelectAnswerSolution.textContent = `Correct answer: ${correctAnswer}`;
+		multiSelectAnswerSolution.hidden = false;
+		feedback.textContent =
+			resultType === "skip"
+				? "Skipped. The correct answers are shown below."
+				: resultType === "timeout"
+					? "Time expired. The correct answers are shown below."
+					: "No attempts remaining. The correct answers are shown below.";
+		feedback.className = "motivation visible wrong";
+		multiSelectAnswerStatus.textContent = feedback.textContent;
+	}
+	history.push({
+		question: current.q,
+		questionIndex: currentQuestionIndex,
+		selected: resultType === "answer" ? submitted : "",
+		correctAnswer,
+		correct: isCorrect,
+		skipped: resultType === "skip",
+		timedOut: resultType === "timeout",
+	});
+	multiSelectAnswerOptions
+		.querySelectorAll("input")
+		.forEach((input) => (input.disabled = true));
+	multiSelectAnswerSubmit.disabled = true;
+	nextButton.disabled = false;
+	skipButton.disabled = true;
+	skipButton.classList.remove("skip-show");
+	skipButton.classList.add("skip-hidden", "animate-hide");
+	skipButton.style.setProperty("opacity", "0", "important");
+	skipButton.style.setProperty("visibility", "hidden", "important");
+	skipButton.style.setProperty("pointer-events", "none", "important");
+	updateMeta();
+}
+
 function resetNumericAnswerBuilder() {
 	numericAnswerAttemptCount = 0;
 	numericAnswerInput.value = "";
@@ -4275,6 +4490,123 @@ function finishNumericAnswerResponse(resultType, isCorrect, submitted = "") {
 	});
 	numericAnswerInput.disabled = true;
 	numericAnswerSubmit.disabled = true;
+	nextButton.disabled = false;
+	skipButton.disabled = true;
+	skipButton.classList.remove("skip-show");
+	skipButton.classList.add("skip-hidden", "animate-hide");
+	skipButton.style.setProperty("opacity", "0", "important");
+	skipButton.style.setProperty("visibility", "hidden", "important");
+	skipButton.style.setProperty("pointer-events", "none", "important");
+	updateMeta();
+}
+
+function getPiskelSolutionPixels() {
+	if (current?.interaction?.solutionPixels) {
+		const source = current.interaction.solutionPixels;
+		const parsed = new Map();
+		if (source.includes("\n")) {
+			source.split("\n").forEach((row, y) => {
+				[...row].forEach((symbol, x) => {
+					if (symbol === "B") parsed.set(`${x},${y}`, "#111111");
+					if (symbol === "G") parsed.set(`${x},${y}`, "#00ff00");
+				});
+			});
+		} else {
+			source
+				.trim()
+				.split(/\s+/)
+				.filter(Boolean)
+				.forEach((coordinate) => {
+					const separator = coordinate.lastIndexOf(":");
+					if (separator >= 0) {
+						parsed.set(
+							coordinate.slice(0, separator),
+							coordinate.slice(separator + 1),
+						);
+					} else {
+						const [x, y] = coordinate.split(",").map(Number);
+						if (Number.isInteger(x) && Number.isInteger(y)) {
+							parsed.set(`${x},${y}`, "#111111");
+						}
+					}
+				});
+		}
+		return parsed;
+	}
+	const solution = getPiskelStartingPixels();
+	const interaction = current?.interaction || {};
+	(interaction.solutionRemovedPixels || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+		.forEach((coordinate) => solution.delete(coordinate));
+	(interaction.solutionChangedPixels || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+		.forEach((entry) => {
+			const separator = entry.lastIndexOf(":");
+			if (separator < 0) return;
+			solution.set(entry.slice(0, separator), entry.slice(separator + 1));
+		});
+	return solution;
+}
+
+function showPiskelCorrectAnswer() {
+	piskelPracticePixels = getPiskelSolutionPixels();
+	renderPiskelPracticeGrid();
+	piskelPracticeSolution.hidden = false;
+	piskelPracticeSolution.textContent =
+		"The canvas above shows the corrected Piskel example.";
+}
+
+function finishPiskelPracticeResponse(resultType, isCorrect, submitted = "") {
+	isCorrect = shouldCountAsCorrect(resultType, isCorrect);
+	stopQuestionTimer();
+	answered = true;
+	const correctAnswer = current.a[current.c];
+	if (isCorrect) {
+		combo++;
+		longestCombo = Math.max(longestCombo, combo);
+		if (combo > 1 && !isStatisticsPracticeQuiz) showComboPopup();
+		score++;
+		playCorrectAnswerFeedback();
+		feedback.textContent = "Good repair!";
+		feedback.className = "motivation visible right";
+		piskelPracticeStatus.textContent =
+			"Your outline has been checked and the repair is complete.";
+	} else {
+		resetComboAfterIncorrectAnswer();
+		if (resultType === "answer") playSound("incorrect");
+		feedback.textContent =
+			resultType === "skip"
+				? "Skipped. The correct Piskel repair is shown above."
+				: resultType === "timeout"
+					? "Time expired. The correct Piskel repair is shown above."
+					: "No attempts remaining. The correct Piskel repair is shown above.";
+		feedback.className = "motivation visible wrong";
+		piskelPracticeStatus.textContent = feedback.textContent;
+		showPiskelCorrectAnswer();
+	}
+	history.push({
+		question: current.q,
+		questionIndex: currentQuestionIndex,
+		selected: resultType === "answer" ? submitted : "",
+		correctAnswer,
+		correct: isCorrect,
+		skipped: resultType === "skip",
+		timedOut: resultType === "timeout",
+	});
+	piskelPracticeGrid
+		.querySelectorAll(".piskel-practice-pixel")
+		.forEach((pixel) => (pixel.disabled = true));
+	piskelPracticeSubmit.disabled = true;
+	piskelPenTool.disabled = true;
+	piskelEraserTool.disabled = true;
+	piskelResetTool.disabled = true;
+	piskelPracticePalette
+		.querySelectorAll(".piskel-practice-swatch")
+		.forEach((swatch) => (swatch.disabled = true));
 	nextButton.disabled = false;
 	skipButton.disabled = true;
 	skipButton.classList.remove("skip-show");
@@ -4672,6 +5004,137 @@ openglBuilder.querySelectorAll("[data-transform-add]").forEach((button) => {
 		addOpenGLTransform(button.dataset.transformAdd),
 	);
 });
+function setPiskelTool(tool) {
+	piskelPracticeTool = tool;
+	piskelPenTool.classList.toggle("is-active", tool === "pen");
+	piskelEraserTool.classList.toggle("is-active", tool === "eraser");
+	piskelPenTool.setAttribute("aria-pressed", String(tool === "pen"));
+	piskelEraserTool.setAttribute("aria-pressed", String(tool === "eraser"));
+}
+
+piskelPenTool.addEventListener("click", () => setPiskelTool("pen"));
+piskelEraserTool.addEventListener("click", () => setPiskelTool("eraser"));
+piskelPracticePalette.addEventListener("click", (event) => {
+	const swatch = event.target.closest(".piskel-practice-swatch");
+	if (!swatch) return;
+	piskelPracticeColor = swatch.dataset.color;
+	piskelPracticePalette
+		.querySelectorAll(".piskel-practice-swatch")
+		.forEach((item) => item.classList.toggle("is-active", item === swatch));
+	setPiskelTool("pen");
+});
+piskelResetTool.addEventListener("click", () => {
+	if (!isPiskelPracticeQuestion() || answered) return;
+	resetPiskelPracticeBuilder();
+});
+multiSelectAnswerSubmit.addEventListener("click", () => {
+	if (!isMultiSelectAnswerQuestion() || answered) return;
+	const selected = [
+		...multiSelectAnswerOptions.querySelectorAll("input:checked"),
+	].map((input) => input.value);
+	if (selected.length === 0) {
+		multiSelectAttemptCount++;
+		const remaining = 3 - multiSelectAttemptCount;
+		if (remaining <= 0) {
+			finishMultiSelectAnswerResponse("answer", false, "");
+			return;
+		}
+		multiSelectAnswerStatus.textContent =
+			`Select at least one color. ${remaining} ${remaining === 1 ? "try" : "tries"} remaining.`;
+		return;
+	}
+	const correct = current.interaction.correctAnswers;
+	const isCorrect =
+		selected.length === correct.length &&
+		selected.every((option) => correct.includes(option));
+	multiSelectAttemptCount++;
+	if (
+		isCorrect ||
+		multiSelectAttemptCount >= 3 ||
+		cheatAlwaysRightAnswer ||
+		cheatAlwaysPerfectScore
+	) {
+		finishMultiSelectAnswerResponse(
+			"answer",
+			isCorrect || cheatAlwaysRightAnswer || cheatAlwaysPerfectScore,
+			selected.join(", "),
+		);
+		return;
+	}
+	playSound("incorrect");
+	const remaining = 3 - multiSelectAttemptCount;
+	multiSelectAnswerStatus.textContent =
+		`Not quite. ${remaining} ${remaining === 1 ? "try" : "tries"} remaining.`;
+});
+
+piskelPracticeGrid.addEventListener("click", (event) => {
+	const pixel = event.target.closest(".piskel-practice-pixel");
+	if (!pixel || !isPiskelPracticeQuestion() || answered) return;
+	const coordinate = `${pixel.dataset.x},${pixel.dataset.y}`;
+	const wasInk = piskelPracticePixels.has(coordinate);
+	const willBeInk = piskelPracticeTool === "pen";
+	const previousColor = piskelPracticePixels.get(coordinate);
+	const changed =
+		wasInk !== willBeInk ||
+		(willBeInk && previousColor !== piskelPracticeColor);
+	if (changed) {
+		piskelPracticeEditCount++;
+		if (willBeInk) piskelPracticePixels.set(coordinate, piskelPracticeColor);
+		else piskelPracticePixels.delete(coordinate);
+		pixel.classList.toggle("is-ink", willBeInk);
+		pixel.style.setProperty("--pixel-color", piskelPracticeColor);
+		piskelPracticeStatus.textContent =
+			piskelPracticeEditCount === 1
+				? "1 edit made."
+				: `${piskelPracticeEditCount} edits made.`;
+	}
+});
+piskelPracticeSubmit.addEventListener("click", () => {
+	if (!isPiskelPracticeQuestion() || answered) return;
+	const requiredRemoved = (current?.interaction?.solutionRemovedPixels || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean);
+	const changedEntries = (current?.interaction?.solutionChangedPixels || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean);
+	const removedRequiredPixels =
+		requiredRemoved.length > 0 &&
+		requiredRemoved.every((coordinate) => !piskelPracticePixels.has(coordinate));
+	let matchedBlendPixels = 0;
+	if (changedEntries.length > 0) {
+		matchedBlendPixels = changedEntries.filter((entry) => {
+			const separator = entry.lastIndexOf(":");
+			if (separator < 0) return false;
+			const coordinate = entry.slice(0, separator);
+			const color = entry.slice(separator + 1);
+			return piskelPracticePixels.get(coordinate) === color;
+		}).length;
+	}
+	const requiredChangesMet =
+		current?.interaction?.solutionPixels
+			? piskelPracticeEditCount >= 3
+			: requiredRemoved.length > 0
+			? removedRequiredPixels
+			: changedEntries.length > 0 &&
+				matchedBlendPixels >= Math.min(3, changedEntries.length);
+	const isIncomplete = piskelPracticeEditCount === 0 || !requiredChangesMet;
+	if (isIncomplete) {
+		piskelPracticeAttemptCount++;
+		const remaining = 3 - piskelPracticeAttemptCount;
+		if (remaining <= 0) {
+			finishPiskelPracticeResponse("answer", false, "Piskel repair not completed");
+			return;
+		}
+		playSound("incorrect");
+		piskelPracticeStatus.textContent =
+			`The repair is not complete yet. ${remaining} ${remaining === 1 ? "try" : "tries"} remaining.`;
+		return;
+	}
+	finishPiskelPracticeResponse("answer", true, `${piskelPracticeEditCount} pixel edits`);
+});
+
 openglSubmit.addEventListener("click", () => {
 	if (!isOpenGLBuilderQuestion() || answered) return;
 	if (openglSequence.querySelectorAll(".opengl-sequence-row").length !== 3) {
@@ -5345,6 +5808,8 @@ function renderQuestion(
 	const useMeshTableBuilder = isMeshTableQuestion();
 	const useStatisticsSetBuilder = isStatisticsSetQuestion();
 	const useNumericAnswerBuilder = isNumericAnswerQuestion();
+	const useMultiSelectAnswerBuilder = isMultiSelectAnswerQuestion();
+	const usePiskelPracticeBuilder = isPiskelPracticeQuestion();
 	shortAnswerBuilder.hidden = !useShortAnswer;
 	shortAnswerInput.value = "";
 	shortAnswerInput.disabled = false;
@@ -5354,16 +5819,22 @@ function renderQuestion(
 	tableAnswerBuilder.hidden = !useMeshTableBuilder;
 	statisticsSetBuilder.hidden = !useStatisticsSetBuilder;
 	numericAnswerBuilder.hidden = !useNumericAnswerBuilder;
+	multiSelectAnswerBuilder.hidden = !useMultiSelectAnswerBuilder;
+	piskelPracticeBuilder.hidden = !usePiskelPracticeBuilder;
 	answersEl.hidden =
 		useShortAnswer ||
 		useOpenGLBuilder ||
 		useMeshTableBuilder ||
 		useStatisticsSetBuilder ||
-		useNumericAnswerBuilder;
+		useNumericAnswerBuilder ||
+		useMultiSelectAnswerBuilder ||
+		usePiskelPracticeBuilder;
 	if (useOpenGLBuilder) resetOpenGLBuilder();
 	if (useMeshTableBuilder) resetMeshTableBuilder();
 	if (useStatisticsSetBuilder) resetStatisticsSetBuilder();
 	if (useNumericAnswerBuilder) resetNumericAnswerBuilder();
+	if (useMultiSelectAnswerBuilder) resetMultiSelectAnswerBuilder();
+	if (usePiskelPracticeBuilder) resetPiskelPracticeBuilder();
 	answersEl.innerHTML = "";
 	const answerLabels = [
 		"A",
@@ -5745,6 +6216,14 @@ function revealQuestion(
 	}
 	if (isNumericAnswerQuestion()) {
 		finishNumericAnswerResponse(resultType, false);
+		return;
+	}
+	if (isMultiSelectAnswerQuestion()) {
+		finishMultiSelectAnswerResponse(resultType, false);
+		return;
+	}
+	if (isPiskelPracticeQuestion()) {
+		finishPiskelPracticeResponse(resultType, false);
 		return;
 	}
 	stopQuestionTimer();

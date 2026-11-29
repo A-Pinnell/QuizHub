@@ -33213,6 +33213,818 @@ window.questionBank = {
 				i: false,
 			},
 		],
+		lautest2: [
+			{
+				q: "In a pixel art drawing program such as Piskel, what is the primary function of the Color Picker (Eyedropper) tool?",
+				a: [
+					"To sample and select an existing color directly from a pixel on the canvas",
+					"To fill a contiguous enclosed area of pixels with color",
+					"To automatically smooth out jaggies along diagonal lines",
+					"To resize the overall grid dimensions of the canvas",
+				],
+				c: 0,
+			},
+			{
+				q: "In a pixel art drawing program such as Piskel, what is the primary function of the Paint Bucket tool?",
+				a: [
+					"To fill a contiguous region of matching pixels with a selected color",
+					"To sample a color from an existing pixel on the canvas",
+					"To draw single-pixel precise outlines around shapes",
+					"To create smooth anti-aliased gradients automatically",
+				],
+				c: 0,
+			},
+			{
+				q: "When drawing pixel art, what constitutes a 'bad line' on the pixel grid?",
+				a: [
+					"A line whose pixel step ratios change or vary along its length, creating jaggies or doubles",
+					"A straight horizontal or vertical line made of a single continuous row of pixels",
+					"A diagonal line that maintains a consistent 1:1 or 1:2 pixel step ratio throughout",
+					"A curved line that gradually transitions its pixel ratio smoothly (e.g., 4-3-2-1-1-2-3-4)",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art, what best describes what 'jaggies' are?",
+				a: [
+					"Stair-step artifacts or jagged distortions along lines caused by inconsistent pixel step ratios",
+					"Unwanted extra pixels that connect diagonally at corners, creating thick spots",
+					"Smooth color transitions created by blending intermediate shades along boundaries",
+					"Distortions caused by reducing the total number of colors in an image palette",
+				],
+				c: 0,
+			},
+			{
+				q: "How do you fix jaggies along a line or curve in pixel artwork?",
+				a: [
+					"Adjust the pixel placement so that the step ratios are consistent or transition smoothly along the length of the line",
+					"Flood-fill adjacent background pixels using the paint bucket tool to blur the edges",
+					"Double the number of pixels at every step corner to make the line thicker",
+					"Scale down the canvas grid size without changing the original pixel coordinates",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art, what best describes what 'doubles' are?",
+				a: [
+					"Pixels that are connected to two or more adjacent pixels along an outline, creating unwanted thick spots or corners",
+					"Pixels that are rendered with twice the normal opacity or brightness",
+					"Duplicate layers created when copying and pasting artwork in an editor",
+					"Pixels that change color dynamically during a color cycling animation",
+				],
+				c: 0,
+			},
+			{
+				q: "How do you fix 'doubles' in a pixel artwork?",
+				a: [
+					"Erase or remove the redundant extra pixels along the line so that it maintains a clean, single-pixel width",
+					"Apply a Gaussian blur filter to smooth out the extra pixels into the background",
+					"Increase the canvas grid size from 32x32 to 64x64 to hide the extra pixels",
+					"Use the Paint Bucket tool to fill the surrounding area with an intermediate shade",
+				],
+				c: 0,
+			},
+			{
+				q: "Use the mini Piskel below to fix the jaggies and doubles in cat_outline. Open the Canvas, choose the Eraser or Pencil, and clean the outline.",
+				a: [
+					"I repaired the outline so it has consistent steps and no redundant pixels",
+					"I left the jaggies and doubles unchanged",
+					"I filled the entire canvas with a solid color",
+					"I blurred the image instead of editing individual pixels",
+				],
+				c: 0,
+				i: false,
+				interaction: {
+					type: "piskel-practice",
+					width: 32,
+					height: 32,
+					pixels:
+						"12,6 13,6 17,6 18,6 12,7 14,7 17,7 19,7 12,8 15,8 16,8 19,8 11,9 20,9 11,10 20,10 11,11 20,11 10,12 21,12 10,13 21,13 9,14 22,14 9,15 22,15 9,16 22,16 9,17 22,17 8,18 23,18 8,19 23,19 26,19 27,19 8,20 23,20 25,20 28,20 8,21 23,21 26,21 28,21 8,22 12,22 19,22 23,22 26,22 28,22 8,23 12,23 14,23 17,23 19,23 23,23 24,23 25,23 28,23 9,24 12,24 14,24 17,24 19,24 22,24 27,24 10,25 11,25 12,25 14,25 15,25 16,25 17,25 19,25 20,25 21,25 22,25 23,25 24,25 25,25 26,25 12,26 13,26 14,26 17,26 18,26 19,26",
+					solutionPixels:
+						"13,6 18,6 12,7 14,7 17,7 19,7 12,8 15,8 16,8 19,8 11,9 20,9 11,10 20,10 11,11 20,11 10,12 21,12 10,13 21,13 9,14 22,14 9,15 22,15 9,16 22,16 9,17 22,17 8,18 23,18 8,19 23,19 26,19 27,19 8,20 23,20 25,20 28,20 8,21 23,21 26,21 28,21 8,22 12,22 19,22 23,22 26,22 28,22 8,23 12,23 14,23 17,23 19,23 23,23 24,23 25,23 28,23 9,24 12,24 14,24 17,24 19,24 22,24 27,24 10,25 11,25 12,25 14,25 15,25 16,25 17,25 19,25 20,25 21,25 23,25 24,25 25,25 26,25 12,26 13,26 14,26 17,26 18,26 19,26",
+				},
+			},
+			// {
+			// 	q: "Anti-alias the blue_green_pattern in the mini Piskel. Add intermediate blue-green blend pixels along the pattern boundary.",
+			// 	a: [
+			// 		"I identified the blue-green boundary pixels and replaced selected edge pixels with intermediate blue-green blend colors.",
+			// 		"I deleted every boundary pixel and left the canvas transparent.",
+			// 		"I filled the pattern with one solid color.",
+			// 		"I used only the original blue and green colors without any intermediate edge pixels.",
+			// 	],
+			// 	c: 0,
+			// 	i: false,
+			// 	interaction: {
+			// 		type: "piskel-practice",
+			// 		width: 32,
+			// 		height: 32,
+			// 		palette: ["#0000ff", "#0080c0", "#008080", "#40c040", "#00ff00"],
+			// 		pixels:
+			// 			"................................\n................................\n................................\n................................\n................................\n................................\n................................\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGGGGGGG.......\n.....BBBBBBBBBBBBBBGGBGBB.......\n.....BBBBBBBBBBBBBBBBGBGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGBGBGBG.......\n.....BBBBBBBBBBBBGBGBGBGG.......\n.....BBBBBBBBBBBBBBGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n................................\n................................",
+			// 		solutionChangedPixels:
+			// 			"12,12:#008080 14,13:#0080c0 16,18:#40c040 14,23:#008080 17,23:#0080c0 19,24:#40c040",
+			// 	},
+			// },
+			{
+				q: "Select all warm, or happy, colors.",
+				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
+				c: 0,
+				i: false,
+				interaction: {
+					type: "multi-select",
+					options: [
+						"Red",
+						"Orange",
+						"Yellow",
+						"Blue",
+						"Purple",
+						"Brown",
+						"Grey",
+					],
+					correctAnswers: ["Red", "Orange", "Yellow"],
+				},
+			},
+			{
+				q: "Select all cool, or sad, colors.",
+				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
+				c: 3,
+				i: false,
+				interaction: {
+					type: "multi-select",
+					options: [
+						"Red",
+						"Orange",
+						"Yellow",
+						"Blue",
+						"Purple",
+						"Brown",
+						"Grey",
+					],
+					correctAnswers: ["Blue", "Purple"],
+				},
+			},
+			{
+				q: "Select all neutral colors.",
+				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
+				c: 5,
+				i: false,
+				interaction: {
+					type: "multi-select",
+					options: [
+						"Red",
+						"Orange",
+						"Yellow",
+						"Blue",
+						"Purple",
+						"Brown",
+						"Grey",
+					],
+					correctAnswers: ["Brown", "Grey"],
+				},
+			},
+			{
+				q: "In pixel art, how is 'color cycling' performed to simulate motion (such as flowing water, fire, or rising smoke)?",
+				a: [
+					"By sequentially shifting palette colors so that the colors visually move along the intended direction of motion without changing pixel positions",
+					"By recalculating and moving the physical pixel x,y coordinates frame by frame across the canvas",
+					"By dynamically scaling the grid resolution while applying 3D spline keyframe interpolation",
+					"By applying a convolution filter that randomly scatters pixel colors across the screen",
+				],
+				c: 0,
+			},
+			{
+				q: "Given a specific light source location in a pixel artwork, how do you determine which pixels on an object to edit for highlights and shadows?",
+				a: [
+					"Identify surfaces directly facing toward the light source to add highlights (tints) and surfaces facing away to add shadows (shades)",
+					"Color all outer boundary pixels along the edges of the object inward toward the center (pillow shading)",
+					"Select pixels randomly across the flat fill area regardless of light direction",
+					"Edit only the diagonal corner pixels to perform anti-aliasing",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art, how does the Hue Shift method define what colors to edit pixels to when applying highlights (tints) versus shadows (shades)?",
+				a: [
+					"Tints decrease Hue and Saturation while increasing Brightness; shades increase Hue and Saturation while decreasing Brightness",
+					"Tints increase Hue and Saturation while decreasing Brightness; shades decrease Hue and Saturation while increasing Brightness",
+					"Tints and shades are created exclusively by blending pure white or pure black over the base color",
+					"Tints double the RGB values, while shades halve the RGB values without shifting Hue",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art, what is the primary purpose of 'shading', and what common shading error should be avoided?",
+				a: [
+					"Shading uses color gradients based on a light source to create 3D depth, and artists should avoid 'pillow shading', which incorrectly shades inward equally from all outer edges.",
+					"Shading scales up the resolution of the canvas grid to hide pixelation, and artists should avoid using dark color palettes.",
+					"Shading replaces line outlines with anti-aliased pixels, and artists should avoid using more than one color shade per object.",
+					"Shading shifts the hue of diagonal lines, and artists should avoid drawing smooth curves.",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art, what is 'dithering' and why is it used?",
+				a: [
+					"Dithering uses interleaved pixel patterns (such as checkerboards or dot grids) of a limited set of colors to simulate smooth color gradients or in-between shades.",
+					"Dithering automatically detects and erases duplicate pixels along single-pixel outlines.",
+					"Dithering increases spatial resolution by interpolating extra pixels between existing grid cells.",
+					"Dithering shifts palette colors sequentially across frames to animate water or fire without moving pixels.",
+				],
+				c: 0,
+			},
+			{
+				q: "What are the three primary sources of error that lead to information loss when representing continuous images as digital point samples?",
+				a: [
+					"Intensity quantization (insufficient intensity resolution), spatial aliasing (insufficient spatial resolution), and temporal aliasing (insufficient temporal resolution)",
+					"Pillow shading, banding, and jaggies",
+					"Direct illumination, global illumination, and specular reflection",
+					"Forward kinematics, inverse kinematics, and cyclic coordinate descent",
+				],
+				c: 0,
+			},
+			{
+				q: "In image processing, how is brightness typically adjusted for a digital image, and how are pixel values constrained?",
+				a: [
+					"By multiplying pixel values by a scaling constant c (c &gt; 1 to brighten, c &lt; 1 to darken) and clamping results between 0 and 255",
+					"By adding a constant shift to all pixels without enforcing any upper or lower bounding limits",
+					"By swapping the red and blue color channels across all pixels on the grid",
+					"By calculating a 2D derivative filter and taking finite difference convolutions",
+				],
+				c: 0,
+			},
+			{
+				q: "How is image contrast adjusted relative to mean luminance (L)?",
+				a: [
+					"By scaling each color channel's deviation from mean luminance using a factor s: Color\_new = L + s \* (Color - L)",
+					"By multiplying all pixels by mean luminance and dividing by 255",
+					"By subtracting mean luminance from all pixels to turn the image completely black",
+					"By shifting palette indices sequentially without modifying pixel brightness",
+				],
+				c: 0,
+			},
+			{
+				q: "How does a 2D convolution filter process a digital image to compute new pixel values?",
+				a: [
+					"By sliding a matrix kernel across the image grid, multiplying overlapping filter weights with neighbor pixel values, and summing the products together",
+					"By sequentially shifting color palette indices over time while keeping pixel grid coordinates stationary",
+					"By scaling pixel coordinate dimensions to eliminate stair-step jaggies along diagonal lines",
+					"By tracing rays from a camera position to calculate intersections with geometric primitives",
+				],
+				c: 0,
+			},
+			{
+				q: "What does this filter do?",
+				a: [
+					"Gaussian smoothing (blurring) and noise reduction by computing a center-weighted average of neighboring pixels",
+					"Edge detection by calculating spatial intensity differences along image boundaries",
+					"High-pass sharpening by amplifying high-frequency contrast details",
+					"Color cycling animation by shifting palette indices sequentially over time",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image1.png",
+			},
+			{
+				q: "In image processing, what is the primary function of a Horizontal Sobel filter?",
+				a: [
+					"To compute horizontal spatial derivatives along adjacent columns, detecting vertical edges and lines in an image",
+					"To compute vertical spatial derivatives along adjacent rows, detecting horizontal edges and lines in an image",
+					"To apply uniform Gaussian blurring across all pixels to reduce high-frequency noise",
+					"To shift palette colors sequentially over time to create a color cycling animation",
+				],
+				c: 0,
+			},
+			{
+				q: "In image processing, what is the primary function of a Vertical Sobel filter?",
+				a: [
+					"To compute vertical spatial derivatives along adjacent rows, detecting horizontal edges and lines in an image",
+					"To compute horizontal spatial derivatives along adjacent columns, detecting vertical edges and lines in an image",
+					"To scale pixel values by a constant factor c to adjust global image contrast",
+					"To sample pixel colors directly from the canvas using an eyedropper tool",
+				],
+				c: 0,
+			},
+			{
+				q: "Why is Motion Capture primarily used in 3D animation and game development?",
+				a: [
+					"To easily record the naturalness, subtlety, and complex nuance of real human motion that is tedious to keyframe manually",
+					"To generate 3D polygonal surface meshes from 2D raster images automatically",
+					"To bypass spatial aliasing and intensity quantization errors during image rendering",
+					"To eliminate the need for joint degrees of freedom in skeletal rigging",
+				],
+				c: 0,
+			},
+			{
+				q: "Which of the following represents the main alternatives to Motion Capture for generating 3D character motion?",
+				a: [
+					"Keyframe animation (with spline interpolation), Forward/Inverse Kinematics, and physics-based or procedural animation",
+					"Color cycling, dithering, and anti-aliasing pixel placement",
+					"Horizontal and vertical Sobel filtering combined with Gaussian blurring",
+					"Ray casting, direct illumination, and bounding volume hierarchy acceleration",
+				],
+				c: 0,
+			},
+			{
+				q: "Which motion capture system offers high accuracy and facial tracking capabilities but suffers from camera occlusions and requires manual post-processing?",
+				a: [
+					"Optical Motion Capture",
+					"Magnetic Motion Capture",
+					"Mechanical Motion Capture",
+					"Inertial Trackers",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the primary technical limitation of Inertial Trackers when used for motion capture?",
+				a: [
+					"Rapid accumulated integration drift error over time, requiring periodic resetting",
+					"Frequent line-of-sight occlusions caused by overlapping body parts",
+					"High sensitivity to interference from surrounding metallic objects",
+					"A strict 2–3 meter radius boundary around a central transmitter",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle of animation defines the rigidity and mass of an object by distorting its shape during movement while keeping its total volume strictly constant?",
+				a: [
+					"Squash and Stretch",
+					"Slow In and Slow Out",
+					"Secondary Action",
+					"Straight Ahead Action",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle of animation uses the frame spacing of an action to define the weight, mass, size, and emotional state of an object or character?",
+				a: ["Timing", "Follow Through", "Staging", "Secondary Action"],
+				c: 0,
+			},
+			{
+				q: "Which principle prepares the audience for a major action through a preliminary movement, such as crouching down before a jump or pulling back a foot before kicking?",
+				a: [
+					"Anticipation",
+					"Secondary Action",
+					"Exaggeration",
+					"Slow In and Slow Out",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle ensures that an idea, expression, or mood is unmistakably clear to the audience by directing their focus to the main focal point (often utilizing clear silhouettes)?",
+				a: ["Staging", "Squash and Stretch", "Arcs", "Follow Through"],
+				c: 0,
+			},
+			{
+				q: "Which principle describes loose appendages continuing to move past a stopping point (Follow Through) and starting a new motion before the previous one completes (Overlapping Action)?",
+				a: [
+					"Follow Through and Overlapping Action",
+					"Straight Ahead vs. Pose-to-Pose",
+					"Exaggeration",
+					"Slow In and Slow Out",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle contrasts creating motion sequentially frame-by-frame for spontaneous action (Straight Ahead) with planning key poses first and filling inbetweens for controlled timing (Pose-to-Pose)?",
+				a: [
+					"Straight Ahead Action and Pose-to-Pose Action",
+					"Forward Kinematics vs. Inverse Kinematics",
+					"Color Cycling and Palette Swapping",
+					"Follow Through and Overlapping Action",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle adjusts inbetween frame spacing closer to extreme poses so that objects accelerate smoothly out of one pose and decelerate into the next?",
+				a: [
+					"Slow In and Slow Out",
+					"Squash and Stretch",
+					"Follow Through",
+					"Secondary Action",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle dictates that natural visual paths of action for living forms follow curved pathways rather than stiff, linear trajectories?",
+				a: ["Arcs", "Staging", "Exaggeration", "Appeal"],
+				c: 0,
+			},
+			{
+				q: "Which principle accentuates the core essence of an emotion, action, or design to make it more believable and entertaining without breaking the scene's internal logic?",
+				a: ["Exaggeration", "Timing", "Anticipation", "Straight Ahead Action"],
+				c: 0,
+			},
+			{
+				q: "Which principle refers to a subordinate action that results directly from a primary action (such as facial expressions shifting during body movement) to heighten scene interest?",
+				a: [
+					"Secondary Action",
+					"Anticipation",
+					"Overlapping Action",
+					"Squash and Stretch",
+				],
+				c: 0,
+			},
+			{
+				q: "Which principle creates charm, pleasing design, and character charisma while explicitly avoiding stiff, symmetrical 'twin' poses?",
+				a: ["Appeal", "Staging", "Timing", "Arcs"],
+				c: 0,
+			},
+			{
+				q: "Which of the following room examples represents a 1 Degree-of-Freedom (DOF) hinge joint?",
+				a: [
+					"A standard room door connected to its frame, rotating strictly around a single axis",
+					"A swivel desktop camera mount allowing full pitch, roll, and yaw rotations",
+					"A computer mouse moving across a flat desk in two translational directions",
+					"A ceiling fan attached via a multi-directional ball-and-socket mount",
+				],
+				c: 0,
+			},
+			{
+				q: "Which of the following room examples represents a 3 Degrees-of-Freedom (DOF) gimbal joint?",
+				a: [
+					"A swivel desktop camera mount or ceiling fan ball-and-socket joint, allowing independent pitch, roll, and yaw rotations",
+					"A cabinet door that opens and closes along a single fixed hinge axis",
+					"A laptop lid opening and closing relative to its keyboard base",
+					"A desk drawer pulling straight out along a linear track",
+				],
+				c: 0,
+			},
+
+			{
+				q: "For the robot arm on the right, how many degrees of freedom does it have?",
+				a: ["3", "4", "5", "6"],
+				c: 3,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image2.png",
+			},
+
+			{
+				q: "In 3D keyframe animation (such as in Blender), how should keyframe timing be adjusted to make a bouncing ball appear lighter?",
+				a: [
+					"Move keyframes closer together to reduce frame counts, causing the ball to move faster and react quickly due to lower mass and momentum",
+					"Space keyframes farther apart to increase overall frame duration and slow down all movements",
+					"Keep keyframes evenly spaced at equal intervals without accelerating or decelerating",
+					"Lock all keyframe position channels to prevent spatial movement",
+				],
+				c: 0,
+			},
+			{
+				q: "How should scale keyframes be modified on impact to communicate that a bouncing ball is lighter and more flexible?",
+				a: [
+					"Increase squash deformation on the impact keyframe (flattening along the impact axis while expanding horizontally), and stretch along the path of action before/after impact",
+					"Lock scale values strictly to (1.0, 1.0, 1.0) to maintain rigid geometric symmetry",
+					"Scale down the ball's dimensions equally in all directions by 50% upon hitting the ground",
+					"Invert the scale values so the ball expands vertically and shrinks horizontally during ground contact",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the primary operational difference between Forward Kinematics (FK) and Inverse Kinematics (IK) in character posing?",
+				a: [
+					"In FK, the animator specifies joint angles to compute end-effector positions; in IK, the animator specifies the target end-effector position to compute required joint angles.",
+					"In FK, character motion is calculated using physical forces; in IK, motion is keyframed frame-by-frame by hand.",
+					"In FK, joints are restricted to 1 Degree-of-Freedom hinges; in IK, joints operate as 3 Degree-of-Freedom gimbals.",
+					"In FK, end-effector locations are fixed in space; in IK, joint rotations cannot be modified after rigging.",
+				],
+				c: 0,
+			},
+			{
+				q: "Why is Inverse Kinematics (IK) computationally more challenging to solve than Forward Kinematics (FK)?",
+				a: [
+					"IK can yield multiple possible joint angle solutions for a single target position or no solution if the target is out of reach, requiring complex optimization algorithms.",
+					"IK requires rendering ray-surface intersections across the entire 3D mesh before computing bone locations.",
+					"IK converts vector skeleton transforms into 2D raster point samples, causing spatial aliasing errors.",
+					"IK requires manual keyframe placement for every intermediate frame without computer interpolation.",
+				],
+				c: 0,
+			},
+			{
+				q: "What key similarity is shared between Forward Kinematics and Inverse Kinematics?",
+				a: [
+					"Both systems operate on hierarchical skeletal chains of joints and links to pose articulated structures for keyframe animation.",
+					"Both systems rely on 2D convolution filters to detect spatial intensity boundaries.",
+					"Both systems cycle color palette indices over time to simulate physical motion without moving mesh vertices.",
+					"Both systems resolve temporal aliasing artifacts by adjusting camera shutter speeds.",
+				],
+				c: 0,
+			},
+			{
+				q: "In Cyclic Coordinate Descent (CCD) for Inverse Kinematics, in what order are joint axes 1 through 5 evaluated for a robotic arm whose Joint 1 is at the base and Joint 5 is closest to the end-effector?",
+				a: [
+					"Axis 5 -&gt; Axis 4 -&gt; Axis 3 -&gt; Axis 2 -&gt; Axis 1 (starting closest to the end-effector and moving toward the base)",
+					"Axis 1 -&gt; Axis 2 -&gt; Axis 3 -&gt; Axis 4 -&gt; Axis 5 (starting at the base and moving toward the end-effector)",
+					"Axis 1 and Axis 5 simultaneously, followed by Axis 2, Axis 3, and Axis 4",
+					"In random sequence determined at each solver iteration",
+				],
+				c: 0,
+			},
+			{
+				q: "In Inverse Kinematics using Cyclic Coordinate Descent (CCD), how many times is each joint evaluated before the solver stops?",
+				a: [
+					"It repeats iteratively until the end-effector reaches the target, or until a pre-specified maximum iteration limit is reached",
+					"Exactly once per skeletal hierarchy chain regardless of target distance",
+					"Always exactly 10 times, after which it produces an analytical error",
+					"Zero times, because CCD evaluates joint rotations simultaneously in a single matrix pass",
+				],
+				c: 0,
+			},
+			{
+				q: "For the blue robot arm, what happens to the circled joint (the outermost joint) in the first step of Cyclic Coordinate Descent?",
+				a: [
+					"The joint rotates to minimize the distance between the end-effector (tip) and the green target point.",
+					"The joint moves directly toward the target without rotating.",
+					"The joint closest to the base rotates first.",
+					"All joints rotate simultaneously toward the target.",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image3.png",
+			},
+			{
+				q: "In the Jacobian method for Inverse Kinematics, what do the 3 rows and N columns of the Jacobian matrix (J) represent for a single end-effector?",
+				a: [
+					"Rows represent spatial Cartesian coordinates (ex, ey, ez) of the end-effector in 3D world space, and columns represent each of the N joint DOFs (q1, q2, ..., qn)",
+					"Rows represent animation frame numbers, and columns represent 2D pixel grid indices",
+					"Rows represent joint rotation angles, and columns represent bone material densities",
+					"Rows represent light source positions, and columns represent camera FOV angles",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image4.png",
+			},
+			{
+				q: "For the Jacobian method, what do these two lines mean?",
+				a: [
+					"Calculate the required changes to the joint degrees of freedom using the pseudo-inverse of the Jacobian, then apply those changes by updating the joint positions/angles by a small step.",
+					"Calculate the distance to the target, then move the entire arm directly toward it.",
+					"Calculate the rotation of the end-effector, then reset all joint angles.",
+					"Calculate the current joint positions, then move every joint simultaneously to the target.",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image5.png",
+			},
+			{
+				q: "For Cyclic Coordinate Descent, what happens to this bone structure from this point onwards?",
+				a: [
+					"Bone 2 rotates first around its joint to minimize the distance between the end-effector and target. Then Bone 1 rotates, and the process repeats.",
+					"Bone 1 rotates first, followed by Bone 2.",
+					"Both bones rotate simultaneously toward the target.",
+					"The bones move independently without changing their joint angles.",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image6.png",
+			},
+
+			{
+				q: "In the Boids model, what is the primary purpose of the 'Separation' rule?",
+				a: [
+					"To avoid crowding and prevent collisions with nearby flockmates",
+					"To match heading direction and movement speed with nearby flockmates",
+					"To steer toward the average center position of nearby flockmates",
+					"To push boids away from static environment obstacles",
+				],
+				c: 0,
+			},
+			{
+				q: "In the Boids model, how does the 'Alignment' rule govern an individual boid's steering?",
+				a: [
+					"It steers the boid to match its velocity (speed and heading direction) with nearby flockmates",
+					"It calculates the shortest path to an external target point in world space",
+					"It forces all boids to maintain identical 3D scale transforms across frames",
+					"It steers the boid away from the center of mass of the local group",
+				],
+				c: 0,
+			},
+			{
+				q: "In the Boids model, what is the function of the 'Cohesion' rule?",
+				a: [
+					"To steer each boid toward the average position (flock center) of its nearby flockmates to keep the group together",
+					"To maintain a mandatory minimum distance between adjacent boids to prevent overlapping meshes",
+					"To align the local coordinate system of each boid with global world axes",
+					"To accelerate boids out of scene boundaries back into view",
+				],
+				c: 0,
+			},
+			{
+				q: "How does the Seek steering behavior calculate a boid's desired velocity relative to a target?",
+				a: [
+					"It sets a vector pointing directly from the boid's current position toward the target position at maximum speed",
+					"It sets a vector pointing directly away from the target position at maximum speed",
+					"It calculates the average velocity of all surrounding boids in the neighborhood",
+					"It projects a perpendicular offset vector relative to a 3D path curve",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the primary difference in desired velocity calculation between Seek and Flee steering behaviors?",
+				a: [
+					"Seek sets desired velocity toward the target (target - boid position), while Flee sets desired velocity directly away from the target (boid position - target)",
+					"Seek uses joint rotation angles, while Flee uses end-effector world coordinates",
+					"Seek applies a 2D convolution matrix, while Flee scales luminance contrast",
+					"Seek requires global illumination, while Flee uses direct ray casting",
+				],
+				c: 0,
+			},
+			{
+				q: "How does the Arrival steering behavior modify a boid's desired velocity as it approaches a target point?",
+				a: [
+					"It scales desired speed down proportionally to the remaining distance once inside a slowing radius, enabling a smooth stop at the target",
+					"It maintains maximum speed through the target and reverses direction immediately after passing it",
+					"It pushes the boid away at maximum speed whenever the target is within a 3-meter boundary",
+					"It matches the average velocity vector of all nearby flockmates to maintain group formation",
+				],
+				c: 0,
+			},
+			{
+				q: "How does the Path Following steering behavior determine whether a boid needs to apply a steering force?",
+				a: [
+					"It predicts the boid's future position, projects it onto the path spine, and applies a Seek force if the projected point strays outside the path corridor radius",
+					"It locks the boid's transform strictly to a spline curve parameter t, preventing any lateral deviation",
+					"It applies a constant Flee vector away from all path waypoints to avoid environmental collisions",
+					"It calculates the Jacobian inverse matrix of the boid's local skeletal chain at every frame",
+				],
+				c: 0,
+			},
+			{
+				q: "What underlying basic steering behavior is triggered when a boid strays outside its path boundary during Path Following?",
+				a: [
+					"Seek (directed toward a target point projected further ahead along the path spine)",
+					"Flee (directed away from the center of mass of nearby flockmates)",
+					"Obstacle Avoidance (producing outward repelling vectors from static geometry)",
+					"Forward Kinematics (evaluating joint rotation angles explicitly)",
+				],
+				c: 0,
+			},
+			{
+				q: "What are the primary inputs required by a Ray Casting rendering function?",
+				a: [
+					"A 3D scene (containing a camera, light sources, and surface geometry) along with target image dimensions (width and height)",
+					"A 2D raster bitmap, a 3x3 Gaussian convolution matrix, and a color gradient palette",
+					"An articulated skeleton hierarchy, joint rotation angles, and end-effector target positions",
+					"A set of keyframe splines, squash and stretch scale factors, and boid neighborhood radii",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the primary output generated by a Ray Casting algorithm?",
+				a: [
+					"A 2D image where each pixel stores the radiance computed at the first ray-surface intersection point in the 3D scene",
+					"A 3D polygonal mesh generated by subdividing coarse control cages",
+					"A list of joint rotation increments derived from a Jacobian inverse solver",
+					"A 1D array of velocity steering vectors for crowd boids",
+				],
+				c: 0,
+			},
+			{
+				q: "Geometrically on a continuous View Plane, how many mathematical points P exist versus computationally during digital Ray Casting?",
+				a: [
+					"Infinitely many points geometrically on a continuous plane, but exactly width x height discrete sample points P when discretized into a digital pixel grid",
+					"Exactly 256 points geometrically, and infinitely many points when rendered to a digital pixel grid",
+					"Always exactly 4 points P corresponding strictly to the four corners of the camera frustum",
+					"Zero points P, because light rays intersect scene primitives directly without passing through a view plane",
+				],
+				c: 0,
+			},
+			{
+				q: "In the 3D parametric ray equation P = P0 + tV, what does the parameter 't' represent?",
+				a: [
+					"A scalar parameter representing distance along direction vector V from origin P0 to point P",
+					"The 3D Cartesian coordinates of the virtual camera lens center",
+					"The color intensity value of the background environment map",
+					"The 2D pixel index along the height of the target view plane",
+				],
+				c: 0,
+			},
+			{
+				q: "Why are Ray-Triangle intersection tests essential in 3D ray casting and ray tracing?",
+				a: [
+					"Because triangles are the primary geometric primitive for complex 3D meshes, and finding the closest triangle intersection identifies the visible surface at a pixel",
+					"Because triangles convert 3D vertex coordinates into 2D raster pixels without evaluating light source radiance",
+					"Because testing triangles eliminates the need for bounding volume hierarchy acceleration structures",
+					"Because triangles automatically enforce joint rotation limits in character inverse kinematics",
+				],
+				c: 0,
+			},
+			{
+				q: "When a ray does not intersect a simple bounding volume, skipping the intersection tests for all objects contained inside that volume makes the ray tracing computation:",
+				a: [
+					"Faster, because it immediately prunes expensive ray-primitive intersection tests for all enclosed objects",
+					"Slower, because bounding volume tests add algorithmic overhead without eliminating candidate primitives",
+					"Neither faster nor slower, because bounding volumes are only used for camera view plane projections",
+					"Slower, because it requires re-evaluating joint rotation angles across the entire scene graph",
+				],
+				c: 0,
+			},
+			{
+				q: "How does a Bounding Volume Hierarchy (BVH) organize bounding volumes across a scene graph?",
+				a: [
+					"It arranges bounding volumes in a tree hierarchy where the bounding volume of an interior node contains all of its child nodes",
+					"It partitions 3D space into a uniform grid of fixed-size cubic cells",
+					"It projects all mesh geometry onto a flat 2D view plane without parent-child nodes",
+					"It sorts surface primitives strictly by their material transparency coefficients",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does hierarchical bounding volume traversal accelerate ray-scene intersection testing?",
+				a: [
+					"If a ray misses a parent node's bounding volume, the algorithm can skip testing all child primitives inside that branch",
+					"It replaces 3D vector equations with 2D convolution matrix multiplication",
+					"It forces all secondary shadow rays to evaluate at a fixed constant speed",
+					"It locks all camera frustum angles to prevent spatial aliasing distortions",
+				],
+				c: 0,
+			},
+			{
+				q: "If a ray intersects the bounding box of node 3 in a Bounding Volume Hierarchy, what do we do?",
+				a: [
+					"Ignore node 3 because the ray has already intersected its bounding box.",
+					"Test the bounding boxes of node 3's children (D, E, and F), then test the actual objects in any intersected leaf nodes.",
+					"Immediately test every object in the entire scene.",
+					"Stop tracing the ray because an intersection has been found.",
+				],
+				c: 1,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image7.png",
+			},
+			{
+				q: "For the Uniform Grid and ray in the figure, which objects do we not need to perform ray intersection with?",
+				a: ["A and B", "D, E, and F", "A, D, and E", "B, C, and F"],
+				c: 1,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image8.png",
+			},
+			{
+				q: "In the figure with the red rectangle and blue circle, explain why the grid is split up this way.",
+				a: [
+					"To create smaller cells around objects and larger cells in empty areas, reducing unnecessary intersection tests.",
+					"To make every grid cell the same size.",
+					"To ensure rays intersect every object in the scene.",
+					"To increase the number of intersection tests performed.",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image9.png",
+			},
+			{
+				q: "What does the bottom part of the fraction do in the lighting formula?",
+				a: [
+					"Controls how much light intensity decreases with distance from the light source through constant, linear, and quadratic attenuation.",
+					"Controls the direction the light travels.",
+					"Determines how reflective the object's surface is.",
+					"Controls the angle at which light reflects toward the viewer.",
+				],
+				c: 0,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image10.png",
+			},
+			{
+				q: "For a Spot Light, why do we take the dot product of vectors D and L?",
+				a: [
+					"To calculate the distance between the light source and the object.",
+					"To determine how closely the light's direction aligns with the direction toward the object, controlling spotlight falloff.",
+					"To determine how much light reflects off the object's surface.",
+					"To calculate the angle between the viewer and the reflected light.",
+				],
+				c: 1,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image11.png",
+			},
+			{
+				q: "For the specular component of Phong's model, what is the effect of taking the dot product of vectors V and R?",
+				a: [
+					"Determines how much light is absorbed by the surface.",
+					"Calculates the distance between the viewer and the object.",
+					"Measures how closely the viewer's direction aligns with the reflected light direction, controlling specular brightness.",
+					"Determines the direction of the light source.",
+				],
+				c: 2,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image12.png",
+			},
+			{
+				q: "In a 3D mesh of an indoor room scene, which polygon surface would have a non-zero Emission component (IE) in its illumination calculation?",
+				a: [
+					"A polygon belonging to a ceiling light fixture panel or light bulb emitting light directly into the room",
+					"A polygon belonging to a wooden desk surface reflecting diffuse light from an overhead lamp",
+					"A polygon belonging to a glass mirror reflecting sharp specular highlights",
+					"A polygon belonging to a carpeted floor receiving indirect ambient light",
+				],
+				c: 0,
+			},
+			{
+				q: "If there are X number of light sources, how many diffuse component terms do we compute? How many ambient terms do we compute?",
+				a: [
+					"X diffuse terms and X ambient terms.",
+					"1 diffuse term and X ambient terms.",
+					"X diffuse terms and 1 ambient term.",
+					"1 diffuse term and 1 ambient term.",
+				],
+				c: 2,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image13.png",
+			},
+			{
+				q: "If there are X number of light sources, how many diffuse component terms do we compute? How many ambient terms do we compute?",
+				a: [
+					"X diffuse terms and X ambient terms.",
+					"1 diffuse term and X ambient terms.",
+					"X diffuse terms and 1 ambient term.",
+					"1 diffuse term and 1 ambient term.",
+				],
+				c: 2,
+				i: "./assets/quizimages/lau-gfxfinalpractice/image14.png",
+			},
+		],
 	},
 };
 

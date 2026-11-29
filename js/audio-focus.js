@@ -1,6 +1,25 @@
 "use strict";
 
 (() => {
+	const isAndroidApp = () =>
+		window.quizHubAndroidApp === true ||
+		window.Capacitor?.getPlatform?.() === "android" ||
+		document.documentElement.classList.contains("android-app");
+
+	document.addEventListener(
+		"click",
+		(event) => {
+			if (!isAndroidApp()) return;
+			const button =
+				event.target instanceof Element
+					? event.target.closest("button")
+					: null;
+			if (!button || button.disabled) return;
+			window.navigator.vibrate?.(12);
+		},
+		true,
+	);
+
 	const capacitor = window.Capacitor;
 	const nativePluginAvailable =
 		capacitor?.isPluginAvailable?.("AudioFocus") ??

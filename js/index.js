@@ -130,7 +130,12 @@ const secretMenuMusicSource = resolveAssetUrl("secret/HUB.wav");
 const createMenuMusicSource = resolveAssetUrl("music/BonusTrack.wav");
 const netHubMenuMusicSource = resolveAssetUrl("music/NetHub.mp3");
 let activeMenuTheme = "";
-const stressMenuDates = new Set(["2026-10-20", "2026-10-21", "2026-10-22"]);
+const stressMenuDates = new Set([
+	"2026-10-20",
+	"2026-10-21",
+	"2026-10-22",
+	"2026-12-02",
+]);
 const specialMenuMusicDates = new Set([
 	"2026-10-12",
 	"2026-10-13",
@@ -2035,6 +2040,10 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 3.2.0
+- New practice for Computer Graphics
+- Vibration on Android
+
 Version 3.1.7
 - Added new practice for Cloud Computing and Intro Comp Arch
 

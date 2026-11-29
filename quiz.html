@@ -9,12 +9,20 @@
 		<title>Quiz Hub - Quiz</title>
 		<script>
 			let persistedNativeApp = false;
+			let persistedAndroidApp = false;
 			try {
 				persistedNativeApp =
 					sessionStorage.getItem("quizhubNativeApp") === "true";
+				persistedAndroidApp =
+					sessionStorage.getItem("quizhubAndroidApp") === "true";
 			} catch (error) {
 				console.warn("Could not restore the native app marker:", error);
 			}
+			window.quizHubAndroidApp = Boolean(
+				new URLSearchParams(location.search).get("quizhubApp") === "android" ||
+					window.Capacitor?.getPlatform?.() === "android" ||
+					persistedAndroidApp,
+			);
 			window.quizHubNativeApp = Boolean(
 				["android", "desktop"].includes(
 					new URLSearchParams(location.search).get("quizhubApp"),
@@ -23,6 +31,14 @@
 				/Electron\//.test(navigator.userAgent) ||
 				persistedNativeApp,
 			);
+			if (window.quizHubAndroidApp) {
+				try {
+					sessionStorage.setItem("quizhubAndroidApp", "true");
+				} catch (error) {
+					console.warn("Could not persist the Android app marker:", error);
+				}
+				document.documentElement.classList.add("android-app");
+			}
 			const developerDisplayMode = localStorage.getItem(
 				"quizHubDeveloperDisplayMode",
 			);
@@ -685,6 +701,90 @@
 								id="statisticsSetSubmit"
 								type="button">
 								Check set
+							</button>
+						</section>
+						<section
+							class="piskel-practice-builder"
+							id="piskelPracticeBuilder"
+							aria-label="Mini Piskel pixel-art exercise"
+							hidden>
+							<div class="piskel-practice-toolbar" aria-label="Piskel tools">
+								<button
+									class="piskel-tool is-active"
+									id="piskelPenTool"
+									type="button"
+									data-piskel-tool="pen"
+									aria-pressed="true">
+									Pencil
+								</button>
+								<button
+									class="piskel-tool"
+									id="piskelEraserTool"
+									type="button"
+									data-piskel-tool="eraser"
+									aria-pressed="false">
+									Eraser
+								</button>
+								<button
+									class="piskel-tool"
+									id="piskelResetTool"
+									type="button">
+									Reset
+								</button>
+							</div>
+							<div
+								class="piskel-practice-palette"
+								id="piskelPracticePalette"
+								aria-label="Pixel colors"
+								hidden></div>
+							<div
+								class="piskel-practice-grid"
+								id="piskelPracticeGrid"
+								role="grid"
+								aria-label="32 by 32 pixel drawing grid"></div>
+							<p
+								class="piskel-practice-status"
+								id="piskelPracticeStatus"
+								aria-live="polite"></p>
+							<p
+								class="piskel-practice-solution"
+								id="piskelPracticeSolution"
+								hidden>
+								A clean repair keeps the outline to a consistent single-pixel width and removes any adjacent redundant pixels.
+							</p>
+							<button
+								class="control piskel-practice-submit"
+								id="piskelPracticeSubmit"
+								type="button">
+								Check my repair
+							</button>
+						</section>
+						<section
+							class="multi-select-answer-builder"
+							id="multiSelectAnswerBuilder"
+							aria-label="Select all correct answers"
+							hidden>
+							<p class="multi-select-instructions">
+								Select all colors that belong in this category.
+							</p>
+							<div
+								class="multi-select-options"
+								id="multiSelectAnswerOptions"
+								role="group"
+								aria-label="Answer choices"></div>
+							<p
+								class="multi-select-status"
+								id="multiSelectAnswerStatus"
+								aria-live="polite"></p>
+							<p
+								class="multi-select-solution"
+								id="multiSelectAnswerSolution"
+								hidden></p>
+							<button
+								class="control multi-select-submit"
+								id="multiSelectAnswerSubmit"
+								type="button">
+								Check answers
 							</button>
 						</section>
 						<section

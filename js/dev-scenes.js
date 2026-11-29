@@ -74,6 +74,11 @@
 		CompGFX: [
 			{ id: "test1", label: "Midterm Practice", detail: "for Oct 21" },
 			{ id: "lautest", label: "Dr. Lau's Practice", detail: "for Midterm" },
+			{
+				id: "lautest2",
+				label: "Dr. Lau's Final Practice",
+				detail: "for Final",
+			},
 		],
 		DataSci: [
 			{ id: "test1", label: "Midterm Practice", detail: "for Oct 22" },
