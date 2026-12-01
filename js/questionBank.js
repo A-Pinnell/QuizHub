@@ -33304,6 +33304,26 @@ window.questionBank = {
 						"13,6 18,6 12,7 14,7 17,7 19,7 12,8 15,8 16,8 19,8 11,9 20,9 11,10 20,10 11,11 20,11 10,12 21,12 10,13 21,13 9,14 22,14 9,15 22,15 9,16 22,16 9,17 22,17 8,18 23,18 8,19 23,19 26,19 27,19 8,20 23,20 25,20 28,20 8,21 23,21 26,21 28,21 8,22 12,22 19,22 23,22 26,22 28,22 8,23 12,23 14,23 17,23 19,23 23,23 24,23 25,23 28,23 9,24 12,24 14,24 17,24 19,24 22,24 27,24 10,25 11,25 12,25 14,25 15,25 16,25 17,25 19,25 20,25 21,25 23,25 24,25 25,25 26,25 12,26 13,26 14,26 17,26 18,26 19,26",
 				},
 			},
+			{
+				q: "In pixel art anti-aliasing, how do you determine which boundary pixels along an edge should be adjusted?",
+				a: [
+					"Select pixels along the boundary or diagonal steps between distinct color regions where harsh, irregular transitions occur",
+					"Select all pixels along the outer border of the entire canvas grid",
+					"Select only the interior pixels located at the center of the largest shape",
+					"Select pixels that already share identical color values with all adjacent neighbors",
+				],
+				c: 0,
+			},
+			{
+				q: "In pixel art anti-aliasing, what intermediate colors should be assigned to the adjusted boundary pixels?",
+				a: [
+					"In-between (blend) colors calculated between the foreground object color and the background color to soften the edge transition",
+					"Pure black or pure white regardless of the colors of the surrounding regions",
+					"Highly saturated primary colors to sharpen the boundary contrast",
+					"Random palette colors to create a dithered noise texture",
+				],
+				c: 0,
+			},
 			// {
 			// 	q: "Anti-alias the blue_green_pattern in the mini Piskel. Add intermediate blue-green blend pixels along the pattern boundary.",
 			// 	a: [
@@ -33435,7 +33455,7 @@ window.questionBank = {
 			{
 				q: "What are the three primary sources of error that lead to information loss when representing continuous images as digital point samples?",
 				a: [
-					"Intensity quantization (insufficient intensity resolution), spatial aliasing (insufficient spatial resolution), and temporal aliasing (insufficient temporal resolution)",
+					"Intensity quantization, spatial aliasing, and temporal aliasing",
 					"Pillow shading, banding, and jaggies",
 					"Direct illumination, global illumination, and specular reflection",
 					"Forward kinematics, inverse kinematics, and cyclic coordinate descent",
@@ -33641,7 +33661,7 @@ window.questionBank = {
 			{
 				q: "Which of the following room examples represents a 3 Degrees-of-Freedom (DOF) gimbal joint?",
 				a: [
-					"A swivel desktop camera mount or ceiling fan ball-and-socket joint, allowing independent pitch, roll, and yaw rotations",
+					"Your elbow joint allowing flexion/extension and pronation/supination",
 					"A cabinet door that opens and closes along a single fixed hinge axis",
 					"A laptop lid opening and closing relative to its keyboard base",
 					"A desk drawer pulling straight out along a linear track",
