@@ -446,11 +446,14 @@
 		const status = document.getElementById("quizExportStatus");
 		const quizHubList = document.getElementById("quizExportQuizHubList");
 		const netHubList = document.getElementById("quizExportNetHubList");
-		if (!modal || !status || !quizHubList || !netHubList) return;
+		const archivedList = document.getElementById("quizExportArchivedList");
+		if (!modal || !status || !quizHubList || !netHubList || !archivedList) return;
 
 		let questionBankPromise;
+		let archivedBankPromise;
 		let activeTab = "quizhub";
 		let netHubLoaded = false;
+		const archivedCourseIds = new Set(["CompGFX", "DataSci", "SoftEngi"]);
 
 		function loadQuestionBank() {
 			if (windowObject.questionBank) return Promise.resolve(windowObject.questionBank);
@@ -471,16 +474,51 @@
 			return questionBankPromise;
 		}
 
+		function loadArchivedQuestionBank() {
+			if (windowObject.archiveBank) return Promise.resolve(windowObject.archiveBank);
+			if (archivedBankPromise) return archivedBankPromise;
+			archivedBankPromise = loadQuestionBank()
+				.then(
+					() =>
+						new Promise((resolve, reject) => {
+							const script = document.createElement("script");
+							script.src = new URL(
+								"./js/archiveBank.js",
+								windowObject.location.href,
+							).href;
+							script.onload = () => {
+								if (windowObject.archiveBank) resolve(windowObject.archiveBank);
+								else reject(new Error("Archived course question data did not load."));
+							};
+							script.onerror = () =>
+								reject(new Error("Could not load archived course question data."));
+							document.head.appendChild(script);
+						}),
+				)
+				.catch((error) => {
+					archivedBankPromise = null;
+					throw error;
+				});
+			return archivedBankPromise;
+		}
+
 		function quizQuestionsFor(bank, course, quizId) {
 			const source = bank[course];
 			if (!source || typeof source !== "object") return [];
+			const flattenSections = (sections) => {
+				if (Array.isArray(sections)) return sections;
+				if (!sections || typeof sections !== "object") return [];
+				return Object.values(sections).flatMap(flattenSections);
+			};
 			if (Array.isArray(source[quizId])) return source[quizId];
 			if (quizId === "reviewQuiz") {
 				if (Array.isArray(source.review)) return source.review;
 				if (source.review && typeof source.review === "object") {
-					return Object.values(source.review).flat();
+					return flattenSections(source.review);
 				}
 			}
+			if (quizId === "review2Quiz") return flattenSections(source.review2);
+			if (quizId === "finalExam") return flattenSections(source.finalExam);
 			if (quizId === "textbookQuiz") {
 				return Array.isArray(source.textbook)
 					? source.textbook
@@ -579,15 +617,20 @@
 			return card;
 		}
 
-		async function renderQuizHubList() {
-			quizHubList.replaceChildren();
-			status.textContent = "Loading QuizHub question banks...";
+		async function renderCourseList(list, archived) {
+			list.replaceChildren();
+			status.textContent = archived
+				? "Loading archived course question banks..."
+				: "Loading QuizHub question banks...";
 			try {
-				const bank = await loadQuestionBank();
+				const bank = archived
+					? await loadArchivedQuestionBank()
+					: await loadQuestionBank();
 				const catalog = windowObject.QuizHubDevScenes?.quizCatalog;
 				if (!catalog) throw new Error("The QuizHub quiz catalog is unavailable.");
 				let available = 0;
 				Object.entries(catalog).forEach(([course, quizzes]) => {
+					if (archivedCourseIds.has(course) !== archived) return;
 					const section = document.createElement("section");
 					const heading = document.createElement("h3");
 					heading.className = "quiz-export-course";
@@ -618,12 +661,22 @@
 							),
 						);
 					});
-					quizHubList.appendChild(section);
+					list.appendChild(section);
 				});
-				status.textContent = `${available} QuizHub question banks available.`;
+				status.textContent = archived
+					? `${available} archived course question banks available.`
+					: `${available} QuizHub question banks available.`;
 			} catch (error) {
 				status.textContent = error.message;
 			}
+		}
+
+		function renderQuizHubList() {
+			return renderCourseList(quizHubList, false);
+		}
+
+		function renderArchivedList() {
+			return renderCourseList(archivedList, true);
 		}
 
 		async function getNetHubQuizzes() {
@@ -743,10 +796,13 @@
 			});
 			quizHubList.hidden = tab !== "quizhub";
 			netHubList.hidden = tab !== "nethub";
+			archivedList.hidden = tab !== "archived";
 			if (tab === "quizhub" && !quizHubList.childElementCount) {
 				renderQuizHubList();
 			} else if (tab === "nethub" && !netHubLoaded) {
 				renderNetHubList();
+			} else if (tab === "archived" && !archivedList.childElementCount) {
+				renderArchivedList();
 			} else {
 				status.textContent = "";
 			}
@@ -774,10 +830,14 @@
 		modal.addEventListener("keydown", (event) => {
 			if (event.key === "Escape") closeModal();
 			if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+				const tabs = Array.from(modal.querySelectorAll("[data-quiz-export-tab]"));
+				if (!tabs.length) return;
 				event.preventDefault();
-				const nextTab = activeTab === "quizhub" ? "nethub" : "quizhub";
-				selectTab(nextTab);
-				document.querySelector(`[data-quiz-export-tab="${nextTab}"]`)?.focus();
+				const currentIndex = tabs.findIndex((button) => button.dataset.quizExportTab === activeTab);
+				const direction = event.key === "ArrowRight" ? 1 : -1;
+				const nextTab = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+				selectTab(nextTab.dataset.quizExportTab);
+				nextTab.focus();
 			}
 		});
 	}

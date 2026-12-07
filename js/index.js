@@ -135,6 +135,8 @@ const stressMenuDates = new Set([
 	"2026-10-21",
 	"2026-10-22",
 	"2026-12-02",
+	"2026-12-14",
+	"2026-12-16",
 ]);
 const specialMenuMusicDates = new Set([
 	"2026-10-12",
@@ -145,6 +147,13 @@ const specialMenuMusicDates = new Set([
 	"2026-10-17",
 	"2026-10-18",
 	"2026-10-19",
+	"2026-12-06",
+	"2026-12-07",
+	"2026-12-08",
+	"2026-12-09",
+	"2026-12-10",
+	"2026-12-11",
+	"2026-12-12",
 ]);
 const quizMusicPreview = document.getElementById("quizMusicPreview");
 const quizPreviewMusic = new Audio();
@@ -683,6 +692,31 @@ function closeQuizMenu() {
 	if (returnFocus?.isConnected) returnFocus.focus();
 }
 
+let archivedCoursesTrigger = null;
+
+function closeArchivedCourses() {
+	const modal = document.getElementById("archivedCoursesModal");
+	const returnFocus = archivedCoursesTrigger;
+	modal.classList.remove("open");
+	modal.setAttribute("aria-hidden", "true");
+	archivedCoursesTrigger = null;
+	if (returnFocus?.isConnected) returnFocus.focus();
+}
+
+function openArchivedCourses() {
+	archivedCoursesTrigger =
+		document.activeElement?.closest("#archivedCoursesButton") ||
+		document.getElementById("archivedCoursesButton");
+	playSound("popup");
+	const modal = document.getElementById("archivedCoursesModal");
+	modal.classList.add("open");
+	modal.setAttribute("aria-hidden", "false");
+	attachSwipeToModal(modal, closeArchivedCourses);
+	requestAnimationFrame(() =>
+		modal.querySelector(".archived-course-card")?.focus(),
+	);
+}
+
 function openQuizMenu(course) {
 	quizMenuTrigger =
 		document.activeElement?.closest(".course-card") ||
@@ -761,6 +795,12 @@ function startQuiz(course, quiz, mixedSources = null) {
 
 document.querySelectorAll(".course-card").forEach((card) => {
 	card.addEventListener("click", () => {
+		if (
+			card.classList.contains("archived-courses-button") ||
+			card.dataset.netHubAction
+		) {
+			return;
+		}
 		// Coming Soon courses intentionally do nothing.
 		if (card.dataset.comingSoon === "true") {
 			playSound("incorrect");
@@ -1470,6 +1510,24 @@ document.querySelectorAll("[data-close-quiz-menu]").forEach((el) => {
 	el.addEventListener("click", closeQuizMenu);
 });
 
+document
+	.getElementById("archivedCoursesButton")
+	?.addEventListener("click", openArchivedCourses);
+document
+	.querySelectorAll("[data-close-archived-courses]")
+	.forEach((element) =>
+		element.addEventListener("click", closeArchivedCourses),
+	);
+document
+	.querySelectorAll("#archivedCoursesModal .archived-course-card")
+	.forEach((card) =>
+		card.addEventListener("click", () => {
+			const course = card.dataset.course;
+			closeArchivedCourses();
+			openQuizMenu(course);
+		}),
+	);
+
 const patchnotesModal = document.getElementById("patchnotesModal");
 const patchnotesContent = document.getElementById("patchnotesContent");
 let patchnotesTrigger = null;
@@ -2040,6 +2098,12 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 3.3.0
+- Added section-selectable Final Exam Practice for Computer Architecture and Cloud Computing, with dedicated question banks and Party Mode support.
+- Added an Archived Courses menu for Computer Graphics, Data Science, and Software Engineering, with an option to include archived banks in Mixed Study.
+- Added archived course exports and fixed the export popup background.
+- Updated the course menu buttons and archived-course styling.
+
 Version 3.2.0
 - New practice for Computer Graphics
 - Vibration on Android
@@ -2272,6 +2336,7 @@ document.addEventListener("keydown", (event) => {
 	if (event.key === "Tab") keyboardNavigation = true;
 	const openModal = [
 		document.getElementById("quizModal"),
+		document.getElementById("archivedCoursesModal"),
 		patchnotesModal,
 		settingsModal,
 		partyModeModal,
@@ -2302,6 +2367,7 @@ document.addEventListener("keydown", (event) => {
 	if (event.key === "Escape" && openModal) {
 		event.preventDefault();
 		if (openModal.id === "quizModal") closeQuizMenu();
+		else if (openModal.id === "archivedCoursesModal") closeArchivedCourses();
 		else if (openModal === patchnotesModal) closePatchnotes();
 		else if (openModal === settingsModal) closeSettings();
 		else if (openModal === downloadAppModal) closeDownloadAppModal();
@@ -2358,6 +2424,8 @@ document.addEventListener("keydown", (event) => {
 	if (event.key === "Escape") {
 		const modal = document.getElementById("quizModal");
 		if (modal.classList.contains("open")) closeQuizMenu();
+		const archivedModal = document.getElementById("archivedCoursesModal");
+		if (archivedModal.classList.contains("open")) closeArchivedCourses();
 		if (patchnotesModal.classList.contains("open")) closePatchnotes();
 		if (settingsModal.classList.contains("open")) closeSettings();
 		return;

@@ -12,6 +12,11 @@ vm.runInNewContext(
   context,
   { filename: "js/questionBank.js" },
 );
+vm.runInNewContext(
+  fs.readFileSync("js/archiveBank.js", "utf8"),
+  context,
+  { filename: "js/archiveBank.js" },
+);
 const questionBank = context.window.questionBank;
 
 test("mixed source normalization is canonical and rejects empty, duplicate, and unknown sources", () => {
@@ -84,12 +89,20 @@ test("Mixed Study presets select no sources, midterm review sources, or the comp
   const none = mixedStudy.getPresetSources("none");
   const midterms = mixedStudy.getPresetSources("midterm");
   const all = mixedStudy.getPresetSources("all");
+  const archivedMidterms = mixedStudy.getPresetSources("midterm", true);
+  const allWithArchived = mixedStudy.getPresetSources("all", true);
   assert.equal(none.length, 0);
-  assert.equal(midterms.length, 14);
+  assert.equal(midterms.length, 10);
+  assert.ok(midterms.every((source) => ["CompArch", "CloudComp", "SocIndi"].includes(source.category)));
   assert.ok(midterms.some((source) => source.category === "CompArch" && source.quiz === "test1"));
-  assert.ok(midterms.some((source) => source.category === "CompGFX" && source.quiz === "lautest"));
-  assert.ok(midterms.some((source) => source.category === "DataSci" && source.quiz === "lautest"));
   assert.ok(midterms.some((source) => source.category === "SocIndi" && source.section === "CHAPTER 1"));
+  assert.equal(archivedMidterms.length, 14);
+  assert.ok(archivedMidterms.some((source) => source.category === "CompGFX" && source.quiz === "lautest"));
+  assert.ok(archivedMidterms.some((source) => source.category === "DataSci" && source.quiz === "lautest"));
+  assert.ok(archivedMidterms.some((source) => source.category === "SocIndi" && source.section === "CHAPTER 1"));
+  assert.ok(all.some((source) => source.category === "SocIndi"));
+  assert.ok(all.every((source) => !["CompGFX", "DataSci", "SoftEngi"].includes(source.category)));
+  assert.equal(allWithArchived.length, mixedStudy.sources.length);
   assert.ok(all.length > midterms.length);
   assert.throws(() => mixedStudy.getPresetSources("unknown"), /valid Mixed Study preset/i);
 });

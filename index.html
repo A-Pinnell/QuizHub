@@ -254,7 +254,7 @@
 							><span class="stem-letter">b</span
 							><span class="stem-letter">!</span>
 						</h1>
-						<div class="tagline">Version 3.2.0</div>
+						<div class="tagline">Version 3.3.0</div>
 						<a
 							class="textbook-library-link"
 							id="textbookLibraryLink"
@@ -292,12 +292,12 @@
 								</button>
 								<button
 									class="card course-card"
-									data-course="CompGFX"
+									data-course="CloudComp"
 									data-label="false"
 									data-label-content="UPDATED!">
 									<div class="card-content">
-										<h2>COMP-4471</h2>
-										<p>Computer Graphics</p>
+										<h2>COMP-4312</h2>
+										<p>Cloud Computing</p>
 									</div>
 								</button>
 								<button
@@ -310,48 +310,33 @@
 										<p>Tech Soc Indi People Can</p>
 									</div>
 								</button>
-								<button
-									class="card course-card"
-									data-course="CloudComp"
-									data-label="false"
-									data-label-content="UPDATED!">
-									<div class="card-content">
-										<h2>COMP-4312</h2>
-										<p>Cloud Computing</p>
-									</div>
-								</button>
-								<button
-									class="card course-card"
-									data-course="DataSci"
-									data-label="false"
-									data-label-content="UPDATED!">
-									<div class="card-content">
-										<h2>COMP-4112</h2>
-										<p>Intro Data Science</p>
-									</div>
-								</button>
-								<button
-									class="card course-card"
-									data-course="SoftEngi"
-									data-label="false"
-									data-label-content="">
-									<div class="card-content">
-										<h2>COMP-3415</h2>
-										<p>Software Engineering</p>
-									</div>
-								</button>
 							</section>
 							<section class="menu" aria-label="Quiz courses page 2">
-								<button class="card course-card" data-net-hub-action="create">
+								<button
+									class="card course-card menu-action-create"
+									data-net-hub-action="create">
 									<div class="card-content">
 										<h2>+ Create</h2>
 										<p>Create your own quiz!</p>
 									</div>
 								</button>
-								<button class="card course-card" data-net-hub-action="browse">
+								<button
+									class="card course-card menu-action-nethub"
+									data-net-hub-action="browse">
 									<div class="card-content">
 										<h2>NetHub</h2>
 										<p>The world of quizzes!</p>
+									</div>
+								</button>
+								<button
+									class="card course-card archived-courses-button menu-action-archived"
+									id="archivedCoursesButton"
+									type="button"
+									aria-haspopup="dialog"
+									aria-controls="archivedCoursesModal">
+									<div class="card-content">
+										<h2>Archived Courses</h2>
+										<p>Courses no longer being updated</p>
 									</div>
 								</button>
 								<!-- <button
@@ -494,6 +479,15 @@
 						data-quiz-export-tab="nethub">
 						NetHub
 					</button>
+					<button
+						type="button"
+						id="quizExportArchivedTab"
+						role="tab"
+						aria-selected="false"
+						aria-controls="quizExportArchivedList"
+						data-quiz-export-tab="archived">
+						Archived Courses
+					</button>
 				</div>
 				<p
 					class="net-hub-status quiz-export-status"
@@ -510,6 +504,12 @@
 					id="quizExportNetHubList"
 					role="tabpanel"
 					aria-labelledby="quizExportNetHubTab"
+					hidden></div>
+				<div
+					class="quiz-export-list"
+					id="quizExportArchivedList"
+					role="tabpanel"
+					aria-labelledby="quizExportArchivedTab"
 					hidden></div>
 			</section>
 		</div>
@@ -864,6 +864,55 @@
 						START MIXED STUDY
 					</button>
 				</section>
+			</div>
+		</div>
+
+		<div
+			class="archived-courses-modal"
+			id="archivedCoursesModal"
+			aria-hidden="true">
+			<div class="archived-courses-backdrop" data-close-archived-courses></div>
+			<div
+				class="archived-courses-menu"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="archivedCoursesTitle">
+				<button
+					class="archived-courses-close"
+					type="button"
+					data-close-archived-courses
+					aria-label="Close archived courses">
+					&times;
+				</button>
+				<div class="archived-courses-kicker">QuizHub</div>
+				<h2 id="archivedCoursesTitle">Archived Courses</h2>
+				<p>
+					Select a course to view its quizzes. Note that these courses are no
+					longer being updated.
+				</p>
+				<div class="archived-courses-grid">
+					<button
+						class="archived-course-card"
+						type="button"
+						data-course="CompGFX">
+						<h3>COMP-4471</h3>
+						<span>Computer Graphics</span>
+					</button>
+					<button
+						class="archived-course-card"
+						type="button"
+						data-course="DataSci">
+						<h3>COMP-4112</h3>
+						<span>Intro Data Science</span>
+					</button>
+					<button
+						class="archived-course-card"
+						type="button"
+						data-course="SoftEngi">
+						<h3>COMP-3415</h3>
+						<span>Software Engineering</span>
+					</button>
+				</div>
 			</div>
 		</div>
 

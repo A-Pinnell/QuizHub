@@ -13,6 +13,7 @@
 		SoftEngi: "Software Engineering",
 		CompGFX: "Computer Graphics",
 	};
+	const archivedCourses = new Set(["DataSci", "SoftEngi", "CompGFX"]);
 	const sources = [
 		["CompArch", "quiz1", null, "First Slides Practice"],
 		["CompArch", "quiz2", null, "5a & 5b Practice"],
@@ -44,6 +45,7 @@
 		...(section ? { section } : {}),
 		label,
 		midtermReview,
+		archived: archivedCourses.has(category),
 	}));
 	const sourceKey = (source) =>
 		`${source.category}|${source.quiz}|${source.section || ""}`;
@@ -92,17 +94,20 @@
 		return Array.isArray(course[source.quiz]) ? course[source.quiz] : [];
 	}
 
-	function getPresetSources(preset) {
+	function getPresetSources(preset, includeArchived = false) {
+		const availableSources = includeArchived
+			? sources
+			: sources.filter((source) => !source.archived);
 		if (preset === "none") return [];
 		if (preset === "all") {
-			return sources.map(({ category, quiz, section }) => ({
+			return availableSources.map(({ category, quiz, section }) => ({
 				category,
 				quiz,
 				...(section ? { section } : {}),
 			}));
 		}
 		if (preset === "midterm") {
-			return sources
+			return availableSources
 				.filter((source) => source.midtermReview)
 				.map(({ category, quiz, section }) => ({
 					category,
@@ -145,9 +150,11 @@
 	}
 
 	function renderSourceChoices(container, selected = []) {
-		const selectedKeys = new Set(
-			selected.length ? normalizeSources(selected).map(sourceKey) : [],
+		const normalizedSelected = selected.length ? normalizeSources(selected) : [];
+		let includeArchived = normalizedSelected.some((source) =>
+			archivedCourses.has(source.category),
 		);
+		const selectedKeys = new Set(normalizedSelected.map(sourceKey));
 		container.replaceChildren();
 		const presets = document.createElement("div");
 		presets.className = "mixed-source-presets";
@@ -165,34 +172,55 @@
 			button.setAttribute("aria-pressed", "false");
 			presets.appendChild(button);
 		});
+		const archiveToggle = document.createElement("button");
+		archiveToggle.type = "button";
+		archiveToggle.className = "mixed-source-archive-toggle";
+		archiveToggle.setAttribute("aria-pressed", String(includeArchived));
+		const updateArchiveToggle = () => {
+			archiveToggle.textContent = `Include archived courses: ${includeArchived ? "On" : "Off"}`;
+			archiveToggle.setAttribute("aria-pressed", String(includeArchived));
+		};
+		updateArchiveToggle();
 		const options = document.createElement("div");
 		options.className = "mixed-source-options";
-		sources.forEach((source) => {
-			const label = document.createElement("label");
-			label.className = "mixed-source-choice";
-			const checkbox = document.createElement("input");
-			checkbox.type = "checkbox";
-			checkbox.value = sourceKey(source);
-			checkbox.checked = selectedKeys.has(sourceKey(source));
-			checkbox.dataset.category = source.category;
-			checkbox.dataset.quiz = source.quiz;
-			if (source.section) checkbox.dataset.section = source.section;
-			const text = document.createElement("span");
-			const title = document.createElement("strong");
-			title.textContent = source.label;
-			const course = document.createElement("small");
-			course.textContent = courseNames[source.category];
-			text.append(title, course);
-			label.append(checkbox, text);
-			options.appendChild(label);
-		});
-		container.append(presets, options);
+		const renderOptions = () => {
+			options.replaceChildren();
+			sources
+				.filter((source) => includeArchived || !source.archived)
+				.forEach((source) => {
+					const label = document.createElement("label");
+					label.className = "mixed-source-choice";
+					if (source.archived) label.classList.add("archived-course-choice");
+					const checkbox = document.createElement("input");
+					checkbox.type = "checkbox";
+					checkbox.value = sourceKey(source);
+					checkbox.checked = selectedKeys.has(sourceKey(source));
+					checkbox.dataset.category = source.category;
+					checkbox.dataset.quiz = source.quiz;
+					if (source.section) checkbox.dataset.section = source.section;
+					const text = document.createElement("span");
+					const title = document.createElement("strong");
+					title.textContent = source.label;
+					const course = document.createElement("small");
+					course.textContent = courseNames[source.category];
+					text.append(title, course);
+					label.append(checkbox, text);
+					options.appendChild(label);
+				});
+		};
+		renderOptions();
+		container.append(presets, archiveToggle, options);
 		const updatePresetState = () => {
 			const checked = new Set(
 				[...options.querySelectorAll("input:checked")].map((input) => input.value),
 			);
-			const allKeys = sources.map(sourceKey);
-			const midtermKeys = sources.filter((source) => source.midtermReview).map(sourceKey);
+			const availableSources = includeArchived
+				? sources
+				: sources.filter((source) => !source.archived);
+			const allKeys = availableSources.map(sourceKey);
+			const midtermKeys = availableSources
+				.filter((source) => source.midtermReview)
+				.map(sourceKey);
 			presets.querySelectorAll("button").forEach((button) => {
 				const expected = button.dataset.preset === "none"
 					? []
@@ -207,14 +235,39 @@
 		presets.addEventListener("click", (event) => {
 			const button = event.target.closest("button[data-preset]");
 			if (!button) return;
-			const presetSources = getPresetSources(button.dataset.preset);
+			const presetSources = getPresetSources(
+				button.dataset.preset,
+				includeArchived,
+			);
 			const presetKeys = new Set(presetSources.map(sourceKey));
+			selectedKeys.clear();
+			presetKeys.forEach((key) => selectedKeys.add(key));
 			options.querySelectorAll("input").forEach((input) => {
 				input.checked = presetKeys.has(input.value);
 			});
 			updatePresetState();
 		});
-		options.addEventListener("change", updatePresetState);
+		archiveToggle.addEventListener("click", () => {
+			options.querySelectorAll("input:checked").forEach((input) =>
+				selectedKeys.add(input.value),
+			);
+			includeArchived = !includeArchived;
+			if (!includeArchived) {
+				sources
+					.filter((source) => source.archived)
+					.forEach((source) => selectedKeys.delete(sourceKey(source)));
+			}
+			updateArchiveToggle();
+			renderOptions();
+			updatePresetState();
+		});
+		options.addEventListener("change", (event) => {
+			const input = event.target.closest("input[type=checkbox]");
+			if (!input) return;
+			if (input.checked) selectedKeys.add(input.value);
+			else selectedKeys.delete(input.value);
+			updatePresetState();
+		});
 		updatePresetState();
 	}
 

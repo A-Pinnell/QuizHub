@@ -38,6 +38,17 @@
 				label: "RISC Review",
 				detail: "for Nov 25",
 			},
+			{
+				id: "finalExam",
+				label: "Final Exam Practice",
+				detail: "for Dec 16",
+				focusSections: [
+					{ id: "instructionPipelining", label: "Instruction Pipelining" },
+					{ id: "RISC", label: "RISC Architecture" },
+					{ id: "ParallelProcessing", label: "Parallel Processing" },
+					{ id: "SuperscalarProcessors", label: "Superscalar Processors" },
+				],
+			},
 		],
 		CloudComp: [
 			{ id: "quiz1", label: "First Slides Practice", detail: "for Sept 24" },
@@ -52,6 +63,22 @@
 				id: "quiz4",
 				label: "Cloud Databases Foundations Review",
 				detail: "for Nov 26",
+			},
+			{
+				id: "finalExam",
+				label: "Final Exam Practice",
+				detail: "for Dec 14",
+				focusSections: [
+					{
+						id: "Week7_Thursday",
+						label: "Cloud Databases Security Operations",
+					},
+					{ id: "Week8_Tuesday", label: "Cloud Databases Foundations" },
+					{
+						id: "Week9_Tuesday",
+						label: "Multi Cloud Architecture Fundamentals",
+					},
+				],
 			},
 		],
 		SocIndi: [

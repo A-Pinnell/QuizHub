@@ -199,14 +199,26 @@ window.addEventListener("load", function(){
       : `Keep practicing — ${incorrectCount} missed questions are ready to retry.${maxScore !== total ? ` You earned ${score} of ${maxScore} points.` : ""}`;
 
   function resolveQuizBank(course, quizType){
-    const source = window.questionBank && window.questionBank[course]
-      ? window.questionBank[course]
-      : [];
+    const source = window.questionBank?.[course] || window.archiveBank?.[course] || [];
 
     if (Array.isArray(source)) return source;
     if (!source || typeof source !== "object") return [];
 
     if (quizType && Array.isArray(source[quizType])) return source[quizType];
+
+    const finalExam = window.QuizHubDevScenes?.quizCatalog?.[course]?.find(
+      (quiz) => quiz.id === quizType && Array.isArray(quiz.focusSections),
+    );
+    if (finalExam) {
+      const sections = Array.isArray(data.reviewSections)
+        ? data.reviewSections
+        : finalExam.focusSections.map((section) => section.id);
+      return sections.flatMap((section) =>
+        Array.isArray(source.finalExam?.[section])
+          ? source.finalExam[section]
+          : [],
+      );
+    }
 
     if (quizType === "textbookQuiz") {
       return Array.isArray(source.textbook)

@@ -1057,6 +1057,62 @@ html.offline-mode .party-mode-toggle {
 	transform: translateY(-5px);
 	box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
 }
+.menu-action-create,
+.menu-action-nethub,
+.menu-action-archived {
+	grid-row: 1 / -1;
+	color: #fff;
+}
+.menu-action-create,
+.menu-action-create:hover,
+.menu-action-create:focus-visible,
+.menu-action-create.keyboard-selected {
+	background: #287a48;
+}
+.menu-action-nethub,
+.menu-action-nethub:hover,
+.menu-action-nethub:focus-visible,
+.menu-action-nethub.keyboard-selected {
+	background: #1766a6;
+}
+.menu-action-archived,
+.menu-action-archived:hover,
+.menu-action-archived:focus-visible,
+.menu-action-archived.keyboard-selected {
+	background: #70459a;
+}
+.menu-action-create:hover,
+.menu-action-create:focus-visible,
+.menu-action-nethub:hover,
+.menu-action-nethub:focus-visible,
+.menu-action-archived:hover,
+.menu-action-archived:focus-visible {
+	filter: brightness(1.18);
+}
+.menu-action-create::before {
+	background: #8fe4a9;
+}
+.menu-action-nethub::before {
+	background: #89d3ff;
+}
+.menu-action-archived::before {
+	background: #d6a9ff;
+}
+@media (orientation: portrait) and (max-width: 900px) and (min-height: 640px) {
+	.menu-action-create,
+	.menu-action-nethub,
+	.menu-action-archived {
+		grid-row: auto;
+	}
+}
+html.dev-display-mobile .menu-action-create,
+html.dev-display-mobile .menu-action-nethub,
+html.dev-display-mobile .menu-action-archived,
+html.dev-display-cover .menu-action-create,
+html.dev-display-cover .menu-action-nethub,
+html.dev-display-cover .menu-action-archived {
+	grid-row: auto;
+}
 .card:focus-visible {
 	outline: none;
 }
@@ -2076,6 +2132,109 @@ html.motion-minimal .party-mode-toggle.party-rainbow {
 .mixed-study-options[hidden] {
 	display: none;
 }
+.archived-courses-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition:
+		opacity 0.22s ease,
+		visibility 0.22s ease;
+}
+.archived-courses-modal.open {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+.archived-courses-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(5, 12, 28, 0.72);
+	backdrop-filter: blur(5px);
+}
+.archived-courses-menu {
+	position: relative;
+	width: min(92vw, 620px);
+	padding: 34px 30px 30px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 22px;
+	background: linear-gradient(145deg, rgba(24, 42, 75, 0.97), rgba(8, 18, 38, 0.98));
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+	color: #fff;
+	transform: translateY(12px) scale(0.97);
+	transition: transform 0.22s ease;
+}
+.archived-courses-modal.open .archived-courses-menu {
+	transform: translateY(0) scale(1);
+}
+.archived-courses-close {
+	position: absolute;
+	right: 14px;
+	top: 10px;
+	width: 42px;
+	height: 42px;
+	border: 0;
+	background: transparent;
+	color: #fff;
+	font-size: 30px;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: 50%;
+}
+.archived-courses-close:hover,
+.archived-courses-close:focus-visible {
+	background: rgba(255, 255, 255, 0.12);
+	outline: none;
+}
+.archived-courses-kicker {
+	font-size: 0.78rem;
+	letter-spacing: 0.16em;
+	font-weight: 800;
+	opacity: 0.7;
+	text-transform: uppercase;
+}
+.archived-courses-menu h2 {
+	margin: 7px 0 5px;
+	font-size: 2rem;
+}
+.archived-courses-menu > p {
+	margin: 0 0 22px;
+	opacity: 0.75;
+}
+.archived-courses-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+.archived-course-card {
+	min-height: 96px;
+	padding: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+	text-align: left;
+	cursor: pointer;
+}
+.archived-course-card:hover,
+.archived-course-card:focus-visible {
+	background: rgba(245, 179, 53, 0.18);
+	border-color: rgba(245, 179, 53, 0.85);
+	outline: none;
+	transform: translateY(-2px);
+}
+.archived-course-card h3 {
+	margin: 0 0 6px;
+	font-size: 1.15rem;
+}
+.archived-course-card span {
+	opacity: 0.82;
+}
 .mixed-study-options {
 	display: grid;
 	gap: 10px;
@@ -2114,6 +2273,23 @@ html.motion-minimal .party-mode-toggle.party-rainbow {
 	background: rgba(140, 231, 173, 0.16);
 	outline: none;
 }
+.mixed-source-archive-toggle {
+	min-height: 36px;
+	padding: 7px 10px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.07);
+	color: #fff;
+	font: 800 0.82rem/1.15 Arial, sans-serif;
+	cursor: pointer;
+}
+.mixed-source-archive-toggle:hover,
+.mixed-source-archive-toggle:focus-visible,
+.mixed-source-archive-toggle[aria-pressed="true"] {
+	border-color: #f5b335;
+	background: rgba(245, 179, 53, 0.16);
+	outline: none;
+}
 .mixed-source-options {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2136,6 +2312,21 @@ html.motion-minimal .party-mode-toggle.party-rainbow {
 .mixed-source-choice:has(input:checked) {
 	border-color: #8ce7ad;
 	background: rgba(140, 231, 173, 0.13);
+}
+.mixed-source-choice.archived-course-choice {
+	border-color: rgba(190, 196, 204, 0.28);
+	background: rgba(145, 151, 160, 0.13);
+	color: #d3d6dc;
+}
+.mixed-source-choice.archived-course-choice:has(input:checked) {
+	border-color: rgba(190, 196, 204, 0.58);
+	background: rgba(145, 151, 160, 0.25);
+}
+.mixed-source-choice.archived-course-choice input {
+	accent-color: #aeb4bd;
+}
+.mixed-source-choice.archived-course-choice small {
+	color: #aeb4bd;
 }
 .mixed-source-choice input {
 	flex: 0 0 auto;
@@ -2190,7 +2381,8 @@ html.motion-minimal .party-mode-toggle.party-rainbow {
 	border-color: rgba(255, 255, 255, 0.4);
 	outline: none;
 }
-.quiz-option[data-quiz="lautest"] {
+.quiz-option[data-quiz="lautest"],
+.quiz-option[data-quiz="finalExam"] {
 	border-color: rgba(255, 190, 190, 0.48);
 	background: linear-gradient(135deg, #a51225 0%, #d52d3d 52%, #7f0c1d 100%);
 	box-shadow:
@@ -2198,7 +2390,9 @@ html.motion-minimal .party-mode-toggle.party-rainbow {
 		0 5px 14px rgba(110, 0, 14, 0.24);
 }
 .quiz-option[data-quiz="lautest"]:hover,
-.quiz-option[data-quiz="lautest"]:focus-visible {
+.quiz-option[data-quiz="lautest"]:focus-visible,
+.quiz-option[data-quiz="finalExam"]:hover,
+.quiz-option[data-quiz="finalExam"]:focus-visible {
 	border-color: rgba(255, 220, 220, 0.8);
 	background: linear-gradient(135deg, #bd1b30 0%, #eb3d4e 52%, #991428 100%);
 	box-shadow:

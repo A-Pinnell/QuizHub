@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { test } = require("node:test");
 const { getSceneGroups, quizCatalog } = require("../js/dev-scenes.js");
 
@@ -36,6 +37,62 @@ test("Developer Menu scenes cover every root HTML page and selectable quiz", () 
 	assert.ok(sceneIds.has("win-failed"));
 	assert.ok(sceneIds.has("perfect-win"));
 	assert.ok(sceneIds.has("party-win"));
+});
+
+test("Computer Architecture and Cloud Computing final exams use dedicated sectioned banks", () => {
+	const questionBankContext = { window: {} };
+	vm.runInNewContext(
+		fs.readFileSync(path.join(root, "js", "questionBank.js"), "utf8"),
+		questionBankContext,
+	);
+	const questionBank = questionBankContext.window.questionBank;
+
+	for (const category of ["CompArch", "CloudComp"]) {
+		const finalExam = quizCatalog[category].find(
+			(quiz) => quiz.id === "finalExam",
+		);
+		assert.ok(finalExam, `${category} is missing Final Exam Practice.`);
+		assert.ok(Array.isArray(finalExam.focusSections));
+		const existingQuestions = Object.entries(questionBank[category])
+			.filter(([id]) => id !== "finalExam")
+			.flatMap(([, questions]) =>
+				Array.isArray(questions) ? questions : [],
+			);
+		for (const section of finalExam.focusSections) {
+			const questions = questionBank[category].finalExam[section.id];
+			assert.ok(
+				Array.isArray(questions) && questions.length > 0,
+				`${category} / ${section.id} has no final exam questions.`,
+			);
+			for (const question of questions) {
+				assert.ok(
+					Array.isArray(question.a) &&
+						Number.isInteger(question.c) &&
+						question.c >= 0 &&
+						question.c < question.a.length,
+					`${category} / ${section.id} has an invalid answer key.`,
+				);
+				assert.ok(
+					!existingQuestions.includes(question),
+					`${category} final exam reuses an existing question object.`,
+				);
+			}
+		}
+		assert.notEqual(finalExam.partyMode, false);
+	}
+
+	const partyLobbyScript = fs.readFileSync(
+		path.join(root, "js", "party-lobby.js"),
+		"utf8",
+	);
+	assert.match(
+		partyLobbyScript,
+		/CompArch:\[[\s\S]*?\["finalExam","Final Exam Practice"\]/,
+	);
+	assert.match(
+		partyLobbyScript,
+		/CloudComp:\[[\s\S]*?\["finalExam","Final Exam Practice"\]/,
+	);
 });
 
 test("Developer Menu exposes Scene Select as a universal control", () => {

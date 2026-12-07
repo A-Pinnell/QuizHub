@@ -13,6 +13,11 @@ vm.runInNewContext(
   context,
   { filename: "js/questionBank.js" },
 );
+vm.runInNewContext(
+  fs.readFileSync("js/archiveBank.js", "utf8"),
+  context,
+  { filename: "js/archiveBank.js" },
+);
 
 const sections = [
   "central-tendency",

@@ -47,6 +47,7 @@
       ["quiz2","5a & 5b Practice"],
       ["quiz3","Operating System Support Review"],
       ["quiz4","RISC Review"],
+      ["finalExam","Final Exam Practice"],
       ["test1","Midterm Practice"],
       ["binary","Binary Quiz"],
       ["hexadecimal","Hexadecimal Quiz"]
@@ -57,6 +58,7 @@
       ["quiz2","Week 4 Slides Practice"],
       ["quiz3","Advanced Cloud Security (SOC, SIEM & SOAR) Review"],
       ["quiz4","Cloud Databases Foundations Review"],
+      ["finalExam","Final Exam Practice"],
       ["test1","Midterm Practice"]
     ],
     SocIndi:[["reviewQuiz","Exam 1 Quiz"],["textbookQuiz","Textbook Quiz"]],

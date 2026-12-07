@@ -1,615 +1,3 @@
-const statisticsPracticeNumber = (
-	question,
-	answer,
-	section,
-	tolerance = 0,
-	details = {},
-) => ({
-	q: question,
-	a: [String(answer)],
-	c: 0,
-	interaction: { type: "numeric-answer", section, tolerance, ...details },
-});
-const statisticsPracticeMedian = (values) => {
-	const middle = Math.floor(values.length / 2);
-	return values.length % 2
-		? values[middle]
-		: (values[middle - 1] + values[middle]) / 2;
-};
-const statisticsPracticeQuartiles = (values) => {
-	const middle = values.length / 2;
-	const lower = values.slice(0, middle);
-	const upper = values.slice(Math.ceil(values.length / 2));
-	return {
-		q1: statisticsPracticeMedian(lower),
-		median: statisticsPracticeMedian(values),
-		q3: statisticsPracticeMedian(upper),
-	};
-};
-const statisticsPracticeMeanQuestions = [
-	{ type: "arithmetic", values: [4, 6, 8, 10, 12] },
-	{ type: "arithmetic", values: [3, 5, 7, 9] },
-	{ type: "arithmetic", values: [2, 4, 6, 8, 10, 12] },
-	{ type: "arithmetic", values: [5, 5, 8, 10] },
-	{ type: "arithmetic", values: [12, 15, 18, 21] },
-	{ type: "geometric", values: [2, 8] },
-	{ type: "geometric", values: [4, 16] },
-	{ type: "geometric", values: [3, 12] },
-	{ type: "geometric", values: [1, 9] },
-	{ type: "geometric", values: [2, 18] },
-].map(({ type, values }) => {
-	const name = type === "arithmetic" ? "arithmetic" : "geometric";
-	const answer =
-		type === "arithmetic"
-			? values.reduce((sum, value) => sum + value, 0) / values.length
-			: Math.pow(
-					values.reduce((product, value) => product * value, 1),
-					1 / values.length,
-				);
-	return statisticsPracticeNumber(
-		`Calculate the ${name} mean of ${values.join(", ")}. Enter the number.`,
-		answer,
-		"central-tendency",
-	);
-});
-const statisticsPracticeCentralQuestions = [
-	{ type: "median", values: [1, 3, 5, 7, 9] },
-	{ type: "median", values: [2, 4, 8, 10] },
-	{ type: "median", values: [11, 13, 15, 17, 19, 21, 23] },
-	{ type: "median", values: [4, 6, 8, 10, 12, 14] },
-	{ type: "median", values: [3, 3, 6, 9, 12] },
-	{ type: "mode", values: [2, 3, 3, 4, 5] },
-	{ type: "mode", values: [1, 1, 1, 4, 7] },
-	{ type: "mode", values: [5, 6, 6, 8, 9, 6] },
-	{ type: "mode", values: [10, 12, 12, 14, 16] },
-	{ type: "mode", values: [2, 4, 4, 4, 6, 8, 8] },
-].map(({ type, values }) => {
-	if (type === "median") {
-		const sorted = [...values].sort((left, right) => left - right);
-		return statisticsPracticeNumber(
-			`Find the median of ${sorted.join(", ")}. Enter the number.`,
-			statisticsPracticeMedian(sorted),
-			"central-tendency",
-		);
-	}
-	const frequencies = new Map();
-	values.forEach((value) =>
-		frequencies.set(value, (frequencies.get(value) || 0) + 1),
-	);
-	const mode = [...frequencies].sort(
-		(left, right) => right[1] - left[1] || left[0] - right[0],
-	)[0][0];
-	return statisticsPracticeNumber(
-		`Find the mode of ${values.join(", ")}. Enter the number.`,
-		mode,
-		"central-tendency",
-	);
-});
-const statisticsPracticeRangeQuestions = [
-	[4, 7, 9, 12, 19],
-	[2, 8, 11, 15],
-	[-3, 0, 4, 9],
-	[14, 18, 22, 30],
-	[5, 5, 5, 5],
-	[-10, -4, 0, 6],
-	[1, 3, 7, 13, 21],
-	[25, 30, 35, 40, 45],
-	[-8, -2, 3, 12],
-	[100, 105, 115, 130],
-].map((values) =>
-	statisticsPracticeNumber(
-		`Calculate the range of ${values.join(", ")}. Enter the number.`,
-		Math.max(...values) - Math.min(...values),
-		"spread",
-	),
-);
-const statisticsPracticeVarianceQuestions = [
-	[1, 1, 3, 3],
-	[2, 4, 6, 8],
-	[5, 5, 5, 5],
-	[0, 2, 4, 6],
-	[3, 7, 11],
-	[2, 2, 6, 6],
-	[10, 12, 14, 16],
-	[1, 2, 3, 4, 5],
-	[4, 8, 12],
-	[0, 0, 4, 4],
-].map((values) => {
-	const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
-	const variance =
-		values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
-	const answer = Math.round(variance * 100) / 100;
-	return statisticsPracticeNumber(
-		`Treat ${values.join(", ")} as the entire population. Calculate its variance and enter the answer rounded to 2 decimal places.`,
-		answer,
-		"spread",
-		0.01,
-	);
-});
-const statisticsPracticeDeviationQuestions = [
-	[1, 1, 3, 3],
-	[2, 4, 6, 8],
-	[5, 5, 5, 5],
-	[0, 2, 4, 6],
-	[3, 7, 11],
-	[2, 2, 6, 6],
-	[10, 12, 14, 16],
-	[1, 2, 3, 4, 5],
-	[4, 8, 12],
-	[0, 0, 4, 4],
-].map((values) => {
-	const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
-	const variance =
-		values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
-	const answer = Math.round(Math.sqrt(variance) * 100) / 100;
-	return statisticsPracticeNumber(
-		`Treat ${values.join(", ")} as the entire population. Calculate its standard deviation and enter the answer rounded to 2 decimal places.`,
-		answer,
-		"spread",
-		0.01,
-	);
-});
-const statisticsPracticeIqrQuestions = [
-	[1, 2, 3, 4, 5, 6, 7, 8],
-	[2, 4, 6, 8, 10, 12, 14, 16],
-	[3, 5, 7, 9, 11, 13, 15, 17],
-	[10, 20, 30, 40, 50, 60, 70, 80],
-	[1, 3, 5, 7, 9, 11, 13, 15],
-	[4, 5, 6, 7, 8, 9, 10, 11],
-	[12, 14, 16, 18, 20, 22, 24, 26],
-	[0, 2, 4, 6, 8, 10, 12, 14],
-	[5, 10, 15, 20, 25, 30, 35, 40],
-	[6, 9, 12, 15, 18, 21, 24, 27],
-].map((values) => {
-	const sorted = [...values].sort((left, right) => left - right);
-	const { q1, q3 } = statisticsPracticeQuartiles(sorted);
-	return statisticsPracticeNumber(
-		`Using the median-of-halves method, calculate the IQR of ${sorted.join(", ")}. Enter Q3 - Q1.`,
-		q3 - q1,
-		"spread",
-	);
-});
-const statisticsPracticeFrequencyQuestions = [
-	{ values: [4, 4, 5, 6, 6, 6, 7], target: 6, relative: false },
-	{ values: [1, 2, 2, 3, 4, 4, 4, 5], target: 4, relative: false },
-	{ values: [3, 3, 3, 5, 5, 7], target: 3, relative: true },
-	{ values: [0, 1, 1, 1, 2, 2, 3, 3, 3, 3], target: 3, relative: true },
-	{ values: [10, 10, 12, 12, 12, 14], target: 10, relative: false },
-	{ values: [2, 2, 4, 4, 4, 6, 8, 8], target: 8, relative: true },
-	{ values: [5, 5, 5, 6, 7, 7, 8], target: 7, relative: false },
-	{ values: [1, 1, 2, 3, 3, 3, 4, 4, 5, 5], target: 1, relative: true },
-	{ values: [9, 10, 10, 11, 11, 11, 12], target: 11, relative: false },
-	{ values: [2, 3, 3, 4, 4, 4, 5, 6], target: 2, relative: true },
-].map(({ values, target, relative }) => {
-	const frequency = values.filter((value) => value === target).length;
-	const answer = relative
-		? Math.round((frequency / values.length) * 10000) / 100
-		: frequency;
-	return statisticsPracticeNumber(
-		relative
-			? `In ${values.join(", ")}, what is the relative frequency of ${target} as a percentage? Enter the number without the % sign.`
-			: `In ${values.join(", ")}, how many times does ${target} occur? Enter its frequency.`,
-		answer,
-		"frequency",
-	);
-});
-const statisticsPracticeCorrelationQuestions = [
-	{ x: [1, 2, 3, 4, 5], y: [2, 4, 6, 8, 10] },
-	{ x: [1, 2, 3, 4, 5], y: [10, 8, 6, 4, 2] },
-	{ x: [1, 2, 3, 4, 5], y: [1, 4, 2, 5, 3] },
-	{ x: [2, 4, 6, 8], y: [3, 6, 9, 12] },
-	{ x: [1, 2, 3, 4], y: [8, 6, 4, 2] },
-	{ x: [1, 2, 3, 4, 5], y: [1, 2, 1, 2, 1] },
-	{ x: [2, 4, 6, 8, 10], y: [5, 7, 9, 11, 13] },
-	{ x: [1, 2, 3, 4, 5], y: [9, 7, 8, 6, 5] },
-	{ x: [1, 2, 3, 4, 5], y: [3, 1, 4, 2, 5] },
-	{ x: [1, 2, 3, 4, 5], y: [5, 4, 3, 2, 1] },
-].map(({ x, y }) => {
-	const meanX = x.reduce((sum, value) => sum + value, 0) / x.length;
-	const meanY = y.reduce((sum, value) => sum + value, 0) / y.length;
-	const numerator = x.reduce(
-		(sum, value, index) => sum + (value - meanX) * (y[index] - meanY),
-		0,
-	);
-	const denominator = Math.sqrt(
-		x.reduce((sum, value) => sum + (value - meanX) ** 2, 0) *
-			y.reduce((sum, value) => sum + (value - meanY) ** 2, 0),
-	);
-	const answer = Math.round((numerator / denominator) * 100) / 100;
-	return statisticsPracticeNumber(
-		`Calculate the Pearson correlation coefficient for x = ${x.join(", ")} and y = ${y.join(", ")}. Enter r rounded to 2 decimal places.`,
-		answer,
-		"correlation",
-		0.01,
-	);
-});
-const statisticsPracticeSkewnessQuestions = [
-	[1, 2, 3, 4, 5, 6, 7, 8],
-	[1, 2, 3, 4, 5, 6, 7, 10],
-	[1, 2, 3, 4, 5, 6, 9, 10],
-	[1, 2, 3, 4, 5, 8, 9, 10],
-	[1, 2, 3, 4, 7, 8, 9, 10],
-	[1, 2, 3, 6, 7, 8, 9, 10],
-	[1, 2, 5, 6, 7, 8, 9, 10],
-	[1, 4, 5, 6, 7, 8, 9, 10],
-	[3, 4, 5, 6, 7, 8, 9, 10],
-	[1, 1, 2, 3, 4, 5, 8, 10],
-].map((values) => {
-	const sorted = [...values].sort((left, right) => left - right);
-	const { q1, median, q3 } = statisticsPracticeQuartiles(sorted);
-	const answer = Math.round(((q3 + q1 - 2 * median) / (q3 - q1)) * 100) / 100;
-	return statisticsPracticeNumber(
-		`Using Bowley's skewness coefficient (Q3 + Q1 - 2 × median) / (Q3 - Q1) and the median-of-halves method, calculate the skewness of ${sorted.join(", ")}. Enter the result rounded to 2 decimal places.`,
-		answer,
-		"skewness",
-		0.01,
-	);
-});
-const statisticsPracticeNormalizationQuestions = [
-	{ type: "min-max", value: 20, minimum: 10, maximum: 30 },
-	{ type: "min-max", value: 15, minimum: 5, maximum: 25 },
-	{ type: "min-max", value: 8, minimum: 0, maximum: 20 },
-	{ type: "min-max", value: 42, minimum: 30, maximum: 50 },
-	{ type: "min-max", value: 7, minimum: 2, maximum: 12 },
-	{ type: "z-score", value: 80, mean: 70, standardDeviation: 5 },
-	{ type: "z-score", value: 60, mean: 50, standardDeviation: 5 },
-	{ type: "z-score", value: 12, mean: 20, standardDeviation: 4 },
-	{ type: "z-score", value: 105, mean: 100, standardDeviation: 2 },
-	{ type: "z-score", value: 3, mean: 5, standardDeviation: 4 },
-].map((item) => {
-	if (item.type === "min-max") {
-		const answer =
-			Math.round(
-				((item.value - item.minimum) / (item.maximum - item.minimum)) * 100,
-			) / 100;
-		return statisticsPracticeNumber(
-			`Using min-max normalization to [0, 1], normalize x = ${item.value} when the minimum is ${item.minimum} and maximum is ${item.maximum}. Enter the result rounded to 2 decimal places.`,
-			answer,
-			"normalized-data",
-			0.01,
-		);
-	}
-	const answer =
-		Math.round(((item.value - item.mean) / item.standardDeviation) * 100) / 100;
-	return statisticsPracticeNumber(
-		`Using z-score normalization, calculate z for x = ${item.value}, mean = ${item.mean}, and standard deviation = ${item.standardDeviation}. Enter the result rounded to 2 decimal places.`,
-		answer,
-		"normalized-data",
-		0.01,
-	);
-});
-const statisticsPracticeRandomInteger = (minimum, maximum) =>
-	Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
-const statisticsPracticeRandomValues = (count, minimum = 1, maximum = 30) =>
-	Array.from({ length: count }, () =>
-		statisticsPracticeRandomInteger(minimum, maximum),
-	);
-const statisticsPracticeUniqueRandomValues = (count, minimum, maximum) => {
-	const values = Array.from(
-		{ length: maximum - minimum + 1 },
-		(_, index) => minimum + index,
-	);
-	for (let index = 0; index < count; index++) {
-		const swapIndex = statisticsPracticeRandomInteger(index, values.length - 1);
-		[values[index], values[swapIndex]] = [values[swapIndex], values[index]];
-	}
-	return values.slice(0, count);
-};
-const statisticsPracticeRound = (value) => Math.round(value * 100) / 100;
-const statisticsPracticeMean = (values) =>
-	values.reduce((sum, value) => sum + value, 0) / values.length;
-const statisticsPracticeCorrelation = (x, y) => {
-	const meanX = statisticsPracticeMean(x);
-	const meanY = statisticsPracticeMean(y);
-	const covariance = x.reduce(
-		(sum, value, index) => sum + (value - meanX) * (y[index] - meanY),
-		0,
-	);
-	const denominator = Math.sqrt(
-		x.reduce((sum, value) => sum + (value - meanX) ** 2, 0) *
-			y.reduce((sum, value) => sum + (value - meanY) ** 2, 0),
-	);
-	return covariance / denominator;
-};
-const statisticsPracticeRandomQuestionFactories = {
-	"central-tendency": [
-		() => {
-			const values = statisticsPracticeRandomValues(
-				statisticsPracticeRandomInteger(4, 7),
-				2,
-				30,
-			);
-			const answer = statisticsPracticeRound(statisticsPracticeMean(values));
-			return statisticsPracticeNumber(
-				`Calculate the arithmetic mean of ${values.join(", ")}. Enter the answer rounded to 2 decimal places.`,
-				answer,
-				"central-tendency",
-				0.011,
-				{ template: "arithmetic-mean", values },
-			);
-		},
-		() => {
-			const base = statisticsPracticeRandomInteger(2, 12);
-			const multiplier = [4, 9, 16][statisticsPracticeRandomInteger(0, 2)];
-			const values = [base, base * multiplier];
-			const answer = base * Math.sqrt(multiplier);
-			return statisticsPracticeNumber(
-				`Calculate the geometric mean of ${values.join(", ")}. Enter the number.`,
-				answer,
-				"central-tendency",
-				0,
-				{ template: "geometric-mean", values },
-			);
-		},
-		() => {
-			const values = statisticsPracticeRandomValues(
-				statisticsPracticeRandomInteger(5, 8),
-				1,
-				40,
-			).sort((left, right) => left - right);
-			const answer = statisticsPracticeMedian(values);
-			return statisticsPracticeNumber(
-				`Find the median of ${values.join(", ")}. Enter the number.`,
-				answer,
-				"central-tendency",
-				0,
-				{ template: "median", values },
-			);
-		},
-		() => {
-			const mode = statisticsPracticeRandomInteger(1, 30);
-			const values = [
-				mode,
-				mode,
-				mode,
-				...statisticsPracticeRandomValues(
-					statisticsPracticeRandomInteger(4, 7),
-					31,
-					60,
-				),
-			].sort((left, right) => left - right);
-			return statisticsPracticeNumber(
-				`Find the mode of ${values.join(", ")}. Enter the number.`,
-				mode,
-				"central-tendency",
-				0,
-				{ template: "mode", values, target: mode },
-			);
-		},
-	],
-	spread: [
-		() => {
-			const values = statisticsPracticeRandomValues(
-				statisticsPracticeRandomInteger(4, 8),
-				-20,
-				50,
-			);
-			const answer = Math.max(...values) - Math.min(...values);
-			return statisticsPracticeNumber(
-				`Calculate the range of ${values.join(", ")}. Enter the number.`,
-				answer,
-				"spread",
-				0,
-				{ template: "range", values },
-			);
-		},
-		() => {
-			const values = statisticsPracticeRandomValues(
-				statisticsPracticeRandomInteger(4, 7),
-				-15,
-				35,
-			);
-			const mean = statisticsPracticeMean(values);
-			const variance = statisticsPracticeRound(
-				statisticsPracticeMean(values.map((value) => (value - mean) ** 2)),
-			);
-			return statisticsPracticeNumber(
-				`Treat ${values.join(", ")} as the entire population. Calculate its variance and enter the answer rounded to 2 decimal places.`,
-				variance,
-				"spread",
-				0.011,
-				{ template: "population-variance", values },
-			);
-		},
-		() => {
-			const values = statisticsPracticeRandomValues(
-				statisticsPracticeRandomInteger(4, 7),
-				-15,
-				35,
-			);
-			const mean = statisticsPracticeMean(values);
-			const variance = statisticsPracticeMean(
-				values.map((value) => (value - mean) ** 2),
-			);
-			const answer = statisticsPracticeRound(Math.sqrt(variance));
-			return statisticsPracticeNumber(
-				`Treat ${values.join(", ")} as the entire population. Calculate its standard deviation and enter the answer rounded to 2 decimal places.`,
-				answer,
-				"spread",
-				0.011,
-				{ template: "population-standard-deviation", values },
-			);
-		},
-		() => {
-			const values = statisticsPracticeRandomValues(8, -20, 50).sort(
-				(left, right) => left - right,
-			);
-			const { q1, q3 } = statisticsPracticeQuartiles(values);
-			return statisticsPracticeNumber(
-				`Using the median-of-halves method, calculate the IQR of ${values.join(", ")}. Enter Q3 - Q1.`,
-				q3 - q1,
-				"spread",
-				0,
-				{ template: "iqr", values },
-			);
-		},
-	],
-	correlation: [
-		() => {
-			const x = [1, 2, 3, 4, 5];
-			let y;
-			let correlation;
-			do {
-				const slope =
-					statisticsPracticeRandomInteger(1, 5) *
-					(statisticsPracticeRandomInteger(0, 1) ? 1 : -1);
-				const intercept = statisticsPracticeRandomInteger(-10, 10);
-				y = x.map(
-					(value) =>
-						slope * value + intercept + statisticsPracticeRandomInteger(-4, 4),
-				);
-				correlation = statisticsPracticeCorrelation(x, y);
-			} while (!Number.isFinite(correlation));
-			const answer = statisticsPracticeRound(correlation);
-			return statisticsPracticeNumber(
-				`Calculate the Pearson correlation coefficient for x = ${x.join(", ")} and y = ${y.join(", ")}. Enter r rounded to 2 decimal places.`,
-				answer,
-				"correlation",
-				0.011,
-				{ template: "pearson-correlation", x, y },
-			);
-		},
-	],
-	frequency: [
-		() => {
-			const target = statisticsPracticeRandomInteger(1, 20);
-			const values = [
-				...Array.from(
-					{ length: statisticsPracticeRandomInteger(2, 5) },
-					() => target,
-				),
-				...statisticsPracticeRandomValues(
-					statisticsPracticeRandomInteger(4, 8),
-					21,
-					40,
-				),
-			].sort((left, right) => left - right);
-			const relative = Boolean(statisticsPracticeRandomInteger(0, 1));
-			const frequency = values.filter((value) => value === target).length;
-			const answer = relative
-				? statisticsPracticeRound((frequency / values.length) * 100)
-				: frequency;
-			return statisticsPracticeNumber(
-				relative
-					? `In ${values.join(", ")}, what is the relative frequency of ${target} as a percentage? Enter the number without the % sign.`
-					: `In ${values.join(", ")}, how many times does ${target} occur? Enter its frequency.`,
-				answer,
-				"frequency",
-				relative ? 0.011 : 0,
-				{
-					template: relative ? "relative-frequency" : "frequency",
-					values,
-					target,
-				},
-			);
-		},
-	],
-	skewness: [
-		() => {
-			const values = statisticsPracticeUniqueRandomValues(8, 1, 50).sort(
-				(left, right) => left - right,
-			);
-			const { q1, median, q3 } = statisticsPracticeQuartiles(values);
-			const answer = statisticsPracticeRound(
-				(q3 + q1 - 2 * median) / (q3 - q1),
-			);
-			return statisticsPracticeNumber(
-				`Using Bowley's skewness coefficient (Q3 + Q1 - 2 × median) / (Q3 - Q1) and the median-of-halves method, calculate the skewness of ${values.join(", ")}. Enter the result rounded to 2 decimal places.`,
-				answer,
-				"skewness",
-				0.011,
-				{ template: "bowley-skewness", values },
-			);
-		},
-	],
-	"normalized-data": [
-		() => {
-			const minimum = statisticsPracticeRandomInteger(-30, 10);
-			const maximum = minimum + statisticsPracticeRandomInteger(10, 60);
-			const value = statisticsPracticeRandomInteger(minimum, maximum);
-			const answer = statisticsPracticeRound(
-				(value - minimum) / (maximum - minimum),
-			);
-			return statisticsPracticeNumber(
-				`Using min-max normalization to [0, 1], normalize x = ${value} when the minimum is ${minimum} and maximum is ${maximum}. Enter the result rounded to 2 decimal places.`,
-				answer,
-				"normalized-data",
-				0.011,
-				{
-					template: "min-max-normalization",
-					value,
-					minimum,
-					maximum,
-				},
-			);
-		},
-		() => {
-			const mean = statisticsPracticeRandomInteger(-20, 50);
-			const standardDeviation = statisticsPracticeRandomInteger(2, 15);
-			const value =
-				mean + statisticsPracticeRandomInteger(-4, 4) * standardDeviation;
-			const answer = statisticsPracticeRound(
-				(value - mean) / standardDeviation,
-			);
-			return statisticsPracticeNumber(
-				`Using z-score normalization, calculate z for x = ${value}, mean = ${mean}, and standard deviation = ${standardDeviation}. Enter the result rounded to 2 decimal places.`,
-				answer,
-				"normalized-data",
-				0.011,
-				{
-					template: "z-score",
-					value,
-					mean,
-					standardDeviation,
-				},
-			);
-		},
-	],
-};
-const statisticsPracticeTemplates = Object.entries(
-	statisticsPracticeRandomQuestionFactories,
-).map(([section, factories]) => factories[0]());
-const statisticsPracticeQuestions = [
-	...new Map(
-		statisticsPracticeTemplates.map((question) => [
-			question.interaction.section,
-			question,
-		]),
-	).values(),
-];
-const generateStatisticsPracticeQuestions = (count, sections) => {
-	if (!Number.isInteger(count) || count < 1 || count > 1000) {
-		throw new RangeError("Statistics practice supports 1 to 1000 questions.");
-	}
-	const enabledSections = [...new Set(sections)].filter(
-		(section) => statisticsPracticeRandomQuestionFactories[section],
-	);
-	const availableFactories = enabledSections.flatMap((section) =>
-		statisticsPracticeRandomQuestionFactories[section].map((factory) => ({
-			section,
-			factory,
-		})),
-	);
-	if (!availableFactories.length) {
-		throw new Error("Select at least one statistics practice topic.");
-	}
-	statisticsPracticePreviousSection = null;
-	return Array.from({ length: count }, (_, index) => {
-		const choices = availableFactories.filter(
-			(choice) => choice.section !== statisticsPracticePreviousSection,
-		);
-		const nextChoices = choices.length ? choices : availableFactories;
-		const choice =
-			nextChoices[statisticsPracticeRandomInteger(0, nextChoices.length - 1)];
-		statisticsPracticePreviousSection = choice.section;
-		return choice.factory();
-	});
-};
-let statisticsPracticePreviousSection = null;
-window.QuizHubStatisticsPractice = {
-	generateQuestions: generateStatisticsPracticeQuestions,
-};
-
 window.questionBank = {
 	CompArch: {
 		quiz1: [
@@ -7631,16 +7019,6 @@ window.questionBank = {
 		],
 		quiz4: [
 			{
-				q: "What is the main topic of this lecture?",
-				a: [
-					"Computer networking and communication",
-					"Reduced Instruction Set Computers",
-					"Database management systems",
-					"Operating system architecture",
-				],
-				c: 1,
-			},
-			{
 				q: "Which of the following is one of the main learning objectives of this lecture?",
 				a: [
 					"Understanding how graphics cards render images",
@@ -8511,6 +7889,3547 @@ window.questionBank = {
 				c: 1,
 			},
 		],
+		finalExam: {
+			instructionPipelining: [
+				// Slide 2 - Learning Objectives
+				{
+					q: "What is the main purpose of instruction pipelining?",
+					a: [
+						"Reduce the execution time of every individual instruction",
+						"Increase instruction throughput through overlapping execution",
+						"Reduce the number of operations required per instruction",
+						"Allow instructions to bypass the processor's control unit",
+					],
+					c: 1,
+				},
+				{
+					q: "Instruction pipelining improves potential CPU throughput by overlapping instruction execution.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - CPU Functions
+				{
+					q: "Which of the following is NOT a basic CPU function?",
+					a: [
+						"Fetching instructions from memory",
+						"Interpreting instructions and their operations into readable code",
+						"Translating high-level source code into machine code",
+						"Processing data and writing the results",
+					],
+					c: 2,
+				},
+				{
+					q: "The CPU is responsible for fetching instructions, interpreting them, processing data, and writing results.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Instruction Cycle State Diagram
+				{
+					q: "Which operation generally follows instruction operation decoding?",
+					a: [
+						"Checking whether an interrupt request is pending",
+						"Calculating the effective address of an operand",
+						"Writing the instruction result to its destination",
+						"Fetching the next instruction from the program counter",
+					],
+					c: 1,
+				},
+				{
+					q: "Instruction decoding generally occurs before the processor calculates operand addresses.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Pipelining
+				{
+					q: "What is the central concept behind instruction pipelining?",
+					a: [
+						"Completing each instruction before fetching another",
+						"Executing multiple instructions using the same stage",
+						"Overlapping different stages of multiple instructions",
+						"Dividing instructions into smaller machine operations",
+					],
+					c: 2,
+				},
+				{
+					q: "Instruction pipelining allows different instruction operations to overlap.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Classic Five-Stage Instruction Pipeline
+				{
+					q: "What does the MEM stage represent in a classic five-stage pipeline?",
+					a: [
+						"Reading registers and identifying the operation",
+						"Performing arithmetic and address calculations",
+						"Accessing memory for loads and stores",
+						"Writing calculated results into registers",
+					],
+					c: 2,
+				},
+				{
+					q: "The ID stage performs instruction decoding and register reading.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Two Stage Instruction Pipeline
+				{
+					q: "What is instruction prefetch?",
+					a: [
+						"Executing an instruction before its operands are available",
+						"Fetching and buffering another instruction during execution",
+						"Decoding several instructions before selecting one",
+						"Writing instruction results while accessing memory",
+					],
+					c: 1,
+				},
+				{
+					q: "A two-stage pipeline always doubles execution speed when both stages are operating.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 8 - Timing Diagram for Instruction Pipeline Operation
+				{
+					q: "What is the primary responsibility of the CO stage?",
+					a: [
+						"Determining the instruction opcode and operand specifiers",
+						"Calculating the effective addresses of source operands",
+						"Retrieving operand values from memory locations",
+						"Performing the operation and storing its result",
+					],
+					c: 1,
+				},
+				{
+					q: "The FO stage retrieves operands from memory, but operands already stored in registers do not need to be fetched.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Effect of a Conditional Branch
+				{
+					q: "What happens when a conditional branch is taken after incorrect instructions have entered the pipeline?",
+					a: [
+						"The processor completes the incorrect instructions before branching",
+						"The processor clears instructions that are no longer useful",
+						"The processor restarts the branch instruction from its first stage",
+						"The processor delays the branch until all instructions finish",
+					],
+					c: 1,
+				},
+				{
+					q: "When a branch is taken, instructions that are no longer useful may need to be flushed from the pipeline.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Six Stage Instruction Pipeline
+				{
+					q: "Which stage determines whether an unconditional branch should update the program counter?",
+					a: [
+						"Calculate Operands",
+						"Fetch Instruction",
+						"Branch decision",
+						"Write Operands",
+					],
+					c: 2,
+				},
+				{
+					q: "A six-stage pipeline includes stages for calculating operands, fetching operands, and writing operands.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Alternative Pipeline Depiction
+				{
+					q: "In the branch example, which instructions are flushed when I3 branches to I15?",
+					a: [
+						"I1 through I3, which have already entered execution",
+						"I4 through I7, which are no longer on the correct path",
+						"I8 through I11, which have not yet entered execution",
+						"I12 through I15, which follow the branch destination",
+					],
+					c: 1,
+				},
+				{
+					q: "In the alternative pipeline diagram, time progresses vertically down the figure.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Speedup Factors with Instruction Pipelining
+				{
+					q: "What is the theoretical maximum speedup of an ideal pipeline with k stages?",
+					a: [
+						"A speedup approaching the number of pipeline stages",
+						"A speedup approaching half the number of stages",
+						"A speedup approaching the number of instructions executed",
+						"A speedup approaching twice the number of stages",
+					],
+					c: 0,
+				},
+				{
+					q: "Increasing pipeline depth always improves performance without introducing additional costs or delays.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 13 - Calculating Pipeline Performance
+				{
+					q: "Which formula represents CPU execution time?",
+					a: [
+						"Instruction count × clock cycle time ÷ CPI",
+						"Instruction count ÷ CPI × clock cycle time",
+						"Instruction count × CPI × clock cycle time",
+						"Instruction count × CPI ÷ clock cycle time",
+					],
+					c: 2,
+				},
+				{
+					q: "CPU execution time can be calculated using instruction count, CPI, and clock cycle time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Calculating Pipeline Performance
+				{
+					q: "What is the primary performance benefit of instruction pipelining?",
+					a: [
+						"Reducing the number of stages each instruction must pass through",
+						"Increasing the number of instructions completed over time",
+						"Reducing the clock cycles required by every individual instruction",
+						"Eliminating dependencies between instructions during execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Pipelining necessarily reduces the latency of every individual instruction.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 15 - Sequential Versus Pipelined Execution
+				{
+					q: "How many clock cycles are required to execute five instructions sequentially using five stages per instruction?",
+					a: [
+						"9 cycles, including the pipeline filling and draining periods",
+						"15 cycles, accounting for three stages per instruction",
+						"20 cycles, excluding the final write-back operations",
+						"25 cycles, completing all five stages for each instruction",
+					],
+					c: 3,
+				},
+				{
+					q: "In sequential execution, each instruction completes all five stages before the next instruction begins.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Pipelined Execution
+				{
+					q: "What is the formula for the ideal execution time of a pipeline with k stages and n instructions?",
+					a: [
+						"k × n clock cycles",
+						"k + n - 1 clock cycles",
+						"k + n clock cycles",
+						"k × n - 1 clock cycles",
+					],
+					c: 1,
+				},
+				{
+					q: "An ideal pipeline executing five instructions across five stages requires nine clock cycles.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Compare the Results
+				{
+					q: "What is the approximate speedup when sequential execution takes 25 cycles and pipelined execution takes 9 cycles?",
+					a: [
+						"Approximately 2.27 times faster",
+						"Approximately 2.50 times faster",
+						"Approximately 2.78 times faster",
+						"Approximately 3.00 times faster",
+					],
+					c: 2,
+				},
+				{
+					q: "In the five-instruction example, pipelining takes approximately 36% of the sequential execution time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - What Happens When Stalls Occur?
+				{
+					q: "If a pipeline originally requires 9 cycles and experiences 2 additional stall cycles, how long does execution take?",
+					a: [
+						"7 cycles, because two cycles are overlapped",
+						"9 cycles, because stalls do not affect completion time",
+						"11 cycles, because the two stalls extend execution",
+						"18 cycles, because each instruction requires additional cycles",
+					],
+					c: 2,
+				},
+				{
+					q: "In the five-instruction example, two additional stall cycles reduce the speedup from approximately 2.78 to 2.27.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Key Takeaway
+				{
+					q: "What is the difference between latency and throughput?",
+					a: [
+						"Latency measures completion rate, while throughput measures individual completion time",
+						"Latency measures individual completion time, while throughput measures completion rate",
+						"Latency measures pipeline depth, while throughput measures clock frequency",
+						"Latency measures instruction count, while throughput measures execution stages",
+					],
+					c: 1,
+				},
+				{
+					q: "Pipelining primarily improves throughput rather than necessarily reducing individual instruction latency.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Pipeline Hazards
+				{
+					q: "Which of the following is NOT one of the three main types of pipeline hazards?",
+					a: [
+						"Structural hazard",
+						"Data hazard",
+						"Control hazard",
+						"Arithmetic hazard",
+					],
+					c: 3,
+				},
+				{
+					q: "A pipeline bubble refers to a temporary stall or delay in the pipeline.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Resource (Structural) Hazards
+				{
+					q: "What causes a resource hazard?",
+					a: [
+						"Two instructions require the same hardware resource simultaneously",
+						"Two instructions require the same register at different times",
+						"A branch instruction changes the expected execution sequence",
+						"An instruction requires data that has not yet been calculated",
+					],
+					c: 0,
+				},
+				{
+					q: "Resource hazards arise from hardware limitations rather than dependencies between instruction results.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Resource Hazards
+				{
+					q: "Which solution can help prevent an instruction fetch and data load from competing for one memory port?",
+					a: [
+						"Using separate instruction and data caches",
+						"Using additional registers for instruction buffering",
+						"Using branch prediction to anticipate memory accesses",
+						"Using forwarding to transfer results between instructions",
+					],
+					c: 0,
+				},
+				{
+					q: "Providing multiple execution units or additional memory ports can help reduce resource hazards.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Data Hazards
+				{
+					q: "In the ADD EAX, EBX followed by SUB ECX, EAX example, what causes the data hazard?",
+					a: [
+						"Both instructions attempt to modify the same destination register",
+						"SUB requires the updated EAX value before ADD writes it back",
+						"ADD requires a memory value that SUB has not retrieved",
+						"Both instructions compete for the same execution unit",
+					],
+					c: 1,
+				},
+				{
+					q: "A data hazard can occur when a succeeding instruction needs an operand value that a preceding instruction has not yet updated.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Data Hazard Diagram
+				{
+					q: "In the ADD EAX, EBX followed by SUB ECX, EAX example, how many clock cycles must the pipeline stall according to the lecture?",
+					a: [
+						"Zero cycles, because both instructions use different operations",
+						"One cycle, because the result is available during execution",
+						"Two cycles, because SUB requires the updated register value",
+						"Three cycles, because ADD must complete every pipeline stage",
+					],
+					c: 2,
+				},
+				{
+					q: "In the diagram, the dependent SUB instruction must wait because the ADD result is not immediately available.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - How Processors Handle Data Hazards
+				{
+					q: "What is forwarding, also called bypassing?",
+					a: [
+						"Sending a result directly to a dependent instruction before register write-back",
+						"Delaying an instruction until its required register value becomes available",
+						"Rearranging independent instructions to prevent operand dependencies",
+						"Discarding instructions that use values from an incorrect branch",
+					],
+					c: 0,
+				},
+				{
+					q: "Compiler scheduling can reduce stalls by placing independent instructions between dependent instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 26 - Example A: Forwarding Avoids a Stall
+				{
+					q: "In the ADD R1, R2, R3 followed by SUB R4, R1, R5 example, which data hazard occurs?",
+					a: [
+						"Write After Read (WAR), because R1 is read before it is modified",
+						"Write After Write (WAW), because both instructions produce results",
+						"Read After Write (RAW), because SUB requires the new value of R1",
+						"Structural hazard, because both instructions require the same unit",
+					],
+					c: 2,
+				},
+				{
+					q: "Forwarding allows the SUB instruction to receive the ADD result directly without waiting for normal register write-back.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 27 - Example B: Load-Use Dependency
+				{
+					q: "Why can the ADD instruction following LW R1, 0(R2) require a stall?",
+					a: [
+						"The load instruction cannot calculate its address until write-back",
+						"The loaded value becomes available after the dependent EX stage needs it",
+						"The ADD instruction must finish before the load can access memory",
+						"The register file cannot provide values to consecutive instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "In the load-use example, ID* represents an additional cycle where the ADD instruction is held in decode.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 28 - Why Is a Stall Necessary?
+				{
+					q: "At which stage does the LW instruction retrieve the required data from memory?",
+					a: [
+						"Instruction Fetch (IF)",
+						"Instruction Decode (ID)",
+						"Execute (EX)",
+						"Memory Access (MEM)",
+					],
+					c: 3,
+				},
+				{
+					q: "With the usual five-stage pipeline assumptions, an immediate load-use dependency generally requires one stall even when forwarding is available.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 29 - Comparison
+				{
+					q: "Which technique delays execution until the required input becomes available?",
+					a: [
+						"Forwarding, by transferring results between pipeline stages",
+						"Stalling, by temporarily preventing an instruction from advancing",
+						"Compiler scheduling, by changing the order of independent instructions",
+						"Branch prediction, by anticipating the outcome of conditional branches",
+					],
+					c: 1,
+				},
+				{
+					q: "Forwarding can provide a result before the processor has actually produced it.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 30 - Types of Data Hazard
+				{
+					q: "Which data hazard occurs when a succeeding instruction writes to a location before a preceding instruction has read it?",
+					a: [
+						"Read After Write (RAW), also called a true dependency",
+						"Write After Read (WAR), also called an antidependency",
+						"Write After Write (WAW), also called an output dependency",
+						"Structural hazard, caused by competing hardware resources",
+					],
+					c: 1,
+				},
+				{
+					q: "A WAW hazard occurs when two instructions write to the same location in the reverse order intended by the original sequence.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 31 - Resource Hazard Diagram
+				{
+					q: "In the resource hazard diagram, what happens when I1 accesses a source operand in memory and causes a resource conflict?",
+					a: [
+						"I2 is flushed because its instruction address becomes invalid",
+						"I3 experiences an idle cycle before beginning its next stage",
+						"I4 skips its decode stage to compensate for the conflict",
+						"I1 repeats its fetch stage before continuing execution",
+					],
+					c: 1,
+				},
+				{
+					q: "A resource conflict can cause an instruction to wait before entering its next pipeline stage.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 32 - Control Hazard
+				{
+					q: "What is another name for a control hazard?",
+					a: [
+						"Structural hazard",
+						"Branch hazard",
+						"Data dependency",
+						"Execution hazard",
+					],
+					c: 1,
+				},
+				{
+					q: "A control hazard can cause instructions to enter the pipeline that must later be discarded.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 33 - Branch Prediction
+				{
+					q: "What is the main goal of branch prediction?",
+					a: [
+						"Preventing conditional branches from changing instruction order",
+						"Keeping the pipeline active by predicting branch outcomes",
+						"Allowing branch instructions to bypass the decode stage",
+						"Eliminating the need to calculate branch destination addresses",
+					],
+					c: 1,
+				},
+				{
+					q: "Dynamic branch prediction uses past branch outcomes to help predict future outcomes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 34 - Modern Dynamic Branch Prediction
+				{
+					q: "How many states does a two-bit saturating-counter branch predictor use?",
+					a: [
+						"Two states, representing taken and not taken",
+						"Three states, representing weak and strong predictions",
+						"Four states, representing strong and weak predictions for both outcomes",
+						"Eight states, representing every possible branch history",
+					],
+					c: 2,
+				},
+				{
+					q: "A two-bit saturating-counter predictor can change its prediction after a single incorrect branch outcome.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 35 - From Pipelining to Superscalar Execution
+				{
+					q: "What is the main difference between pipelining and superscalar execution?",
+					a: [
+						"Pipelining overlaps instruction stages, while superscalar issues multiple instructions per cycle",
+						"Pipelining issues multiple instructions per cycle, while superscalar overlaps stages",
+						"Pipelining uses multiple execution units, while superscalar uses a single execution unit",
+						"Pipelining executes instructions sequentially, while superscalar eliminates dependencies",
+					],
+					c: 0,
+				},
+				{
+					q: "Superscalar processors can issue multiple instructions during a single clock cycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 36 - Summary
+				{
+					q: "Which combination of techniques can modern processors use to exploit instruction-level parallelism?",
+					a: [
+						"Instruction buffering, sequential execution, and register allocation",
+						"Dynamic branch prediction, speculative execution, and superscalar execution",
+						"Forwarding, pipeline flushing, and instruction serialization",
+						"Memory interleaving, operand fetching, and sequential scheduling",
+					],
+					c: 1,
+				},
+				{
+					q: "Actual pipeline performance can be limited by dependencies, resource conflicts, and incorrect branch predictions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			RISC: [
+				// Slide 2 - Learning Objectives
+				{
+					q: "Which of the following is one of the main learning objectives of this lecture?",
+					a: [
+						"Understanding how graphics cards render images",
+						"Learning how network protocols communicate",
+						"Explaining compiler register allocation",
+						"Designing database storage structures",
+					],
+					c: 2,
+				},
+				{
+					q: "One of the learning objectives is to explain how compiler optimization can improve register usage.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - Major Advances in Computers (1)
+				{
+					q: "What was an important contribution of the IBM System/360?",
+					a: [
+						"Introducing the computer family concept",
+						"Creating the first microprocessor",
+						"Introducing modern cache memory",
+						"Developing the first RISC architecture",
+					],
+					c: 0,
+				},
+				{
+					q: "The IBM System/360 helped establish the idea of separating architecture from implementation.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Major Advances in Computers (2)
+				{
+					q: "Which processor development was introduced by Intel in 1971?",
+					a: [
+						"The first cache memory",
+						"The first pipelined processor",
+						"The IBM System/360",
+						"The Intel 4004 microprocessor",
+					],
+					c: 3,
+				},
+				{
+					q: "Pipelining introduced parallelism into the instruction fetch and execute process.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - The Next Step: RISC
+				{
+					q: "Which characteristic is commonly associated with RISC processors?",
+					a: [
+						"Instructions that frequently access memory directly",
+						"Simple instructions and register-to-register operations",
+						"A large number of specialized instruction formats",
+						"Complex operations handled entirely by microcode",
+					],
+					c: 1,
+				},
+				{
+					q: "RISC emphasizes simplicity and regularity, but does not guarantee that every instruction takes exactly one clock cycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - RISC in Modern Processors
+				{
+					q: "Which instruction-set architecture is an example of a modern RISC design?",
+					a: ["x86", "CISC-64", "RISC-V", "MS-DOS"],
+					c: 2,
+				},
+				{
+					q: "All ARM processors use identical hardware implementations and have the same performance characteristics.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 7 - Why RISC Remains Important
+				{
+					q: "Why do RISC principles remain important in modern processors?",
+					a: [
+						"They eliminate the need for compiler optimization",
+						"They guarantee that every instruction takes one cycle",
+						"They remove the need for processor caches",
+						"They can simplify instruction decoding and pipeline design",
+					],
+					c: 3,
+				},
+				{
+					q: "RISC-V is an open-standard instruction-set architecture whose specifications are publicly available for implementation.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Load/Store Architecture: A Simple Example
+				{
+					q: "In a RISC load/store architecture, which instructions access data memory?",
+					a: [
+						"Load and store instructions",
+						"Arithmetic and logical instructions",
+						"Branch and comparison instructions",
+						"All instructions access memory directly",
+					],
+					c: 0,
+				},
+				{
+					q: "In a load/store architecture, arithmetic and logical operations generally operate on values held in registers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Driving Force for CISC
+				{
+					q: "What was one of the main reasons for the development of CISC architectures?",
+					a: [
+						"To eliminate the use of high-level programming languages",
+						"To reduce the number of available addressing modes",
+						"To better support increasingly complex high-level languages",
+						"To remove the need for hardware-based instruction execution",
+					],
+					c: 2,
+				},
+				{
+					q: "The semantic gap describes differences between high-level language operations and the instructions supported by hardware.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Execution Characteristics
+				{
+					q: "What do execution characteristics help determine in processor design?",
+					a: [
+						"The physical size of the computer case",
+						"Processor operations, operand storage, and execution sequencing",
+						"The programming language used to write the operating system",
+						"The amount of data stored on secondary storage",
+					],
+					c: 1,
+				},
+				{
+					q: "Execution sequencing influences the organization of processor control and instruction pipelines.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Operations
+				{
+					q: "Which type of high-level language operation is primarily associated with moving data?",
+					a: [
+						"Conditional statements",
+						"Procedure returns",
+						"Loop control",
+						"Assignment statements",
+					],
+					c: 3,
+				},
+				{
+					q: "Conditional statements such as IF and LOOP are primarily associated with controlling program execution sequence.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Procedure Calls
+				{
+					q: "What factors can affect the time required for procedure calls?",
+					a: [
+						"The number of parameters and the level of nesting",
+						"The number of files stored on the computer",
+						"The size of the processor's instruction cache alone",
+						"The programming language's variable naming conventions",
+					],
+					c: 0,
+				},
+				{
+					q: "The cost of procedure calls can be affected by how many parameters are passed and how deeply calls are nested.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - What Are Local Variables?
+				{
+					q: "What is a local variable?",
+					a: [
+						"A variable that is shared by every program",
+						"A variable permanently stored in processor hardware",
+						"A variable declared and used within a function or code block",
+						"A variable that can only contain numerical values",
+					],
+					c: 2,
+				},
+				{
+					q: "Local variables normally cease to exist when the function or block in which they are declared finishes executing.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - What Are Scalar Local Variables?
+				{
+					q: "What makes a scalar local variable different from an array?",
+					a: [
+						"A scalar variable can only store text",
+						"A scalar variable holds one individual value",
+						"An array can only be declared outside functions",
+						"An array always stores values of different types",
+					],
+					c: 1,
+				},
+				{
+					q: "An array containing five values is considered a scalar variable because it is declared inside a function.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 15 - What Is Locality of Reference?
+				{
+					q: "What does temporal locality describe?",
+					a: [
+						"Accessing nearby memory addresses in sequence",
+						"Accessing memory only when a program starts",
+						"Storing variables in consecutive memory locations",
+						"Reusing recently accessed memory locations",
+					],
+					c: 3,
+				},
+				{
+					q: "Repeatedly accessing the same variable inside a loop is an example of temporal locality.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Spatial Locality
+				{
+					q: "Which situation is an example of spatial locality?",
+					a: [
+						"Accessing consecutive elements of an array",
+						"Repeatedly accessing the same variable in a loop",
+						"Calling the same function several times",
+						"Reading an instruction from a register",
+					],
+					c: 0,
+				},
+				{
+					q: "Spatial locality describes the tendency to access nearby memory locations within a short period of time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Locality and Cache Memory
+				{
+					q: "How does cache memory benefit from temporal locality?",
+					a: [
+						"By storing every variable permanently",
+						"By increasing the size of the main memory",
+						"By keeping recently accessed data available for reuse",
+						"By eliminating the need for processor registers",
+					],
+					c: 2,
+				},
+				{
+					q: "Cache memory can take advantage of spatial locality by loading nearby memory locations together in a cache block.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Nested Procedure Calls
+				{
+					q: "In nested procedure calls where A calls B and B calls C, which procedure returns first?",
+					a: [
+						"Procedure A",
+						"Procedure C",
+						"Procedure B",
+						"All three return simultaneously",
+					],
+					c: 1,
+				},
+				{
+					q: "In nested procedure calls, the most recently called procedure normally returns before the procedures that called it.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Implications
+				{
+					q: "What is an important consideration when optimizing processor performance?",
+					a: [
+						"Optimizing every instruction equally",
+						"Reducing the number of available registers",
+						"Avoiding the use of instruction pipelines",
+						"Focusing on frequently used and time-consuming features",
+					],
+					c: 3,
+				},
+				{
+					q: "RISC design implications include using more registers, carefully designing pipelines, and simplifying the instruction set.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Summary
+				{
+					q: "What are the three major elements that characterize RISC architectures?",
+					a: [
+						"Large register usage, careful pipeline design, and simplified instructions",
+						"Complex instruction formats, fewer registers, and microprogrammed control",
+						"Large memory capacity, variable instruction formats, and complex addressing",
+						"Frequent memory access, sequential execution, and fewer general-purpose registers",
+					],
+					c: 0,
+				},
+				{
+					q: "Reducing memory references through greater register usage is one of the principles associated with RISC.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Large Register File
+				{
+					q: "What is one of the main reasons RISC architectures use a large number of registers?",
+					a: [
+						"To reduce the number of memory references",
+						"To increase the size of executable files",
+						"To eliminate the need for instruction decoding",
+						"To store every program instruction permanently",
+					],
+					c: 0,
+				},
+				{
+					q: "A software-based approach to register optimization involves having the compiler allocate registers to frequently used variables.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Registers for Local Variables
+				{
+					q: "What is a benefit of storing local scalar variables in registers?",
+					a: [
+						"It allows variables to be shared across all programs",
+						"It removes the need for procedure calls",
+						"It reduces the number of memory accesses",
+						"It increases the available secondary storage",
+					],
+					c: 2,
+				},
+				{
+					q: "When a procedure call occurs, variables belonging to the calling procedure may need to be restored when execution returns.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Register Windows
+				{
+					q: "What is the main purpose of register windows?",
+					a: [
+						"To increase the size of main memory",
+						"To store instructions before they are decoded",
+						"To eliminate the use of local variables",
+						"To provide different register sets for procedure calls",
+					],
+					c: 3,
+				},
+				{
+					q: "Register windows allow procedure calls to switch to a different set of registers rather than always saving and restoring every register through memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Register Windows Continued
+				{
+					q: "Which three areas make up a register window?",
+					a: [
+						"Parameter, local, and temporary registers",
+						"Cache, memory, and instruction registers",
+						"Input, output, and control registers",
+						"Global, branch, and address registers",
+					],
+					c: 0,
+				},
+				{
+					q: "Temporary registers from one register window overlap with parameter registers in the next window.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Overlapping Register Windows
+				{
+					q: "What is the purpose of overlapping register windows?",
+					a: [
+						"To allow multiple processors to share one instruction",
+						"To increase the amount of available cache memory",
+						"To pass parameters between procedures without moving data",
+						"To permanently store local variables in main memory",
+					],
+					c: 2,
+				},
+				{
+					q: "Overlapping register windows allow adjacent procedures to exchange parameters without physically copying the values between registers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 26 - Overlapping Register Windows
+				{
+					q: "In overlapping register windows, which registers are physically shared between adjacent procedure levels?",
+					a: [
+						"Local registers at both levels",
+						"Temporary registers at one level and parameter registers at the next",
+						"Global registers and local registers",
+						"Parameter registers at both levels",
+					],
+					c: 1,
+				},
+				{
+					q: "Parameter and local registers at one procedure level are physically identical to all registers at the next procedure level.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 27 - Circular Buffer Diagram
+				{
+					q: "What does the Current Window Pointer (CWP) identify?",
+					a: [
+						"The oldest procedure stored in memory",
+						"The number of available processor registers",
+						"The next instruction to be executed",
+						"The register window of the currently active procedure",
+					],
+					c: 3,
+				},
+				{
+					q: "When a circular register window buffer becomes full, an interrupt can occur so that an older window is saved to memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 28 - Operation of Circular Buffer (Summary)
+				{
+					q: "What happens when all register windows in a circular buffer are in use?",
+					a: [
+						"An interrupt occurs and an older window is saved to memory",
+						"The processor permanently stops executing instructions",
+						"All active procedure calls are immediately cancelled",
+						"The register windows are automatically expanded",
+					],
+					c: 0,
+				},
+				{
+					q: "The Saved Window Pointer (SWP) identifies the window most recently saved in memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 29 - Global Variables
+				{
+					q: "How are global variables commonly handled in the compiler-based approach described in the lecture?",
+					a: [
+						"They are always stored in temporary registers",
+						"They are placed inside the instruction cache",
+						"They are allocated to memory by the compiler",
+						"They are stored only in procedure call stacks",
+					],
+					c: 2,
+				},
+				{
+					q: "The lecture identifies using a dedicated set of registers for global variables as another possible approach.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 30 - Registers vs Cache
+				{
+					q: "What is a key difference between a large register file and cache memory?",
+					a: [
+						"Registers store memory blocks, while cache stores individual variables",
+						"Registers use compiler assignment, while cache uses a replacement algorithm",
+						"Registers are slower than cache in every processor",
+						"Cache only stores local variables, while registers store instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "Cache memory generally stores blocks of memory, while registers hold individual values.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 31 - Compiler-Based Register Optimization
+				{
+					q: "In compiler-based register optimization, what are symbolic registers used for?",
+					a: [
+						"Replacing the processor's physical memory",
+						"Storing completed program instructions",
+						"Determining the processor's clock speed",
+						"Representing variables before mapping them to real registers",
+					],
+					c: 3,
+				},
+				{
+					q: "Symbolic registers that have overlapping lifetimes cannot safely share the same physical register.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 32 - Why CISC? (1)
+				{
+					q: "Why is the claim that CISC makes compiler writing easier disputed?",
+					a: [
+						"CISC processors cannot execute high-level language programs",
+						"CISC instructions always require multiple processors",
+						"Complex instructions can be harder to exploit and optimize",
+						"CISC architectures do not support memory addressing",
+					],
+					c: 2,
+				},
+				{
+					q: "CISC instructions necessarily produce smaller executable files because their symbolic representations are shorter.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 33 - Why CISC? (2)
+				{
+					q: "Why might CISC instructions not necessarily produce faster programs?",
+					a: [
+						"They cannot perform arithmetic operations",
+						"Complex control and microprogrammed execution can add overhead",
+						"They require every instruction to access secondary storage",
+						"They eliminate the use of processor registers",
+					],
+					c: 1,
+				},
+				{
+					q: "A more complex control unit and larger microprogram control store can introduce execution overhead.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 34 - RISC Characteristics
+				{
+					q: "Which of the following is a typical characteristic of RISC architectures?",
+					a: [
+						"Many complex addressing modes",
+						"Variable instruction formats",
+						"Heavy reliance on microprogrammed control",
+						"Fixed instruction formats and simple addressing modes",
+					],
+					c: 3,
+				},
+				{
+					q: "RISC architectures commonly use relatively simple instruction formats and hardwired control rather than microprogrammed control.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 35 - RISC vs CISC: Modern Reality
+				{
+					q: "Which statement best summarizes the relationship between RISC and CISC in modern processors?",
+					a: [
+						"RISC has completely replaced CISC in modern computers",
+						"Modern processors combine techniques from both design traditions",
+						"CISC processors cannot use pipelining",
+						"Both architectures guarantee identical performance",
+					],
+					c: 1,
+				},
+				{
+					q: "The instruction-set category alone guarantees whether a processor will have better performance.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 36 - RISC Pipelining
+				{
+					q: "Which two phases are commonly used to describe the execution of a register-to-register RISC instruction?",
+					a: [
+						"Decode and memory access",
+						"Memory and write-back",
+						"Instruction fetch and execute",
+						"Execute and secondary storage",
+					],
+					c: 2,
+				},
+				{
+					q: "Load and store instructions require an additional memory phase to transfer data between registers and memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 37 - A Modern Five-Stage Instruction Pipeline
+				{
+					q: "Which stage of a five-stage pipeline is responsible for interpreting an instruction?",
+					a: [
+						"IF (Instruction Fetch)",
+						"ID (Instruction Decode)",
+						"EX (Execute)",
+						"WB (Write-Back)",
+					],
+					c: 1,
+				},
+				{
+					q: "The five-stage pipeline commonly consists of instruction fetch, instruction decode, execute, memory access, and write-back.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 38 - Effects of Pipelining
+				{
+					q: "What is the main benefit of instruction pipelining?",
+					a: [
+						"It eliminates all instruction dependencies",
+						"It reduces the number of instructions in a program",
+						"It guarantees that every instruction finishes in one cycle",
+						"It allows multiple instructions to progress through different stages simultaneously",
+					],
+					c: 3,
+				},
+				{
+					q: "Pipelining improves potential instruction throughput by allowing multiple instructions to occupy different stages simultaneously.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 39 - Optimization of Pipelining
+				{
+					q: "What is loop unrolling?",
+					a: [
+						"Removing every loop from a program",
+						"Repeating the loop body multiple times to reduce loop overhead",
+						"Moving all loop variables into main memory",
+						"Executing each loop iteration on a separate processor",
+					],
+					c: 1,
+				},
+				{
+					q: "Delayed loads can allow instructions to be rearranged so useful work occurs while a loaded value becomes available.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 40 - Loop Unrolling Twice Example
+				{
+					q: "What is one benefit of unrolling a loop twice?",
+					a: [
+						"It removes the need for conditional statements",
+						"It guarantees that memory accesses are eliminated",
+						"It reduces the number of available registers",
+						"It reduces loop overhead and increases instruction parallelism",
+					],
+					c: 3,
+				},
+				{
+					q: "Unrolling a loop twice can reduce the number of loop tests and branches by performing two iterations before branching.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 41 - Normal and Delayed Branch
+				{
+					q: "What is a delayed branch?",
+					a: [
+						"A branch that takes effect after the following instruction executes",
+						"A branch that is removed before instruction decoding",
+						"A branch that always executes twice",
+						"A branch that waits for main memory to become empty",
+					],
+					c: 0,
+				},
+				{
+					q: "In delayed branch execution, the instruction immediately following the branch is called the delay slot.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 42 - Use of Delayed Branch
+				{
+					q: "What is one way an optimized delayed branch can improve execution?",
+					a: [
+						"By removing the need for instruction fetching",
+						"By increasing the number of branch instructions",
+						"By placing a useful instruction in the branch delay slot",
+						"By preventing the processor from executing subsequent instructions",
+					],
+					c: 2,
+				},
+				{
+					q: "An optimized delayed branch can use an otherwise idle delay slot to execute a useful instruction.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 43 - Summary
+				{
+					q: "Modern processor performance depends on more than simply whether an architecture is classified as RISC or CISC.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			ParallelProcessing: [
+				// Slide 3 - Flynn's Taxonomy
+				{
+					q: "Which four architectures are included in Flynn's taxonomy?",
+					a: [
+						"SISD, SIMD, MISD, and MIMD",
+						"SMP, NUMA, RISC, and CISC",
+						"CPU, GPU, ALU, and CU",
+						"L1, L2, L3, and RAM",
+					],
+					c: 0,
+				},
+				{
+					q: "Flynn's taxonomy classifies processor organizations using instruction and data streams.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Single Instruction Stream
+				{
+					q: "What describes a single instruction stream?",
+					a: [
+						"Multiple independent instruction sequences execute simultaneously",
+						"One sequence of instructions is executed by the processor",
+						"Several processors execute different programs simultaneously",
+						"Multiple data streams are controlled by separate instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "A traditional single-core processor is an example of a single instruction stream.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Multiple Instruction Stream
+				{
+					q: "What allows a multiple instruction stream architecture to perform parallel processing?",
+					a: [
+						"Each processing unit executes its own instruction sequence",
+						"All processing units execute the same instruction sequence",
+						"Each processor waits for one shared instruction to finish",
+						"All processors operate on one shared data sequence",
+					],
+					c: 0,
+				},
+				{
+					q: "In a multiple instruction stream architecture, different cores can execute different tasks.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Single vs. Multiple Instruction Streams
+				{
+					q: "Which system is an example of multiple instruction streams?",
+					a: [
+						"A traditional single-core processor",
+						"A processor executing one instruction sequence",
+						"A multicore or multiprocessor system",
+						"A processor using one processing unit",
+					],
+					c: 2,
+				},
+				{
+					q: "A single instruction stream typically uses multiple independent instruction sequences.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 7 - Single vs. Multiple Data Streams
+				{
+					q: "What is the main difference between a single and multiple data stream?",
+					a: [
+						"The number of instruction sequences being executed",
+						"The number of data sequences being processed",
+						"The number of memory addresses available",
+						"The number of operating systems being used",
+					],
+					c: 1,
+				},
+				{
+					q: "A multiple data stream architecture can process several data sequences simultaneously.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Single vs. Multiple Data Stream Differences
+				{
+					q: "Which characteristic is associated with multiple data streams?",
+					a: [
+						"Processing one data sequence at a time",
+						"Using only one processing unit",
+						"Processing several independent data sequences",
+						"Executing instructions in a fixed sequential order",
+					],
+					c: 2,
+				},
+				{
+					q: "Single data stream processing supports the same level of parallel data processing as multiple data streams.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 9 - SISD
+				{
+					q: "Which description best matches SISD?",
+					a: [
+						"Multiple processors execute different instructions on different data",
+						"One processor executes one instruction stream on a single data stream",
+						"One instruction controls several processors working on different data",
+						"Multiple processors execute different instructions on one data stream",
+					],
+					c: 1,
+				},
+				{
+					q: "SISD is associated with a uniprocessor organization.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - SIMD
+				{
+					q: "How does SIMD coordinate its processing elements?",
+					a: [
+						"Each element executes an unrelated instruction sequence",
+						"One machine instruction controls simultaneous execution",
+						"Each processor waits for a separate instruction stream",
+						"One processor handles all data sequentially",
+					],
+					c: 1,
+				},
+				{
+					q: "SIMD processing elements execute instructions on different sets of data on a lockstep basis.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - MISD
+				{
+					q: "What happens in a MISD architecture?",
+					a: [
+						"One instruction is applied to several data streams",
+						"Different instruction sequences operate on a sequence of data",
+						"Several processors execute identical instructions on identical data",
+						"One processor executes multiple instruction streams sequentially",
+					],
+					c: 1,
+				},
+				{
+					q: "MISD involves a sequence of data being transmitted to multiple processors.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - MIMD
+				{
+					q: "Which characteristic defines MIMD?",
+					a: [
+						"A single instruction operates on multiple data streams",
+						"Multiple processors execute different instructions on different data",
+						"One processor executes a single instruction on one data stream",
+						"Multiple processors execute one shared instruction sequence",
+					],
+					c: 1,
+				},
+				{
+					q: "SMP systems, clusters, and NUMA systems are examples associated with MIMD.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Taxonomy of Parallel Processor Architectures
+				{
+					q: "In the processor organization diagram, which architectures branch into shared-memory and distributed-memory systems?",
+					a: ["SISD", "SIMD", "MISD", "MIMD"],
+					c: 3,
+				},
+				{
+					q: "The taxonomy diagram shows vector and array processors as types of SIMD organization.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Parallel Organizations: SISD
+				{
+					q: "In the SISD organization diagram, what does CU represent?",
+					a: [
+						"Cache unit",
+						"Control unit",
+						"Communication unit",
+						"Computing utility",
+					],
+					c: 1,
+				},
+				{
+					q: "In the SISD diagram, the processing unit receives an instruction stream from the control unit.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Parallel Organizations: SIMD
+				{
+					q: "In the SIMD organization diagram, what is connected to the individual processing elements?",
+					a: [
+						"A separate control unit for every element",
+						"Associated local memory for each element",
+						"One shared instruction stream for every memory unit",
+						"A separate operating system for every element",
+					],
+					c: 1,
+				},
+				{
+					q: "The SIMD diagram shows one control unit distributing an instruction stream to multiple processing elements.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Vector Processor
+				{
+					q: "What is the main purpose of a vector processor?",
+					a: [
+						"Execute different instructions on unrelated data",
+						"Perform the same operation on multiple data elements",
+						"Manage communication between separate computers",
+						"Execute one operation on a single number at a time",
+					],
+					c: 1,
+				},
+				{
+					q: "A vector processor can add corresponding elements of two vectors using one vector instruction.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Scalar Processor
+				{
+					q: "How would a scalar processor add four pairs of numbers?",
+					a: [
+						"Using one vector addition instruction",
+						"Using four separate scalar addition instructions",
+						"Using one instruction across four processing elements",
+						"Using multiple processors with separate instruction streams",
+					],
+					c: 1,
+				},
+				{
+					q: "The instruction VADD A, B represents a vector addition operation.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Vector Processor vs. Scalar Processor
+				{
+					q: "Which statement correctly compares scalar and vector processors?",
+					a: [
+						"Scalar instructions process groups while vector instructions process individual values",
+						"Scalar processors use multiple data streams while vector processors use one value",
+						"Scalar instructions process one element while vector instructions process multiple elements",
+						"Scalar processors are designed for simulations while vector processors are general-purpose only",
+					],
+					c: 2,
+				},
+				{
+					q: "Vector processors can be more efficient than scalar processors for suitable repetitive data-parallel tasks.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - SIMD, Vector Processing, and GPU Parallelism Today
+				{
+					q: "Why are GPUs effective for graphics rendering and AI workloads?",
+					a: [
+						"They prioritize low-latency execution using limited processing units",
+						"They combine many SIMD-like units with massive hardware threading",
+						"They execute all instructions sequentially through one processing unit",
+						"They eliminate the need for memory and instruction streams",
+					],
+					c: 1,
+				},
+				{
+					q: "Modern CPUs can also contain SIMD or vector extensions such as AVX and SSE.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - MIMD Shared Memory
+				{
+					q: "What is a defining feature of MIMD shared-memory organization?",
+					a: [
+						"Each processor has access to a common shared memory",
+						"Each processor can only access its own local memory",
+						"All processors execute the same instruction stream",
+						"Each processor communicates only through a separate network",
+					],
+					c: 0,
+				},
+				{
+					q: "In MIMD shared-memory organization, processors can use different instruction streams while accessing shared memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - MIMD Distributed Memory
+				{
+					q: "How do processors communicate in a MIMD distributed-memory organization?",
+					a: [
+						"Through one centralized shared memory",
+						"Through their local memories and an interconnection network",
+						"Through a single shared instruction control unit",
+						"Through a common cache used by every processor",
+					],
+					c: 1,
+				},
+				{
+					q: "In distributed-memory MIMD, each processing unit is associated with its own local memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - MIMD Overview
+				{
+					q: "How are MIMD systems further classified?",
+					a: [
+						"By the number of instructions stored in memory",
+						"By the method of communication between processors",
+						"By the size of their individual instruction sets",
+						"By the number of data types supported",
+					],
+					c: 1,
+				},
+				{
+					q: "MIMD processors are general-purpose processors capable of processing the instructions necessary for their tasks.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Modern Multicore Processors and Chiplets
+				{
+					q: "What is a typical characteristic of a multicore processor?",
+					a: [
+						"It contains one core that executes every instruction stream",
+						"It contains two or more independent processing cores",
+						"It contains multiple processors that must share one instruction stream",
+						"It contains separate computers connected through a network",
+					],
+					c: 1,
+				},
+				{
+					q: "Modern CPUs may combine private L1 caches with a larger L3 cache shared among multiple cores.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Modern Multicore Processor Organization Diagram
+				{
+					q: "In the multicore diagram, what connects the individual cores to the cache hierarchy?",
+					a: [
+						"A coherence interconnect",
+						"A separate distributed network",
+						"An independent control unit for each core",
+						"A shared external operating system",
+					],
+					c: 0,
+				},
+				{
+					q: "The diagram shows each core with separate instruction and data caches.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - High-Speed Interconnects and Chiplets
+				{
+					q: "What is a chiplet?",
+					a: [
+						"A small silicon die designed to work with other dies in one package",
+						"A separate computer connected to a cluster network",
+						"A cache line shared between multiple processor cores",
+						"A software component used to schedule processor threads",
+					],
+					c: 0,
+				},
+				{
+					q: "High-speed die-to-die links allow chiplets within the same package to communicate.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 26 - Tightly Coupled: SMP
+				{
+					q: "What is a key characteristic of a symmetric multiprocessor (SMP)?",
+					a: [
+						"Processors use separate memories and communicate over a network",
+						"Processors share a memory pool and access it through a shared bus",
+						"Processors execute one instruction stream using separate data memories",
+						"Processors operate independently without shared resources",
+					],
+					c: 1,
+				},
+				{
+					q: "In an SMP system, memory access time to a given memory area is approximately the same for each processor.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 27 - Tightly Coupled: NUMA
+				{
+					q: "What makes memory access nonuniform in a NUMA system?",
+					a: [
+						"Processors cannot access memory belonging to other processors",
+						"Memory access time differs depending on the region being accessed",
+						"Every processor uses a completely separate address space",
+						"All processors access every memory region at identical speeds",
+					],
+					c: 1,
+				},
+				{
+					q: "CC-NUMA maintains cache coherence among the caches of the various processors.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 28 - CC-NUMA Organization
+				{
+					q: "What connects the different processor and memory groups in the CC-NUMA diagram?",
+					a: [
+						"A single shared instruction stream",
+						"An interconnection network",
+						"A centralized processing unit",
+						"A distributed operating system kernel",
+					],
+					c: 1,
+				},
+				{
+					q: "The CC-NUMA diagram shows processor groups with local caches and main memory connected through an interconnection network.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 29 - Loosely Coupled: Clusters
+				{
+					q: "What is a cluster?",
+					a: [
+						"A collection of independent uniprocessors or SMPs connected together",
+						"A group of processor cores sharing one local cache",
+						"A single processor containing multiple instruction pipelines",
+						"A collection of processing elements controlled by one instruction stream",
+					],
+					c: 0,
+				},
+				{
+					q: "Clusters communicate through fixed paths or network connections.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 30 - Symmetric Multiprocessors
+				{
+					q: "Which characteristic makes an SMP system symmetric?",
+					a: [
+						"Each processor has a different set of supported functions",
+						"All processors can perform the same functions",
+						"Only one processor can access shared I/O",
+						"Each processor has a different memory access time",
+					],
+					c: 1,
+				},
+				{
+					q: "An SMP system is controlled by an integrated operating system that coordinates processor interaction.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 31 - SMP Advantages
+				{
+					q: "Which SMP advantage allows performance to be improved by adding processors?",
+					a: [
+						"Availability",
+						"Incremental growth",
+						"Instruction independence",
+						"Memory isolation",
+					],
+					c: 1,
+				},
+				{
+					q: "SMP availability can improve because the failure of one processor does not necessarily halt the entire system.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 32 - Block Diagram of Tightly Coupled Multiprocessor
+				{
+					q: "How can processors in a tightly coupled multiprocessor communicate?",
+					a: [
+						"Only through separate external networks",
+						"Through shared memory or direct signal exchanges",
+						"Only by sending instructions to a centralized processor",
+						"Through independent local memories without shared resources",
+					],
+					c: 1,
+				},
+				{
+					q: "A tightly coupled multiprocessor may allow simultaneous access to separate blocks of memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 33 - Symmetric Multiprocessor Organization
+				{
+					q: "What are the three types of lines found in the time-shared bus described in the slide?",
+					a: [
+						"Instruction, cache, and memory lines",
+						"Control, address, and data lines",
+						"Input, output, and processing lines",
+						"Clock, interrupt, and register lines",
+					],
+					c: 1,
+				},
+				{
+					q: "The time-shared bus is described as a simple mechanism for constructing a multiprocessor system.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 34 - Operating System Issues
+				{
+					q: "What is the purpose of synchronization in a multiprocessor operating system?",
+					a: [
+						"To increase the clock frequency of every processor",
+						"To enforce mutual exclusion and event ordering",
+						"To assign each processor a separate operating system",
+						"To eliminate the need for memory management",
+					],
+					c: 1,
+				},
+				{
+					q: "The operating system must coordinate memory management when multiple processors share pages or segments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 35 - Cache Coherence and MESI Protocol
+				{
+					q: "What problem can occur when multiple caches contain copies of the same data?",
+					a: [
+						"Processors may see inconsistent versions of the data",
+						"Processors are forced to execute identical instructions",
+						"Main memory becomes inaccessible to every processor",
+						"Cache capacity automatically increases beyond its limit",
+					],
+					c: 0,
+				},
+				{
+					q: "With a write-back policy, main memory is updated whenever a processor writes to its cache.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 36 - Software Solutions
+				{
+					q: "Where is overhead transferred when software handles cache-coherence problems?",
+					a: [
+						"To compile time",
+						"To processor clock time",
+						"To main memory capacity",
+						"To the hardware interconnect",
+					],
+					c: 0,
+				},
+				{
+					q: "Software solutions can make conservative decisions that result in inefficient cache utilization.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 37 - Hardware Solution
+				{
+					q: "When do hardware cache-coherence protocols dynamically recognize potential problems?",
+					a: [
+						"During program compilation",
+						"At runtime",
+						"During operating system installation",
+						"Before the processor begins execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Hardware cache-coherence protocols can provide more efficient cache use and remain transparent to the programmer.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 38 - Directory Protocols
+				{
+					q: "What information does a directory protocol maintain?",
+					a: [
+						"The instruction sequences currently executing on each processor",
+						"The locations of cache-line copies across local caches",
+						"The number of threads assigned to each processing unit",
+						"The memory addresses used by the operating system scheduler",
+					],
+					c: 1,
+				},
+				{
+					q: "Directory protocols can suffer from a central bottleneck and communication overhead.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 39 - Snoopy Protocols
+				{
+					q: "How do cache controllers maintain coherence in a snoopy protocol?",
+					a: [
+						"They monitor broadcast notifications and react to shared-line updates",
+						"They send all cache requests to a centralized directory only",
+						"They prevent processors from accessing shared memory simultaneously",
+						"They periodically erase every local cache and reload main memory",
+					],
+					c: 0,
+				},
+				{
+					q: "Snoopy protocols are well suited to bus-based multiprocessor systems because a shared bus supports broadcasting.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 40 - Write Invalidate
+				{
+					q: "What happens when a processor needs to write to a cache line using write invalidate?",
+					a: [
+						"All other copies of that cache line are invalidated",
+						"The updated word is immediately sent to every processor",
+						"All processors receive exclusive access to the cache line",
+						"The cache line is removed from main memory",
+					],
+					c: 0,
+				},
+				{
+					q: "Write invalidate supports multiple readers but allows only one writer at a time for a cache line.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 41 - Write Update
+				{
+					q: "What happens when a processor writes to a cache line using write update?",
+					a: [
+						"All other copies of the cache line are invalidated",
+						"The updated word is distributed to other processors",
+						"The writing processor permanently locks the shared memory",
+						"The cache line is removed from all processor caches",
+					],
+					c: 1,
+				},
+				{
+					q: "Some systems use an adaptive mixture of write invalidate and write update.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 42 - MESI State Transition Diagram
+				{
+					q: "What does the Exclusive state mean in the MESI protocol?",
+					a: [
+						"The cache line is invalid and contains no usable data",
+						"The line matches main memory and is absent from other caches",
+						"The line is modified and main memory contains the latest value",
+						"The line is shared and may exist in several processor caches",
+					],
+					c: 1,
+				},
+				{
+					q: "In the Shared state, a cache line may also be present in another cache.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 43 - False Sharing and Cache-Line Contention
+				{
+					q: "What causes false sharing?",
+					a: [
+						"Different threads modify different variables within the same cache line",
+						"Different processors execute the same instruction on separate data",
+						"Multiple threads modify the exact same variable in shared memory",
+						"A processor stores different instruction sequences in one cache",
+					],
+					c: 0,
+				},
+				{
+					q: "False sharing can cause unnecessary cache-line invalidations and transfers between processor cores.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 44 - Practical Example Involving Two Threads
+				{
+					q: "Why can two independent counters cause false sharing?",
+					a: [
+						"They are stored in separate memory regions with different cache policies",
+						"They occupy the same cache line and are modified by different cores",
+						"They are accessed by one processor using the same instruction stream",
+						"They are stored in separate caches without any shared memory",
+					],
+					c: 1,
+				},
+				{
+					q: "In the example, Core 2 may need to obtain ownership of the cache line when it modifies counter B.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 45 - False Sharing: Performance and Reduction
+				{
+					q: "Which approach can help reduce false sharing?",
+					a: [
+						"Place frequently modified variables on separate cache lines",
+						"Store all frequently modified variables in one shared cache line",
+						"Increase the number of threads modifying the same variables",
+						"Force all threads to use the same local counter",
+					],
+					c: 0,
+				},
+				{
+					q: "False sharing normally causes incorrect results rather than performance problems.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 46 - Increasing Performance
+				{
+					q: "How is the MIPS rate calculated in the slide?",
+					a: [
+						"Clock frequency multiplied by average instructions per cycle",
+						"Clock frequency divided by average instructions per cycle",
+						"Instruction count multiplied by total execution time",
+						"Instruction count divided by memory access frequency",
+					],
+					c: 0,
+				},
+				{
+					q: "Increasing clock frequency and the number of instructions completed per cycle can improve processor performance.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 47 - Amdahl's Law
+				{
+					q: "What limits the maximum theoretical speedup described by Amdahl's Law?",
+					a: [
+						"The portion of a program that must execute sequentially",
+						"The total number of instructions stored in main memory",
+						"The number of cache lines available to each processor",
+						"The maximum clock frequency of the individual processors",
+					],
+					c: 0,
+				},
+				{
+					q: "If 25% of a program is serial, its maximum theoretical speedup is 4, regardless of the number of cores.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 48 - Parallel Speedup and Amdahl's Law
+				{
+					q: "What does parallel speedup measure?",
+					a: [
+						"The increase in memory capacity after adding processors",
+						"How much faster a program executes compared with its original execution",
+						"The number of instructions removed from a sequential program",
+						"The percentage of processors that remain idle during execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Amdahl's Law illustrates that the serial portion of a program limits its potential parallel speedup.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 49 - Amdahl's Law Example
+				{
+					q: "A program takes 100 seconds on one core, with 10 seconds serial and 90 seconds parallel. What is its execution time on four cores, assuming no overhead?",
+					a: ["22.5 seconds", "25 seconds", "32.5 seconds", "40 seconds"],
+					c: 2,
+				},
+				{
+					q: "In the four-core example, the parallel portion takes 22.5 seconds to execute.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 50 - How the Serial Fraction Limits Speedup
+				{
+					q: "What happens to the serial portion of a program as more cores are added?",
+					a: [
+						"It becomes shorter at the same rate as the parallel portion",
+						"It remains fixed while the parallel portion becomes shorter",
+						"It is automatically divided evenly between all processors",
+						"It disappears once enough processors are available",
+					],
+					c: 1,
+				},
+				{
+					q: "Eventually, the unchanged serial portion can dominate the total execution time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 51 - Amdahl's Law: Calculated Speedup
+				{
+					q: "For a program with a 10% serial fraction, what is the theoretical speedup using 8 cores?",
+					a: ["3.08×", "4.71×", "6.40×", "7.80×"],
+					c: 1,
+				},
+				{
+					q: "Doubling the number of cores always doubles the theoretical speedup under Amdahl's Law.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 52 - Multithreading and Chip Multiprocessors
+				{
+					q: "What happens to an instruction stream in multithreading?",
+					a: [
+						"It is divided into smaller streams called threads",
+						"It is converted into a single shared data stream",
+						"It is stored permanently in the processor cache",
+						"It is combined with other programs into one process",
+					],
+					c: 0,
+				},
+				{
+					q: "Multithreading involves dividing instruction streams into smaller threads that can execute in parallel.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 53 - Definitions of Threads and Processes
+				{
+					q: "What is a thread?",
+					a: [
+						"An independent program with its own complete resource ownership",
+						"A dispatchable unit of work within a process",
+						"A memory region shared by all running programs",
+						"A separate operating system responsible for scheduling processes",
+					],
+					c: 1,
+				},
+				{
+					q: "A thread switch within the same process is typically less costly than a process switch.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 54 - Implicit and Explicit Multithreading
+				{
+					q: "What distinguishes implicit multithreading from explicit multithreading?",
+					a: [
+						"Implicit threads are extracted from a single sequential program",
+						"Implicit threads must always be created by the operating system",
+						"Explicit threads are extracted automatically from sequential code",
+						"Explicit multithreading can only execute one thread at a time",
+					],
+					c: 0,
+				},
+				{
+					q: "Implicit threads can be defined statically by a compiler or dynamically by hardware.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 55 - Approaches to Explicit Multithreading
+				{
+					q: "Which multithreading approach switches between thread contexts at each clock cycle?",
+					a: [
+						"Blocked multithreading",
+						"Interleaved multithreading",
+						"Simultaneous multithreading",
+						"Chip multiprocessing",
+					],
+					c: 1,
+				},
+				{
+					q: "Blocked multithreading can switch threads when an event such as a cache miss causes a delay.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 56 - Parallel, Simultaneous Execution of Multiple Threads
+				{
+					q: "What is a key feature of simultaneous multithreading (SMT)?",
+					a: [
+						"Multiple instructions from different threads can be issued in one cycle",
+						"Each processor is restricted to one instruction per cycle",
+						"Each thread must execute on a separate physical computer",
+						"Only one thread can use the processor's execution units at a time",
+					],
+					c: 0,
+				},
+				{
+					q: "In chip multiprocessing, multiple processors are placed on a single chip and can handle separate threads.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 57 - Clusters
+				{
+					q: "What is a node in a cluster?",
+					a: [
+						"An individual computer that is part of the cluster",
+						"A processor core inside a single CPU package",
+						"A shared cache used by several processors",
+						"A software thread assigned to a processor",
+					],
+					c: 0,
+				},
+				{
+					q: "A cluster is a group of interconnected computers that work together as a unified resource.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 58 - Cluster Configuration
+				{
+					q: "What is the main purpose of connecting multiple computers in a cluster configuration?",
+					a: [
+						"To make independent computers work together as a unified resource",
+						"To make every computer share one physical processor and cache",
+						"To replace each computer's local memory with one processor register",
+						"To ensure that every computer executes the same instruction stream",
+					],
+					c: 0,
+				},
+				{
+					q: "A cluster configuration consists of multiple interconnected computers rather than just multiple cores on one processor.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 59 - Cluster Benefits
+				{
+					q: "Which of the following is identified as a benefit of clusters?",
+					a: [
+						"Uniform memory access across all processors",
+						"Superior price/performance",
+						"Elimination of all communication overhead",
+						"Guaranteed proportional speedup for every application",
+					],
+					c: 1,
+				},
+				{
+					q: "High availability and incremental scalability are listed as cluster benefits.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 60 - Operating Systems Design Issues
+				{
+					q: "What is failover in a cluster?",
+					a: [
+						"Restoring applications to their original system after repairs",
+						"Switching applications and data from a failed system to an alternative",
+						"Dividing a program into threads across multiple processor cores",
+						"Removing a computer from the cluster to reduce communication overhead",
+					],
+					c: 1,
+				},
+				{
+					q: "Failback involves restoring applications and data to the original system after the problem is fixed.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 61 - Parallelizing
+				{
+					q: "What is parametric computing used for?",
+					a: [
+						"Executing an algorithm repeatedly on different sets of data",
+						"Executing one instruction stream across multiple cache levels",
+						"Assigning every process to the same processor in a cluster",
+						"Converting sequential instructions into hardware control signals",
+					],
+					c: 0,
+				},
+				{
+					q: "An application written from scratch for parallel execution may use message passing to move data between nodes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 62 - Cluster Computer Architecture
+				{
+					q: "What is a defining feature of cluster computer architecture?",
+					a: [
+						"Independent computers communicate through an interconnection network",
+						"All processors access one uniform shared memory through a bus",
+						"One control unit distributes instructions to every processing element",
+						"Multiple cores share one cache and one local memory controller",
+					],
+					c: 0,
+				},
+				{
+					q: "Cluster computer architecture uses multiple connected computers to provide computing resources.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 63 - Cluster vs. SMP
+				{
+					q: "Which advantage is associated with clustering compared with SMP?",
+					a: [
+						"Simpler management and control",
+						"Lower physical space requirements",
+						"Superior incremental and absolute scalability",
+						"Lower power consumption in every configuration",
+					],
+					c: 2,
+				},
+				{
+					q: "SMP systems are generally easier to manage and control than clusters.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 64 - Nonuniform Memory Access (NUMA)
+				{
+					q: "What is the main difference between UMA and NUMA?",
+					a: [
+						"UMA uses separate memories while NUMA uses one shared memory",
+						"UMA has uniform access times while NUMA has different access times",
+						"UMA uses network communication while NUMA uses message passing",
+						"UMA supports multiple instruction streams while NUMA supports only one",
+					],
+					c: 1,
+				},
+				{
+					q: "In NUMA, all processors can access all parts of memory, but access times depend on the memory region.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 65 - Modern Uses of Clusters and NUMA Architectures
+				{
+					q: "Which statement correctly distinguishes NUMA from a cluster?",
+					a: [
+						"NUMA uses independent computers while clusters share one global address space",
+						"NUMA uses shared memory with different access times while clusters connect separate computers",
+						"NUMA requires message passing while clusters use only shared-memory access",
+						"NUMA has no cache coherence while clusters always use hardware coherence",
+					],
+					c: 1,
+				},
+				{
+					q: "Cloud data centres can use clusters to distribute workloads across interconnected servers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 66 - Comparison of NUMA and Cluster Architecture
+				{
+					q: "How do independent computers in a cluster typically communicate?",
+					a: [
+						"Through a shared global address space with uniform access times",
+						"Through a network using message passing or distributed services",
+						"Through one common processor cache and memory controller",
+						"Through a shared bus that connects all processor registers",
+					],
+					c: 1,
+				},
+				{
+					q: "NUMA processors share a global address space, but local and remote memory accesses have different costs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 67 - Motivation for NUMA
+				{
+					q: "What practical limitation of SMP is identified in the slide?",
+					a: [
+						"The lack of support for multiple instruction streams",
+						"Bus traffic limits the number of processors to approximately 16 to 64",
+						"The inability to use shared memory across processor cores",
+						"The requirement that every processor have a separate operating system",
+					],
+					c: 1,
+				},
+				{
+					q: "NUMA aims to retain a shared-memory system while allowing larger-scale multiprocessing.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 68 - Summary
+				{
+					q: "Which factor can limit the performance gains from adding more processors?",
+					a: [
+						"Serial work, synchronization, memory access, and communication overhead",
+						"The number of different instruction formats supported by the CPU",
+						"The size of the operating system installation and file system",
+						"The number of applications installed on the computer",
+					],
+					c: 0,
+				},
+				{
+					q: "Effective parallel processing depends on more than simply having multiple processor cores.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			SuperscalarProcessors: [
+				// Slide 3 - What is Superscalar?
+				{
+					q: "What is the defining characteristic of superscalar processing?",
+					a: [
+						"Executing multiple independent instructions during the same clock cycle",
+						"Dividing every instruction into additional pipeline stages",
+						"Increasing clock frequency for every instruction",
+						"Executing instructions through a single shared functional unit",
+					],
+					c: 0,
+				},
+				{
+					q: "Superscalar processing can be applied to both RISC and CISC architectures.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Why Superscalar?
+				{
+					q: "What is the main performance goal of superscalar processing?",
+					a: [
+						"Reducing the number of instructions in a program",
+						"Completing more useful instruction work per clock cycle",
+						"Increasing the clock frequency without changing hardware",
+						"Reducing the number of registers used by instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "Data dependencies, branches, and resource conflicts can limit superscalar performance.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Superscalar Example
+				{
+					q: "In the example, why can I1, I2, and I3 potentially be issued together?",
+					a: [
+						"They all write to the same architectural register",
+						"They use independent registers and do not depend on each other's results",
+						"They must execute in a specific order to preserve their results",
+						"They all require the same execution unit at the same time",
+					],
+					c: 1,
+				},
+				{
+					q: "Issuing three instructions in one cycle guarantees that all three finish during that cycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 6 - General Superscalar Organization
+				{
+					q: "What allows a superscalar processor to execute multiple instructions in parallel?",
+					a: [
+						"Multiple execution units capable of handling independent operations",
+						"One execution unit operating at several clock frequencies",
+						"A single instruction decoder that executes instructions sequentially",
+						"A larger instruction cache that removes all data dependencies",
+					],
+					c: 0,
+				},
+				{
+					q: "A general superscalar organization uses multiple execution paths to process independent instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Modern Superscalar CPU Architecture
+				{
+					q: "What is the purpose of the reorder buffer in a modern superscalar CPU?",
+					a: [
+						"To store instructions before they are decoded",
+						"To ensure completed instructions retire in program order",
+						"To assign architectural registers to memory addresses",
+						"To predict the destination of conditional branches",
+					],
+					c: 1,
+				},
+				{
+					q: "Register renaming, instruction scheduling, and multiple execution units are components of modern superscalar processors.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Architectural Registers
+				{
+					q: "What are architectural registers?",
+					a: [
+						"Internal storage locations hidden from the programmer",
+						"Registers defined by the instruction set architecture and visible to programmers",
+						"Temporary memory locations used only during instruction decoding",
+						"Additional registers created by the processor during execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Registers such as RAX and RBX are examples of architectural registers in x86-64.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Physical Registers
+				{
+					q: "What is the purpose of the Register Alias Table (RAT)?",
+					a: [
+						"It tracks which physical register currently holds each architectural register's latest value",
+						"It records the order in which instructions are fetched from memory",
+						"It determines which execution unit handles each instruction type",
+						"It stores completed instructions until they are written to memory",
+					],
+					c: 0,
+				},
+				{
+					q: "Modern processors typically have fewer physical registers than architectural registers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 10 - Eliminating WAW Hazards
+				{
+					q: "What can happen when an older instruction finishes after a newer instruction that writes to the same register?",
+					a: [
+						"The newer instruction automatically repeats its execution",
+						"The older instruction may overwrite the newer instruction's result",
+						"Both instructions are prevented from accessing physical registers",
+						"The processor permanently removes the destination register",
+					],
+					c: 1,
+				},
+				{
+					q: "A WAW hazard occurs when two instructions write to the same architectural register.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Register Renaming and WAW Hazards
+				{
+					q: "How does register renaming eliminate a false WAW dependency?",
+					a: [
+						"By assigning different physical destination registers to the instructions",
+						"By forcing the instructions to finish in their original execution order",
+						"By preventing the newer instruction from writing its result",
+						"By moving both results into the same physical register",
+					],
+					c: 0,
+				},
+				{
+					q: "In the example, R1 is ultimately associated with P11 because it contains the newer instruction's result.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Eliminating WAR Hazards
+				{
+					q: "What is the problem caused by a WAR hazard?",
+					a: [
+						"An older instruction may overwrite a value produced by a newer instruction",
+						"A newer instruction may overwrite a register before an older instruction reads its original value",
+						"Two instructions may attempt to read the same physical register",
+						"An older instruction may execute before its required operands are available",
+					],
+					c: 1,
+				},
+				{
+					q: "A WAR hazard can occur when a later write happens before an earlier instruction has read a register.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Register Renaming and WAR Hazards
+				{
+					q: "How does register renaming prevent the WAR problem in the example?",
+					a: [
+						"It forces I2 to wait until every earlier instruction has completed",
+						"It preserves the original value in one physical register and writes the new value into another",
+						"It copies the original register value directly into main memory",
+						"It prevents the processor from updating the architectural register mapping",
+					],
+					c: 1,
+				},
+				{
+					q: "Register renaming allows I1 to keep reading the original value of R2 even after I2 executes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Working of Modern Superscalar CPU Architecture
+				{
+					q: "Which sequence best describes the general instruction processing stages in a modern superscalar CPU?",
+					a: [
+						"Fetch, decode, rename, schedule, execute, and retire",
+						"Decode, retire, fetch, execute, rename, and schedule",
+						"Rename, execute, fetch, retire, decode, and schedule",
+						"Schedule, fetch, execute, decode, retire, and rename",
+					],
+					c: 0,
+				},
+				{
+					q: "A modern superscalar CPU can execute instructions out of order while maintaining program-order retirement.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Example of Independent Instructions
+				{
+					q: "In the example, why must I3 wait for I1?",
+					a: [
+						"Both instructions use the same execution unit",
+						"I3 requires the value of R1 produced by I1",
+						"I3 writes to the same destination register as I2",
+						"I1 depends on the result produced by I3",
+					],
+					c: 1,
+				},
+				{
+					q: "I1 and I2 can execute in parallel because neither depends on the other's result.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Explanation of Modern Superscalar Processor
+				{
+					q: "Why does a modern superscalar processor need a reorder buffer?",
+					a: [
+						"Because instructions may finish in a different order than they appear in the program",
+						"Because instructions must always execute in the same order they are fetched",
+						"Because physical registers cannot store results from multiple instructions",
+						"Because branch prediction prevents instructions from being retired",
+					],
+					c: 0,
+				},
+				{
+					q: "Register renaming removes false dependencies, while scheduling identifies instructions that are ready to execute.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Superpipelined
+				{
+					q: "What is a characteristic of superpipelining?",
+					a: [
+						"Executing multiple independent instructions using separate execution units",
+						"Dividing pipeline stages into smaller portions that can operate within a clock cycle",
+						"Removing pipeline stages to reduce instruction processing time",
+						"Using multiple processors to execute separate programs simultaneously",
+					],
+					c: 1,
+				},
+				{
+					q: "A superpipelined processor may perform two pipeline stages during one external clock cycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Superscalar vs. Superpipeline
+				{
+					q: "What is the main difference between superscalar and superpipelined processors?",
+					a: [
+						"Superscalar executes multiple instruction paths in parallel, while superpipelining subdivides pipeline stages",
+						"Superscalar increases memory capacity, while superpipelining increases register capacity",
+						"Superscalar executes one instruction per cycle, while superpipelining executes multiple programs",
+						"Superscalar uses a shorter pipeline, while superpipelining eliminates instruction decoding",
+					],
+					c: 0,
+				},
+				{
+					q: "Superpipelining improves instruction processing by dividing pipeline stages into smaller parts.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Limitations of Instruction-Level Parallelism
+				{
+					q: "Which of the following is identified as a fundamental limitation to instruction-level parallelism?",
+					a: [
+						"Memory capacity",
+						"True data dependency",
+						"Instruction set size",
+						"Register file organization",
+					],
+					c: 1,
+				},
+				{
+					q: "Procedural dependencies and resource conflicts can prevent instructions from executing in parallel.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - True Data Dependency
+				{
+					q: "Why must MOVE r3,r1 wait for ADD r1,r2 to finish?",
+					a: [
+						"The MOVE instruction needs the value produced in r1 by the ADD instruction",
+						"The ADD and MOVE instructions require the same destination register",
+						"The MOVE instruction must execute before the ADD instruction",
+						"Both instructions require separate memory access operations",
+					],
+					c: 0,
+				},
+				{
+					q: "A true data dependency occurs when an instruction needs a value produced by an earlier instruction.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Procedural Dependency
+				{
+					q: "What creates a procedural or control dependency?",
+					a: [
+						"Two instructions writing to the same destination register",
+						"An instruction depending on the outcome of a control-flow instruction",
+						"Two instructions requiring the same arithmetic execution unit",
+						"An instruction reading a value that another instruction has not produced",
+					],
+					c: 1,
+				},
+				{
+					q: "Branch prediction and speculative execution can reduce the performance impact of control dependencies.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Procedural Dependency Example
+				{
+					q: "In the conditional example, why can the processor execute instructions speculatively?",
+					a: [
+						"It can predict which branch path is likely to be taken before the condition is resolved",
+						"It can determine that both branches must always execute to completion",
+						"It can remove the conditional statement from the instruction stream",
+						"It can guarantee that the branch condition will never change",
+					],
+					c: 0,
+				},
+				{
+					q: "The calculation of R7 is independent of the branch condition in the example.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Resource Conflict
+				{
+					q: "What is a resource conflict?",
+					a: [
+						"An instruction requiring a result that has not yet been calculated",
+						"Two or more instructions needing the same hardware resource simultaneously",
+						"Two instructions accessing different physical registers at the same time",
+						"An instruction requiring a branch prediction before execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Adding another arithmetic unit can help reduce conflicts between arithmetic instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Effect of Dependencies
+				{
+					q: "What happens when an instruction has a true data dependency on an earlier instruction?",
+					a: [
+						"It must wait until the required input value becomes available",
+						"It automatically executes using the previous value in the register",
+						"It is removed from the instruction stream permanently",
+						"It can execute only after every instruction in the program finishes",
+					],
+					c: 0,
+				},
+				{
+					q: "Variable-length instructions can create a fetching dependency because the next instruction's location may not be known until decoding begins.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Design Issues
+				{
+					q: "What determines the degree of instruction-level parallelism in a program?",
+					a: [
+						"The number of physical registers and execution units alone",
+						"The frequency of true data and procedural dependencies",
+						"The processor's cache capacity and memory address size",
+						"The number of instructions supported by the operating system",
+					],
+					c: 1,
+				},
+				{
+					q: "Machine parallelism is determined partly by the number of instructions the hardware can fetch and execute simultaneously.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 26 - Relationship Between ILP and MLP
+				{
+					q: "What is required to execute four independent instructions simultaneously?",
+					a: [
+						"Four independent instructions and sufficient hardware execution resources",
+						"Four execution units regardless of instruction dependencies",
+						"Four instruction streams and a single shared execution unit",
+						"Four physical registers and no instruction scheduling",
+					],
+					c: 0,
+				},
+				{
+					q: "Having four execution units guarantees that four instructions will always execute simultaneously.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 27 - Comparison Between ILP and MLP
+				{
+					q: "What is the main focus of instruction-level parallelism (ILP)?",
+					a: [
+						"Providing enough hardware resources for simultaneous execution",
+						"Identifying independent instructions that can execute concurrently",
+						"Increasing the number of physical registers available to the processor",
+						"Reducing the number of instructions fetched from memory",
+					],
+					c: 1,
+				},
+				{
+					q: "Machine-level parallelism focuses on the hardware capability to execute instructions concurrently.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 28 - Restaurant Kitchen Analogy
+				{
+					q: "In the restaurant analogy, what does the number of chefs and cooking stations represent?",
+					a: [
+						"Instruction-level parallelism",
+						"Machine-level parallelism",
+						"True data dependency",
+						"Instruction issue width",
+					],
+					c: 1,
+				},
+				{
+					q: "Having several independent orders does not guarantee simultaneous preparation if there are insufficient chefs or cooking stations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 29 - Instruction Issue Policy
+				{
+					q: "Which three instruction orderings are important when considering instruction issue policy?",
+					a: [
+						"Fetching, execution, and register or memory updates",
+						"Decoding, branch prediction, and memory allocation",
+						"Renaming, scheduling, and cache replacement",
+						"Loading, storing, and instruction retirement",
+					],
+					c: 0,
+				},
+				{
+					q: "The order in which instructions execute must always be identical to the order in which their results become visible.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 30 - In-Order Issue, In-Order Completion
+				{
+					q: "What happens when an instruction cannot proceed under in-order issue and in-order completion?",
+					a: [
+						"Later instructions may execute ahead of it if their operands are ready",
+						"The instruction stream may stall until the blocking condition is resolved",
+						"The processor automatically removes the instruction from the program",
+						"The processor permanently changes the order of the instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "In-order issue and in-order completion require instructions to be issued and completed in program order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 31 - In-Order Issue, In-Order Completion Diagram
+				{
+					q: "In the illustrated six-instruction example, how many instructions can be fetched and decoded at a time?",
+					a: [
+						"One instruction",
+						"Two instructions",
+						"Three instructions",
+						"Four instructions",
+					],
+					c: 1,
+				},
+				{
+					q: "The example takes eight cycles from decoding the first instruction to writing the final results.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 32 - In-Order Issue, Out-of-Order Completion
+				{
+					q: "What problem can occur when instructions complete out of order and write to the same register?",
+					a: [
+						"A later instruction may overwrite a result that an earlier instruction still needs",
+						"An earlier instruction may always overwrite the instruction cache",
+						"The processor may lose the ability to fetch multiple instructions",
+						"A functional unit may become permanently unavailable",
+					],
+					c: 0,
+				},
+				{
+					q: "Out-of-order completion can introduce output dependencies when multiple instructions write to the same register.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 33 - In-Order Issue, Out-of-Order Completion Diagram
+				{
+					q: "What is the main advantage of allowing out-of-order completion in this example?",
+					a: [
+						"It allows some instructions to finish earlier and can save execution cycles",
+						"It eliminates the need for instruction decoding and scheduling",
+						"It ensures all instructions use the same functional unit",
+						"It prevents instructions from accessing shared registers",
+					],
+					c: 0,
+				},
+				{
+					q: "Out-of-order completion allows instructions to finish at different times while instruction issuing remains in program order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 34 - Out-of-Order Issue, Out-of-Order Completion
+				{
+					q: "What is the purpose of the instruction window?",
+					a: [
+						"To hold decoded instructions until their required execution resources become available",
+						"To store completed instructions until they are permanently removed",
+						"To maintain the architectural register values used by the program",
+						"To predict the outcome of conditional branches before fetching",
+					],
+					c: 0,
+				},
+				{
+					q: "The processor can continue fetching and decoding instructions while the instruction window has available space.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 35 - Out-of-Order Issue, Out-of-Order Completion Diagram
+				{
+					q: "Why can instruction I6 be issued before I5 in the illustrated example?",
+					a: [
+						"I6 is independent and does not need the result that I5 is waiting for",
+						"I6 was fetched before I5 and must always execute first",
+						"I5 requires a different instruction set than I6",
+						"I6 uses the same functional unit but has a longer execution time",
+					],
+					c: 0,
+				},
+				{
+					q: "The instruction window allows the processor to find ready instructions even when earlier instructions are stalled.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 36 - Worked Example of Out-of-Order Execution
+				{
+					q: "In the worked example, which instructions can execute while I1 waits for memory?",
+					a: ["Only I4", "I2 and I3", "I1 and I4", "I3 and I4"],
+					c: 1,
+				},
+				{
+					q: "I4 must wait for I1 because it requires the value loaded into R1.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 37 - Step-by-Step Out-of-Order Execution
+				{
+					q: "Even if I2 and I3 finish before I1, in what order can the processor retire the instructions?",
+					a: [
+						"I2, I3, I1, and I4",
+						"I3, I2, I4, and I1",
+						"I1, I2, I3, and I4",
+						"I4, I1, I2, and I3",
+					],
+					c: 2,
+				},
+				{
+					q: "Out-of-order execution means that the processor must also retire instructions out of program order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 38 - Comparing In-Order and Out-of-Order Execution
+				{
+					q: "What is a major disadvantage of simple in-order execution when an instruction waits for memory?",
+					a: [
+						"Independent later instructions may be stalled unnecessarily",
+						"The processor must use more physical registers than normal",
+						"The processor cannot execute instructions that access memory",
+						"The processor must retire instructions in reverse program order",
+					],
+					c: 0,
+				},
+				{
+					q: "Out-of-order execution generally requires more complex hardware than simple in-order execution.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 39 - Explanation of Out-of-Order Execution
+				{
+					q: "What does the scheduling logic do when an instruction is delayed by a cache miss?",
+					a: [
+						"Searches for other instructions whose operands are ready",
+						"Stops every execution unit until the memory operation finishes",
+						"Removes all later instructions from the reorder buffer",
+						"Changes the architectural register values to avoid the delay",
+					],
+					c: 0,
+				},
+				{
+					q: "The reorder buffer helps preserve precise architectural state by retiring instructions in program order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 40 - Anti-Dependency (WAR)
+				{
+					q: "In the example, why must I2 read R3 before I3 overwrites it?",
+					a: [
+						"I2 needs the value of R3 produced by I1",
+						"I3 needs the value of R5 produced by I2",
+						"I1 needs the new value of R3 produced by I3",
+						"I2 and I3 must write to separate memory locations",
+					],
+					c: 0,
+				},
+				{
+					q: "Register renaming can remove the false WAR dependency between I2 and I3 without removing the true dependency between I1 and I2.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 41 - Distinction Between Dependencies
+				{
+					q: "Which dependency cannot be eliminated through register renaming?",
+					a: [
+						"RAW — Read After Write",
+						"WAR — Write After Read",
+						"WAW — Write After Write",
+						"Both WAR and WAW",
+					],
+					c: 0,
+				},
+				{
+					q: "WAR and WAW dependencies are false dependencies that can often be removed through register renaming.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 42 - Reorder Buffer
+				{
+					q: "What is the main purpose of a reorder buffer?",
+					a: [
+						"Temporarily storing instruction results until they can be committed in program order",
+						"Storing branch predictions until the next program execution",
+						"Holding instructions before they are fetched from the instruction cache",
+						"Assigning architectural registers to their original memory locations",
+					],
+					c: 0,
+				},
+				{
+					q: "The reorder buffer allows results to be committed to the register file in program order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 43 - Modern Branch Prediction and Misprediction Penalties
+				{
+					q: "What is the main reason modern processors use branch prediction?",
+					a: [
+						"To avoid waiting for every branch outcome before continuing instruction execution",
+						"To eliminate the need for conditional instructions in programs",
+						"To ensure every instruction is completed in a single clock cycle",
+						"To prevent instructions from being fetched before decoding",
+					],
+					c: 0,
+				},
+				{
+					q: "Branch mispredictions can reduce the performance of superscalar processors.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 44 - Modern Branch Prediction and Misprediction Penalties
+				{
+					q: "What happens after a branch misprediction?",
+					a: [
+						"The processor discards affected speculative work and redirects fetching to the correct path",
+						"The processor permanently removes the branch instruction from the program",
+						"The processor commits the incorrect results before executing the correct path",
+						"The processor restarts the entire computer to restore its instruction stream",
+					],
+					c: 0,
+				},
+				{
+					q: "The penalty of a branch misprediction is identical for every processor.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 45 - Why Branch Prediction Is Needed
+				{
+					q: "Why can a conditional branch interrupt the smooth flow of a processor pipeline?",
+					a: [
+						"The processor may not immediately know which instruction should execute next",
+						"The processor must always clear its physical registers before a branch",
+						"The branch instruction prevents the processor from accessing main memory",
+						"The processor must change its clock frequency to evaluate the condition",
+					],
+					c: 0,
+				},
+				{
+					q: "Branch prediction allows a processor to continue working instead of waiting for every branch condition to be resolved.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 46 - How Modern Branch Prediction Works
+				{
+					q: "What information can a modern branch predictor use to predict future branch outcomes?",
+					a: [
+						"Recent branch behaviour and program execution history",
+						"The total amount of physical memory installed",
+						"The number of architectural registers in the instruction set",
+						"The order in which files were loaded by the operating system",
+					],
+					c: 0,
+				},
+				{
+					q: "A branch predictor can learn that a loop's branch is usually taken during repeated iterations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 47 - What Happens When a Prediction Is Wrong?
+				{
+					q: "What is the branch misprediction penalty?",
+					a: [
+						"The wasted time caused by discarding incorrect speculative work and restarting on the correct path",
+						"The additional time required to rename architectural registers before execution",
+						"The number of cycles required to fetch every instruction from main memory",
+						"The time needed to execute both possible paths of a conditional branch",
+					],
+					c: 0,
+				},
+				{
+					q: "The branch misprediction penalty depends on the processor's design and how far speculative execution has progressed.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 48 - A Simple Numerical Example
+				{
+					q: "What is the purpose of a numerical branch prediction example?",
+					a: [
+						"To illustrate how branch prediction penalties can affect processor performance",
+						"To demonstrate how physical registers are allocated during instruction decoding",
+						"To calculate the number of execution units required by a program",
+						"To compare the memory capacity of different processor architectures",
+					],
+					c: 0,
+				},
+				{
+					q: "A numerical branch prediction example can be used to demonstrate the cost of incorrect predictions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 49 - Speculative Execution and In-Order Retirement
+				{
+					q: "What happens to speculative results when a branch prediction is incorrect?",
+					a: [
+						"They are discarded if they depend on the incorrect predicted path",
+						"They are committed before the processor evaluates the actual branch",
+						"They are permanently stored in the architectural register file",
+						"They are reused as the results of the correct branch path",
+					],
+					c: 0,
+				},
+				{
+					q: "Speculative execution allows instructions to execute before a branch outcome is confirmed, while in-order retirement preserves program correctness.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 50 - Speculative Execution Example
+				{
+					q: "In the conditional example, why might the processor execute one branch before knowing whether x > 0?",
+					a: [
+						"It predicts which path is likely and begins executing that path",
+						"It executes both branches and permanently commits both results",
+						"It removes the condition and assumes the first branch is always correct",
+						"It waits until every instruction in the program has completed",
+					],
+					c: 0,
+				},
+				{
+					q: "Speculative execution can allow useful work to begin while a branch condition is still being evaluated.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 51 - If the Prediction Is Correct
+				{
+					q: "What happens when a branch prediction is correct?",
+					a: [
+						"The processor can continue and eventually commit the speculative results",
+						"The processor must discard all instructions from the predicted path",
+						"The processor must restart instruction fetching from the beginning",
+						"The processor must wait for every execution unit to become idle",
+					],
+					c: 0,
+				},
+				{
+					q: "When the prediction is correct, the processor has already made progress along the correct execution path.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 52 - If the Prediction Is Incorrect
+				{
+					q: "What must the processor do after executing instructions along an incorrect predicted path?",
+					a: [
+						"Discard affected speculative work and resume from the correct path",
+						"Commit the speculative results and continue with the predicted path",
+						"Rename every architectural register and restart the operating system",
+						"Continue executing the incorrect path until the program finishes",
+					],
+					c: 0,
+				},
+				{
+					q: "Results from an incorrect speculative path must not become part of the official architectural state.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 53 - Why Can Instructions Execute Out of Order?
+				{
+					q: "Why can I2 and I3 execute while I1 waits for a cache miss?",
+					a: [
+						"They are independent of I1 and already have their required operands",
+						"They both require the value that I1 is loading into R1",
+						"They were fetched from a different program than I1",
+						"They must complete before I1 is allowed to access memory",
+					],
+					c: 0,
+				},
+				{
+					q: "Out-of-order execution allows independent instructions to make progress while another instruction waits for data.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 54 - In-Order Retirement
+				{
+					q: "What happens when I2 and I3 finish before I1 in a processor using a reorder buffer?",
+					a: [
+						"Their results wait until they can be retired in program order",
+						"Their results are immediately committed ahead of I1",
+						"Their results are discarded because they finished too early",
+						"Their results are moved into the instruction cache",
+					],
+					c: 0,
+				},
+				{
+					q: "In-order retirement helps preserve precise exceptions and a consistent architectural state.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 55 - Speculative Execution and In-Order Retirement Diagram
+				{
+					q: "What is the main principle illustrated by the speculative execution and retirement diagram?",
+					a: [
+						"Instructions may execute speculatively, but only correct results become official program state",
+						"Instructions must always execute and retire in exactly the same cycle",
+						"Speculative instructions are always committed before branch instructions",
+						"The processor must complete every instruction before beginning another",
+					],
+					c: 0,
+				},
+				{
+					q: "A processor can execute instructions from a predicted path while delaying their official commitment.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 56 - Machine Parallelism in Modern CPUs
+				{
+					q: "What does a wider issue width allow a processor to do?",
+					a: [
+						"Issue more instructions per clock cycle when suitable instructions and resources are available",
+						"Execute every instruction in the program regardless of dependencies",
+						"Eliminate the need for instruction scheduling and register renaming",
+						"Guarantee that every execution unit remains active during each cycle",
+					],
+					c: 0,
+				},
+				{
+					q: "A larger instruction window can reveal more independent work, but it also increases hardware complexity and resource requirements.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 57 - Machine Parallelism Flow
+				{
+					q: "What is the purpose of the machine parallelism flow?",
+					a: [
+						"To illustrate how hardware resources and scheduling support parallel instruction execution",
+						"To show how programs are divided into separate operating system processes",
+						"To explain how memory addresses are converted into physical addresses",
+						"To demonstrate how instructions are stored in the register file",
+					],
+					c: 0,
+				},
+				{
+					q: "Machine parallelism depends on both available hardware resources and the ability to identify ready instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 58 - Explanation of Machine Parallelism
+				{
+					q: "Why does a larger instruction window not guarantee better processor performance?",
+					a: [
+						"The program may still have dependencies or other limitations that prevent parallel execution",
+						"The processor must reduce its clock frequency whenever the window grows",
+						"A larger window prevents the processor from using multiple execution units",
+						"The instruction window automatically increases the number of branch mispredictions",
+					],
+					c: 0,
+				},
+				{
+					q: "A four-issue processor may issue fewer than four instructions per cycle because of dependencies or unavailable resources.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 59 - Speedups of Machine Organizations Without Procedural Dependencies
+				{
+					q: "What is the main purpose of comparing speedups across different machine organizations?",
+					a: [
+						"To examine how additional parallel execution capability can improve instruction throughput",
+						"To determine how much physical memory is required by each instruction set",
+						"To compare the number of architectural registers in different processors",
+						"To calculate the number of branch instructions in a typical program",
+					],
+					c: 0,
+				},
+				{
+					q: "The speedup possible from additional machine parallelism depends on the instructions available to execute independently.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 60 - Why More Issue Width Does Not Always Mean More Performance
+				{
+					q: "What does issue width represent?",
+					a: [
+						"The maximum number of instructions a processor can issue during one clock cycle",
+						"The number of instructions that must finish before the next clock cycle",
+						"The number of physical registers available for instruction renaming",
+						"The number of pipeline stages used to execute a single instruction",
+					],
+					c: 0,
+				},
+				{
+					q: "Increasing issue width guarantees a proportional increase in program performance.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 61 - Independent Instructions Example
+				{
+					q: "Why can a 4-wide processor potentially issue all four instructions in Example A during one cycle?",
+					a: [
+						"The instructions are independent and suitable execution resources are available",
+						"The instructions all depend on the same result from the first instruction",
+						"The processor executes each instruction in a separate clock cycle",
+						"The instructions use the same destination register and must be combined",
+					],
+					c: 0,
+				},
+				{
+					q: "A 2-wide processor requires at least two issue cycles to issue four independent instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 62 - Dependent Instructions Example
+				{
+					q: "Why can a 4-wide processor not execute all four additions simultaneously in Example B?",
+					a: [
+						"Each instruction depends on the result produced by the preceding instruction",
+						"The processor has fewer architectural registers than the instruction sequence requires",
+						"All four instructions require access to the same memory address",
+						"The processor cannot execute addition instructions in parallel",
+					],
+					c: 0,
+				},
+				{
+					q: "Increasing issue width cannot eliminate true data dependencies between instructions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 63 - Branch Mispredictions
+				{
+					q: "How can branch mispredictions affect a processor with a wide issue width?",
+					a: [
+						"They can leave more potential issue slots unused while the processor recovers",
+						"They automatically increase the number of instructions retired per cycle",
+						"They allow instructions from both branch paths to be committed",
+						"They remove the need for instruction scheduling after a branch",
+					],
+					c: 0,
+				},
+				{
+					q: "Incorrect branch predictions can force the processor to discard speculative work and restart instruction fetching.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 64 - Execution-Unit Limitations
+				{
+					q: "Why might a 4-wide processor be unable to execute four instructions in the same cycle?",
+					a: [
+						"It may not have enough suitable execution units for the required operations",
+						"It must always execute instructions in groups of two",
+						"It cannot use multiple execution units with a shared instruction cache",
+						"It must complete all memory operations before executing arithmetic",
+					],
+					c: 0,
+				},
+				{
+					q: "Issue width alone determines how many instructions can physically execute simultaneously, regardless of execution-unit availability.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 65 - Memory Delays
+				{
+					q: "How can a cache miss affect instruction execution?",
+					a: [
+						"It can delay instructions that require the unavailable memory data",
+						"It automatically increases the processor's available issue width",
+						"It removes dependencies between instructions using the same register",
+						"It allows memory instructions to bypass all execution units",
+					],
+					c: 0,
+				},
+				{
+					q: "Increasing issue width automatically reduces memory access latency and cache misses.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 66 - Simple Comparison of Issue Widths
+				{
+					q: "What is the main advantage of a wider issue processor compared with a narrower issue processor?",
+					a: [
+						"It offers greater potential throughput when enough independent instructions and resources are available",
+						"It eliminates the delays caused by dependent instructions and memory accesses",
+						"It guarantees that branch mispredictions require fewer recovery cycles",
+						"It removes the need for suitable execution units for each instruction",
+					],
+					c: 0,
+				},
+				{
+					q: "A wider issue processor provides more opportunities for parallel execution, not guaranteed proportional speedup.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 67 - Superscalar Execution
+				{
+					q: "What is the central idea demonstrated by superscalar execution?",
+					a: [
+						"Multiple independent instructions can be processed in parallel during the same clock cycle",
+						"Every instruction must pass through the same execution unit sequentially",
+						"Instructions are divided into smaller programs that run on separate computers",
+						"The processor executes only one instruction until its results are committed",
+					],
+					c: 0,
+				},
+				{
+					q: "Superscalar execution attempts to increase the amount of useful work completed per clock cycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 68 - Superscalar Implementation
+				{
+					q: "Which mechanism is required to maintain correct program state when multiple instructions execute in parallel?",
+					a: [
+						"A mechanism for committing results in the correct order",
+						"A mechanism for preventing instructions from using physical registers",
+						"A mechanism for forcing every execution unit to finish simultaneously",
+						"A mechanism for removing all conditional branches from the program",
+					],
+					c: 0,
+				},
+				{
+					q: "A superscalar implementation requires mechanisms for detecting dependencies and initiating multiple instructions in parallel.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 69 - Summary
+				{
+					q: "Which statement best summarizes the performance limitations of modern superscalar processors?",
+					a: [
+						"Dependencies, branch mispredictions, resource conflicts, memory delays, and limited parallelism",
+						"Instruction decoding, register naming, and clock frequency are the only significant limitations",
+						"Physical register count and instruction cache size completely determine performance",
+						"Increasing issue width removes most limitations once enough execution units are installed",
+					],
+					c: 0,
+				},
+				{
+					q: "Modern superscalar processors use techniques such as register renaming, speculative execution, and in-order retirement to improve performance while preserving correct results.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+		},
 	},
 
 	CloudComp: {
@@ -15181,6 +18100,1212 @@ window.questionBank = {
 				c: 3,
 			},
 		],
+		finalExam: {
+			Week7_Thursday: [
+				// Slide 1 - Cloud Databases: Security, Operations & Advanced Patterns
+				{
+					q: "Why does operating a cloud database require more than simply deploying it?",
+					a: [
+						"Organizations must secure information, manage access, monitor performance, control costs, and prepare for failures.",
+						"Organizations must manually maintain every physical server and replace all cloud infrastructure.",
+						"Cloud databases require applications to manage all network infrastructure and provider services.",
+						"Cloud databases cannot provide scalability or availability without additional hardware.",
+					],
+					c: 0,
+				},
+				{
+					q: "Using a managed cloud database means the customer no longer needs to configure security or monitor database activity.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 2 - Learning Objectives
+				{
+					q: "Which two measurements help organizations define their database disaster-recovery requirements?",
+					a: [
+						"Recovery Time Objective (RTO) and Recovery Point Objective (RPO)",
+						"Input/Output Operations Per Second (IOPS) and database query latency",
+						"CPU utilization and available database storage capacity",
+						"Identity and Access Management (IAM) and Role-Based Access Control (RBAC)",
+					],
+					c: 0,
+				},
+				{
+					q: "Maintaining database backups is sufficient for disaster recovery, even if restoration procedures have never been tested.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 4 - Shared Responsibility for Databases
+				{
+					q: "An organization uses a managed database service but gives every application administrator unrestricted database access. Who is responsible for correcting this permission problem?",
+					a: [
+						"The customer, because it configures user permissions and manages access to its data.",
+						"The cloud provider, because it maintains the physical servers and database infrastructure.",
+						"The cloud provider, because managed services automatically determine application permissions.",
+						"The database hardware manufacturer, because it controls the underlying storage equipment.",
+					],
+					c: 0,
+				},
+				{
+					q: "Although a cloud provider may maintain automated backup infrastructure, the customer must configure retention requirements and test restoration procedures.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Encryption at Rest & in Transit
+				{
+					q: "An application sends a database query over a network. Which security mechanism protects the information while it is being transmitted?",
+					a: [
+						"Transport Layer Security (TLS), which encrypts communication between connected systems.",
+						"Transparent Data Encryption (TDE), which encrypts database files stored on disk.",
+						"Storage tiering, which moves information between different storage categories.",
+						"Role-Based Access Control (RBAC), which assigns database permissions according to roles.",
+					],
+					c: 0,
+				},
+				{
+					q: "Transparent Data Encryption generally requires an application to manually encrypt and decrypt every database query.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 6 - Identity & Access Control
+				{
+					q: "An online shopping application component only needs to display product information. Which security principle should determine its database permissions?",
+					a: [
+						"Least Privilege, granting the component only the permissions required to read product records.",
+						"Full Administrative Access, allowing the component to modify all database structures and records.",
+						"Shared Credentials, allowing every application component to use the same database account.",
+						"Public Authentication, allowing the component to connect without verifying its identity.",
+					],
+					c: 0,
+				},
+				{
+					q: "DDL commands modify database structures, while DML commands are used to insert, retrieve, update, and delete records.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Network Security for Databases
+				{
+					q: "An online shopping application has a web server, an application server, and a database. Which network arrangement best follows the lecture's recommendations?",
+					a: [
+						"Allow the application server to access the database through a private network while restricting direct public access.",
+						"Allow customers to connect directly to the database through its public IP address.",
+						"Place the database on an unrestricted public subnet so every application component can reach it.",
+						"Disable network filtering so the database can accept connections from any external system.",
+					],
+					c: 0,
+				},
+				{
+					q: "A Bastion Host or AWS Systems Manager Session Manager can provide controlled administrative access to private database resources.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Backup Strategies
+				{
+					q: "An employee accidentally deletes important customer records at 2:00 PM. Which backup capability could allow administrators to recover the database to a moment shortly before the deletion?",
+					a: [
+						"Point-in-Time Recovery (PITR), which restores the database to a selected time within its retention period.",
+						"Storage Tiering, which moves frequently accessed information into higher-performance storage.",
+						"Connection Pooling, which reuses database connections to reduce processing overhead.",
+						"Read Scaling, which distributes database read requests across multiple instances.",
+					],
+					c: 0,
+				},
+				{
+					q: "A BACPAC file packages a database's schema and data into a single file, while a database dump commonly contains exported SQL statements or data.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Disaster Recovery Patterns
+				{
+					q: "An organization needs a disaster-recovery arrangement with very low recovery time and near-zero data loss. Which pattern best matches those requirements?",
+					a: [
+						"Multi-Region Active, where database operations are supported across multiple active regions.",
+						"Backup and Restore, where services are rebuilt using stored backup copies.",
+						"Pilot Light, where only the minimum core infrastructure remains running.",
+						"Warm Standby, where a scaled but functional secondary environment is maintained.",
+					],
+					c: 0,
+				},
+				{
+					q: "Recovery Time Objective (RTO) describes the acceptable amount of data loss, while Recovery Point Objective (RPO) describes the time required to restore a service.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 10 - Monitoring & Observability
+				{
+					q: "A database administrator notices that a read replica is returning older information than the primary database. Which metric should be investigated?",
+					a: [
+						"Replication lag, which measures the delay between changes on the primary and their appearance on replicas.",
+						"Storage throughput, which measures the amount of data transferred over a period of time.",
+						"CPU utilization, which measures the processing capacity being consumed by the database.",
+						"Connection count, which measures how many users or applications are connected.",
+					],
+					c: 0,
+				},
+				{
+					q: "An alerting strategy should distinguish between different incident severities and route alerts to the appropriate technical staff.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Performance Tuning Essentials
+				{
+					q: "A database frequently searches for customers using their email addresses. Which optimization could improve the performance of these searches?",
+					a: [
+						"Create an index on the email-address column so the database can locate matching records more efficiently.",
+						"Remove frequently used indexes so the database has fewer structures to maintain.",
+						"Increase the number of application passwords so more users can access the database.",
+						"Move all customer records into object storage to avoid using relational database tables.",
+					],
+					c: 0,
+				},
+				{
+					q: "Connection pooling reduces the overhead of repeatedly opening and closing database connections by maintaining reusable connections.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Cost Optimization Levers
+				{
+					q: "A company operates a database continuously with predictable demand throughout the year. Which pricing approach could reduce its cloud expenditure?",
+					a: [
+						"Reserved Instances or Savings Plans, which can provide discounts in exchange for a longer commitment.",
+						"On-Demand Capacity, which always requires a fixed multi-year payment regardless of usage.",
+						"Cross-Region Replication, which automatically eliminates all database transfer charges.",
+						"Manual Snapshots, which replace the need to pay for database storage and processing.",
+					],
+					c: 0,
+				},
+				{
+					q: "Organizations should delete unused backups and snapshots without checking retention requirements because unused backup storage always represents unnecessary expenditure.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 13 - Serverless Database Patterns
+				{
+					q: "An application experiences unpredictable bursts of database requests and does not want to provision a fixed request capacity in advance. Which service option is particularly suited to this workload?",
+					a: [
+						"DynamoDB On-Demand, which charges according to database requests rather than requiring fixed provisioned request capacity.",
+						"A permanently oversized relational instance, which maintains the same capacity regardless of demand.",
+						"A manual snapshot schedule, which automatically adjusts database processing capacity.",
+						"A fixed storage archive, which provides automatic scaling for relational database queries.",
+					],
+					c: 0,
+				},
+				{
+					q: "Serverless databases are always less expensive than provisioned databases, even when they experience sustained high usage.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 14 - Multi-Region & Global Databases
+				{
+					q: "Which database service uses a primary region and secondary regions, where the primary normally handles writes and secondary regions can support reads and disaster recovery?",
+					a: [
+						"Amazon Aurora Global Database",
+						"Amazon DynamoDB Global Tables",
+						"Google Cloud Spanner",
+						"Azure Cosmos DB Serverless",
+					],
+					c: 0,
+				},
+				{
+					q: "Multi-region database architectures can introduce additional costs through replicated storage and cross-region data transfers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Advanced Migration Techniques
+				{
+					q: "An organization is migrating a database to the cloud. It wants changes made to the original database to continue reaching the target database while the migration is underway. Which technique supports this?",
+					a: [
+						"Continuous Replication using Change Data Capture (CDC) to transfer new and modified records.",
+						"Storage Tiering to move older records into lower-cost archival storage.",
+						"Connection Pooling to maintain reusable connections between applications and databases.",
+						"Role-Based Access Control to assign permissions to users based on their responsibilities.",
+					],
+					c: 0,
+				},
+				{
+					q: "During a blue-green cutover, the new environment is prepared and tested while the existing production environment continues serving users before traffic is redirected.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Compliance & Data Governance
+				{
+					q: "An organization must ensure that certain customer information is stored and processed within a particular geographic boundary. Which governance consideration applies?",
+					a: [
+						"Data residency, which concerns the geographic location where information is stored and processed.",
+						"Connection pooling, which concerns the reuse of database connections.",
+						"Query optimization, which concerns improving database query execution.",
+						"Read scaling, which concerns distributing database read requests.",
+					],
+					c: 0,
+				},
+				{
+					q: "Access reviews help organizations identify users or applications that no longer require permissions to production databases.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Common Failure Modes & Mitigations
+				{
+					q: "A production database is approaching its maximum storage capacity. Which mitigation best matches the lecture's recommendations?",
+					a: [
+						"Configure storage auto-growth, monitor free space, and clean up unnecessary data where appropriate.",
+						"Increase database connection pooling and remove all storage monitoring alerts.",
+						"Disable database backups and move all application requests to read replicas.",
+						"Rotate database credentials and increase the number of administrative accounts.",
+					],
+					c: 0,
+				},
+				{
+					q: "Credential leakage can be mitigated by avoiding hardcoded credentials, rotating secrets, and using identity-based access where possible.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Operational Runbooks to Maintain
+				{
+					q: "An administrator accidentally deletes important records and needs to restore the database to a moment before the deletion. Which operational runbook should be followed?",
+					a: [
+						"Point-in-Time Restore, which documents how to restore, validate, and redirect application traffic.",
+						"Credential Rotation, which documents how to replace database passwords and authentication credentials.",
+						"Scaling Up or Down, which documents how to adjust database capacity and verify performance.",
+						"Maintenance Windows, which documents how to schedule upgrades and notify affected users.",
+					],
+					c: 0,
+				},
+				{
+					q: "An incident-response runbook should identify who to contact, which metrics to examine, how to investigate the problem, and how to verify recovery.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Database Security Checklist
+				{
+					q: "Which combination of controls best matches the database security checklist?",
+					a: [
+						"Encryption at rest, enforced TLS, private network access, least-privilege permissions, audit logging, and tested backups.",
+						"Public database access, shared administrator accounts, unencrypted connections, and manually maintained credentials.",
+						"Automatic scaling, storage tiering, read replicas, query caching, and reserved pricing commitments.",
+						"Blue-green deployment, schema conversion, continuous replication, and application feature flags.",
+					],
+					c: 0,
+				},
+				{
+					q: "Having automated backups configured guarantees successful recovery, even if the organization has never tested its restoration procedures.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 20 - Recommended Observability Stack
+				{
+					q: "An administrator wants to trace a slow online shopping request as it moves through the web server, application server, payment service, and database. Which observability capability is most appropriate?",
+					a: [
+						"Distributed tracing, which follows requests across multiple application components.",
+						"Storage tiering, which moves information between different storage categories.",
+						"Database snapshots, which create copies of database information.",
+						"Role-Based Access Control, which assigns permissions according to user roles.",
+					],
+					c: 0,
+				},
+				{
+					q: "Central logging and SIEM systems can help correlate database authentication events with unusual activity from other application components.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Common Anti-Patterns to Avoid
+				{
+					q: "An organization allows every employee to connect to its production database using the same administrator account. Which anti-pattern does this represent?",
+					a: [
+						"Using shared administrator accounts instead of assigning appropriate individual permissions.",
+						"Using separate database roles for application and administrative responsibilities.",
+						"Using private endpoints to restrict database access to approved networks.",
+						"Using automated backups with documented restoration procedures.",
+					],
+					c: 0,
+				},
+				{
+					q: "Over-relying on vertical scaling can be problematic because increasing the size of a database instance does not necessarily address every performance issue.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Emerging Trends
+				{
+					q: "Which emerging database technology is particularly relevant to Retrieval-Augmented Generation (RAG) applications?",
+					a: [
+						"Vector databases, which can store and retrieve vector representations used by AI applications.",
+						"Relational snapshots, which preserve database copies before scheduled maintenance.",
+						"Connection proxies, which reuse database connections across application requests.",
+						"Storage archives, which retain older database exports for long-term preservation.",
+					],
+					c: 0,
+				},
+				{
+					q: "FinOps for data focuses on managing and optimizing cloud expenditure associated with data and database services.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Illustrative Architecture Patterns
+				{
+					q: "An Internet of Things (IoT) application collects timestamped information from connected devices. Which architecture best matches the lecture's example?",
+					a: [
+						"A time-series database for incoming measurements, object storage for raw data, and an analytics warehouse for reporting.",
+						"A relational database for all measurements, a payment gateway for raw data, and a cache for long-term reporting.",
+						"A document database for all measurements, a database proxy for archival storage, and a snapshot for analytics.",
+						"A global relational database for all measurements, a web server for archival storage, and a queue for reporting.",
+					],
+					c: 0,
+				},
+				{
+					q: "The financial-system example uses a relational database, Multi-AZ deployment, cross-region disaster recovery, and strict encryption.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Summary
+				{
+					q: "Which statement best summarizes the lecture's approach to secure and reliable cloud database operation?",
+					a: [
+						"It requires appropriate security controls, tested recovery plans, continuous monitoring, optimization, and operational discipline.",
+						"It primarily requires choosing the largest available database instance and allowing the provider to manage everything.",
+						"It depends on eliminating backups and relying exclusively on multi-region replication for recovery.",
+						"It requires using serverless databases for every workload and avoiding traditional database architectures.",
+					],
+					c: 0,
+				},
+				{
+					q: "Serverless and multi-region architectures provide flexibility, but they can also introduce additional costs, consistency concerns, latency, and operational complexity.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Next Steps & Resources
+				{
+					q: "Which combination of actions is recommended as a practical starting point for operating a cloud database securely?",
+					a: [
+						"Enable encryption, restrict public access, configure automated backups, and establish monitoring dashboards.",
+						"Disable encryption, allow unrestricted access, remove backups, and avoid collecting database metrics.",
+						"Replace all database roles with shared accounts and postpone monitoring until an incident occurs.",
+						"Use only manual snapshots, public endpoints, and fixed database capacity for every workload.",
+					],
+					c: 0,
+				},
+			],
+			Week8_Tuesday: [
+				// Slide 1 - DevOps & CI/CD Foundations in the Cloud
+				{
+					q: "What is the central goal of connecting software development and operations in a cloud environment?",
+					a: [
+						"To make software delivery more automated, repeatable, scalable, and observable",
+						"To allow development teams to work independently from operations teams",
+						"To replace application testing with cloud-based deployment services",
+						"To reduce the need for version control and infrastructure management",
+					],
+					c: 0,
+				},
+				{
+					q: "DevOps treats building and operating software as connected activities rather than completely separate processes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - What is DevOps?
+				{
+					q: "What does shared ownership mean in a DevOps environment?",
+					a: [
+						"Only operations staff are responsible for application reliability",
+						"Development teams are responsible for features, while security teams handle all quality concerns",
+						"Everyone involved contributes to reliability and user outcomes",
+						"Business teams make technical decisions without involving developers",
+					],
+					c: 2,
+				},
+				{
+					q: "DevOps encourages collaboration between development, operations, security, and business teams.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Core DevOps Principles
+				{
+					q: "What does the DevOps principle of 'shift left' involve?",
+					a: [
+						"Moving security, testing, and quality checks earlier in the development lifecycle",
+						"Moving application deployment to the final stage of development",
+						"Reducing the number of automated tests before production",
+						"Separating security responsibilities from development activities",
+					],
+					c: 0,
+				},
+				{
+					q: "Infrastructure as Code involves defining infrastructure through version-controlled files or templates.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Why DevOps Thrives in the Cloud
+				{
+					q: "How do elastic cloud resources support DevOps workflows?",
+					a: [
+						"They require teams to maintain permanent build machines for every project",
+						"They allow build agents and test environments to be created when needed",
+						"They prevent pipelines from deploying applications across multiple regions",
+						"They eliminate the need to monitor infrastructure usage and costs",
+					],
+					c: 1,
+				},
+				{
+					q: "The cloud's pay-as-you-go model can align costs with actual pipeline usage and compute time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Continuous Integration, Continuous Delivery, and Continuous Deployment
+				{
+					q: "What is the main difference between continuous delivery and continuous deployment?",
+					a: [
+						"Continuous delivery requires manual testing, while continuous deployment removes all testing",
+						"Continuous delivery keeps software releasable, while continuous deployment automatically releases qualifying changes",
+						"Continuous delivery only builds software, while continuous deployment only packages artifacts",
+						"Continuous delivery deploys every change to production, while continuous deployment requires approval",
+					],
+					c: 1,
+				},
+				{
+					q: "Continuous deployment releases qualifying changes to production without requiring a human approval gate.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - CI/CD Pipeline Stages
+				{
+					q: "Which sequence correctly represents the five main stages of a CI/CD pipeline?",
+					a: [
+						"Build, Source, Artifact, Test, Deploy",
+						"Source, Test, Build, Deploy, Artifact",
+						"Source, Build, Test, Artifact, Deploy",
+						"Test, Source, Build, Artifact, Deploy",
+					],
+					c: 2,
+				},
+				{
+					q: "The artifact stage stores the packaged output that can be promoted to later environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Source Control & Pipeline Triggers
+				{
+					q: "Which of the following is an example of an event-driven pipeline trigger?",
+					a: [
+						"A developer manually editing a local configuration file",
+						"A scheduled event or a pull request being created",
+						"An application displaying a message to an end user",
+						"A cloud server remaining active without receiving changes",
+					],
+					c: 1,
+				},
+				{
+					q: "Protected branches can require code reviews, successful status checks, and signed commits before accepting changes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Build Stage Deep Dive
+				{
+					q: "What is the purpose of dependency lock files during the build stage?",
+					a: [
+						"To prevent developers from adding new application features",
+						"To ensure builds use consistent dependency versions across environments",
+						"To automatically deploy completed builds to production",
+						"To remove external libraries before application compilation",
+					],
+					c: 1,
+				},
+				{
+					q: "Ephemeral build agents are temporary cloud-hosted runners that can be created when needed and removed after a job.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Automated Testing in the Pipeline
+				{
+					q: "Which type of automated test examines interactions between application components and external systems?",
+					a: [
+						"Unit testing",
+						"Performance testing",
+						"Integration testing",
+						"End-to-end testing",
+					],
+					c: 2,
+				},
+				{
+					q: "Static Application Security Testing (SAST) examines source code for potential security weaknesses without requiring the application to run.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Artifact Management
+				{
+					q: "Why should artifacts remain immutable as they move through different environments?",
+					a: [
+						"To ensure the same versioned package that passed testing is used during deployment",
+						"To allow each environment to modify the package independently",
+						"To prevent teams from retrieving previously released application versions",
+						"To automatically update dependencies whenever an artifact is deployed",
+					],
+					c: 0,
+				},
+				{
+					q: "NuGet, npm, PyPI, and Maven are examples of package registries or package management ecosystems.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Deployment Strategies
+				{
+					q: "Which deployment strategy sends a small percentage of traffic to a new application version before increasing its exposure?",
+					a: ["Rolling update", "Recreate", "Blue-green", "Canary"],
+					c: 3,
+				},
+				{
+					q: "A recreate deployment stops the old application version before starting the new one, which can cause downtime.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Cloud-Native CI/CD Platforms
+				{
+					q: "Which group contains only platform-agnostic CI/CD tools listed in the lecture?",
+					a: [
+						"CodePipeline, CodeBuild, and CodeDeploy",
+						"Cloud Build, Cloud Deploy, and Artifact Registry",
+						"GitHub Actions, GitLab CI, Jenkins, and CircleCI",
+						"Azure DevOps, Azure Pipelines, and Container Apps",
+					],
+					c: 2,
+				},
+				{
+					q: "AWS CodePipeline, CodeBuild, and CodeDeploy are examples of services associated with AWS CI/CD.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Infrastructure as Code (IaC)
+				{
+					q: "What does idempotent apply mean when managing infrastructure?",
+					a: [
+						"Every deployment creates a completely new set of resources",
+						"Repeatedly applying the same configuration converges on the same desired state",
+						"Infrastructure changes can only be performed manually",
+						"Applying infrastructure code permanently prevents future configuration changes",
+					],
+					c: 1,
+				},
+				{
+					q: "Drift detection identifies differences between the infrastructure defined in code and the infrastructure that actually exists.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Containers in the CI/CD Pipeline
+				{
+					q: "What is a benefit of using multi-stage container builds?",
+					a: [
+						"They allow different application versions to share one running container",
+						"They keep the final image smaller by excluding unnecessary build tools",
+						"They eliminate the need to test container images before deployment",
+						"They require every environment to use a different container image",
+					],
+					c: 1,
+				},
+				{
+					q: "Using the same container image in development, testing, staging, and production helps reduce environment differences.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Deploying to Kubernetes
+				{
+					q: "What is the primary role of GitOps controllers such as Argo CD and Flux?",
+					a: [
+						"To compile application source code into executable binaries",
+						"To scan application dependencies for known security vulnerabilities",
+						"To reconcile the running cluster state with configuration stored in Git",
+						"To replace Kubernetes manifests with manually configured resources",
+					],
+					c: 2,
+				},
+				{
+					q: "Kubernetes resource requests and limits help prevent one workload from consuming excessive resources and affecting others.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Environment Promotion Path
+				{
+					q: "What is the main purpose of the staging environment in the promotion path?",
+					a: [
+						"To provide a production-like environment for final release validation",
+						"To allow developers to make rapid changes without automated testing",
+						"To replace integration testing with manual code reviews",
+						"To serve as the permanent location for application source code",
+					],
+					c: 0,
+				},
+				{
+					q: "The production environment should use a controlled release process with monitoring and rollback readiness.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Secrets in CI/CD Pipelines
+				{
+					q: "Why are short-lived credentials preferred over long-lived static keys in CI/CD pipelines?",
+					a: [
+						"They allow pipeline roles to avoid using permissions entirely",
+						"They reduce the period during which a stolen credential can be misused",
+						"They remove the need for secret managers and access auditing",
+						"They allow credentials to be stored directly in source repositories",
+					],
+					c: 1,
+				},
+				{
+					q: "Least privilege means that each pipeline role should receive only the permissions required for its particular stage.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Observability & Feedback Loops
+				{
+					q: "What does lead time for changes measure as a DORA metric?",
+					a: [
+						"The percentage of deployments that cause incidents",
+						"The number of times a pipeline successfully runs each day",
+						"The time between a code commit and its production deployment",
+						"The average time required to restore a failed cloud server",
+					],
+					c: 2,
+				},
+				{
+					q: "Change failure rate measures the percentage of deployments that result in incidents or other failures.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Common Pipeline Patterns
+				{
+					q: "What is the purpose of matrix builds in a CI/CD pipeline?",
+					a: [
+						"To test software across multiple operating systems, languages, or runtime versions",
+						"To deploy the same application to several production regions simultaneously",
+						"To combine multiple repositories into a single source-control branch",
+						"To separate infrastructure configuration from application source code",
+					],
+					c: 0,
+				},
+				{
+					q: "Monorepo pipelines can use path-based triggers to run only the relevant builds and tests when specific parts of a repository change.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Security Foundations for Pipelines
+				{
+					q: "What is the purpose of signing commits and container images in a secure pipeline?",
+					a: [
+						"To reduce the size of application packages before deployment",
+						"To verify the integrity and origin of source changes and resulting packages",
+						"To automatically remove credentials from all pipeline environments",
+						"To ensure that every deployment uses a different artifact version",
+					],
+					c: 1,
+				},
+				{
+					q: "Audit logging records pipeline actions so that teams can investigate events and review what happened during builds and deployments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - CI/CD Best Practices
+				{
+					q: "What does the recommendation to 'fail loudly and early' mean for a CI/CD pipeline?",
+					a: [
+						"Allowing failed tests to continue so later stages can finish",
+						"Stopping the pipeline when a required quality gate fails",
+						"Disabling automated checks when a deployment deadline approaches",
+						"Waiting until production to identify application quality problems",
+					],
+					c: 1,
+				},
+				{
+					q: "Treating the pipeline as a product means assigning ownership to it, testing it, monitoring it, and improving it over time.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Common Challenges & Pitfalls
+				{
+					q: "What is secret sprawl in a software delivery environment?",
+					a: [
+						"The use of temporary credentials instead of permanent access keys",
+						"The process of automatically rotating credentials after deployment",
+						"Credentials becoming scattered across repositories, files, tools, and systems",
+						"The practice of restricting secret access to authorized pipeline stages",
+					],
+					c: 2,
+				},
+				{
+					q: "Environment drift occurs when manual changes or inconsistent configurations cause environments such as staging and production to diverge.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Key Takeaways
+				{
+					q: "Which statement best summarizes the relationship between DevOps and automation?",
+					a: [
+						"DevOps is primarily a collection of tools that replaces team collaboration",
+						"DevOps combines organizational culture and automation to improve software delivery",
+						"DevOps focuses on deployment speed while leaving reliability to operations teams",
+						"DevOps eliminates the need for security and observability once a pipeline exists",
+					],
+					c: 1,
+				},
+				{
+					q: "Infrastructure as Code and containers help make environments more reproducible and reduce differences between development, testing, and production.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Summary & Next Steps
+				{
+					q: "The CI/CD pipeline model follows the stages of source, build, test, artifact, and deploy.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			Week9_Tuesday: [
+				// Slide 1 - Multi-Cloud Architecture Fundamentals
+				{
+					q: "What does multi-cloud architecture involve?",
+					a: [
+						"Using multiple private data centres managed by one organization",
+						"Using two or more public cloud providers as part of an IT environment",
+						"Combining several applications within a single cloud provider",
+						"Moving all organizational workloads from public clouds to on-premises systems",
+					],
+					c: 1,
+				},
+				{
+					q: "Adopting multiple cloud providers requires coordination of application design, identity, networking, data placement, and costs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 2 - Learning Objectives
+				{
+					q: "The decision framework includes assessing business drivers, mapping workloads, selecting patterns, defining boundaries, and validating the design.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - What Is Multi-Cloud?
+				{
+					q: "Which characteristic best distinguishes a multi-cloud environment?",
+					a: [
+						"It deliberately uses multiple public cloud providers for applications and services",
+						"It combines a private data centre with a single public cloud provider",
+						"It requires every application component to operate across all providers",
+						"It uses only provider-independent infrastructure and management services",
+					],
+					c: 0,
+				},
+				{
+					q: "Using multiple public cloud providers automatically eliminates vendor lock-in, regardless of application dependencies.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 4 - Multi-Cloud vs. Hybrid Cloud vs. Poly-Cloud
+				{
+					q: "What is the primary distinction between hybrid cloud and multi-cloud?",
+					a: [
+						"Hybrid cloud uses several public providers, while multi-cloud requires a private data centre",
+						"Hybrid cloud selects specialized services, while multi-cloud combines only on-premises systems",
+						"Hybrid cloud combines public cloud with private or on-premises infrastructure",
+						"Hybrid cloud requires separate providers for compute, analytics, and databases",
+					],
+					c: 2,
+				},
+				{
+					q: "Poly-cloud emphasizes selecting different cloud providers for their specialized services and capabilities.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Drivers for Multi-Cloud Adoption
+				{
+					q: "Why might an organization adopt a second cloud provider after a merger or acquisition?",
+					a: [
+						"To ensure that both organizations use identical management consoles",
+						"To avoid migrating or immediately consolidating inherited cloud environments",
+						"To eliminate the need for shared security and governance policies",
+						"To guarantee that all applications become portable between providers",
+					],
+					c: 1,
+				},
+				{
+					q: "Cost optimization through multi-cloud should consider networking, data transfers, training, licensing, and operational effort in addition to compute prices.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Business Benefits
+				{
+					q: "What must an organization have for multi-cloud to provide meaningful resilience during a provider outage?",
+					a: [
+						"Separate billing accounts and independent cloud management consoles",
+						"Applications deployed on different providers without shared dependencies",
+						"Replicated data, tested recovery procedures, sufficient capacity, and working connectivity",
+						"Identical infrastructure configurations without automated failover procedures",
+					],
+					c: 2,
+				},
+				{
+					q: "Using multiple cloud providers can improve negotiation power by giving an organization alternatives when discussing prices and contract terms.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Technical Benefits
+				{
+					q: "How can technology diversity benefit a multi-cloud environment?",
+					a: [
+						"It guarantees that all cloud providers will experience identical failures",
+						"It reduces reliance on one technology ecosystem and can reduce correlated failure modes",
+						"It ensures that every application uses the same provider-specific database",
+						"It eliminates the need for staff to understand different cloud platforms",
+					],
+					c: 1,
+				},
+				{
+					q: "Containers, Infrastructure as Code, and well-defined APIs can support migration flexibility, but they do not guarantee complete portability.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Challenges of Multi-Cloud
+				{
+					q: "What does identity sprawl refer to in a multi-cloud environment?",
+					a: [
+						"The duplication of application data across multiple geographic regions",
+						"The use of several network connections between cloud providers",
+						"The separate management of users, roles, service accounts, and credentials across providers",
+						"The process of distributing application traffic between multiple cloud environments",
+					],
+					c: 2,
+				},
+				{
+					q: "Using multiple providers can increase the security surface because there are more accounts, interfaces, configurations, and network paths to protect.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Core Architectural Patterns
+				{
+					q: "Which architectural pattern provides additional cloud capacity when demand exceeds the primary environment's available capacity?",
+					a: [
+						"Active-passive",
+						"Distributed data",
+						"Service abstraction",
+						"Cloud bursting",
+					],
+					c: 3,
+				},
+				{
+					q: "An active-passive architecture normally uses one cloud for production traffic and maintains another as a standby recovery environment.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Active-Active Architecture
+				{
+					q: "What is a major trade-off associated with synchronous data consistency in an active-active architecture?",
+					a: [
+						"It can improve consistency but introduce latency because changes may need confirmation across systems",
+						"It eliminates the need for network communication between cloud environments",
+						"It allows replicas to remain permanently inconsistent without affecting applications",
+						"It reduces the need to coordinate application deployments across providers",
+					],
+					c: 0,
+				},
+				{
+					q: "An active-active architecture can use a global load balancer to distribute requests across multiple cloud environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Active-Passive and Disaster Recovery Patterns
+				{
+					q: "Which disaster recovery approach keeps only essential core services running in the recovery environment until additional resources are needed?",
+					a: [
+						"Hot standby",
+						"Warm standby",
+						"Pilot light",
+						"Backup and restore",
+					],
+					c: 2,
+				},
+				{
+					q: "A hot standby is generally more expensive than a pilot-light design because more resources are kept provisioned and ready for failover.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Cloud Bursting Pattern
+				{
+					q: "Which situation is particularly suitable for cloud bursting?",
+					a: [
+						"A system that requires all data to remain permanently within one isolated environment",
+						"A retailer that needs temporary additional computing capacity during a seasonal sales peak",
+						"An application that cannot operate outside its primary cloud under any circumstances",
+						"A workload that must maintain identical resource consumption throughout the year",
+					],
+					c: 1,
+				},
+				{
+					q: "Cold-start latency can occur when additional resources in a secondary cloud take time to start and become ready during peak demand.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Data Gravity and Placement
+				{
+					q: "What does the concept of data gravity suggest when designing a multi-cloud architecture?",
+					a: [
+						"Large datasets should always be copied to every available cloud provider",
+						"Applications should be distributed evenly regardless of where their data is stored",
+						"Compute resources may be more efficiently moved closer to large datasets",
+						"Data should be placed according to compute pricing rather than network requirements",
+					],
+					c: 2,
+				},
+				{
+					q: "Egress costs can become a significant part of total cost of ownership when large amounts of data are transferred between cloud providers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Network Architecture Considerations
+				{
+					q: "What is the purpose of a transit gateway in a multi-cloud network architecture?",
+					a: [
+						"To provide a centralized routing hub that simplifies connections between networks",
+						"To encrypt application data before it is stored in cloud databases",
+						"To automatically synchronize user identities between cloud providers",
+						"To replace global DNS services with direct application connections",
+					],
+					c: 0,
+				},
+				{
+					q: "Zero-trust networking assumes that users, devices, and services should be authenticated and authorized rather than trusted automatically because of their network location.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Identity Across Clouds
+				{
+					q: "What is the primary purpose of identity federation in a multi-cloud environment?",
+					a: [
+						"To create separate permanent credentials for every cloud provider",
+						"To allow users to authenticate through a central identity provider and access approved resources",
+						"To remove role-based access control from individual cloud environments",
+						"To synchronize application databases between different providers",
+					],
+					c: 1,
+				},
+				{
+					q: "Workload identity federation can allow applications and automated services to access resources in another cloud without storing permanent credentials in their code.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Connectivity Options
+				{
+					q: "What is a characteristic of site-to-site VPN connectivity compared with dedicated interconnect services?",
+					a: [
+						"It uses private fiber links with guaranteed predictable network performance",
+						"It requires colocation facilities and telecommunications partners in every deployment",
+						"It creates encrypted tunnels over the public internet, often with variable latency",
+						"It provides application-level identity and traffic management independently of networking",
+					],
+					c: 2,
+				},
+				{
+					q: "Service meshes and sidecars operate at the application layer and can provide service-to-service security, identity, and traffic management.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Service Abstraction Layers
+				{
+					q: "Which service abstraction layer provides a common entry point for clients while hiding some differences between backend cloud services?",
+					a: [
+						"Infrastructure as Code",
+						"API gateways",
+						"Container orchestration",
+						"Platform engineering",
+					],
+					c: 1,
+				},
+				{
+					q: "Kubernetes and containers can improve workload portability, but provider-specific storage, networking, identity, and managed services may still limit portability.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Common Multi-Cloud Use Cases
+				{
+					q: "Which example best represents a multi-cloud data analytics use case?",
+					a: [
+						"Keeping all application processing and data storage within one provider",
+						"Moving every operational database into a private data centre",
+						"Using a second provider exclusively to manage employee authentication",
+						"Storing operational data in one cloud and processing it with specialized analytics services in another",
+					],
+					c: 3,
+				},
+				{
+					q: "Regulatory partitioning can involve separating workloads into cloud environments that meet different regulatory requirements.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Industry Examples
+				{
+					q: "Why might a healthcare organization use a sovereign or regional cloud for patient information?",
+					a: [
+						"To ensure that sensitive information meets applicable jurisdictional privacy and security requirements",
+						"To avoid using specialized analytics or artificial intelligence services",
+						"To eliminate the need to govern copies, backups, and derived information",
+						"To make patient information available without access restrictions across providers",
+					],
+					c: 0,
+				},
+				{
+					q: "Media and streaming organizations may use multiple CDNs, cloud platforms, and encoding services to improve content distribution and processing.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Decision Framework
+				{
+					q: "During the workload-mapping stage of the multi-cloud decision framework, what should an organization evaluate?",
+					a: [
+						"Only the purchase price and licensing model of each cloud provider",
+						"Business criticality, data sensitivity, latency requirements, dependencies, and recovery needs",
+						"The number of cloud accounts required to distribute administrative responsibilities",
+						"Which provider has the largest collection of services available to developers",
+					],
+					c: 1,
+				},
+				{
+					q: "The validation stage involves piloting the design and measuring factors such as total cost of ownership, performance, security, and recovery capability.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Anti-Patterns to Avoid
+				{
+					q: "What is the lowest-common-denominator anti-pattern?",
+					a: [
+						"Selecting the most specialized service available from each cloud provider",
+						"Allowing teams to create cloud accounts without centralized approval",
+						"Restricting architecture to features available across every provider, potentially sacrificing useful capabilities",
+						"Using separate monitoring systems without coordinating operational processes",
+					],
+					c: 2,
+				},
+				{
+					q: "Ignoring egress costs can cause a multi-cloud architecture to become significantly more expensive than expected, even when compute prices appear low.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Governance Considerations
+				{
+					q: "What is the role of a Cloud Center of Excellence (CCoE)?",
+					a: [
+						"To centralize all application development within one cloud provider",
+						"To define cloud standards, approved patterns, guidance, and organizational guardrails",
+						"To replace provider-specific identity and network management services",
+						"To approve individual application code changes without reviewing infrastructure",
+					],
+					c: 1,
+				},
+				{
+					q: "Showback makes cloud costs visible to responsible teams without necessarily transferring the financial charge to them.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Cost Management Basics
+				{
+					q: "What is the purpose of right-sizing cloud resources?",
+					a: [
+						"Selecting compute and storage capacity that better matches actual workload requirements",
+						"Increasing resource capacity to handle the highest possible demand at all times",
+						"Moving all workloads to the provider with the lowest advertised compute price",
+						"Replacing cost dashboards with manual reviews of individual cloud invoices",
+					],
+					c: 0,
+				},
+				{
+					q: "Spot or preemptible instances are suitable for workloads such as certain batch-processing tasks that can tolerate interruptions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Best Practices Overview
+				{
+					q: "Why should an organization unify identity across its cloud providers?",
+					a: [
+						"To ensure every user receives identical administrative permissions",
+						"To eliminate the need for authentication when accessing internal resources",
+						"To provide consistent authentication, authorization, role design, and access controls",
+						"To prevent applications from using provider-specific services and APIs",
+					],
+					c: 2,
+				},
+				{
+					q: "Centralized observability combines metrics, logs, and traces to help teams understand system health and investigate problems across cloud environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Summary and Next Steps
+				{
+					q: "Identity, networking, observability, governance, and cost management are important shared concerns in multi-cloud environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+		},
 	},
 
 	SocIndi: {
@@ -20855,13197 +24980,8 @@ window.questionBank = {
 		],
 	},
 
-	DataSci: {
-		test1: [
-			// =========================
-			// INTRODUCTION TO DATA SCIENCE
-			// =========================
 
-			{
-				q: "What is essentially at the heart of the information revolution?",
-				a: [
-					"The collection and analysis of data",
-					"The creation of video games",
-					"The development of operating systems",
-					"The invention of databases",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the ultimate goal of data science?",
-				a: [
-					"To gain knowledge and communicate conclusions drawn from data",
-					"To store as much data as possible",
-					"To replace all human decisions",
-					"To create computer hardware",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does society need people who understand data science?",
-				a: [
-					"To make sense of data and visualize it for others",
-					"To build only databases",
-					"To replace computer programmers",
-					"To create more data",
-				],
-				c: 0,
-			},
-			{
-				q: "What problem does YouTube have when reviewing uploaded videos?",
-				a: [
-					"There is not enough human time and resources to review all videos",
-					"Videos cannot be stored",
-					"Users cannot upload videos",
-					"Videos cannot contain advertisements",
-				],
-				c: 0,
-			},
-			{
-				q: "How can data analysis help YouTube with videos?",
-				a: [
-					"By judging videos as appropriate or monetizable",
-					"By deleting every uploaded video",
-					"By converting videos into text",
-					"By increasing video resolution",
-				],
-				c: 0,
-			},
-			{
-				q: "According to the lecture, what is an important takeaway from the YouTube example?",
-				a: [
-					"Data analysis is always easy to get right",
-					"There is not always a good technological solution to a social problem",
-					"Humans should never review data",
-					"All social problems can be solved with software",
-				],
-				c: 1,
-			},
-			{
-				q: "Which of the following is an example of data?",
-				a: [
-					"Numbers and values",
-					"Only computer programs",
-					"Only databases",
-					"Only written documents",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the singular form of data mentioned in the lecture?",
-				a: ["Datum", "Datae", "Datas", "Daton"],
-				c: 0,
-			},
-			{
-				q: "Which of the following is listed as a source of data?",
-				a: [
-					"Measurements",
-					"Keyboard drivers",
-					"Logic gates",
-					"Operating systems",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is another source of data?",
-				a: ["Transactions", "Compilers", "CPUs", "Monitors"],
-				c: 0,
-			},
 
-			// =========================
-			// TYPES OF DATA
-			// =========================
-
-			{
-				q: "What are the two large categories that data tends to fall into?",
-				a: [
-					"Quantitative and categorical",
-					"Binary and hexadecimal",
-					"Text and binary",
-					"Continuous and nominal",
-				],
-				c: 0,
-			},
-			{
-				q: "What is quantitative data?",
-				a: [
-					"Numerical values that can be measured and ordered",
-					"Values belonging to categories with no numbers",
-					"Only text values",
-					"Only Boolean values",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of quantitative data?",
-				a: ["Temperature", "Colour name", "University name", "Music genre"],
-				c: 0,
-			},
-			{
-				q: "What is categorical data?",
-				a: [
-					"Values normally belonging to the same category",
-					"Numerical values that are always continuous",
-					"Only measurements",
-					"Values that must be calculated",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of categorical data?",
-				a: ["Music genre", "Temperature", "Distance", "Speed"],
-				c: 0,
-			},
-			{
-				q: "What are the two types of quantitative data discussed in the lecture?",
-				a: [
-					"Continuous and discrete",
-					"Nominal and ordinal",
-					"Binary and text",
-					"Measured and categorical",
-				],
-				c: 0,
-			},
-			{
-				q: "What is continuous data?",
-				a: [
-					"Numerical values that are infinite along a range",
-					"Countable values that are finite within a range",
-					"Labels with no order",
-					"Labels with an order",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of continuous data?",
-				a: [
-					"Temperature of 22.25C",
-					"Number of computers in a lab",
-					"Number of fingers",
-					"Population count",
-				],
-				c: 0,
-			},
-			{
-				q: "What is discrete data?",
-				a: [
-					"Countable numerical values that are finite within a range",
-					"Numerical values that are infinite along a range",
-					"Labels with no order",
-					"Text that represents categories",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of discrete data?",
-				a: [
-					"Number of computers in a lab",
-					"Speed of a car",
-					"Temperature",
-					"Distance",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the two types of categorical data discussed in the lecture?",
-				a: [
-					"Nominal and ordinal",
-					"Continuous and discrete",
-					"Binary and hexadecimal",
-					"Text and numerical",
-				],
-				c: 0,
-			},
-			{
-				q: "What is nominal data?",
-				a: [
-					"Values in categories with no order",
-					"Values in categories with an ordering",
-					"Infinite numerical values",
-					"Finite numerical values",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of nominal data?",
-				a: ["Colour", "Letter grade", "Movie rating", "Sentiment level"],
-				c: 0,
-			},
-			{
-				q: "What is ordinal data?",
-				a: [
-					"Values in a category with an ordering",
-					"Values in categories with no order",
-					"Numerical values that are infinite",
-					"Numerical values that are countable",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of ordinal data?",
-				a: ["Letter grades", "Country of birth", "Colour", "University name"],
-				c: 0,
-			},
-
-			// =========================
-			// DATA REPRESENTATION
-			// =========================
-
-			{
-				q: "How can data be represented by humans?",
-				a: [
-					"Writing, drawings, speech, and body language",
-					"Only binary numbers",
-					"Only databases",
-					"Only computer files",
-				],
-				c: 0,
-			},
-			{
-				q: "How is data represented by computers?",
-				a: [
-					"Using bits and binary interpretation",
-					"Using only decimal numbers",
-					"Using only text",
-					"Using only images",
-				],
-				c: 0,
-			},
-			{
-				q: "Where can data be located according to the lecture?",
-				a: [
-					"In memory and in files",
-					"Only in RAM",
-					"Only in databases",
-					"Only in cloud services",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the basic representation of data in computers?",
-				a: ["Bits", "Pixels", "Characters", "Files"],
-				c: 0,
-			},
-			{
-				q: "What is the interpretation of computer data based on?",
-				a: ["Binary", "Decimal only", "Hexadecimal only", "ASCII only"],
-				c: 0,
-			},
-			{
-				q: "What is the decimal value of binary 0110?",
-				a: ["4", "5", "6", "7"],
-				c: 2,
-			},
-			{
-				q: "What is hexadecimal A equal to in decimal?",
-				a: ["8", "9", "10", "11"],
-				c: 2,
-			},
-			{
-				q: "What is hexadecimal F equal to in decimal?",
-				a: ["13", "14", "15", "16"],
-				c: 2,
-			},
-			{
-				q: "What is ASCII used for?",
-				a: [
-					"Converting numbers to characters",
-					"Compressing images",
-					"Storing databases",
-					"Creating binary files",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Unicode provide compared to ASCII?",
-				a: [
-					"More characters, including other languages, math symbols, and emoji",
-					"Fewer characters using less storage",
-					"Only numbers",
-					"Only English letters",
-				],
-				c: 0,
-			},
-			{
-				q: "How are images represented according to the lecture?",
-				a: ["As pixels", "As database tables", "As text only", "As XML tags"],
-				c: 0,
-			},
-			{
-				q: "What three colours are represented by the three bytes in the example?",
-				a: [
-					"Red, green, and blue",
-					"Red, yellow, and blue",
-					"Cyan, magenta, and yellow",
-					"Black, white, and grey",
-				],
-				c: 0,
-			},
-			{
-				q: "How can the RGB colour value 79, 38, 131 be represented?",
-				a: ["#4F2683", "#793813", "#4F8313", "#26834F"],
-				c: 0,
-			},
-
-			// =========================
-			// FILE FORMATS
-			// =========================
-
-			{
-				q: "Which three types of file formats are discussed in the lecture?",
-				a: [
-					"Text, binary, and XML",
-					"JPEG, PNG, and GIF",
-					"RAM, ROM, and CPU",
-					"ASCII, RGB, and HTML",
-				],
-				c: 0,
-			},
-			{
-				q: "How are text files commonly encoded?",
-				a: [
-					"ASCII, UTF, or Unicode",
-					"RGB only",
-					"Binary images only",
-					"XML only",
-				],
-				c: 0,
-			},
-			{
-				q: "What can invisible characters in text files represent?",
-				a: [
-					"Spaces and line breaks",
-					"Colours and pixels",
-					"Database tables",
-					"CPU instructions only",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a characteristic of binary files?",
-				a: [
-					"They define their own format or encoding",
-					"They are always human readable",
-					"They only contain text",
-					"They cannot store images",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an advantage of binary files?",
-				a: [
-					"They can store data more compactly",
-					"They are easier for humans to read",
-					"They always use more storage",
-					"They are not specific to programs",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is a disadvantage of binary files?",
-				a: [
-					"They are harder for humans to read and program",
-					"They require no special format",
-					"They always use less processing time",
-					"They cannot store data",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of a binary file?",
-				a: ["PNG image", "Plain text document", "XML document", "ASCII text"],
-				c: 0,
-			},
-			{
-				q: "What is XML?",
-				a: [
-					"A text file format that is both human and machine readable",
-					"A binary-only format",
-					"A type of processor",
-					"A type of database hardware",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one advantage of XML?",
-				a: [
-					"It can represent complex data objects",
-					"It always requires less space than binary",
-					"It cannot be read by humans",
-					"It is not structured",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one disadvantage of XML?",
-				a: [
-					"It can require more space than binary or text files",
-					"It cannot represent structured data",
-					"It cannot be read by computers",
-					"It cannot transport data",
-				],
-				c: 0,
-			},
-
-			// =========================
-			// DATA PIPELINE
-			// =========================
-
-			{
-				q: "What is the first stage of the data pipeline?",
-				a: ["Collect or create", "Analyze", "Visualize", "Store"],
-				c: 0,
-			},
-			{
-				q: "Which stage of the data pipeline deals with invalid and untrusted data?",
-				a: ["Validate", "Visualize", "Analyze", "Combine"],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of cleaning data?",
-				a: [
-					"To fix or remove incorrect, broken, duplicate, or missing information",
-					"To create more duplicate information",
-					"To visualize the dataset",
-					"To convert all data to binary",
-				],
-				c: 0,
-			},
-			{
-				q: "Which stage removes unneeded and redundant data?",
-				a: ["Filter", "Collect", "Visualize", "Analyze"],
-				c: 0,
-			},
-			{
-				q: "Which stage of the data pipeline involves putting data into storage?",
-				a: ["Store", "Analyze", "Clean", "Collect"],
-				c: 0,
-			},
-			{
-				q: "Which stage combines data from different sources?",
-				a: ["Combine", "Validate", "Filter", "Visualize"],
-				c: 0,
-			},
-			{
-				q: "Which stage is used to examine data and find useful information?",
-				a: ["Analyze", "Store", "Collect", "Filter"],
-				c: 0,
-			},
-			{
-				q: "What is the final stage shown in the data pipeline?",
-				a: ["Visualize", "Collect", "Validate", "Clean"],
-				c: 0,
-			},
-			{
-				q: "Which can provide data for the data pipeline?",
-				a: [
-					"Databases, sensors, measurements, and transactions",
-					"Only CPUs",
-					"Only text files",
-					"Only cloud services",
-				],
-				c: 0,
-			},
-			{
-				q: "What does data science focus on in this course?",
-				a: [
-					"Methods for analyzing data sets",
-					"Building computer hardware",
-					"Designing operating systems",
-					"Creating databases only",
-				],
-				c: 0,
-			},
-
-			// DATASETS & DATA PREPARATION
-			{
-				q: "What are three problems that data science datasets can be used to solve?",
-				a: [
-					"Classification, regression, and clustering",
-					"Sorting, searching, and compiling",
-					"Encryption, compression, and networking",
-					"Testing, debugging, and deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a typical dataset contain besides features?",
-				a: [
-					"A class or output",
-					"Only text",
-					"A file extension",
-					"A regular expression",
-				],
-				c: 0,
-			},
-			{
-				q: "What is data preparation also called by data scientists?",
-				a: [
-					"Data wrangling",
-					"Data compiling",
-					"Data rendering",
-					"Data modeling",
-				],
-				c: 0,
-			},
-			{
-				q: "What is another term used for data preparation?",
-				a: ["Data munging", "Data rendering", "Data indexing", "Data encoding"],
-				c: 0,
-			},
-			{
-				q: "What is another informal term for data preparation?",
-				a: [
-					"Data janitor work",
-					"Data engineering",
-					"Data mining",
-					"Data processing",
-				],
-				c: 0,
-			},
-			{
-				q: "Approximately what percentage of their time can data scientists spend collecting and preparing unruly digital data?",
-				a: ["50% to 80%", "5% to 10%", "10% to 20%", "90% to 100%"],
-				c: 0,
-			},
-			{
-				q: "Why is data preparation necessary before exploring data?",
-				a: [
-					"The data may need to be cleaned and organized",
-					"It automatically creates a machine learning model",
-					"It converts all data into images",
-					"It removes the need for analysis",
-				],
-				c: 0,
-			},
-			{
-				q: "What can happen when data is copied and pasted from a web page or document?",
-				a: [
-					"The data can have an incomplete or irregular format",
-					"The data always becomes perfectly formatted",
-					"The data is automatically converted to binary",
-					"The data is automatically analyzed",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one problem that can occur when pasting data into a spreadsheet?",
-				a: [
-					"All the data may be placed into one cell",
-					"All the data is deleted",
-					"The data becomes encrypted",
-					"The spreadsheet becomes a database",
-				],
-				c: 0,
-			},
-			{
-				q: "Why might editing a data file by hand be impractical?",
-				a: [
-					"The file could contain millions of lines",
-					"The file may contain only one line",
-					"The file cannot contain numbers",
-					"The file is always encrypted",
-				],
-				c: 0,
-			},
-
-			// DATA CLEANING EXAMPLE
-			{
-				q: "In the wine spending example, what could be stored in the same cell?",
-				a: [
-					"The college name and amount spent on wine",
-					"A password and username",
-					"A date and file name",
-					"A city and country",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of unwanted information can appear in a dataset?",
-				a: ["Unwanted text", "Only numbers", "Only formulas", "Only headers"],
-				c: 0,
-			},
-			{
-				q: "What is another issue that can occur in a poorly prepared dataset?",
-				a: [
-					"Extra rows",
-					"Automatic sorting",
-					"Automatic validation",
-					"Encrypted columns",
-				],
-				c: 0,
-			},
-			{
-				q: "What kind of information may be missing from an incomplete dataset?",
-				a: [
-					"Required data values",
-					"File extensions",
-					"Computer programs",
-					"Regular expressions",
-				],
-				c: 0,
-			},
-			{
-				q: "What was an example of text that was incorrectly included with a value in the wine dataset?",
-				a: ["A pound sign", "An HTML tag", "An IP address", "A comma"],
-				c: 0,
-			},
-			{
-				q: "What format can be used to separate fields using tabs?",
-				a: ["TSV", "XML", "PNG", "MP3"],
-				c: 0,
-			},
-			{
-				q: "What does TSV stand for?",
-				a: [
-					"Tab-Separated Values",
-					"Text-Structured Variables",
-					"Typed Spreadsheet Values",
-					"Table-Separated Variables",
-				],
-				c: 0,
-			},
-			{
-				q: "What does CSV stand for?",
-				a: [
-					"Comma-Separated Values",
-					"Computer-Separated Variables",
-					"Categorical Structured Values",
-					"Column-Sorted Values",
-				],
-				c: 0,
-			},
-			{
-				q: "What can potentially be used to modify messy data automatically?",
-				a: [
-					"Regex or a program",
-					"A video editor",
-					"A graphics editor",
-					"A media player",
-				],
-				c: 0,
-			},
-			{
-				q: "When can editing a short data file by hand be reasonable?",
-				a: [
-					"When the file has around 30 lines",
-					"When the file has 30 million lines",
-					"When the file is encrypted",
-					"When the file contains only images",
-				],
-				c: 0,
-			},
-
-			// REGULAR EXPRESSIONS
-			{
-				q: "What is a regular expression?",
-				a: [
-					"A language used to describe text patterns",
-					"A database format",
-					"A type of spreadsheet",
-					"A programming language for graphics",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a regular expression describe?",
-				a: [
-					"A certain amount or pattern of text",
-					"A computer's hardware",
-					"A database schema",
-					"A file's storage size",
-				],
-				c: 0,
-			},
-			{
-				q: "What is required to use regular expressions?",
-				a: [
-					"A regular expression engine",
-					"A graphics card",
-					"A database server",
-					"An XML file",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a regular expression engine do?",
-				a: [
-					"Processes expressions and attempts to match them to a string",
-					"Converts images into pixels",
-					"Stores data in a database",
-					"Calculates averages",
-				],
-				c: 0,
-			},
-			{
-				q: "Which programming language has a regular expression engine?",
-				a: ["Python", "C#", "Swift", "Kotlin"],
-				c: 0,
-			},
-			{
-				q: "Which programming language has a regular expression engine?",
-				a: ["Java", "C++", "JavaScript", "R"],
-				c: 0,
-			},
-			{
-				q: "Are regular expressions always completely compatible between different languages and tools?",
-				a: [
-					"No, they can use slightly different syntax",
-					"Yes, they always use identical syntax",
-					"Only in Python",
-					"Only in Java",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one use of Regex in data preparation?",
-				a: [
-					"Identifying, cleaning, and transforming messy text",
-					"Creating images",
-					"Running databases",
-					"Calculating hardware performance",
-				],
-				c: 0,
-			},
-			{
-				q: "How can Regex help with data cleaning and standardization?",
-				a: [
-					"It can locate variations and standardize them",
-					"It automatically creates new datasets",
-					"It converts all data to images",
-					"It deletes every text value",
-				],
-				c: 0,
-			},
-			{
-				q: "What Regex concept can be used to find non-digit characters?",
-				a: ["\\D", "\\s+", "\\d+", "\\W"],
-				c: 0,
-			},
-
-			// REGEX USES
-			{
-				q: "What can \\s+ be used to help clean?",
-				a: ["Whitespace", "Numbers", "Images", "Dates only"],
-				c: 0,
-			},
-			{
-				q: "What can Regex remove from numerical data?",
-				a: [
-					"Currency symbols, parentheses, or dashes",
-					"Only decimal points",
-					"Database tables",
-					"File extensions",
-				],
-				c: 0,
-			},
-			{
-				q: "What can Regex help remove from text?",
-				a: [
-					"HTML tags or markdown markers",
-					"Computer hardware",
-					"Database records",
-					"Image pixels",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one use of Regex for information extraction?",
-				a: [
-					"Extracting timestamps from logs",
-					"Calculating variance",
-					"Creating spreadsheets",
-					"Sorting images",
-				],
-				c: 0,
-			},
-			{
-				q: "What can Regex extract from server log files?",
-				a: [
-					"IP addresses or error codes",
-					"Images or videos",
-					"Excel formulas",
-					"Audio files",
-				],
-				c: 0,
-			},
-			{
-				q: "What can Regex do with a raw email string?",
-				a: [
-					"Pull out a domain name",
-					"Convert it into an image",
-					"Calculate its mean",
-					"Store it as binary",
-				],
-				c: 0,
-			},
-			{
-				q: "How can Regex help with dates?",
-				a: [
-					"Break a date into components such as day, month, and year",
-					"Automatically predict future dates",
-					"Remove every date",
-					"Convert dates into images",
-				],
-				c: 0,
-			},
-			{
-				q: "What date format is given as an example for universal formatting?",
-				a: ["YYYY-MM-DD", "DD-YYYY-MM", "MM-DD-YYYY", "YYYY-DD-MM"],
-				c: 0,
-			},
-			{
-				q: "How can Regex be used for data validation?",
-				a: [
-					"It can check whether incoming text fits required patterns",
-					"It automatically fills in missing values",
-					"It calculates standard deviation",
-					"It creates charts",
-				],
-				c: 0,
-			},
-			{
-				q: "What can Regex validate?",
-				a: [
-					"Email addresses, ZIP codes, and Social Security Numbers",
-					"Images, videos, and audio",
-					"Means, medians, and modes",
-					"Databases and spreadsheets",
-				],
-				c: 0,
-			},
-
-			// STATISTICS
-			{
-				q: "What are three types of statistical measures?",
-				a: [
-					"Central tendency, spread, and correlations",
-					"Classification, regression, and clustering",
-					"Mean, XML, and Regex",
-					"Text, binary, and categorical",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the mean?",
-				a: [
-					"The sum of the values divided by the number of values",
-					"The most common value",
-					"The middle value only",
-					"The largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is another name for the mean?",
-				a: ["Average", "Median", "Mode", "Range"],
-				c: 0,
-			},
-			{
-				q: "What is the median?",
-				a: [
-					"The value separating the higher half from the lower half",
-					"The most frequently occurring value",
-					"The largest value",
-					"The difference between two values",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the mode?",
-				a: [
-					"The value that appears most often",
-					"The middle value",
-					"The average value",
-					"The smallest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the range?",
-				a: [
-					"The difference between the largest and smallest values",
-					"The average of all values",
-					"The middle value",
-					"The most common value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is variance used to describe?",
-				a: [
-					"How far a set of numbers is spread out from its average",
-					"The middle value of a dataset",
-					"The most common value",
-					"The largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is standard deviation?",
-				a: [
-					"The square root of the variance",
-					"The square of the variance",
-					"The average of the dataset",
-					"The difference between the mean and median",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Pearson correlation measure?",
-				a: [
-					"The strength of the connection between two variables",
-					"The number of values in a dataset",
-					"The largest value in a dataset",
-					"The amount of missing data",
-				],
-				c: 0,
-			},
-			{
-				q: "What range can Pearson correlation have?",
-				a: ["-1 to 1", "0 to 100", "-100 to 100", "1 to 10"],
-				c: 0,
-			},
-
-			// CORRELATION
-			{
-				q: "What does a Pearson correlation of -1 represent?",
-				a: [
-					"A perfect negative correlation",
-					"No correlation",
-					"A perfect positive correlation",
-					"A weak correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a Pearson correlation of 0 represent?",
-				a: [
-					"No correlation",
-					"A perfect negative correlation",
-					"A perfect positive correlation",
-					"A perfect nonlinear correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a Pearson correlation of 1 represent?",
-				a: [
-					"A perfect positive correlation",
-					"No correlation",
-					"A perfect negative correlation",
-					"A weak correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Pearson correlation basically attempt to do?",
-				a: [
-					"Draw a line of best fit through the data",
-					"Remove missing values",
-					"Calculate the median",
-					"Group data into categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of correlations does Pearson correlation work for?",
-				a: [
-					"Linear correlations",
-					"Only categorical correlations",
-					"Only nonlinear correlations",
-					"Only text correlations",
-				],
-				c: 0,
-			},
-			{
-				q: "Does finding a correlation necessarily mean that one variable causes another?",
-				a: [
-					"No",
-					"Yes",
-					"Only when the correlation is 1",
-					"Only when the correlation is -1",
-				],
-				c: 0,
-			},
-
-			// DATASETS & STATISTICS
-			{
-				q: "What are three problems that data science datasets can be used to solve?",
-				a: [
-					"Classification, regression, and clustering",
-					"Sorting, searching, and compiling",
-					"Encryption, compression, and networking",
-					"Testing, debugging, and deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the two main types of statistics?",
-				a: [
-					"Descriptive and inferential statistics",
-					"Quantitative and categorical statistics",
-					"Linear and nonlinear statistics",
-					"Discrete and continuous statistics",
-				],
-				c: 0,
-			},
-			{
-				q: "What does descriptive statistics help us do?",
-				a: [
-					"Simplify and organize large amounts of data",
-					"Predict the future with certainty",
-					"Create machine learning models",
-					"Remove all outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is descriptive statistics useful?",
-				a: [
-					"It makes large amounts of data easier to understand",
-					"It guarantees accurate predictions",
-					"It removes the need for data collection",
-					"It converts data into binary",
-				],
-				c: 0,
-			},
-			{
-				q: "What does inferential statistics use to make conclusions about a larger group?",
-				a: [
-					"A small amount of data",
-					"Every possible data point",
-					"Only categorical data",
-					"Only historical data",
-				],
-				c: 0,
-			},
-			{
-				q: "What larger group are inferential statistics used to draw conclusions about?",
-				a: ["A population", "A sample", "A variable", "A dataset column"],
-				c: 0,
-			},
-
-			// MEASURES OF CENTRAL TENDENCY
-			{
-				q: "What is the arithmetic mean?",
-				a: [
-					"The sum of the values divided by the number of values",
-					"The most frequently occurring value",
-					"The middle value",
-					"The largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is another name for the arithmetic mean?",
-				a: ["Average", "Mode", "Median", "Range"],
-				c: 0,
-			},
-			{
-				q: "What is the geometric mean useful for?",
-				a: [
-					"Comparing values that change over time",
-					"Finding the largest value",
-					"Finding the middle value",
-					"Counting categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of values is the geometric mean especially useful for?",
-				a: [
-					"Growth rates or percentages",
-					"Only whole numbers",
-					"Only categorical values",
-					"Only negative values",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example where the geometric mean can be useful?",
-				a: [
-					"Investment returns",
-					"Finding a student's mode",
-					"Counting computers",
-					"Finding the maximum value",
-				],
-				c: 0,
-			},
-			{
-				q: "When values vary greatly, which mean can be useful?",
-				a: ["Geometric mean", "Mode", "Median", "Range"],
-				c: 0,
-			},
-			{
-				q: "What is the mode?",
-				a: [
-					"The value that has the maximum frequency",
-					"The value in the middle",
-					"The average of all values",
-					"The largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the median?",
-				a: [
-					"The value that divides a set into two equal parts",
-					"The most common value",
-					"The average of all values",
-					"The difference between two values",
-				],
-				c: 0,
-			},
-			{
-				q: "In a dataset, what does the median separate?",
-				a: [
-					"The observations above and below it",
-					"The largest and smallest values",
-					"The positive and negative values",
-					"The categorical and numerical values",
-				],
-				c: 0,
-			},
-
-			// VARIABILITY & STANDARD DEVIATION
-			{
-				q: "What do measures of spread describe?",
-				a: [
-					"Variability in the data",
-					"The most common value",
-					"The middle value",
-					"The number of categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What is standard deviation?",
-				a: [
-					"The square root of the variance",
-					"The square of the variance",
-					"The average of the values",
-					"The difference between the mean and median",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is standard deviation calculated as the square root of variance?",
-				a: [
-					"So it has the same units as the individual values",
-					"So it becomes a percentage",
-					"So it removes outliers",
-					"So it becomes a correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What problem occurs with the units of variance?",
-				a: [
-					"They are not the same as the units of the individual values",
-					"They cannot contain numbers",
-					"They are always percentages",
-					"They are always negative",
-				],
-				c: 0,
-			},
-			{
-				q: "What does standard deviation allow us to do regarding units?",
-				a: [
-					"Use the same units as the individual data values",
-					"Remove the units completely",
-					"Convert the values to percentages",
-					"Change the values into categories",
-				],
-				c: 0,
-			},
-
-			// CORRELATION & COVARIANCE
-			{
-				q: "What does correlation measure?",
-				a: [
-					"The relationship between two variables",
-					"The number of observations",
-					"The spread of one variable",
-					"The middle of a dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the possible range of a correlation value?",
-				a: ["-1 to 1", "0 to 100", "-100 to 100", "1 to 10"],
-				c: 0,
-			},
-			{
-				q: "What does a correlation of -1 represent?",
-				a: [
-					"A perfect negative correlation",
-					"No correlation",
-					"A perfect positive correlation",
-					"A weak correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a correlation of 0 represent?",
-				a: [
-					"No correlation at all",
-					"A perfect negative correlation",
-					"A perfect positive correlation",
-					"Maximum correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a correlation of 1 represent?",
-				a: [
-					"A perfect correlation",
-					"No correlation",
-					"A perfect negative correlation",
-					"A weak correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does covariance measure?",
-				a: [
-					"The relationship between two variables",
-					"The middle value of a dataset",
-					"The frequency of a value",
-					"The number of categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What range can covariance take?",
-				a: [
-					"Negative infinity to positive infinity",
-					"-1 to 1",
-					"0 to 1",
-					"0 to 100",
-				],
-				c: 0,
-			},
-			{
-				q: "What does covariance help us understand?",
-				a: [
-					"The direction of a relationship",
-					"Only the strength of a relationship",
-					"The median of a dataset",
-					"The number of outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What does covariance assess?",
-				a: [
-					"How much two variables change together",
-					"How many values are in a dataset",
-					"How far values are from zero",
-					"How many categories exist",
-				],
-				c: 0,
-			},
-			{
-				q: "What does correlation show compared with covariance?",
-				a: [
-					"Both direction and strength",
-					"Only direction",
-					"Only frequency",
-					"Only the average",
-				],
-				c: 0,
-			},
-			{
-				q: "What does covariance mainly show?",
-				a: [
-					"The direction of the relationship",
-					"The exact strength on a -1 to 1 scale",
-					"The median",
-					"The standard deviation",
-				],
-				c: 0,
-			},
-			{
-				q: "If two variables increase together, what type of relationship would covariance indicate?",
-				a: [
-					"A positive relationship",
-					"A negative relationship",
-					"No relationship",
-					"A categorical relationship",
-				],
-				c: 0,
-			},
-
-			// QUARTILES & IQR
-			{
-				q: "What do quartiles divide a dataset into?",
-				a: [
-					"Four equal parts",
-					"Two equal parts",
-					"Three equal parts",
-					"Five equal parts",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Q1 represent?",
-				a: [
-					"The first quartile and the median of the lower half",
-					"The middle value of the entire dataset",
-					"The median of the upper half",
-					"The largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What percentage of the data is below Q1?",
-				a: ["25%", "50%", "75%", "100%"],
-				c: 0,
-			},
-			{
-				q: "What is Q2?",
-				a: [
-					"The second quartile or median",
-					"The first quartile",
-					"The third quartile",
-					"The range",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Q2 divide the dataset into?",
-				a: [
-					"Two equal parts",
-					"Four equal parts",
-					"Three equal parts",
-					"Two unequal parts",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Q3 represent?",
-				a: [
-					"The median of the upper half",
-					"The median of the lower half",
-					"The middle value of the entire dataset",
-					"The minimum value",
-				],
-				c: 0,
-			},
-			{
-				q: "What percentage of the data does Q3 separate from the top?",
-				a: ["25%", "50%", "75%", "10%"],
-				c: 0,
-			},
-			{
-				q: "What does IQR stand for?",
-				a: [
-					"Interquartile Range",
-					"Internal Quartile Range",
-					"Individual Quantitative Range",
-					"Interrelated Quartile Range",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the interquartile range?",
-				a: [
-					"The range between Q1 and Q3",
-					"The range between the minimum and maximum",
-					"The difference between the mean and median",
-					"The range between Q2 and Q3",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is IQR useful when compared with the regular range?",
-				a: [
-					"It is less sensitive to extreme values",
-					"It always has a larger value",
-					"It removes the median",
-					"It measures correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "What should be done before calculating Q1 and Q3 for IQR?",
-				a: [
-					"Arrange the data in ascending order",
-					"Remove the median",
-					"Calculate the correlation",
-					"Convert the data to percentages",
-				],
-				c: 0,
-			},
-
-			// OUTLIERS & SKEWNESS
-			{
-				q: "What can IQR be used for?",
-				a: [
-					"Outlier detection",
-					"Calculating correlation",
-					"Finding the mode only",
-					"Creating categorical data",
-				],
-				c: 0,
-			},
-			{
-				q: "In which areas is IQR being used for outlier detection?",
-				a: [
-					"Finance, healthcare, and quality control",
-					"Gaming, networking, and programming",
-					"Education, music, and art",
-					"Sports, travel, and weather",
-				],
-				c: 0,
-			},
-			{
-				q: "When is a data point considered an outlier using the IQR method?",
-				a: [
-					"When it falls outside Q1 - 1.5 × IQR or Q3 + 1.5 × IQR",
-					"When it is equal to the median",
-					"When it is below Q2",
-					"When it is equal to Q1",
-				],
-				c: 0,
-			},
-			{
-				q: "What does skewness tell us?",
-				a: [
-					"Whether data points are skewed left or right in relation to the mean",
-					"How many values are in a dataset",
-					"The correlation between two variables",
-					"The number of categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What does skewness based on quartiles examine?",
-				a: [
-					"The distances between the quartiles",
-					"The number of observations",
-					"The maximum and minimum values only",
-					"The correlation between variables",
-				],
-				c: 0,
-			},
-			{
-				q: "In a symmetric distribution, what should ideally be equal?",
-				a: [
-					"Q3 minus the median and the median minus Q1",
-					"Q1 and Q3",
-					"The mean and mode only",
-					"The minimum and maximum",
-				],
-				c: 0,
-			},
-
-			// DISTRIBUTIONS & FREQUENCY
-			{
-				q: "What does a histogram represent?",
-				a: [
-					"The frequency of each interval of continuous data",
-					"The relationship between two variables",
-					"Only categorical data",
-					"The median of a dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "How are the bars in a histogram described?",
-				a: [
-					"They have equal width",
-					"They have random widths",
-					"They overlap completely",
-					"They are circular",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a frequency polygon use to represent frequency?",
-				a: [
-					"Lines connecting frequency points",
-					"Circular slices",
-					"Bars only",
-					"Quartiles",
-				],
-				c: 0,
-			},
-			{
-				q: "How is a frequency polygon different from a histogram?",
-				a: [
-					"It uses lines instead of bars",
-					"It only displays categorical data",
-					"It does not display frequency",
-					"It only displays outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a pie chart show?",
-				a: [
-					"Proportional sizes as slices of a circle",
-					"Continuous data using bars",
-					"Correlation between variables",
-					"The median of a dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a normal distribution?",
-				a: [
-					"A symmetrical, bell-shaped distribution with data concentrated around the mean",
-					"A distribution with only negative values",
-					"A distribution with no mean",
-					"A distribution containing only outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a skewed distribution?",
-				a: [
-					"A distribution that is not symmetric",
-					"A perfectly symmetrical distribution",
-					"A distribution with no median",
-					"A distribution with no variables",
-				],
-				c: 0,
-			},
-
-			// INFERENTIAL STATISTICS & CONFIDENCE INTERVALS
-			{
-				q: "Why is analyzing an entire population often impossible?",
-				a: [
-					"The entire population may be too large to analyze",
-					"Populations cannot contain data",
-					"Populations only contain categorical data",
-					"Statistics cannot be used on populations",
-				],
-				c: 0,
-			},
-			{
-				q: "What do we collect instead of analyzing an entire population?",
-				a: ["A sample", "A histogram", "A quartile", "A correlation"],
-				c: 0,
-			},
-			{
-				q: "What can inferential statistics help us do with a sample?",
-				a: [
-					"Make conclusions about the whole population",
-					"Remove the population",
-					"Guarantee the result",
-					"Convert the sample into binary",
-				],
-				c: 0,
-			},
-			{
-				q: "What do confidence intervals help quantify?",
-				a: [
-					"Uncertainty of an estimate",
-					"The mode of a dataset",
-					"The number of variables",
-					"The correlation strength",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a confidence interval provide?",
-				a: [
-					"A range of values",
-					"A single guaranteed value",
-					"A frequency table",
-					"A correlation coefficient",
-				],
-				c: 0,
-			},
-			{
-				q: "In the example, if the mean is 4.63 and the standard deviation is 0.54, what is the stated 95% confidence interval?",
-				a: ["4.480 to 4.780", "3.63 to 5.63", "4.09 to 5.17", "0.54 to 4.63"],
-				c: 0,
-			},
-
-			// PYTHON
-			{
-				q: "What programming language does the final slide introduce?",
-				a: ["Python", "Java", "C++", "C#"],
-				c: 0,
-			},
-			{
-				q: "What does Python have that is useful for data analysis and learning?",
-				a: [
-					"Many functions and libraries",
-					"Only graphics tools",
-					"Only database tools",
-					"Only networking libraries",
-				],
-				c: 0,
-			},
-
-			// R BASICS
-			{
-				q: "What programming language is introduced in Unit 02b?",
-				a: ["R", "Python", "Java", "C++"],
-				c: 0,
-			},
-			{
-				q: "What topics are mentioned as part of R basics?",
-				a: [
-					"Variables, vectors, and loops",
-					"Classes, objects, and inheritance",
-					"HTML, CSS, and JavaScript",
-					"Threads, sockets, and processes",
-				],
-				c: 0,
-			},
-			{
-				q: "What can be used when help is needed for R functions?",
-				a: [
-					"The help() function",
-					"The assist() function",
-					"The guide() function",
-					"The manual() function",
-				],
-				c: 0,
-			},
-			{
-				q: "What example is given for getting help with a function such as mean?",
-				a: ["help(mean)", "mean(help)", "?mean only", "gethelp(mean)"],
-				c: 0,
-			},
-
-			// CENTRAL TENDENCY WITH R
-			{
-				q: "Which statistical topic is demonstrated using R?",
-				a: [
-					"Measures of central tendency",
-					"Network security",
-					"File compression",
-					"Machine learning classification",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function can be used to calculate the mean?",
-				a: ["mean()", "average()", "avg()", "central()"],
-				c: 0,
-			},
-			{
-				q: "What type of statistical measure does mean() calculate?",
-				a: ["Mean", "Median", "Mode", "Range"],
-				c: 0,
-			},
-			{
-				q: "What can you use when you need information about how to use mean() in R?",
-				a: ["help(mean)", "mean.info()", "info(mean)", "describe(mean)"],
-				c: 0,
-			},
-
-			// SPREAD & VARIABILITY
-			{
-				q: "Which R function is used to calculate variance?",
-				a: ["var()", "variance()", "spread()", "sdvar()"],
-				c: 0,
-			},
-			{
-				q: "What statistical concept does var() calculate?",
-				a: ["Variance", "Mean", "Median", "Correlation"],
-				c: 0,
-			},
-			{
-				q: "Which topic is demonstrated with the var() function?",
-				a: [
-					"Measures of spread or variability",
-					"Measures of central tendency only",
-					"Frequency labels",
-					"Data visualization only",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function is associated with calculating quartiles and summary statistics?",
-				a: ["quantile()", "quartile()", "fourparts()", "split()"],
-				c: 0,
-			},
-			{
-				q: "Which R function can provide a statistical summary of data?",
-				a: ["summary()", "statistics()", "statsummary()", "describeData()"],
-				c: 0,
-			},
-			{
-				q: "Which R function is listed alongside summary(), quantile(), and IQR()?",
-				a: ["fivenum()", "fournum()", "fivevalues()", "five()"],
-				c: 0,
-			},
-			{
-				q: "What does IQR() represent?",
-				a: [
-					"Interquartile range",
-					"Individual quantitative range",
-					"Internal quantity ratio",
-					"Indexed quartile result",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function can calculate the interquartile range?",
-				a: ["IQR()", "range4()", "quartileRange()", "spread()"],
-				c: 0,
-			},
-			{
-				q: "Which R function can calculate quantiles?",
-				a: ["quantile()", "quartiles()", "q()", "percentile()"],
-				c: 0,
-			},
-			{
-				q: "What does the PDF note about calculating the 25% quantile in R?",
-				a: [
-					"R is a little different from the demonstrated method",
-					"R cannot calculate it",
-					"R always gives the same result as the manual method",
-					"R only supports 50% quantiles",
-				],
-				c: 0,
-			},
-
-			// CORRELATION & COVARIANCE
-			{
-				q: "Which R function is used for correlation?",
-				a: ["cor()", "corr()", "correlation()", "relate()"],
-				c: 0,
-			},
-			{
-				q: "What statistical relationship can be calculated with cor()?",
-				a: ["Correlation", "Variance", "Median", "Frequency"],
-				c: 0,
-			},
-			{
-				q: "Which R function is used for covariance?",
-				a: ["cov()", "covariance()", "co()", "relationship()"],
-				c: 0,
-			},
-			{
-				q: "What statistical relationship can be calculated with cov()?",
-				a: ["Covariance", "Correlation", "Mode", "IQR"],
-				c: 0,
-			},
-			{
-				q: "Which function would you use to calculate correlation between two columns in R?",
-				a: ["cor()", "cov()", "mean()", "hist()"],
-				c: 0,
-			},
-			{
-				q: "Which function would you use to calculate covariance between two columns in R?",
-				a: ["cov()", "cor()", "var()", "plot()"],
-				c: 0,
-			},
-
-			// HISTOGRAMS
-			{
-				q: "What type of graph is demonstrated in R using hist()?",
-				a: ["Histogram", "Scatter plot", "Pie chart", "Frequency polygon"],
-				c: 0,
-			},
-			{
-				q: "Which R function creates a histogram?",
-				a: ["hist()", "histogram()", "bar()", "frequency()"],
-				c: 0,
-			},
-			{
-				q: "What function is used in the example with x <- c(40, 41, 42, 43, 50)?",
-				a: ["hist(x)", "plot(x)", "pie(x)", "graph(x)"],
-				c: 0,
-			},
-			{
-				q: "What type of skew does the histogram example with 40, 41, 42, 43, and 50 have?",
-				a: ["Positive skew", "Negative skew", "No skew", "Perfect symmetry"],
-				c: 0,
-			},
-			{
-				q: "Which function is used to create another histogram after changing the values of x?",
-				a: ["hist()", "plot()", "pie()", "lines()"],
-				c: 0,
-			},
-			{
-				q: "What type of data visualization is a histogram?",
-				a: [
-					"A frequency distribution graph",
-					"A relationship graph between two variables",
-					"A circular graph",
-					"A line graph",
-				],
-				c: 0,
-			},
-
-			// SCATTER PLOTS
-			{
-				q: "Which R function is used to create scatter plots?",
-				a: ["plot()", "scatter()", "points()", "graph()"],
-				c: 0,
-			},
-			{
-				q: "What type of graph is demonstrated using plot()?",
-				a: ["Scatter plot", "Histogram", "Pie chart", "Frequency polygon"],
-				c: 0,
-			},
-			{
-				q: "What can the plot() function be used for in the examples?",
-				a: [
-					"Creating scatter plots",
-					"Calculating variance",
-					"Finding quartiles",
-					"Calculating covariance only",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function can be used to add lines to plots?",
-				a: ["lines()", "addline()", "line()", "drawlines()"],
-				c: 0,
-			},
-			{
-				q: "What does the lines() function allow you to do?",
-				a: [
-					"Add lines to plots",
-					"Calculate correlation",
-					"Create a data frame",
-					"Calculate the mean",
-				],
-				c: 0,
-			},
-
-			// PIE CHARTS
-			{
-				q: "Which R function is used to create a pie chart?",
-				a: ["pie()", "chart()", "circle()", "piechart()"],
-				c: 0,
-			},
-			{
-				q: "What type of graph does pie() create?",
-				a: ["Pie chart", "Histogram", "Scatter plot", "Frequency polygon"],
-				c: 0,
-			},
-
-			{
-				q: "What does lbls contain in the pie chart example?",
-				a: [
-					"Labels such as US, UK, and Australia",
-					"Numerical slice values",
-					"The percentages",
-					"The chart title",
-				],
-				c: 0,
-			},
-			{
-				q: "What function is used to calculate percentages in the pie chart example?",
-				a: ["round()", "percent()", "percentage()", "calcpercent()"],
-				c: 0,
-			},
-			{
-				q: "What operation is used to calculate the percentages for the pie chart?",
-				a: [
-					"slices/sum(slices)*100",
-					"slices*sum(slices)",
-					"sum(slices)/100",
-					"slices/100",
-				],
-				c: 0,
-			},
-			{
-				q: "What function is used to combine the labels and percentages?",
-				a: ["paste()", "combine()", "join()", "merge()"],
-				c: 0,
-			},
-			{
-				q: "What argument is used to specify the labels in the pie() function?",
-				a: ["labels", "lbl", "names", "text"],
-				c: 0,
-			},
-			{
-				q: "What argument is used to specify the title of the pie chart?",
-				a: ["main", "title", "heading", "caption"],
-				c: 0,
-			},
-
-			// ARRAYS & DATA FRAMES
-			{
-				q: "What data structure is specifically demonstrated after arrays?",
-				a: ["Data frame", "Linked list", "Hash table", "Binary tree"],
-				c: 0,
-			},
-			{
-				q: "Which built-in R dataset is used to demonstrate data frames?",
-				a: ["mtcars", "iris", "wine", "diabetes"],
-				c: 0,
-			},
-			{
-				q: "What does mtcars[1,] select?",
-				a: [
-					"The first row of mtcars",
-					"The first column of mtcars",
-					"Rows 1 through 3",
-					"The mpg column",
-				],
-				c: 0,
-			},
-			{
-				q: "What does mtcars[1:3,] select?",
-				a: [
-					"Rows 1 through 3",
-					"Columns 1 through 3",
-					"The first three values",
-					"The first three named columns",
-				],
-				c: 0,
-			},
-			{
-				q: "What does mtcars[1] select?",
-				a: [
-					"The first column",
-					"The first row",
-					"The first three rows",
-					"The mpg column only",
-				],
-				c: 0,
-			},
-			{
-				q: 'What does mtcars["mpg"] access?',
-				a: [
-					"The mpg column",
-					"The first row",
-					"The first three rows",
-					"The hp column",
-				],
-				c: 0,
-			},
-			{
-				q: 'What does mtcars[c("mpg", "hp")] access?',
-				a: [
-					"The mpg and hp columns",
-					"Rows 1 and 2",
-					"The first two values",
-					"Only the mpg column",
-				],
-				c: 0,
-			},
-			{
-				q: "What symbol is used to read columns from a dataset in R?",
-				a: ["$", "@", "#", "%"],
-				c: 0,
-			},
-			{
-				q: "Which dataset is used in the final example of the PDF?",
-				a: [
-					"Iris plants data",
-					"California Housing",
-					"Diabetes",
-					"mtcars only",
-				],
-				c: 0,
-			},
-			{
-				q: "Which function is used to display the first part of the iris dataset?",
-				a: ["head(iris)", "first(iris)", "show(iris)", "top(iris)"],
-				c: 0,
-			},
-			{
-				q: "Which function is used to create plots of the iris dataset?",
-				a: ["plot()", "irisplot()", "graph()", "draw()"],
-				c: 0,
-			},
-
-			{
-				q: "What software is covered in Unit/Week 03a?",
-				a: ["Python and R", "C++ and Java", "SQL and C#", "JavaScript and PHP"],
-				c: 0,
-			},
-			{
-				q: "What software can be installed using WinPython?",
-				a: ["Python", "R", "SQL", "Java"],
-				c: 0,
-			},
-			{
-				q: "What type of file is used in the Python diabetes example?",
-				a: ["CSV", "JSON", "XML", "TXT"],
-				c: 0,
-			},
-			{
-				q: "What dataset is used in the Python CSV reading example?",
-				a: ["diabetes.csv", "iris.csv", "faithful.csv", "plants.csv"],
-				c: 0,
-			},
-			{
-				q: "What is one task performed on the diabetes data in Python?",
-				a: [
-					"Removing outliers",
-					"Creating a website",
-					"Encrypting the data",
-					"Converting it to audio",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of visualization is used for correlations in Python?",
-				a: ["Heatmap", "Pie chart", "Box plot", "Cumulative graph"],
-				c: 0,
-			},
-			{
-				q: "What is plotted when examining the distribution of a variable in Python?",
-				a: [
-					"The distribution of the variable",
-					"Only categorical labels",
-					"Only outliers",
-					"The file size",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of normalizing data?",
-				a: [
-					"To make the minimum 0 and maximum 1",
-					"To remove every value below zero",
-					"To make every value equal",
-					"To convert numbers into text",
-				],
-				c: 0,
-			},
-			{
-				q: "What value should the minimum become after normalization?",
-				a: ["0", "1", "-1", "100"],
-				c: 0,
-			},
-			{
-				q: "What value should the maximum become after normalization?",
-				a: ["1", "0", "-1", "100"],
-				c: 0,
-			},
-			{
-				q: "What is subtracted from a value during normalization?",
-				a: ["The minimum", "The maximum", "The mean", "The median"],
-				c: 0,
-			},
-			{
-				q: "What is the denominator used in the normalization process?",
-				a: [
-					"The range (max-min)",
-					"The mean",
-					"The median",
-					"The standard deviation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which formula represents the normalization process described in the slides?",
-				a: [
-					"(value-min)/(max-min)",
-					"(value+min)/(max-min)",
-					"(value-max)/(max+min)",
-					"value/(mean+median)",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the normalized minimum of the dataset (1,2,3,3,3,4,5)?",
-				a: ["0", "1", "-1", "5"],
-				c: 0,
-			},
-			{
-				q: "What is the normalized maximum of the dataset (1,2,3,3,3,4,5)?",
-				a: ["1", "0", "5", "-1"],
-				c: 0,
-			},
-			{
-				q: "What is the range of the dataset (1,2,3,3,3,4,5)?",
-				a: ["4", "5", "3", "6"],
-				c: 0,
-			},
-			{
-				q: "What is the range of the dataset (6,7,8,8,8,9,10)?",
-				a: ["4", "10", "6", "8"],
-				c: 0,
-			},
-			{
-				q: "What is the range of the dataset (1,2,4,8,16,101)?",
-				a: ["100", "101", "99", "102"],
-				c: 0,
-			},
-			{
-				q: "Which Python topic follows the introduction of normalization?",
-				a: [
-					"Standardizing data",
-					"Reading CSV files",
-					"Correlation heatmaps",
-					"Removing outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is another data preprocessing technique covered in Unit 03a?",
-				a: [
-					"Standardizing data",
-					"Sorting alphabetically",
-					"Encrypting files",
-					"Compressing images",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one advantage of data preprocessing?",
-				a: [
-					"Improves data quality",
-					"Removes the need for analysis",
-					"Makes all data identical",
-					"Prevents data from being stored",
-				],
-				c: 0,
-			},
-			{
-				q: "How does data preprocessing improve data quality?",
-				a: [
-					"It cleans and organizes raw data",
-					"It deletes all numerical data",
-					"It converts data into images",
-					"It removes every feature",
-				],
-				c: 0,
-			},
-			{
-				q: "How can data preprocessing enhance model accuracy?",
-				a: [
-					"By removing noise and irrelevant data",
-					"By increasing the number of errors",
-					"By deleting the target variable",
-					"By making every value identical",
-				],
-				c: 0,
-			},
-			{
-				q: "How can preprocessing help reduce overfitting?",
-				a: [
-					"By handling outliers and redundant features",
-					"By adding random errors",
-					"By removing all training data",
-					"By avoiding model evaluation",
-				],
-				c: 0,
-			},
-			{
-				q: "How can scaled data affect training speed?",
-				a: [
-					"It can reduce computation time",
-					"It always doubles computation time",
-					"It prevents training",
-					"It makes computation impossible",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does preprocessing help ensure algorithm compatibility?",
-				a: [
-					"It converts data into suitable formats for learning models",
-					"It removes all algorithms",
-					"It converts models into spreadsheets",
-					"It prevents data from being analyzed",
-				],
-				c: 0,
-			},
-			{
-				q: "Which dataset is used in the Python example involving iris plants?",
-				a: ["iris.csv", "diabetes.csv", "faithful.csv", "plants.txt"],
-				c: 0,
-			},
-			{
-				q: "What type of plot is discussed in R with numerical data?",
-				a: ["Scatter plot", "Pie chart", "Bar chart", "Histogram only"],
-				c: 0,
-			},
-			{
-				q: "Which R dataset is used for the scatter plot example?",
-				a: ["faithful", "iris.csv", "diabetes", "mtcars"],
-				c: 0,
-			},
-			{
-				q: "What does the R 'faithful' dataset contain?",
-				a: [
-					"Observations of the Old Faithful geyser",
-					"Measurements of iris flowers",
-					"Diabetes patient records",
-					"Car specifications",
-				],
-				c: 0,
-			},
-			{
-				q: "Where is the Old Faithful geyser located according to the slides?",
-				a: [
-					"Yellowstone National Park",
-					"Banff National Park",
-					"Algonquin Park",
-					"Jasper National Park",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the first feature in the faithful dataset represent?",
-				a: [
-					"Duration of geyser eruptions",
-					"Waiting time until an eruption",
-					"Temperature",
-					"Number of eruptions",
-				],
-				c: 0,
-			},
-			{
-				q: "What unit is used for eruption duration in the faithful dataset?",
-				a: ["Minutes", "Seconds", "Hours", "Days"],
-				c: 0,
-			},
-			{
-				q: "What does the second feature in the faithful dataset represent?",
-				a: [
-					"Waiting period until the next eruption",
-					"Duration of the eruption",
-					"Temperature of the geyser",
-					"Height of the geyser",
-				],
-				c: 0,
-			},
-			{
-				q: "What can scatter plots be used to visually examine?",
-				a: [
-					"Correlations",
-					"File sizes",
-					"Passwords",
-					"Program execution time",
-				],
-				c: 0,
-			},
-			{
-				q: "Which other R dataset is suggested for visually seeing correlations?",
-				a: ["iris", "faithful", "diabetes", "cars"],
-				c: 0,
-			},
-			{
-				q: "What type of graph is discussed for cumulative relative frequency in R?",
-				a: [
-					"Cumulative relative frequency graph",
-					"Pie chart",
-					"Scatter plot only",
-					"Heatmap",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a cumulative relative frequency graph show?",
-				a: [
-					"The cumulative relative frequency distribution of a quantitative variable",
-					"Only categorical labels",
-					"Only the mean",
-					"Only the maximum value",
-				],
-				c: 0,
-			},
-			{
-				q: "In the faithful example, what does a point on the cumulative relative frequency graph represent?",
-				a: [
-					"The frequency proportion of eruptions with durations less than or equal to a given level",
-					"The average waiting time",
-					"The maximum eruption duration",
-					"The number of geysers",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of data is specifically discussed in the R categorical data section?",
-				a: [
-					"Categorical data",
-					"Only continuous data",
-					"Only time-series data",
-					"Only image data",
-				],
-				c: 0,
-			},
-			{
-				q: "How does R compute skewness according to the slides?",
-				a: [
-					"Using central moments",
-					"Using only the median",
-					"Using only the range",
-					"Using a pie chart",
-				],
-				c: 0,
-			},
-			{
-				q: "What statistical concept has a dedicated section after central moments?",
-				a: [
-					"Skewness",
-					"Normalization",
-					"Correlation heatmaps",
-					"Outlier removal",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statistical concept has a dedicated section after skewness?",
-				a: ["Kurtosis", "Normalization", "Covariance", "IQR"],
-				c: 0,
-			},
-			{
-				q: "What R help command is suggested for learning about kurtosis?",
-				a: ["help(kurtosis)", "help(skewness)", "help(normal)", "help(plot)"],
-				c: 0,
-			},
-			{
-				q: "Which distribution is specifically covered in R near the end of Unit 03a?",
-				a: [
-					"Normal distribution",
-					"Binomial distribution",
-					"Poisson distribution",
-					"Uniform distribution",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of plot is covered on the final page of Unit 03a?",
-				a: ["Box plot", "Pie chart", "Heatmap", "Scatter plot"],
-				c: 0,
-			},
-			{
-				q: "Which topic is scheduled for Week 04 after Python and R?",
-				a: [
-					"Supervised Learning and Model Evaluations",
-					"Unsupervised Learning only",
-					"Data Preparation",
-					"Test 1",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topic is scheduled for Week 05?",
-				a: [
-					"Unsupervised Learning and Clustering",
-					"Python and R",
-					"Data Preparation",
-					"Model Evaluations only",
-				],
-				c: 0,
-			},
-			{
-				q: "What occurs during Week 06 according to the tentative schedule?",
-				a: [
-					"Fall Study Week",
-					"Test 1",
-					"Introduction to Data Science",
-					"Supervised Learning",
-				],
-				c: 0,
-			},
-			{
-				q: "What is scheduled for Week 07?",
-				a: [
-					"Review on Tuesday and Test 1 on Thursday",
-					"Fall Study Week",
-					"Python installation",
-					"Supervised Learning",
-				],
-				c: 0,
-			},
-			{
-				q: "What review calculation is given at the beginning of Unit 03a?",
-				a: [
-					"Computing the IQR and determining outliers",
-					"Computing a correlation heatmap",
-					"Normalizing the data",
-					"Creating a box plot",
-				],
-				c: 0,
-			},
-
-			{
-				q: "What software is covered in Unit/Week 03b?",
-				a: ["Python and R", "C++ and Java", "SQL and C#", "JavaScript and PHP"],
-				c: 0,
-			},
-			{
-				q: "What is one topic reviewed at the beginning of Unit 03b?",
-				a: [
-					"Python code calculations",
-					"Database design",
-					"Web development",
-					"Object-oriented programming",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the R plot() review question involve?",
-				a: [
-					"Using 2 variables",
-					"Using 10 variables",
-					"Using only categorical data",
-					"Using no variables",
-				],
-				c: 0,
-			},
-			{
-				q: "What can an R plot with two variables help show?",
-				a: [
-					"The relationship between the variables",
-					"The file size",
-					"The program's memory usage",
-					"The number of Python libraries",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a correlation heatmap show?",
-				a: [
-					"Correlations between variables",
-					"Only variable names",
-					"Only missing values",
-					"The order of rows",
-				],
-				c: 0,
-			},
-			{
-				q: "What should be identified when examining a correlation heatmap?",
-				a: [
-					"The largest and smallest correlations",
-					"Only the first variable",
-					"Only the diagonal values",
-					"The number of rows",
-				],
-				c: 0,
-			},
-			{
-				q: "What can the largest and smallest correlations help explain?",
-				a: [
-					"Relationships between variables",
-					"The computer's CPU speed",
-					"The size of a CSV file",
-					"The number of Python packages",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python library is described as Numerical Python?",
-				a: ["numpy", "pandas", "matplotlib", "scipy"],
-				c: 0,
-			},
-			{
-				q: "What is numpy primarily used for?",
-				a: [
-					"Scientific computing, data science, and machine learning",
-					"Creating websites",
-					"Managing email",
-					"Editing documents",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of arrays does numpy provide?",
-				a: [
-					"N-dimensional arrays (ndarray)",
-					"Only one-dimensional strings",
-					"Only text arrays",
-					"Only image arrays",
-				],
-				c: 0,
-			},
-			{
-				q: "What are numpy ndarrays useful for handling?",
-				a: [
-					"Vectors and matrices",
-					"Only paragraphs",
-					"Only web pages",
-					"Only audio files",
-				],
-				c: 0,
-			},
-			{
-				q: "How are numpy ndarrays described in the slides?",
-				a: [
-					"Fast, flexible, fixed-size structures",
-					"Slow, variable-size files",
-					"Text-only structures",
-					"Database tables",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the numpy mathematical engine provide?",
-				a: [
-					"Statistics, linear algebra, random numbers, and trigonometry",
-					"Web hosting and networking",
-					"Video editing and audio recording",
-					"Database authentication",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python library is designed for data manipulation, analysis, and cleaning?",
-				a: ["pandas", "numpy", "kNN", "R"],
-				c: 0,
-			},
-			{
-				q: "What is a pandas DataFrame?",
-				a: [
-					"A two-dimensional tabular data structure",
-					"A one-dimensional array only",
-					"A Python function",
-					"A mathematical formula",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a pandas DataFrame have as labels?",
-				a: [
-					"Rows and columns",
-					"Only columns",
-					"Only rows",
-					"Neither rows nor columns",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a pandas DataFrame similar to?",
-				a: ["A spreadsheet", "A video", "A web browser", "A text editor"],
-				c: 0,
-			},
-			{
-				q: "What does pandas provide for data ingestion?",
-				a: [
-					"Methods for loading data from various formats",
-					"Methods for creating animations",
-					"Methods for compiling Python",
-					"Methods for encrypting files",
-				],
-				c: 0,
-			},
-			{
-				q: "Which pandas method can load a CSV file?",
-				a: ["pd.read_csv()", "pd.load_csv()", "pd.csv_read()", "pd.open_csv()"],
-				c: 0,
-			},
-			{
-				q: "Which pandas method can load an Excel file?",
-				a: [
-					"pd.read_excel()",
-					"pd.excel_read()",
-					"pd.load_excel()",
-					"pd.open_xlsx()",
-				],
-				c: 0,
-			},
-			{
-				q: "Which pandas method can provide a quick look at the beginning of data?",
-				a: [".head()", " .start()", " .first()", " .begin()"],
-				c: 0,
-			},
-			{
-				q: "Which pandas method provides information about a DataFrame?",
-				a: [".info()", " .details()", " .data()", " .inspect()"],
-				c: 0,
-			},
-			{
-				q: "Which pandas method generates descriptive statistics?",
-				a: [".describe()", " .statistics()", " .summary_stats()", " .stats()"],
-				c: 0,
-			},
-			{
-				q: "What is an expected value?",
-				a: [
-					"The long-term average outcome of a variable",
-					"The largest possible value",
-					"The smallest possible value",
-					"The median value only",
-				],
-				c: 0,
-			},
-			{
-				q: "How is an expected value calculated?",
-				a: [
-					"Multiply each possible result by its likelihood and add the results",
-					"Add all values and divide by the maximum",
-					"Multiply all values together",
-					"Subtract the probabilities from each value",
-				],
-				c: 0,
-			},
-			{
-				q: "What does expected value describe over the long term?",
-				a: [
-					"The average outcome",
-					"The maximum outcome",
-					"The minimum outcome",
-					"The most unusual outcome",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of dice is used in the expected value example?",
-				a: [
-					"A fair 6-sided die",
-					"A biased 4-sided die",
-					"A fair 8-sided die",
-					"A 20-sided die",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the possible values when rolling a fair 6-sided die?",
-				a: [
-					"1, 2, 3, 4, 5, and 6",
-					"0, 1, 2, 3, 4, and 5",
-					"2, 4, 6, 8, 10, and 12",
-					"1, 3, 5, 7, 9, and 11",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the probability of each result when rolling a fair 6-sided die?",
-				a: ["1/6", "1/4", "1/8", "1/2"],
-				c: 0,
-			},
-			{
-				q: "What is the expected value of a fair 6-sided die?",
-				a: ["3.5", "3", "4", "6"],
-				c: 0,
-			},
-			{
-				q: "Can you actually roll a 3.5 on a single throw of a standard die?",
-				a: ["No", "Yes", "Only with a biased die", "Only after six throws"],
-				c: 0,
-			},
-			{
-				q: "What does the long-run average of a fair 6-sided die converge to?",
-				a: ["3.5", "1", "6", "0"],
-				c: 0,
-			},
-			{
-				q: "Why do casinos rely on negative expected value for players?",
-				a: [
-					"To guarantee their baseline profits",
-					"To guarantee players always win",
-					"To eliminate probability",
-					"To make every game fair",
-				],
-				c: 0,
-			},
-			{
-				q: "In the biased 6-sided dice practice question, which values occur twice as often as the others?",
-				a: ["1 and 2", "3 and 4", "5 and 6", "All values equally often"],
-				c: 0,
-			},
-			{
-				q: "What is calculated for the biased dice practice problem?",
-				a: [
-					"The long-run average or expected value",
-					"The median only",
-					"The range only",
-					"The standard deviation only",
-				],
-				c: 0,
-			},
-			{
-				q: "What is asked for the fair 8-sided dice practice problem?",
-				a: ["The expected value", "The correlation", "The IQR", "The variance"],
-				c: 0,
-			},
-			{
-				q: "In the casino practice question, how much does it cost to play the game?",
-				a: ["$11", "$5", "$20", "$24"],
-				c: 0,
-			},
-			{
-				q: "In the casino practice question, how often do you win $5?",
-				a: [
-					"Half of the time",
-					"One quarter of the time",
-					"One eighth of the time",
-					"Every time",
-				],
-				c: 0,
-			},
-			{
-				q: "In the casino practice question, how often do you win $20?",
-				a: [
-					"One quarter of the time",
-					"Half of the time",
-					"One eighth of the time",
-					"Never",
-				],
-				c: 0,
-			},
-			{
-				q: "In the casino practice question, how often do you win $24?",
-				a: [
-					"One eighth of the time",
-					"Half of the time",
-					"One quarter of the time",
-					"Every time",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens for the remaining eighth of the casino game?",
-				a: ["You win $0", "You win $5", "You win $20", "You win $24"],
-				c: 0,
-			},
-			{
-				q: "What is the casino practice question asking you to consider?",
-				a: [
-					"Whether you would play the game many times",
-					"Whether the game uses Python",
-					"Whether the game needs a DataFrame",
-					"Whether the game has correlations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which function is used to filter data stored in DataFrames?",
-				a: ["filter()", "select()", "mutate()", "arrange()"],
-				c: 0,
-			},
-			{
-				q: "Which function is used to select data stored in DataFrames?",
-				a: ["select()", "filter()", "mutate()", "arrange()"],
-				c: 0,
-			},
-			{
-				q: "Which function is used to modify or create data in a DataFrame?",
-				a: ["mutate()", "filter()", "select()", "arrange()"],
-				c: 0,
-			},
-			{
-				q: "Which function is used to arrange data in a DataFrame?",
-				a: ["arrange()", "filter()", "select()", "mutate()"],
-				c: 0,
-			},
-			{
-				q: "What is kNN short for?",
-				a: [
-					"K Nearest Neighbor",
-					"Known Numerical Network",
-					"Kernel Nearest Number",
-					"K-Normalized Network",
-				],
-				c: 0,
-			},
-			{
-				q: "What can kNN predict?",
-				a: [
-					"Discrete classes or numerical values",
-					"Only text",
-					"Only images",
-					"Only file names",
-				],
-				c: 0,
-			},
-			{
-				q: "What values can k be changed to in the kNN examples?",
-				a: ["1, 3, 5, and so on", "Only 2 and 4", "Only 10", "Only 0"],
-				c: 0,
-			},
-			{
-				q: "What can kNN use on numerical values?",
-				a: ["Weights", "Colors", "File names", "Passwords"],
-				c: 0,
-			},
-			{
-				q: "In the weighted kNN formula, what does w represent?",
-				a: [
-					"A weight calculated as 1/d",
-					"The predicted class",
-					"The number of variables",
-					"The total number of rows",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are covered in Week 04 according to the schedule?",
-				a: [
-					"Supervised Learning and Model Evaluations",
-					"Python and R",
-					"Statistics and Data Analysis",
-					"Unsupervised Learning only",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the three types of problems mentioned when discussing datasets?",
-				a: [
-					"Classification, regression, clustering",
-					"Sorting, searching, hashing",
-					"Prediction, storage, networking",
-					"Normalization, scaling, cleaning",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the general goal of prediction in supervised learning?",
-				a: [
-					"Estimate a function f(x) so that y = f(x)",
-					"Remove all features from the dataset",
-					"Convert categorical data into text",
-					"Create a database",
-				],
-				c: 0,
-			},
-			{
-				q: "In the prediction equation y = f(x), what does x represent?",
-				a: [
-					"Input features",
-					"The output class only",
-					"The test result",
-					"The model accuracy",
-				],
-				c: 0,
-			},
-			{
-				q: "In the prediction equation y = f(x), what does y represent?",
-				a: [
-					"The output",
-					"The input features",
-					"The distance metric",
-					"The training set",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of output corresponds to regression?",
-				a: [
-					"A real number",
-					"A categorical label",
-					"Only +1 or -1",
-					"A Boolean value only",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of output corresponds to classification?",
-				a: [
-					"A categorical value",
-					"A real number only",
-					"A distance",
-					"A probability only",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean when data is labeled?",
-				a: [
-					"There are many pairs of (x,y) values",
-					"There are no output values",
-					"All values are missing",
-					"The data contains only categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What can the feature vector x contain?",
-				a: [
-					"Binary, categorical, and real-valued features",
-					"Only real numbers",
-					"Only binary values",
-					"Only text",
-				],
-				c: 0,
-			},
-			{
-				q: "What can y represent in the supervised learning examples?",
-				a: [
-					"A class such as +1/-1 or a real number",
-					"Only a real number",
-					"Only a string",
-					"Only a Boolean value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the task given data (X,Y)?",
-				a: [
-					"Build a model f() to predict Y' based on X'",
-					"Delete the training data",
-					"Find the smallest feature",
-					"Convert X into Y",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of training data?",
-				a: [
-					"To estimate the model",
-					"To evaluate only unseen data",
-					"To remove outliers",
-					"To create the test labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What is test data used for?",
-				a: [
-					"Testing how well the model predicts unseen data",
-					"Training the model only",
-					"Creating features",
-					"Removing categorical values",
-				],
-				c: 0,
-			},
-			{
-				q: "What is generalization?",
-				a: [
-					"The hope that the same f(x) works on unseen data",
-					"The process of deleting test data",
-					"The process of adding more features",
-					"The conversion of categories to numbers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is overfitting?",
-				a: [
-					"When f(x) predicts Y well but cannot predict Y' well",
-					"When a model performs equally well on all data",
-					"When there are too few features",
-					"When the dataset has no labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What kind of model do we want to build?",
-				a: [
-					"One that generalizes well to unseen data",
-					"One that only works on training data",
-					"One that memorizes every test value",
-					"One that ignores the features",
-				],
-				c: 0,
-			},
-			{
-				q: "Which method is described as instance-based learning?",
-				a: [
-					"k-Nearest Neighbor",
-					"Logistic Regression",
-					"Neural Networks",
-					"Linear Regression",
-				],
-				c: 0,
-			},
-			{
-				q: "What does k-Nearest Neighbor use to make predictions?",
-				a: [
-					"Nearby data points",
-					"Only the mean",
-					"A sigmoid curve",
-					"Only the training labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression output according to the slides?",
-				a: ["0 or 1", "Only real numbers", "+1 or -1 only", "Three categories"],
-				c: 0,
-			},
-			{
-				q: "Which method is mentioned as a later supervised learning method?",
-				a: [
-					"Neural Networks",
-					"Clustering",
-					"Principal Component Analysis",
-					"Decision Trees",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main question concerning training a model?",
-				a: [
-					"How to efficiently train or build the model",
-					"How to delete the dataset",
-					"How to remove all features",
-					"How to create more test data",
-				],
-				c: 0,
-			},
-			{
-				q: "What distance metric is used in the nearest neighbor examples?",
-				a: [
-					"Euclidean distance",
-					"Manhattan distance",
-					"Cosine distance",
-					"Hamming distance",
-				],
-				c: 0,
-			},
-			{
-				q: "In the simplest nearest neighbor example, how many neighbors are considered?",
-				a: ["One", "Two", "Three", "Five"],
-				c: 0,
-			},
-			{
-				q: "In the simplest nearest neighbor example, is a weighting function used?",
-				a: [
-					"No",
-					"Yes, always",
-					"Only for classification",
-					"Only for regression",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the simplest nearest neighbor method make a prediction?",
-				a: [
-					"It predicts the same output as the nearest neighbor",
-					"It predicts the average of every point",
-					"It randomly selects an output",
-					"It uses a sigmoid function",
-				],
-				c: 0,
-			},
-			{
-				q: "In the more general kNN method, how many neighbors are considered?",
-				a: ["k", "One only", "Zero", "All possible datasets"],
-				c: 0,
-			},
-			{
-				q: "What does the optional weighting function in kNN do?",
-				a: [
-					"Weights each output based on the distance from the query",
-					"Removes the nearest neighbor",
-					"Changes categorical data to text",
-					"Determines the number of features",
-				],
-				c: 0,
-			},
-			{
-				q: "For numerical outputs, what can kNN predict from the k nearest neighbors?",
-				a: [
-					"The average output",
-					"The largest output only",
-					"The smallest output only",
-					"A random output",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one way machine learning models can be plotted easily?",
-				a: [
-					"Using 1, 2, or 3 features",
-					"Using only 10 features",
-					"Using no features",
-					"Using only categorical variables",
-				],
-				c: 0,
-			},
-			{
-				q: "What does each feature generally represent when plotting a model?",
-				a: ["A dimension", "A class", "A label", "A probability"],
-				c: 0,
-			},
-			{
-				q: "Why can going beyond three features cause problems when plotting models?",
-				a: [
-					"The number of dimensions becomes difficult to visualize",
-					"The model cannot be trained",
-					"The data becomes categorical",
-					"The features disappear",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one main-memory approach mentioned for handling nearest neighbor data?",
-				a: ["Linear scan", "Binary search only", "Hashing", "Sorting"],
-				c: 0,
-			},
-			{
-				q: "What type of structure is mentioned as a tree-based approach?",
-				a: ["Quadtree", "Binary tree", "Decision tree", "AVL tree"],
-				c: 0,
-			},
-			{
-				q: "In the kNN example, what value of k is used?",
-				a: ["3", "1", "5", "10"],
-				c: 0,
-			},
-			{
-				q: "In the kNN example, what are the possible output classes?",
-				a: ["c1 and c2", "0 and 1", "Yes and No", "A and B and C"],
-				c: 0,
-			},
-			{
-				q: "What is the output of sample1 in the classification example?",
-				a: ["c1", "c2", "0", "1"],
-				c: 0,
-			},
-			{
-				q: "What is the output of sample3 in the classification example?",
-				a: ["c2", "c1", "0", "1"],
-				c: 0,
-			},
-			{
-				q: "What is the first step in the listed classification workflow?",
-				a: [
-					"Choose and import classifiers",
-					"Fit the data to the model",
-					"Split the dataset",
-					"Test the model",
-				],
-				c: 0,
-			},
-			{
-				q: "What is loaded after choosing and importing classifiers?",
-				a: [
-					"The dataset with classification labels or outputs",
-					"Only the test set",
-					"Only the model parameters",
-					"A correlation heatmap",
-				],
-				c: 0,
-			},
-			{
-				q: "How is the dataset typically divided into training and testing sets?",
-				a: ["70/30 or 80/20", "50/50 only", "90/10 only", "25/75 only"],
-				c: 0,
-			},
-			{
-				q: "What happens after splitting the dataset?",
-				a: [
-					"The data is fitted to a learning model",
-					"The dataset is deleted",
-					"The test labels are removed",
-					"The features are converted to text",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the final step in the listed classification workflow?",
-				a: [
-					"See how well the model runs on test data",
-					"Import the classifier",
-					"Load the dataset",
-					"Split the dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a true positive?",
-				a: [
-					"A sick person correctly identified as sick",
-					"A healthy person incorrectly identified as sick",
-					"A sick person identified as healthy",
-					"A healthy person correctly identified as healthy",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a true negative?",
-				a: [
-					"A correct negative prediction",
-					"A sick person incorrectly identified as sick",
-					"A positive prediction that is wrong",
-					"A missing prediction",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a false positive?",
-				a: [
-					"Someone identified as sick when they are not",
-					"A sick person correctly identified as sick",
-					"A healthy person correctly identified as healthy",
-					"Someone identified as healthy when they are healthy",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a false negative?",
-				a: [
-					"A negative prediction that is incorrect",
-					"A positive prediction that is correct",
-					"A negative prediction that is correct",
-					"A positive prediction that is incorrect",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens to the confusion categories if there are more than two output categories?",
-				a: [
-					"They could be a bit different",
-					"They disappear completely",
-					"They always remain exactly the same",
-					"They become regression outputs",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of classification is logistic regression primarily used for?",
-				a: [
-					"Binary classification",
-					"Clustering",
-					"Unsupervised learning",
-					"Multi-dimensional plotting",
-				],
-				c: 0,
-			},
-			{
-				q: "What values does the dependent variable have in the logistic regression example?",
-				a: ["0 or 1", "1 through 10", "-1 through 1 only", "Any text string"],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression learn from x and y?",
-				a: [
-					"Parameters of a curve to estimate the data points",
-					"A distance metric only",
-					"A quadtree",
-					"A random forest",
-				],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression convert independent variables into?",
-				a: [
-					"A categorical decision such as yes/no",
-					"A continuous image",
-					"A database table",
-					"A training/test split",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the first step described in how logistic regression works?",
-				a: [
-					"Compute a weighted sum of input features",
-					"Apply a decision threshold",
-					"Calculate an average",
-					"Find the nearest neighbor",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the second step in logistic regression?",
-				a: [
-					"Pass the result through a sigmoid activation function",
-					"Split the dataset",
-					"Find the nearest neighbor",
-					"Calculate the IQR",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the sigmoid function produce?",
-				a: [
-					"A probability",
-					"A distance",
-					"A feature vector",
-					"A class label directly",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the usual decision threshold for logistic regression?",
-				a: ["0.5", "0", "1", "0.25"],
-				c: 0,
-			},
-			{
-				q: "What happens when the calculated probability is compared against the threshold?",
-				a: [
-					"A final categorical classification is made",
-					"The dataset is normalized",
-					"The model is deleted",
-					"The nearest neighbor is found",
-				],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression find during training?",
-				a: [
-					"The best coefficients (β values)",
-					"The nearest neighbors",
-					"The number of rows",
-					"The number of categories only",
-				],
-				c: 0,
-			},
-			{
-				q: "What shape does logistic regression use to fit the data?",
-				a: ["An S-curve", "A straight line only", "A circle", "A box"],
-				c: 0,
-			},
-			{
-				q: "What does the S-curve attempt to maximize?",
-				a: [
-					"The probability of correctly guessing the observed data",
-					"The number of features",
-					"The dataset size",
-					"The training time",
-				],
-				c: 0,
-			},
-			{
-				q: "What optimization algorithm is specifically mentioned for logistic regression training?",
-				a: [
-					"Gradient descent",
-					"K-means",
-					"Nearest neighbor search",
-					"Linear scanning",
-				],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression provide in addition to categorical predictions?",
-				a: [
-					"Probability estimates",
-					"Only class names",
-					"Only distances",
-					"Only feature rankings",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can probability estimates from logistic regression be useful?",
-				a: [
-					"They are useful in decision-making",
-					"They remove the need for training",
-					"They eliminate all errors",
-					"They prevent classification",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of classification is logistic regression used for?",
-				a: [
-					"Binary classification such as Yes/No or Spam/Not Spam",
-					"Only clustering",
-					"Only regression",
-					"Only three-class classification",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one advantage of logistic regression mentioned in the slides?",
-				a: [
-					"It requires less computational power than deep learning models",
-					"It always requires more computational power",
-					"It cannot work with small datasets",
-					"It only works with images",
-				],
-				c: 0,
-			},
-			{
-				q: "What size of dataset can logistic regression work well with according to the slides?",
-				a: [
-					"Small datasets",
-					"Only extremely large datasets",
-					"Only one observation",
-					"Only millions of observations",
-				],
-				c: 0,
-			},
-			{
-				q: "What can logistic regression predict before the output is converted to a category?",
-				a: [
-					"A value between 0 and 1",
-					"Only negative values",
-					"Only values greater than 1",
-					"Any integer",
-				],
-				c: 0,
-			},
-			{
-				q: "What does logistic regression ultimately convert its output into?",
-				a: ["0 or 1", "0 through 10", "A real number only", "A text string"],
-				c: 0,
-			},
-			{
-				q: "Why is logistic regression more like classification despite its name?",
-				a: [
-					"Its output is converted to 0 or 1",
-					"It only works with real numbers",
-					"It does not use training data",
-					"It cannot make predictions",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the first step in the general classification/regression process?",
-				a: [
-					"Import the classifier or regression model",
-					"Split the dataset",
-					"Fit the data",
-					"Test the model",
-				],
-				c: 0,
-			},
-			{
-				q: "What is loaded in the second step of the general process?",
-				a: [
-					"The dataset with labels or predicted values",
-					"Only the testing data",
-					"Only the training labels",
-					"The model parameters",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens in the third step of the general process?",
-				a: [
-					"The dataset is split into train/test sets",
-					"The model is tested",
-					"The model is imported",
-					"The coefficients are deleted",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens after splitting the dataset?",
-				a: [
-					"The data is fitted to a learning model",
-					"The dataset is discarded",
-					"The test data is normalized",
-					"The model is deleted",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the final step in the general classification/regression process?",
-				a: [
-					"See how well the model runs on test data",
-					"Import the model",
-					"Load the dataset",
-					"Split the dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What is linear regression?",
-				a: [
-					"A simple approach to supervised learning",
-					"An unsupervised clustering technique",
-					"A type of neural network",
-					"A data cleaning method",
-				],
-				c: 0,
-			},
-			{
-				q: "What does linear regression assume about the dependence of Y on X1, X2, ..., Xp?",
-				a: [
-					"It is linear",
-					"It is always categorical",
-					"It is random",
-					"It is exponential",
-				],
-				c: 0,
-			},
-			{
-				q: "What does linear regression predict instead of a class?",
-				a: [
-					"A predicted value",
-					"A category only",
-					"A Boolean value only",
-					"A distance",
-				],
-				c: 0,
-			},
-			{
-				q: "According to the slides, are true regression functions ever perfectly linear?",
-				a: [
-					"No",
-					"Yes, always",
-					"Only with one predictor",
-					"Only with categorical data",
-				],
-				c: 0,
-			},
-			{
-				q: "Despite being simplistic, how is linear regression described?",
-				a: [
-					"Extremely useful conceptually and practically",
-					"Generally useless",
-					"Only useful for classification",
-					"Only useful for visualization",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of data is used as an example for linear regression?",
-				a: [
-					"Advertising data",
-					"Iris data only",
-					"Medical data only",
-					"Traffic data",
-				],
-				c: 0,
-			},
-			{
-				q: "What relationship is investigated in the advertising data?",
-				a: [
-					"Advertising budget and sales",
-					"Temperature and rainfall",
-					"Age and height",
-					"Distance and speed",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one question asked about the advertising data?",
-				a: [
-					"How strong is the relationship between advertising budget and sales?",
-					"How many rows are in the dataset?",
-					"How large is the file?",
-					"Which programming language created it?",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the advertising example ask about different media?",
-				a: [
-					"Which media contribute to sales",
-					"Which media contain missing values",
-					"Which media are categorical",
-					"Which media are cheapest",
-				],
-				c: 0,
-			},
-			{
-				q: "What prediction question is asked about the advertising data?",
-				a: [
-					"How accurately can future sales be predicted?",
-					"How many advertisements exist?",
-					"How many features should be removed?",
-					"How large should the training set be?",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of relationship is investigated in the advertising example?",
-				a: [
-					"Whether the relationship is linear",
-					"Whether the relationship is categorical",
-					"Whether the relationship is random",
-					"Whether the relationship is exponential",
-				],
-				c: 0,
-			},
-			{
-				q: "What additional relationship between advertising media is considered?",
-				a: [
-					"Synergy among the advertising media",
-					"Distance between media",
-					"The average media cost",
-					"The number of media files",
-				],
-				c: 0,
-			},
-			{
-				q: "How many predictors are used in simple linear regression?",
-				a: [
-					"A single predictor X",
-					"Two predictors only",
-					"Three predictors only",
-					"No predictors",
-				],
-				c: 0,
-			},
-			{
-				q: "What do B0 and B1 represent in simple linear regression?",
-				a: [
-					"The intercept and slope",
-					"The mean and median",
-					"The training and test sets",
-					"The class and probability",
-				],
-				c: 0,
-			},
-			{
-				q: "What are B0 and B1 also called?",
-				a: [
-					"Coefficients or parameters",
-					"Features or labels",
-					"Residuals or errors",
-					"Classes or categories",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a residual?",
-				a: [
-					"The difference between the actual value and the predicted value",
-					"The average of all predictions",
-					"The slope of the line",
-					"The number of features",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the formula for a residual given in the slides?",
-				a: ["y - ŷ", "y + ŷ", "ŷ - x", "x - y"],
-				c: 0,
-			},
-			{
-				q: "What does the vertical distance between a data point and the regression line represent?",
-				a: [
-					"The residual",
-					"The intercept",
-					"The slope",
-					"The predicted class",
-				],
-				c: 0,
-			},
-			{
-				q: "How can error be simply thought of in the regression example?",
-				a: [
-					"The average distance that data points are from the regression line",
-					"The number of features",
-					"The largest predicted value",
-					"The number of training examples",
-				],
-				c: 0,
-			},
-			{
-				q: "What is demonstrated with linear regression in Python?",
-				a: [
-					"Setting data and finding model parameters",
-					"Only loading an image",
-					"Only creating a DataFrame",
-					"Only calculating an IQR",
-				],
-				c: 0,
-			},
-			{
-				q: "What can be printed after finding the linear regression parameters?",
-				a: [
-					"The parameters and R²",
-					"Only the residuals",
-					"Only the dataset size",
-					"Only the mean",
-				],
-				c: 0,
-			},
-			{
-				q: "What can linear regression in Python predict given the original x values?",
-				a: [
-					"y values",
-					"Only x values",
-					"Only categories",
-					"Only probabilities",
-				],
-				c: 0,
-			},
-			{
-				q: "What can be done with a new x value in the Python example?",
-				a: [
-					"Predict the corresponding new y value",
-					"Delete the value",
-					"Convert it into a category",
-					"Calculate only its distance",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of linear regression uses inputs x0 and x1 with output y?",
-				a: [
-					"Multiple linear regression",
-					"Simple linear regression",
-					"Logistic regression",
-					"kNN",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of assessing the performance of a learning algorithm?",
-				a: [
-					"To determine how well the learning algorithm performs",
-					"To remove all training data",
-					"To create more features",
-					"To change categorical data",
-				],
-				c: 0,
-			},
-			{
-				q: "How can examples be divided when assessing a learning algorithm?",
-				a: [
-					"Into training and testing sets",
-					"Into only validation sets",
-					"Into three equal sets always",
-					"Into input and output only",
-				],
-				c: 0,
-			},
-			{
-				q: "What are two typical training/testing percentages mentioned?",
-				a: [
-					"70%/30% and 80%/20%",
-					"50%/50% and 60%/40%",
-					"90%/10% and 95%/5%",
-					"25%/75% and 40%/60%",
-				],
-				c: 0,
-			},
-			{
-				q: "What is another way to choose examples for training and testing?",
-				a: [
-					"Randomly select examples for each set",
-					"Always use the first half",
-					"Always use the last half",
-					"Use only the largest values",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of curve can be shown when assessing model performance?",
-				a: [
-					"A learning curve",
-					"A sigmoid curve only",
-					"A bell curve only",
-					"A pie curve",
-				],
-				c: 0,
-			},
-			{
-				q: "What is overfitting?",
-				a: [
-					"Finding meaningless regularity in the data",
-					"Improving model generalization",
-					"Increasing the testing set",
-					"Reducing the number of features",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can many possible hypotheses cause a problem?",
-				a: [
-					"They can lead to meaningless regularities in the data",
-					"They always improve predictions",
-					"They eliminate overfitting",
-					"They remove the need for testing",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the dice example illustrate about overfitting?",
-				a: [
-					"A pattern can appear meaningful even when it is not",
-					"Dice always produce the same value",
-					"Training data is always accurate",
-					"Randomness does not exist",
-				],
-				c: 0,
-			},
-			{
-				q: "What additional dataset can be used besides training and testing data?",
-				a: [
-					"A validation dataset",
-					"A clustering dataset",
-					"A prediction-only dataset",
-					"A residual dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one split of the original data suggested when using validation data?",
-				a: [
-					"70% training, 15% validation, 15% testing",
-					"50% training, 25% validation, 25% testing",
-					"80% training, 10% validation, 10% testing",
-					"60% training, 20% validation, 20% testing",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the validation data used for?",
-				a: [
-					"Evaluating model performance and tuning hyperparameters",
-					"Training the final model exclusively",
-					"Replacing the training data",
-					"Calculating only the residuals",
-				],
-				c: 0,
-			},
-			{
-				q: "What are hyperparameters?",
-				a: [
-					"Constants in a model that can be tuned during training",
-					"The actual output values",
-					"The rows in a dataset",
-					"The residuals",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the testing data used for after training?",
-				a: [
-					"Providing an unbiased assessment of the final model",
-					"Choosing the training algorithm",
-					"Tuning the model repeatedly",
-					"Creating the validation set",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is it important that testing data is unseen during training?",
-				a: [
-					"It allows an unbiased performance assessment",
-					"It makes training faster",
-					"It increases the number of features",
-					"It guarantees 100% accuracy",
-				],
-				c: 0,
-			},
-			{
-				q: "How many samples are in the iris dataset example?",
-				a: ["150", "100", "115", "20"],
-				c: 0,
-			},
-			{
-				q: "How many iris samples are used for training in the validation example?",
-				a: ["115", "150", "15", "20"],
-				c: 0,
-			},
-			{
-				q: "How many iris samples are used for validation?",
-				a: ["15", "115", "20", "150"],
-				c: 0,
-			},
-			{
-				q: "How many iris samples are used for testing?",
-				a: ["20", "15", "115", "150"],
-				c: 0,
-			},
-			{
-				q: "For kNN with k=1, how many of the 15 validation samples are correctly predicted in the example?",
-				a: ["10", "12", "14", "15"],
-				c: 0,
-			},
-			{
-				q: "For kNN with k=3, how many of the 15 validation samples are correctly predicted?",
-				a: ["14", "10", "12", "15"],
-				c: 0,
-			},
-			{
-				q: "For kNN with k=5, how many of the 15 validation samples are correctly predicted?",
-				a: ["12", "10", "14", "15"],
-				c: 0,
-			},
-			{
-				q: "Which kNN model is selected as the best model in the example?",
-				a: ["k=3", "k=1", "k=5", "k=10"],
-				c: 0,
-			},
-			{
-				q: "How many of the 20 testing samples does the selected k=3 model correctly predict?",
-				a: ["17", "14", "12", "20"],
-				c: 0,
-			},
-			{
-				q: "What is the testing accuracy in the kNN example?",
-				a: ["85%", "70%", "75%", "90%"],
-				c: 0,
-			},
-			{
-				q: "What is K-fold cross-validation?",
-				a: [
-					"Splitting training data into k equally sized folds",
-					"Splitting data into only training and testing sets",
-					"Using only one validation sample",
-					"Training the model once",
-				],
-				c: 0,
-			},
-			{
-				q: "During K-fold cross-validation, what happens to each fold?",
-				a: [
-					"Each fold is used once as validation while the others are used for training",
-					"Each fold is always used for testing",
-					"Every fold is discarded after training",
-					"Every fold is used only for training",
-				],
-				c: 0,
-			},
-			{
-				q: "How many times are the model trained and validated during K-fold cross-validation?",
-				a: ["k times", "Once", "Twice", "10 times always"],
-				c: 0,
-			},
-			{
-				q: "Which are common choices for k in K-fold cross-validation?",
-				a: ["5 or 10", "1 or 2", "3 or 4", "20 or 30"],
-				c: 0,
-			},
-			{
-				q: "What is the final topic covered in Unit 04b?",
-				a: [
-					"Confusion Matrix",
-					"Linear Regression",
-					"K-fold Cross-validation",
-					"Logistic Regression",
-				],
-				c: 0,
-			},
-			{
-				q: "In the confusion matrix example, how many samples are there in total?",
-				a: ["12", "8", "4", "20"],
-				c: 0,
-			},
-			{
-				q: "In the confusion matrix example, how many samples are actually classified as yes?",
-				a: ["8", "4", "12", "6"],
-				c: 0,
-			},
-			{
-				q: "In the confusion matrix example, how many samples are classified as no?",
-				a: ["4", "8", "12", "6"],
-				c: 0,
-			},
-			{
-				q: "What is the main difference between supervised and unsupervised learning presented in the dataset format?",
-				a: [
-					"Unsupervised learning does not require class or output labels",
-					"Unsupervised learning always requires more labels",
-					"Supervised learning has no features",
-					"Supervised learning cannot use numerical data",
-				],
-				c: 0,
-			},
-			{
-				q: "What is customer segmentation an application of?",
-				a: [
-					"Unsupervised learning",
-					"Linear regression only",
-					"Data normalization only",
-					"Supervised classification only",
-				],
-				c: 0,
-			},
-			{
-				q: "How can customer segmentation help a supermarket?",
-				a: [
-					"It can help determine what to stock and when and where",
-					"It removes the need for customers",
-					"It guarantees all customers buy the same products",
-					"It converts all products into numerical values",
-				],
-				c: 0,
-			},
-			{
-				q: "What does anomaly detection identify?",
-				a: [
-					"Unusual patterns in data",
-					"Only the largest clusters",
-					"The average of every feature",
-					"Only labeled classes",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is an application of anomaly detection?",
-				a: [
-					"Fraud detection",
-					"CD purchasing",
-					"Document formatting",
-					"Data entry",
-				],
-				c: 0,
-			},
-			{
-				q: "What do recommendation systems analyze to suggest products, movies, or music?",
-				a: [
-					"User behavior and preferences",
-					"Only the number of clusters",
-					"Only Euclidean distances",
-					"Only document length",
-				],
-				c: 0,
-			},
-			{
-				q: "What can image and text clustering be used for?",
-				a: [
-					"Grouping similar images or documents",
-					"Predicting exact sales values",
-					"Calculating regression coefficients",
-					"Removing all outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What can social network analysis detect?",
-				a: [
-					"Communities or trends in user interactions",
-					"Regression slopes",
-					"Centroids only",
-					"Normal distributions",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one advantage of unsupervised learning?",
-				a: [
-					"It does not need labeled data",
-					"It always produces known categories",
-					"It requires every data point to be labeled",
-					"It eliminates all noise",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can unsupervised learning save time and effort on data annotation?",
-				a: [
-					"It works with raw, unlabeled data",
-					"It automatically labels every point correctly",
-					"It requires manual labeling before clustering",
-					"It only works with small datasets",
-				],
-				c: 0,
-			},
-			{
-				q: "What can unsupervised learning discover?",
-				a: [
-					"Hidden patterns and natural groupings",
-					"Only predefined classes",
-					"Only regression coefficients",
-					"Only labeled examples",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of datasets can unsupervised learning handle effectively?",
-				a: [
-					"High-dimensional or very large datasets",
-					"Only two-dimensional datasets",
-					"Only datasets with two samples",
-					"Only labeled datasets",
-				],
-				c: 0,
-			},
-			{
-				q: "How can unsupervised learning be useful for anomaly detection?",
-				a: [
-					"It can identify outliers without prior examples",
-					"It requires every anomaly to be labeled first",
-					"It removes all unusual data automatically",
-					"It only detects anomalies in two dimensions",
-				],
-				c: 0,
-			},
-			{
-				q: "How can noisy data affect unsupervised learning?",
-				a: [
-					"Outliers and noise can distort patterns",
-					"It always improves clustering",
-					"It guarantees clearer clusters",
-					"It eliminates the need for distance measures",
-				],
-				c: 0,
-			},
-			{
-				q: "What is assumption dependence in unsupervised learning?",
-				a: [
-					"Algorithms may rely on assumptions such as cluster shapes that do not match the actual data",
-					"Algorithms always require labeled classes",
-					"Algorithms cannot use distance measures",
-					"Algorithms only work with text",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the absence of labels cause in unsupervised learning?",
-				a: [
-					"Limited guidance toward specific outcomes",
-					"Automatic perfect classification",
-					"More accurate ground truth",
-					"Guaranteed meaningful clusters",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a possible problem with cluster interpretability?",
-				a: [
-					"Clusters may lack clear meaning or alignment with real-world categories",
-					"Clusters always have predefined meanings",
-					"Clusters cannot contain more than one point",
-					"Clusters must correspond to labels",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can hyperparameters be important in unsupervised learning?",
-				a: [
-					"Many algorithms require careful tuning, such as the number of clusters in k-means",
-					"Hyperparameters are never used in clustering",
-					"They automatically label every point",
-					"They remove the need for distance measures",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is evaluating unsupervised learning results difficult?",
-				a: [
-					"There is no labeled ground truth",
-					"There are always too many labels",
-					"Every cluster has a known correct answer",
-					"All algorithms use the same distance",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the goal of clustering?",
-				a: [
-					"To group points so members of a cluster are similar and members of different clusters are dissimilar",
-					"To assign every point a regression value",
-					"To remove every outlier",
-					"To create as many clusters as possible",
-				],
-				c: 0,
-			},
-			{
-				q: "What is usually used to define similarity between points in clustering?",
-				a: [
-					"A distance measure",
-					"A regression coefficient",
-					"A class label",
-					"A validation set",
-				],
-				c: 0,
-			},
-			{
-				q: "Which distance measure is commonly used in clustering?",
-				a: [
-					"Euclidean distance",
-					"Regression distance",
-					"Validation distance",
-					"Classification distance",
-				],
-				c: 0,
-			},
-			{
-				q: "What other distance measure is mentioned as an option besides Euclidean distance?",
-				a: [
-					"Cosine distance",
-					"Manhattan regression",
-					"Centroid distance only",
-					"Cluster-label distance",
-				],
-				c: 0,
-			},
-			{
-				q: "In clustering, what should members of the same cluster be?",
-				a: [
-					"Close or similar to each other",
-					"As far apart as possible",
-					"Assigned different labels",
-					"Outside the data space",
-				],
-				c: 0,
-			},
-			{
-				q: "In clustering, what should members of different clusters be?",
-				a: ["Dissimilar", "Identical", "Always adjacent", "The same point"],
-				c: 0,
-			},
-			{
-				q: "Why can clustering become difficult in high-dimensional spaces?",
-				a: [
-					"Almost all pairs of points can be at about the same distance",
-					"There are no points in high-dimensional spaces",
-					"Every point becomes an outlier",
-					"Distances cannot be calculated",
-				],
-				c: 0,
-			},
-			{
-				q: "How many dimensions can some applications involve according to the lecture?",
-				a: [
-					"10 or 10,000 dimensions",
-					"Only 2 dimensions",
-					"Exactly 3 dimensions",
-					"Only 100 dimensions",
-				],
-				c: 0,
-			},
-			{
-				q: "How can a CD be represented for clustering based on customer purchases?",
-				a: [
-					"As a set of customers who bought it",
-					"As a regression coefficient",
-					"As a class label only",
-					"As a single distance value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the relationship between similar CDs and their sets of customers?",
-				a: [
-					"Similar CDs have similar sets of customers",
-					"Similar CDs always have completely different customers",
-					"Similar CDs must have identical prices",
-					"Similar CDs cannot be clustered",
-				],
-				c: 0,
-			},
-			{
-				q: "In the CD representation, what does each dimension represent?",
-				a: ["A customer", "A CD genre", "A cluster", "A distance"],
-				c: 0,
-			},
-			{
-				q: "In the CD space example, what values can a dimension have?",
-				a: ["0 or 1", "Only 2", "Any negative value", "Only 10 or 100"],
-				c: 0,
-			},
-			{
-				q: "What does xi = 1 mean in the CD representation?",
-				a: [
-					"The ith customer bought the CD",
-					"The ith customer disliked the CD",
-					"The CD belongs to cluster i",
-					"The CD has i dimensions",
-				],
-				c: 0,
-			},
-			{
-				q: "How many dimensions can the Amazon CD example have?",
-				a: ["Tens of millions", "Exactly two", "Exactly ten", "One hundred"],
-				c: 0,
-			},
-			{
-				q: "What is the task when clustering CDs?",
-				a: [
-					"Find clusters of similar CDs",
-					"Predict the price of every CD",
-					"Assign every CD a regression slope",
-					"Remove every CD without a label",
-				],
-				c: 0,
-			},
-			{
-				q: "How can a document be represented for finding topics?",
-				a: [
-					"As a vector based on the words appearing in it",
-					"As a single class label",
-					"As a regression line",
-					"As a centroid only",
-				],
-				c: 0,
-			},
-			{
-				q: "What does xi = 1 mean in the document representation?",
-				a: [
-					"The ith word appears in the document",
-					"The ith document is in cluster one",
-					"The document has one page",
-					"The ith word is the longest word",
-				],
-				c: 0,
-			},
-			{
-				q: "What may documents with similar sets of words be about?",
-				a: [
-					"The same topic",
-					"Different regression models",
-					"Different distance metrics",
-					"The same customer",
-				],
-				c: 0,
-			},
-			{
-				q: "Which distance can be used when documents are represented as vectors?",
-				a: [
-					"Cosine distance",
-					"Only Euclidean distance",
-					"Only regression distance",
-					"Only centroid distance",
-				],
-				c: 0,
-			},
-			{
-				q: "Which distance can be used when documents are treated as points?",
-				a: [
-					"Euclidean distance",
-					"Only cosine distance",
-					"Only classification distance",
-					"Only validation distance",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Euclidean distance represent?",
-				a: [
-					"The straight-line length between two points",
-					"The number of clusters in a dataset",
-					"The average number of features",
-					"The number of labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Euclidean distance calculated using?",
-				a: [
-					"The Pythagorean theorem",
-					"The logistic function",
-					"A confusion matrix",
-					"A validation split",
-				],
-				c: 0,
-			},
-			{
-				q: "What is hierarchical clustering?",
-				a: [
-					"A clustering approach that builds or splits clusters hierarchically",
-					"A method that only predicts classes",
-					"A regression method",
-					"A method that requires labeled outputs",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens initially in agglomerative hierarchical clustering?",
-				a: [
-					"Each point is its own cluster",
-					"All points are in one cluster",
-					"All points are discarded",
-					"Each point is assigned a class label",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main operation in agglomerative clustering?",
-				a: [
-					"Repeatedly combine the two nearest clusters",
-					"Repeatedly remove the farthest point",
-					"Predict a new output value",
-					"Randomly label every point",
-				],
-				c: 0,
-			},
-			{
-				q: "What does divisive hierarchical clustering do?",
-				a: [
-					"Starts with one cluster and recursively splits it",
-					"Starts with every point as a cluster and combines them",
-					"Predicts a continuous value",
-					"Uses only labeled data",
-				],
-				c: 0,
-			},
-			{
-				q: "What does point assignment clustering do?",
-				a: [
-					"Maintains a set of clusters and assigns points to the nearest cluster",
-					"Starts with one cluster and always splits it",
-					"Removes all points outside the centroid",
-					"Requires every point to have a class label",
-				],
-				c: 0,
-			},
-			{
-				q: "In hierarchical clustering, how can a cluster containing many points be represented in the Euclidean case?",
-				a: [
-					"By its centroid, the average of its points",
-					"By its largest point only",
-					"By its first point only",
-					"By a class label",
-				],
-				c: 0,
-			},
-			{
-				q: "How can the nearness of clusters be determined in the centroid approach?",
-				a: [
-					"By measuring distances between their centroids",
-					"By comparing their class labels",
-					"By counting their dimensions",
-					"By using only the largest point",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a clustroid?",
-				a: [
-					"An existing data point that is closest to the other points in a cluster",
-					"The average of all points in a cluster",
-					"A point that is always outside the cluster",
-					"The number of clusters in k-means",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the key difference between a centroid and a clustroid?",
-				a: [
-					"A centroid is an average and may be artificial, while a clustroid is an existing data point",
-					"A centroid is always an existing point while a clustroid is always artificial",
-					"They are exactly the same thing",
-					"A clustroid can only be used with labeled data",
-				],
-				c: 0,
-			},
-			{
-				q: "What does k represent in k-means clustering?",
-				a: [
-					"The number of clusters",
-					"The number of features",
-					"The number of data points",
-					"The number of labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What assumption does k-means make according to the lecture?",
-				a: [
-					"It assumes Euclidean space and distance",
-					"It assumes every point has a class label",
-					"It assumes all data is text",
-					"It assumes there is only one cluster",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the first major step when starting k-means?",
-				a: [
-					"Pick k, the number of clusters",
-					"Calculate a confusion matrix",
-					"Split the data into training and testing sets",
-					"Assign every point a final label",
-				],
-				c: 0,
-			},
-			{
-				q: "How can k-means initialize its clusters?",
-				a: [
-					"By picking one point per cluster",
-					"By deleting the furthest points",
-					"By assigning every point to every cluster",
-					"By selecting only outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "During k-means assignment, where is each point placed?",
-				a: [
-					"In the cluster whose current centroid is nearest",
-					"In the cluster with the most points",
-					"In a randomly selected cluster every time",
-					"In the cluster with the farthest centroid",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens after all points are assigned in k-means?",
-				a: [
-					"The locations of the centroids are updated",
-					"All clusters are deleted",
-					"The value of k is automatically changed",
-					"All points become outliers",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens after centroids are updated in k-means?",
-				a: [
-					"Points are reassigned to their closest centroid",
-					"The dataset is discarded",
-					"The number of dimensions is reduced to zero",
-					"The algorithm immediately stops",
-				],
-				c: 0,
-			},
-			{
-				q: "What does convergence mean in the k-means process?",
-				a: [
-					"Points stop moving between clusters and centroids stabilize",
-					"Every point becomes an outlier",
-					"The number of clusters becomes zero",
-					"All points receive different labels",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the three important questions in hierarchical clustering?",
-				a: [
-					"How to represent clusters, determine cluster nearness, and decide when to stop combining",
-					"How to label data, remove features, and calculate regression",
-					"How to normalize data, split data, and calculate accuracy",
-					"How to choose Python, R, and SQL",
-				],
-				c: 0,
-			},
-		],
-		lautest: [
-			{
-				q: "What is 1111₂ in base 10?",
-				a: ["15", "11", "13", "17"],
-				c: 0,
-			},
-			{
-				q: "What is CBA₁₆ in base 10?",
-				a: ["3264", "3450", "3210", "3514"],
-				c: 1,
-			},
-			{
-				q: "What RGB values correspond to the hex color #50C878?",
-				a: [
-					"(80, 200, 120)",
-					"(50, 200, 120)",
-					"(80, 120, 200)",
-					"(80, 200, 78)",
-				],
-				c: 0,
-			},
-			{
-				q: "What color is represented by the hex code #50C878?",
-				a: ["Emerald green", "Royal blue", "Bright orange", "Deep purple"],
-				c: 0,
-			},
-			{
-				q: "In the handwritten digits dataset, what does each value in an 8×8 array represent?",
-				a: [
-					"A pixel's intensity in the digit image",
-					"The coordinates of a handwritten word",
-					"The probability of a digit being correct",
-					"The number of characters in a sample",
-				],
-				c: 0,
-			},
-			{
-				q: "The diabetes dataset is set up such that we can predict “average blood pressure” from the “blood sugar level”.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Why is it incorrect to assume that the diabetes dataset predicts average blood pressure directly from blood sugar level?",
-				a: [
-					"Blood pressure is a categorical target variable, whereas blood sugar level is a discrete binary label",
-					'Both "average blood pressure" (bp / BloodPressure) and "blood sugar level" (s6 glu / Glucose) are input feature variables used together to predict a separate target variable',
-					"Blood sugar level is the target output variable of the model, while all other physiological measurements are ignored.",
-					"Linear regression models require categorical inputs, but blood pressure and blood sugar level are quantitative numbers",
-				],
-				c: 1,
-			},
-			{
-				q: "Which type of string does the regular expression x*y+ match?",
-				a: [
-					"Zero or more x characters followed by one or more y characters",
-					"One or more x characters followed by zero or more y characters",
-					"Any string containing exactly one x and one y",
-					"Any string containing only x characters",
-				],
-				c: 0,
-			},
-			{
-				q: 'Which regular expression matches both "y" and "xy"?',
-				a: ["x?y", "xy+", "x+y", "x*y*"],
-				c: 0,
-			},
-			{
-				q: "Which is a practical use of regular expressions?",
-				a: [
-					"Validating whether text follows a required pattern",
-					"Calculating the arithmetic mean of a dataset",
-					"Training a k-means clustering model",
-					"Measuring the distance between two points",
-				],
-				c: 0,
-			},
-			{
-				q: "Which measure of central tendency represents the arithmetic average?",
-				a: ["Mean", "Median", "Mode", "Range"],
-				c: 0,
-			},
-			{
-				q: "Which measure of central tendency identifies the middle value of sorted data?",
-				a: ["Median", "Mean", "Variance", "Standard deviation"],
-				c: 0,
-			},
-			{
-				q: "Which measure identifies the most frequently occurring value?",
-				a: ["Mode", "Median", "Range", "Correlation"],
-				c: 0,
-			},
-			{
-				q: "Which measure describes the difference between the maximum and minimum values?",
-				a: ["Range", "Variance", "Mean", "Mode"],
-				c: 0,
-			},
-			{
-				q: "What does standard deviation describe?",
-				a: [
-					"The typical spread of values around their mean",
-					"The most frequently occurring observation",
-					"The difference between two variable names",
-					"The number of features in a dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python expression calculates the mean of a list named values using NumPy?",
-				a: [
-					"np.mean(values)",
-					"np.median(values)",
-					"np.mode(values)",
-					"np.range(values)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python expression calculates the median of a list named values using NumPy?",
-				a: [
-					"np.median(values)",
-					"np.mean(values)",
-					"np.var(values)",
-					"np.std(values)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python expression calculates the population variance using NumPy?",
-				a: [
-					"np.var(values)",
-					"np.std(values)",
-					"np.mean(values)",
-					"np.median(values)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python expression calculates the population standard deviation using NumPy?",
-				a: [
-					"np.std(values)",
-					"np.var(values)",
-					"np.max(values)",
-					"np.min(values)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Python expression calculates the Pearson correlation between arrays x and y?",
-				a: [
-					"np.corrcoef(x, y)[0, 1]",
-					"np.mean(x, y)",
-					"np.var(x, y)",
-					"np.median(x, y)",
-				],
-				c: 0,
-			},
-			{
-				q: "Given values = [2, 4, 4, 6, 9], what does np.mean(values) return?",
-				a: ["5.0", "4.0", "6.0", "25.0"],
-				c: 0,
-			},
-			{
-				q: "Which Python expression counts the occurrences of each category in a pandas Series named data?",
-				a: [
-					"data.value_counts()",
-					"data.mean()",
-					"data.corr()",
-					"data.describe()",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function calculates the mean of a numeric vector named values?",
-				a: ["mean(values)", "median(values)", "var(values)", "sd(values)"],
-				c: 0,
-			},
-			{
-				q: "Which R function calculates the median of a numeric vector named values?",
-				a: ["median(values)", "mean(values)", "range(values)", "table(values)"],
-				c: 0,
-			},
-			{
-				q: "Which R function calculates the variance of a numeric vector named values?",
-				a: ["var(values)", "sd(values)", "mean(values)", "median(values)"],
-				c: 0,
-			},
-			{
-				q: "Which R function calculates the standard deviation of a numeric vector named values?",
-				a: ["sd(values)", "var(values)", "range(values)", "mean(values)"],
-				c: 0,
-			},
-			{
-				q: "Which R expression calculates the Pearson correlation between vectors x and y?",
-				a: ["cor(x, y)", "mean(x, y)", "var(x, y)", "range(x, y)"],
-				c: 0,
-			},
-			{
-				q: "Given values <- c(2, 4, 4, 6, 9), what does median(values) return?",
-				a: ["4", "5", "6", "4.5"],
-				c: 0,
-			},
-			{
-				q: "Which R function creates a frequency table showing how often each category occurs?",
-				a: ["table(data)", "mean(data)", "sd(data)", "cor(data)"],
-				c: 0,
-			},
-			{
-				q: "Which set of five integers has a mean of 4 and a mode of 6?",
-				a: ["1, 3, 6, 6, 4", "2, 3, 4, 5, 6", "1, 4, 4, 5, 6", "3, 3, 4, 6, 7"],
-				c: 0,
-				interaction: {
-					type: "statistics-set",
-					valueCount: 5,
-					targetMean: 4,
-					targetMode: 6,
-				},
-			},
-			{
-				q: "What is the variance of the values (3, 4, 5, 6, 7)?",
-				a: ["2", "2.5", "4", "1.5"],
-				c: 0,
-			},
-			{
-				q: "As the number of hours spent studying increases, exam scores tend to increase. What type of correlation is this?",
-				a: [
-					"Positive correlation",
-					"Negative correlation",
-					"No correlation",
-					"Perfect negative correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "As the number of hours spent gaming increases, hours of sleep tend to decrease. What type of correlation is this?",
-				a: [
-					"Negative correlation",
-					"Positive correlation",
-					"No correlation",
-					"Perfect positive correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "A scatter plot shows points scattered randomly with no clear upward or downward pattern. What does this suggest?",
-				a: [
-					"Little or no correlation",
-					"A strong positive correlation",
-					"A strong negative correlation",
-					"A perfect linear correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "When two variables have a positive correlation, what generally happens as one variable increases?",
-				a: [
-					"The other variable tends to increase",
-					"The other variable always decreases",
-					"The other variable remains constant",
-					"The variables become unrelated",
-				],
-				c: 0,
-			},
-			{
-				q: "When two variables have a negative correlation, what generally happens as one variable increases?",
-				a: [
-					"The other variable tends to decrease",
-					"The other variable tends to increase",
-					"Both variables always remain constant",
-					"The variables must have identical values",
-				],
-				c: 0,
-			},
-			{
-				q: "A correlation coefficient is close to +1. What does this indicate?",
-				a: [
-					"A strong positive linear relationship",
-					"A strong negative linear relationship",
-					"Little or no linear relationship",
-					"A relationship where one variable causes the other",
-				],
-				c: 0,
-			},
-			{
-				q: "A correlation coefficient is close to -1. What does this indicate?",
-				a: [
-					"A strong negative linear relationship",
-					"A strong positive linear relationship",
-					"No relationship between the variables",
-					"A perfect positive relationship",
-				],
-				c: 0,
-			},
-			{
-				q: "A correlation coefficient is close to 0. What does this usually indicate?",
-				a: [
-					"Little or no linear relationship",
-					"A strong positive linear relationship",
-					"A strong negative linear relationship",
-					"One variable directly causes the other",
-				],
-				c: 0,
-			},
-			{
-				q: "Two variables have a correlation coefficient of 0.85. How would you describe their linear relationship?",
-				a: [
-					"Strong positive correlation",
-					"Strong negative correlation",
-					"Little or no linear correlation",
-					"Perfect negative correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "Two variables have a correlation coefficient of -0.15. Which interpretation is most appropriate?",
-				a: [
-					"Weak negative linear correlation",
-					"Strong positive linear correlation",
-					"Perfect negative linear correlation",
-					"Strong positive causal relationship",
-				],
-				c: 0,
-			},
-			{
-				q: "A study finds a correlation between ice cream sales and swimming incidents. What can be concluded from this alone?",
-				a: [
-					"The correlation does not prove that one causes the other",
-					"Ice cream sales directly cause swimming incidents",
-					"Swimming incidents directly cause ice cream sales",
-					"The two variables cannot be correlated",
-				],
-				c: 0,
-			},
-			{
-				q: "A scatter plot forms a clear upward-sloping straight-line pattern. Which type of correlation does it show?",
-				a: [
-					"Positive correlation",
-					"Negative correlation",
-					"No correlation",
-					"Non-numerical correlation only",
-				],
-				c: 0,
-			},
-			{
-				q: "A scatter plot forms a clear downward-sloping straight-line pattern. Which type of correlation does it show?",
-				a: [
-					"Negative correlation",
-					"Positive correlation",
-					"No correlation",
-					"Perfect positive correlation",
-				],
-				c: 0,
-			},
-			{
-				q: "If two variables have a correlation coefficient of exactly +1, what does this mean?",
-				a: [
-					"They have a perfect positive linear relationship",
-					"They have no linear relationship",
-					"They have a perfect negative linear relationship",
-					"One variable must cause the other",
-				],
-				c: 0,
-			},
-			{
-				q: "If two variables have a correlation coefficient of exactly -1, what does this mean?",
-				a: [
-					"They have a perfect negative linear relationship",
-					"They have a perfect positive linear relationship",
-					"They have no linear relationship",
-					"Both variables always increase together",
-				],
-				c: 0,
-			},
-			{
-				q: "Can two variables have a strong nonlinear relationship even if their Pearson correlation is close to zero?",
-				a: [
-					"Yes, because Pearson correlation measures linear relationships",
-					"No, because zero correlation means no relationship of any kind",
-					"No, because all relationships must be linear",
-					"Yes, but only when both variables are categorical",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a Pearson correlation coefficient of 0 indicate?",
-				a: [
-					"There is no linear correlation between the variables",
-					"The variables have a perfect positive linear relationship",
-					"The variables have identical values",
-					"The variables must have a perfect nonlinear relationship",
-				],
-				c: 0,
-			},
-			{
-				q: "Can two variables have a Pearson correlation of 0 while still having a relationship?",
-				a: [
-					"Yes, they may have a nonlinear relationship",
-					"No, a correlation of 0 means they are always unrelated",
-					"No, a correlation of 0 means both variables are constant",
-					"Yes, but only if both variables are categorical",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a positive Pearson correlation indicate?",
-				a: [
-					"Higher values of one variable tend to accompany higher values of the other",
-					"Higher values of one variable always produce lower values of the other",
-					"Both variables must have identical numerical values",
-					"Neither variable has any variation",
-				],
-				c: 0,
-			},
-			{
-				q: "For these 3 plots of (x,y) values, why do they all have a Pearson Correlation of 0?",
-				a: [
-					"They have no linear correlation, even though their patterns may differ",
-					"They contain the same data points in different orders",
-					"They all have identical x and y values",
-					"They all show a perfect negative linear relationship",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-datscimidtermpractice/image1.png",
-			},
-			{
-				q: "For n=5 students, and the following data, compute the Correlation between h and s.",
-				a: ["0.95", "0.00", "-0.95", "0.50"],
-				c: 0,
-				i: "./assets/quizimages/lau-datscimidtermpractice/image2.png",
-			},
-			{
-				q: "For the values (2, 4, 8, 16, 32), what is the geometric mean?",
-				a: ["8", "12.4", "16", "10"],
-				c: 0,
-			},
-			{
-				q: "For the values (2, 4, 8, 16, 32), what is the arithmetic mean?",
-				a: ["12.4", "8", "16", "10.5"],
-				c: 0,
-			},
-			{
-				q: "Why might the geometric mean be more suitable than the arithmetic mean for values that grow multiplicatively?",
-				a: [
-					"It accounts for multiplicative growth and proportional changes",
-					"It always produces a larger value than the arithmetic mean",
-					"It ignores every value except the largest observation",
-					"It measures the difference between the largest and smallest values",
-				],
-				c: 0,
-			},
-			{
-				q: "For the weekly TV sales data (4,5,3,4,5,5,3), what is the unit of the range?",
-				a: [
-					"TVs sold, because the range uses the original data values",
-					"TVs squared, because the values are squared",
-					"No units, because the range is a ratio",
-					"Days, because the data covers one week",
-				],
-				c: 0,
-			},
-			{
-				q: "For the weekly TV sales data (4,5,3,4,5,5,3), what is the unit of the variance?",
-				a: [
-					"TVs squared, because variance uses squared deviations",
-					"TVs sold, because variance uses the original values",
-					"No units, because variance is dimensionless",
-					"Days squared, because the data covers one week",
-				],
-				c: 0,
-			},
-			{
-				q: "For the weekly TV sales data (4,5,3,4,5,5,3), what is the unit of the standard deviation?",
-				a: [
-					"TVs sold, because standard deviation is the square root of variance",
-					"TVs squared, because standard deviation squares deviations",
-					"No units, because standard deviation is dimensionless",
-					"Days, because the data covers one week",
-				],
-				c: 0,
-			},
-			{
-				q: "For the sorted table lengths (55, 66, 67, 69, 70, 72, 78), what is the interquartile range using the median-of-halves method?",
-				a: ["6 cm", "12 cm", "15 cm", "7 cm"],
-				c: 0,
-			},
-			{
-				q: "Using the 1.5 × IQR rule, which table length is an outlier in (55, 66, 67, 69, 70, 72, 78)?",
-				a: ["55 cm", "66 cm", "70 cm", "72 cm"],
-				c: 0,
-			},
-			{
-				q: "What does positive skewness indicate about a data distribution?",
-				a: [
-					"The distribution has a longer tail toward larger values",
-					"The distribution has a longer tail toward smaller values",
-					"Every value occurs with equal frequency",
-					"The distribution must be perfectly symmetric",
-				],
-				c: 0,
-			},
-			{
-				q: "Given the values (2, 3, 4, 5, 16), what type of skewness does the dataset most likely have?",
-				a: [
-					"Positive skewness",
-					"Negative skewness",
-					"Zero skewness",
-					"Perfectly uniform distribution",
-				],
-				c: 0,
-			},
-			{
-				q: "A dataset contains many high values and a few unusually low values, creating a long tail on the left. What type of skewness does it have?",
-				a: [
-					"Negative skewness",
-					"Positive skewness",
-					"Zero skewness",
-					"No variability",
-				],
-				c: 0,
-			},
-			{
-				q: "A distribution is approximately symmetrical, with similar tails on both sides. What type of skewness would you expect?",
-				a: [
-					"Zero skewness",
-					"Positive skewness",
-					"Negative skewness",
-					"Maximum positive skewness",
-				],
-				c: 0,
-			},
-			{
-				q: "A dataset has most of its values clustered on the left, with a few extremely large values extending the tail to the right. How is the distribution skewed?",
-				a: [
-					"Positively skewed",
-					"Negatively skewed",
-					"Symmetrical",
-					"Uniformly distributed",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a histogram display?",
-				a: [
-					"The frequency of numerical values grouped into intervals",
-					"The relationship between two numerical variables",
-					"The proportion of each category as slices of a circle",
-					"The cumulative total of observations in a dataset",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a bar chart display?",
-				a: [
-					"The frequency or value associated with each category",
-					"The distribution of continuous values using connected points",
-					"The correlation between two numerical variables",
-					"The cumulative frequency across numerical intervals",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a pie chart display?",
-				a: [
-					"Each category's proportion of the overall total",
-					"The frequency of values across continuous intervals",
-					"The relationship between two numerical variables",
-					"The spread of values around the mean",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a frequency polygon display?",
-				a: [
-					"Frequencies for intervals connected by line segments",
-					"Categories represented as separate rectangular bars",
-					"Proportions represented as slices of a circle",
-					"Individual observations plotted against two variables",
-				],
-				c: 0,
-			},
-			{
-				q: "What does an ogive (cumulative frequency graph) display?",
-				a: [
-					"The running total of frequencies up to each value or interval",
-					"The proportion of each category in a circular chart",
-					"The frequency of each category using separate bars",
-					"The relationship between two numerical variables",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a scatter plot display?",
-				a: [
-					"The relationship between two numerical variables",
-					"The frequency of a single variable grouped into intervals",
-					"The proportion of each category in a dataset",
-					"The cumulative frequency of observations",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a box plot display?",
-				a: [
-					"The median, quartiles, spread, and potential outliers",
-					"The frequency of each category as rectangular bars",
-					"The relationship between two categorical variables",
-					"The cumulative frequency across all observations",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a frequency table show?",
-				a: [
-					"The number of times each value or category occurs",
-					"The correlation coefficient between two variables",
-					"The mean and standard deviation of every category",
-					"The order in which observations were collected",
-				],
-				c: 0,
-			},
-			{
-				q: "Which chart is most appropriate for showing how a numerical variable is distributed across intervals?",
-				a: ["Histogram", "Pie chart", "Scatter plot", "Network diagram"],
-				c: 0,
-			},
-			{
-				q: "Which chart is best for comparing frequencies across distinct categories?",
-				a: ["Bar chart", "Histogram", "Ogive", "Scatter plot"],
-				c: 0,
-			},
-			{
-				q: "Which chart is best for showing how a total is divided among categories?",
-				a: ["Pie chart", "Scatter plot", "Frequency polygon", "Box plot"],
-				c: 0,
-			},
-			{
-				q: "Which graph is useful for identifying the median, quartiles, and potential outliers?",
-				a: ["Box plot", "Pie chart", "Frequency polygon", "Bar chart"],
-				c: 0,
-			},
-			{
-				q: "In R, what does the statement dx = x - mean(x) do?",
-				a: [
-					"Subtracts the mean of x from every value in x",
-					"Adds the mean of x to every value in x",
-					"Sorts x from smallest to largest",
-					"Divides every value in x by its mean",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R command computes the correlation between iris petal length and petal width?",
-				a: [
-					"cor(iris$Petal.Length, iris$Petal.Width)",
-					"mean(iris$Petal.Length, iris$Petal.Width)",
-					"plot(iris$Petal.Length, iris$Petal.Width)",
-					"var(iris$Petal.Length + iris$Petal.Width)",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a data frame in R?",
-				a: [
-					"A tabular structure containing rows and columns",
-					"A single numeric value representing the mean",
-					"A function that automatically trains a classifier",
-					"A chart that displays only categorical frequencies",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function is commonly used to create a basic scatter plot?",
-				a: ["plot(x, y)", "scatter(x, y)", "graph(x, y)", "array(x, y)"],
-				c: 0,
-			},
-			{
-				q: "In R, what do the arguments x and y represent in plot(x, y) when creating a scatter plot?",
-				a: [
-					"The x-axis and y-axis values for each point",
-					"The minimum and maximum values of the dataset",
-					"The mean and standard deviation of the data",
-					"The title and labels of the graph",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R code correctly creates a scatter plot using two numeric vectors named height and weight?",
-				a: [
-					"plot(height, weight)",
-					"scatter(height, weight)",
-					"array(height, weight)",
-					"cor(height, weight)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function creates a one-dimensional array or vector of values?",
-				a: [
-					"c(2, 4, 6, 8)",
-					"plot(2, 4, 6, 8)",
-					"cor(2, 4, 6, 8)",
-					"mean(2, 4, 6, 8)",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the R expression values <- c(3, 5, 7, 9) do?",
-				a: [
-					"Stores four values in a vector named values",
-					"Creates a scatter plot of four points",
-					"Calculates the average of the four values",
-					"Calculates the correlation between four variables",
-				],
-				c: 0,
-			},
-			{
-				q: "Given values <- c(10, 20, 30, 40), what does values[2] return in R?",
-				a: ["20", "10", "30", "40"],
-				c: 0,
-			},
-			{
-				q: "How do you access the third element of a vector named scores in R?",
-				a: ["scores[3]", "scores(3)", "scores{3}", "scores[2]"],
-				c: 0,
-			},
-			{
-				q: "Given x <- c(1, 2, 3) and y <- c(4, 5, 6), what does plot(x, y) display?",
-				a: [
-					"Three points: (1,4), (2,5), and (3,6)",
-					"A bar chart comparing the two vectors",
-					"A histogram of all six values",
-					"A single point showing the mean of each vector",
-				],
-				c: 0,
-			},
-			{
-				q: "What must generally be true of two vectors used as x and y values in an R scatter plot?",
-				a: [
-					"They must have the same length so each x value pairs with a y value",
-					"They must contain exactly the same numerical values",
-					"They must both contain only positive numbers",
-					"They must be sorted in descending order",
-				],
-				c: 0,
-			},
-			{
-				q: "Which R function combines multiple values into a single vector?",
-				a: ["c()", "plot()", "cor()", "sd()"],
-				c: 0,
-			},
-			{
-				q: "Given the values (2, 4, 6, 8), what are the min-max normalized values using the formula (x - min) / (max - min)?",
-				a: [
-					"0, 0.33, 0.67, 1",
-					"0.25, 0.5, 0.75, 1",
-					"2, 4, 6, 8",
-					"0, 0.5, 1, 1.5",
-				],
-				c: 0,
-			},
-			{
-				q: "In Python, which code correctly draws a correlation heatmap for a DataFrame named df?",
-				a: [
-					"sns.heatmap(df.corr(), annot=True)",
-					"plt.scatter(df.corr(), annot=True)",
-					"df.plot(correlation=True)",
-					"sns.histplot(df.corr(), annot=True)",
-				],
-				c: 0,
-			},
-			{
-				q: "When analyzing a correlation heatmap, how do you identify which variables have the strongest linear relationship?",
-				a: [
-					"Look for correlation values closest to +1 or -1",
-					"Look for correlation values closest to 0",
-					"Look for the variables with the largest averages",
-					"Look for the darkest cells regardless of their values",
-				],
-				c: 0,
-			},
-			{
-				q: "A correlation heatmap shows a value of -0.92 between two variables. What does this indicate?",
-				a: [
-					"A strong negative linear relationship",
-					"A strong positive linear relationship",
-					"Little or no linear relationship",
-					"One variable directly causes the other",
-				],
-				c: 0,
-			},
-			{
-				q: "When examining a correlation heatmap, what does a value close to 0 between two variables indicate?",
-				a: [
-					"Little or no linear relationship",
-					"A strong positive linear relationship",
-					"A strong negative linear relationship",
-					"The variables have identical values",
-				],
-				c: 0,
-			},
-			{
-				q: "In R, which command draws a box plot for the values stored in a vector named scores?",
-				a: [
-					"boxplot(scores)",
-					"hist(scores)",
-					"plot(scores)",
-					"barplot(scores)",
-				],
-				c: 0,
-			},
-			{
-				q: "In R, which code correctly draws a box plot for the values 4, 7, 8, 10, and 15?",
-				a: [
-					"boxplot(c(4, 7, 8, 10, 15))",
-					"hist(c(4, 7, 8, 10, 15))",
-					"boxplot(4, 7, 8, 10, 15)",
-					"plotbox(c(4, 7, 8, 10, 15))",
-				],
-				c: 0,
-			},
-			{
-				q: "In R, what does the command boxplot(c(2, 5, 7, 9, 12)) produce?",
-				a: [
-					"A box plot summarizing the distribution of the values",
-					"A histogram showing the frequency of each value",
-					"A scatter plot comparing two variables",
-					"A table listing the values in ascending order",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the expected value of a fair four-sided die numbered 1 through 4?",
-				a: ["2.5", "2", "3", "4"],
-				c: 0,
-			},
-			{
-				q: "How is the expected value of a discrete random variable calculated?",
-				a: [
-					"Multiply each possible value by its probability and sum the products",
-					"Add all possible values and divide by the number of variables",
-					"Multiply all possible values together and take the square root",
-					"Subtract the smallest value from the largest value",
-				],
-				c: 0,
-			},
-			{
-				q: "What is supervised learning?",
-				a: [
-					"Learning from examples that include known target outputs",
-					"Finding patterns in data without target labels",
-					"Sorting records alphabetically without using their features",
-					"Reducing a dataset to a single observation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is unsupervised learning?",
-				a: [
-					"Finding patterns or structure in data without known target labels",
-					"Learning exclusively from examples with known answers",
-					"Using only manually assigned output categories",
-					"Calculating a target value from a fixed equation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind k-nearest neighbors (kNN) classification?",
-				a: [
-					"Classify a new data point using the labels of its nearest neighbors",
-					"Classify data by sorting all values alphabetically",
-					"Assign every data point to the most common class in the dataset",
-					"Predict a class by calculating the mean of all features",
-				],
-				c: 0,
-			},
-			{
-				q: "When using kNN classification, how do you determine the nearest neighbors of a new query point?",
-				a: [
-					"Calculate the distance from the query to each training point and select the smallest distances",
-					"Select the training points with the largest feature values",
-					"Choose the training points with the most common class labels",
-					"Calculate the average distance between every pair of training points",
-				],
-				c: 0,
-			},
-			{
-				q: "A kNN classifier uses k = 3. The three nearest neighbors have labels A, B, and A. What class is predicted?",
-				a: [
-					"Class A, because it receives the majority of the votes",
-					"Class B, because it is different from the other labels",
-					"Neither class, because all labels must match",
-					"Class B, because it has the smallest number of votes",
-				],
-				c: 0,
-			},
-			{
-				q: "What type of problem is logistic regression primarily used for?",
-				a: [
-					"Classification, especially predicting between two classes",
-					"Clustering data into groups without labels",
-					"Predicting continuous numerical values only",
-					"Sorting data points by their distance from the mean",
-				],
-				c: 0,
-			},
-			{
-				q: "Which type of target data is logistic regression best suited for?",
-				a: [
-					"Categorical outcomes, such as yes/no or pass/fail",
-					"Continuous outcomes, such as temperature or height",
-					"Unlabeled data with no known categories",
-					"Numerical measurements that must be sorted",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does logistic regression use the sigmoid activation function?",
-				a: [
-					"To convert a model's output into a value between 0 and 1",
-					"To convert every input into a negative number",
-					"To calculate the distance between two data points",
-					"To guarantee that every prediction is exactly 0 or 1",
-				],
-				c: 0,
-			},
-			{
-				q: "A logistic regression model outputs a sigmoid value of 0.85. How can this value be interpreted in binary classification?",
-				a: [
-					"The model estimates an 85% probability of the positive class",
-					"The model predicts a value of exactly 85 for the target",
-					"The model estimates an 85% probability of the negative class",
-					"The model guarantees that the positive class is correct",
-				],
-				c: 0,
-			},
-			{
-				q: "How does logistic regression typically turn a sigmoid output into a binary class prediction?",
-				a: [
-					"It compares the output to a threshold, often 0.5",
-					"It rounds every output up to the nearest whole number",
-					"It selects the class with the largest feature value",
-					"It compares the output to the mean of the input data",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an example of a problem where logistic regression would be useful?",
-				a: [
-					"Predicting whether a student passes or fails based on study hours",
-					"Predicting the exact temperature tomorrow in degrees",
-					"Grouping customers without knowing their categories",
-					"Calculating the average height of a group of students",
-				],
-				c: 0,
-			},
-			{
-				q: "When creating example data by hand for logistic regression, what should the target labels represent?",
-				a: [
-					"The category to predict, such as pass (1) or fail (0)",
-					"The average of all input feature values",
-					"The distance between each pair of observations",
-					"The name of the Python library being used",
-				],
-				c: 0,
-			},
-			{
-				q: "Given the linear regression equation Y = 5 + 2X, what is the predicted Y value when X = 3?",
-				a: ["11", "10", "8", "15"],
-				c: 0,
-			},
-			{
-				q: "Using the equation Y = 5 + 2X, what are the corresponding Y values when X = 1, 2, 3, 4, and 5?",
-				a: [
-					"7, 9, 11, 13, 15",
-					"5, 7, 9, 11, 13",
-					"2, 4, 6, 8, 10",
-					"7, 8, 9, 10, 11",
-				],
-				c: 0,
-			},
-			{
-				q: "In the linear regression equation Y = β₀ + β₁X, what does β₀ represent?",
-				a: [
-					"The Y-intercept of the regression line",
-					"The slope of the regression line",
-					"The sum of squared residuals",
-					"The total variation in Y",
-				],
-				c: 0,
-			},
-			{
-				q: "In the linear regression equation Y = β₀ + β₁X, what does β₁ represent?",
-				a: [
-					"The change in predicted Y for each one-unit increase in X",
-					"The predicted value of Y when X equals zero",
-					"The average of all observed Y values",
-					"The total number of observations",
-				],
-				c: 0,
-			},
-			{
-				q: "Given the data points (1, 7), (2, 9), (3, 11), (4, 13), and (5, 15), what are β₀ and β₁ for the best-fit linear regression line?",
-				a: [
-					"β₀ = 5 and β₁ = 2",
-					"β₀ = 2 and β₁ = 5",
-					"β₀ = 7 and β₁ = 1",
-					"β₀ = 0 and β₁ = 3",
-				],
-				c: 0,
-			},
-			{
-				q: "In linear regression, what does the residual for an observation represent?",
-				a: [
-					"The actual Y value minus the predicted Y value",
-					"The predicted Y value minus the actual X value",
-					"The difference between the mean X and mean Y",
-					"The sum of all predicted Y values",
-				],
-				c: 0,
-			},
-			{
-				q: "What does RSS (Residual Sum of Squares) measure in linear regression?",
-				a: [
-					"The sum of squared differences between actual and predicted Y values",
-					"The sum of all actual Y values",
-					"The squared difference between the largest and smallest X values",
-					"The total number of observations multiplied by the mean",
-				],
-				c: 0,
-			},
-			{
-				q: "What does TSS (Total Sum of Squares) measure in linear regression?",
-				a: [
-					"The total squared variation of actual Y values around their mean",
-					"The sum of squared differences between X and predicted Y",
-					"The total number of correctly predicted observations",
-					"The squared difference between the slope and intercept",
-				],
-				c: 0,
-			},
-			{
-				q: "A linear regression model has TSS = 100 and RSS = 25. Using R² = 1 - RSS/TSS, what is R²?",
-				a: ["0.75", "0.25", "0.50", "0.95"],
-				c: 0,
-			},
-			{
-				q: "What does an R² value of 0.90 indicate for a linear regression model?",
-				a: [
-					"The model explains 90% of the variation in the response variable",
-					"The model predicts every observation with 90% accuracy",
-					"The model has a residual sum of squares equal to 90",
-					"The model's slope must be equal to 0.90",
-				],
-				c: 0,
-			},
-			{
-				q: "In Python, which library can be used to fit a linear regression model and estimate its intercept and coefficient?",
-				a: [
-					"sklearn.linear_model.LinearRegression",
-					"seaborn.heatmap",
-					"sklearn.cluster.KMeans",
-					"matplotlib.pyplot.hist",
-				],
-				c: 0,
-			},
-			{
-				q: "In Python, after fitting a LinearRegression model named model, which attributes provide the intercept and slope for a single-feature model?",
-				a: [
-					"model.intercept_ and model.coef_",
-					"model.mean_ and model.median_",
-					"model.rss_ and model.tss_",
-					"model.x_values and model.y_values",
-				],
-				c: 0,
-			},
-			{
-				q: "What distinguishes multiple linear regression from simple linear regression?",
-				a: [
-					"It uses two or more input features to predict a response variable",
-					"It predicts multiple response variables using no input features",
-					"It uses only one input feature but fits several lines",
-					"It classifies observations into categories instead of predicting values",
-				],
-				c: 0,
-			},
-			{
-				q: "Which equation represents multiple linear regression with two input features, X₁ and X₂?",
-				a: [
-					"Y = β₀ + β₁X₁ + β₂X₂",
-					"Y = β₀ + β₁X",
-					"Y = X₁ × X₂",
-					"Y = β₀ + β₁ + β₂",
-				],
-				c: 0,
-			},
-			{
-				q: "For the plot on the right, why the curves for the training set and test set would look like that.",
-				a: [
-					"Training accuracy increases as the model learns, while test accuracy eventually decreases due to overfitting",
-					"Both curves increase continuously because more training data always improves accuracy on every dataset",
-					"Training accuracy decreases as the model learns, while test accuracy increases due to overfitting",
-					"Test accuracy increases continuously because the model memorizes the training data more accurately",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-datscimidtermpractice/image3.png",
-			},
-			{
-				q: "How would you use a validation dataset when developing a machine learning model?",
-				a: [
-					"To compare model settings and help select the best model",
-					"To train the model using every available observation",
-					"To replace the testing dataset during final evaluation",
-					"To store the model's predicted values permanently",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main difference between a validation dataset and a testing dataset?",
-				a: [
-					"Validation helps tune the model, while testing evaluates its final performance",
-					"Validation trains the model, while testing adjusts its parameters",
-					"Validation contains input data, while testing contains only labels",
-					"Validation measures training speed, while testing measures memory usage",
-				],
-				c: 0,
-			},
-			{
-				q: "Are validation and testing datasets both used to judge the accuracy of a trained model?",
-				a: [
-					"Yes, validation helps with model selection and testing assesses final accuracy",
-					"No, only the training dataset can be used to measure accuracy",
-					"Yes, both datasets must be used to train the model's parameters",
-					"No, neither dataset can be used to evaluate model performance",
-				],
-				c: 0,
-			},
-			{
-				q: "For 2-fold cross validation, you split the whole data set into one part for training (50% of it) and one part for validation (50%). How is this then different than just taking 50% of the whole set as the validation data set?",
-				a: [
-					"Each half takes a turn being used for validation, so both halves are used for training and validation",
-					"The model is trained on the entire dataset and validated using the same data",
-					"Only the first half is used for training, while the second half is always used for validation",
-					"The dataset is divided into two parts, but neither part is used to validate the model",
-				],
-				c: 0,
-			},
-			{
-				q: "Describe the main concepts of k-fold cross-validation in your own words.",
-				a: [
-					"Split the dataset into k parts, then repeatedly train on k-1 parts and validate on the remaining part",
-					"Split the dataset into k parts and use all of them only for training the model",
-					"Train the model once on half the dataset and test it on the other half",
-					"Create k models that all use exactly the same training and validation data",
-				],
-				c: 0,
-			},
-			{
-				q: "For a problem with 2 output classes, given a set of actual classification outputs and predicted outputs, what should a confusion matrix show?",
-				a: [
-					"The counts of correct and incorrect predictions for each class",
-					"The average value of the input features for each class",
-					"The training and validation accuracy for each fold",
-					"The correlation between the actual and predicted numerical values",
-				],
-				c: 0,
-			},
-			{
-				q: "For a problem with 2 output classes, a confusion matrix shows 8 true positives, 3 false positives, 2 false negatives, and 7 true negatives. How many predictions were classified correctly?",
-				a: ["15", "10", "13", "20"],
-				c: 0,
-			},
-			{
-				q: "For a problem with 2 output classes, what does a false positive in a confusion matrix mean?",
-				a: [
-					"The predicted class is positive, but the actual class is negative",
-					"The predicted class is negative, but the actual class is positive",
-					"The predicted class is positive, and the actual class is positive",
-					"The predicted class is negative, and the actual class is negative",
-				],
-				c: 0,
-			},
-			{
-				q: "For linear regression, what does the RSS (Residual Sum of Squares) term describe?",
-				a: [
-					"The sum of squared differences between actual and predicted Y values",
-					"The sum of all actual Y values in the dataset",
-					"The average difference between the input and output values",
-					"The total variation of X values around their mean",
-				],
-				c: 0,
-			},
-			{
-				q: "In linear regression, how is RSS related to the function y = f(x)?",
-				a: [
-					"It measures how far the predicted values from f(x) are from the actual Y values",
-					"It measures the average of all input X values used by f(x)",
-					"It measures how many input features are included in f(x)",
-					"It measures the difference between the slope and intercept of f(x)",
-				],
-				c: 0,
-			},
-			{
-				q: "How does RSS work intuitively in linear regression?",
-				a: [
-					"It squares and adds the prediction errors to measure how far predictions are from actual values",
-					"It adds all predicted values together to determine the model's slope",
-					"It counts how many observations are included in the training dataset",
-					"It measures the distance between every pair of input values",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens to RSS when a trained linear regression model fits the data well?",
-				a: [
-					"RSS is small because the predicted values are close to the actual values",
-					"RSS is large because the predicted values are close to the actual values",
-					"RSS must equal the number of samples in the dataset",
-					"RSS becomes negative when the model predicts accurately",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens to RSS when a trained linear regression model does not fit the data well?",
-				a: [
-					"RSS is generally large because the prediction errors are larger",
-					"RSS becomes zero because the model cannot fit the data",
-					"RSS becomes negative because the errors are squared",
-					"RSS always equals the mean of the actual Y values",
-				],
-				c: 0,
-			},
-		],
-		statisticsPractice: statisticsPracticeQuestions,
-	},
-
-	SoftEngi: {
-		quiz1: [
-			{
-				q: "What is software engineering?",
-				a: [
-					"A branch of computer science and engineering focused on designing, developing, testing, and maintaining software",
-					"A practice focused on producing source code as quickly as possible, without broader system concerns",
-					"A discipline concerned only with checking finished software for defects before release",
-					"A field focused on designing physical computer components rather than software systems",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is programming alone not enough when building large software systems?",
-				a: [
-					"Large systems must also address requirements, reliability, security, maintainability, scalability, and change",
-					"Programming languages are inherently unsuitable for applications with many users or features",
-					"Programming is useful only for database tasks and cannot support other system components",
-					"Large systems can be released without testing because their size prevents meaningful checks",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main difference between programming and software engineering?",
-				a: [
-					"Programming focuses on making code work, while software engineering focuses on making the entire system succeed",
-					"Programming is mainly about defining requirements, while software engineering only implements code",
-					"Programming is a hardware design activity, while software engineering is limited to software testing",
-					"The terms describe the same activity and differ only in how developers name their work",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence best represents the software engineering process?",
-				a: [
-					"Requirements → Design → Code → Test → Deploy → Evolve",
-					"Code → Deploy → Requirements → Design → Test → Delete",
-					"Design → Code → Requirements → Deploy → Test → Evolve",
-					"Test → Code → Design → Requirements → Deploy → Evolve",
-				],
-				c: 0,
-			},
-			{
-				q: "A developer creates an application that works correctly on their laptop, but it cannot handle thousands of users. What concept from the lecture does this demonstrate?",
-				a: [
-					"A system can work technically while still failing to meet software engineering requirements such as scalability",
-					"An application is good software whenever it runs on its developer's computer, regardless of its limits",
-					"The main problem is that the developer chose a programming language that cannot support many users",
-					"Testing is unnecessary once an application works for one person on a single computer",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is NOT one of the qualities of good software?",
-				a: [
-					"Dependable and secure",
-					"Maintainable",
-					"Efficient",
-					"Guaranteed to require no future changes",
-				],
-				c: 3,
-			},
-			{
-				q: "A banking application calculates every balance correctly but allows users to access other customers' accounts. Which software quality is most clearly suffering?",
-				a: ["Security", "Efficiency", "Maintainability", "Compatibility"],
-				c: 0,
-			},
-			{
-				q: "A video streaming application is easy to use and fast, but every modification breaks another feature. Which quality is suffering?",
-				a: [
-					"Maintainability",
-					"Efficiency",
-					"Acceptability",
-					"Physical safety",
-				],
-				c: 0,
-			},
-			{
-				q: "A banking application works correctly, but every page takes 25 seconds to load. Which quality is most clearly affected?",
-				a: ["Efficiency", "Security", "Maintainability", "Acceptability"],
-				c: 0,
-			},
-			{
-				q: "Why is maintainability important according to the slideshow?",
-				a: [
-					"Software changes are inevitable, so adding or modifying features should be manageable",
-					"Software should remain unchanged after release so developers do not introduce new defects",
-					"Maintainability matters only while the initial version is being written and tested",
-					"Maintainable code makes testing unnecessary because future changes are always safe",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean for software to be dependable and secure?",
-				a: [
-					"It should avoid causing physical or economic harm and prevent malicious attacks",
-					"It should always be implemented with the newest programming language available",
-					"It should be designed so that developers never need to maintain it after release",
-					"It should run on one carefully selected computer rather than a range of environments",
-				],
-				c: 0,
-			},
-			{
-				q: "A team builds software without discussing requirements first. Different developers make incompatible assumptions about the system. What is a likely result?",
-				a: [
-					"Integration failures, defects, security risks, rework, and missed deadlines",
-					"The project will automatically become more efficient",
-					"The lack of requirements will eliminate defects",
-					"The project will require less communication but have no other consequences",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the slideshow emphasize that software engineering should be systematic rather than ad-hoc?",
-				a: [
-					"A structured approach provides defined processes, methods, and evidence instead of relying on unplanned coding",
-					"Ad-hoc development is unreliable mainly because it tends to use too many programming languages",
-					"Systematic development replaces the need for people to make engineering decisions",
-					"Following a defined process guarantees that the finished software will contain no defects",
-				],
-				c: 0,
-			},
-			{
-				q: "A software team receives new requirements every week. Which software engineering mindset is most appropriate?",
-				a: [
-					"Treat the software as evolutionary and prepare for continual change",
-					"Assume the original requirements can never change",
-					"Rewrite the entire application after every requirement change",
-					"Stop testing once Version 1.0 works",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best explains why building software is difficult?",
-				a: [
-					"Users, technology, regulations, security threats, scale, teams, budgets, and requirements can all change",
-					"Software is difficult primarily because programming languages cannot be understood consistently",
-					"Software projects are difficult only before release because finished systems do not change",
-					"Hardware limitations are the sole source of difficulty in building software systems",
-				],
-				c: 0,
-			},
-			{
-				q: "A team successfully releases Version 1.0 but struggles when users request major changes. What lesson from the slideshow best applies?",
-				a: [
-					"Software engineering must prepare software to survive future versions and changing conditions",
-					"A Version 1.0 release should be treated as the final product, with no planned revisions",
-					"Requested changes should be postponed until the current version stops working entirely",
-					"The team should stop gathering user feedback so requirements cannot continue to evolve",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a software process?",
-				a: [
-					"A structured way of building software",
-					"A programming language used to build software",
-					"A tool used exclusively for debugging",
-					"A document containing only source code",
-				],
-				c: 0,
-			},
-			{
-				q: "What question does the Specification/Requirements stage answer?",
-				a: [
-					"What should we build?",
-					"How should we deploy it?",
-					"Did we build it correctly?",
-					"How should we modify the code next year?",
-				],
-				c: 0,
-			},
-			{
-				q: "What question does the Design stage answer?",
-				a: [
-					"How should we build it?",
-					"What should the customer buy?",
-					"Did we test every line of code?",
-					"When should the software be retired?",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of Verification and Validation?",
-				a: [
-					"To determine whether the software was built correctly and meets the intended needs",
-					"To select the programming language and tools before requirements are considered",
-					"To replace the documented requirements with implementation code as the project proceeds",
-					"To remove users from the process once developers have completed the initial design",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the Evolution stage of the software process address?",
-				a: [
-					"What happens when the software needs to change",
-					"How to write the first line of code",
-					"How to purchase computer hardware",
-					"How to remove all documentation",
-				],
-				c: 0,
-			},
-			{
-				q: "A process step has a clearly defined objective, input, and output. Why is this useful?",
-				a: [
-					"It makes the work more structured and allows the result of the step to be checked",
-					"It guarantees that developers cannot make mistakes while performing the process step",
-					"It allows the work to be completed without people who have specialized skills",
-					"It removes the need to identify requirements before development begins",
-				],
-				c: 0,
-			},
-			{
-				q: "Why should a good software process support early detection of faults?",
-				a: [
-					"Late detection is more costly and can lead to more rework",
-					"Early detection makes testing unnecessary",
-					"Faults found early cannot affect software quality",
-					"Late detection is always cheaper",
-				],
-				c: 0,
-			},
-			{
-				q: "A development team follows the same defined process across several projects and can predict what activities will occur. Which characteristic of a good process does this demonstrate?",
-				a: [
-					"Predictability and repeatability",
-					"Randomness",
-					"Ad-hoc development",
-					"Elimination of testing",
-				],
-				c: 0,
-			},
-			{
-				q: "Why should a software process support testing and maintainability?",
-				a: [
-					"A good process should produce testable outcomes and make the software easier to adapt to changes",
-					"Testing should prevent any future changes by ensuring the first release is permanently complete",
-					"Maintainability means keeping the software fixed so developers cannot modify its behavior",
-					"Testing should be delayed until the project has been abandoned and is no longer maintained",
-				],
-				c: 0,
-			},
-			{
-				q: "A team decides to immediately code a hospital database without clearly determining what the system should do. Why is this a poor software engineering decision?",
-				a: [
-					"Unclear requirements can lead to incompatible designs, defects, security risks, rework, and missed deadlines",
-					"Starting implementation first guarantees the intended requirements will become clear without discussion",
-					"Database systems do not need requirements because their behavior is determined entirely by data",
-					"Hospital software is simple enough that a defined development process would add no value",
-				],
-				c: 0,
-			},
-			{
-				q: "Why would simply hiring more programmers not necessarily solve the problems of a growing software system?",
-				a: [
-					"More developers do not automatically solve problems involving requirements, coordination, security, scalability, maintainability, and process",
-					"Adding developers always makes a project less reliable, regardless of how the team is organized",
-					"Software programming cannot be divided among people working together on one system",
-					"Hiring additional programmers prevents stakeholders from revising the system's requirements",
-				],
-				c: 0,
-			},
-			{
-				q: "A team has software that works but only one developer understands the code. From a software engineering perspective, what is the main concern?",
-				a: [
-					"Maintainability and understandability are poor because the system is difficult for others to safely modify",
-					"The system should be considered efficient simply because one developer can operate it",
-					"The system cannot have requirements if only one developer understands its implementation",
-					"The system must be secure because knowledge of the code is limited to one person",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best justifies the idea that 'good software' means more than 'software that works'?",
-				a: [
-					"Software must also consider qualities such as security, reliability, usability, efficiency, maintainability, and scalability",
-					"Software that runs successfully does not need any further testing or quality evaluation",
-					"Correctness is unimportant as long as users can open the software and interact with it",
-					"Software quality can be measured entirely by counting the lines of source code",
-				],
-				c: 0,
-			},
-			{
-				q: "A team uses GitHub pull requests and code reviews during development. Which modern software engineering practice from the slideshow does this represent?",
-				a: [
-					"Collaborative development",
-					"Cloud-native systems",
-					"AI-assisted engineering",
-					"Only traditional programming",
-				],
-				c: 0,
-			},
-			{
-				q: "A company automatically runs tests whenever developers submit changes and uses automated deployment pipelines. Which modern practice does this best represent?",
-				a: [
-					"Continuous engineering using automated tests and CI/CD",
-					"Only manual development",
-					"Traditional waterfall-only development",
-					"Requirements gathering",
-				],
-				c: 0,
-			},
-			{
-				q: "A team uses Scrum and repeatedly gathers feedback while developing a product. Which modern software engineering approach is being demonstrated?",
-				a: [
-					"Iterative development",
-					"Hardware engineering",
-					"Database normalization",
-					"Manual deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "A system is built using APIs, services, containers, and cloud infrastructure. Which modern software engineering area from the slideshow does this represent?",
-				a: [
-					"Cloud-native systems",
-					"Collaborative development only",
-					"Manual testing",
-					"Traditional debugging",
-				],
-				c: 0,
-			},
-			{
-				q: "A team uses AI to help generate code, create tests, review code, and produce documentation. Which concept from the slideshow does this demonstrate?",
-				a: [
-					"AI-assisted engineering",
-					"Cloud-native development",
-					"Only requirements engineering",
-					"Manual software engineering",
-				],
-				c: 0,
-			},
-			{
-				q: "A team is deciding whether to prioritize making a feature work quickly or designing it so that future developers can safely modify it. Which decision better reflects software engineering, and why?",
-				a: [
-					"Designing for future modification because software engineering prepares systems for change and maintainability",
-					"Making it work once because future changes are never expected",
-					"Avoiding both approaches because software engineering only concerns testing",
-					"Writing more code because more code always means better software",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind the statement 'We don't just build software. We engineer software that can survive change'?",
-				a: [
-					"Software should be designed to handle future changes and evolve over time",
-					"Software should never be modified after release",
-					"Software should only focus on making the first version work",
-					"Software should avoid user feedback",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence represents the learning approach?",
-				a: [
-					"Learn → Apply → Build → Break → Improve → Change → Evolve",
-					"Build → Learn → Deploy → Forget → Replace → Repeat",
-					"Code → Test → Submit → Finish → Stop → Restart",
-					"Plan → Code → Submit → Ignore → Deploy → Finish",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the course emphasize practice rather than only listening to lectures?",
-				a: [
-					"Software engineering skills require students to apply concepts and practice engineering decisions",
-					"Software engineering can only be learned through programming competitions",
-					"Lectures are not part of the course",
-					"Practice eliminates the need to understand concepts",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topic belongs to the Foundations portion of the course?",
-				a: [
-					"Software Engineering, SDLC, processes, Agile, XP, Scrum, planning, and risk",
-					"Modern APIs and cloud services, without the software process and planning topics",
-					"Software testing and refactoring practices, without the introductory foundations",
-					"Ethical practice and responsible AI, without development or project-process content",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are included in the Design portion of the software engineering journey?",
-				a: [
-					"Requirements, User Stories, UML, Design Patterns, and Architecture",
-					"Testing, TDD, CI, and version control",
-					"Cloud, APIs, and microservices only",
-					"Ethics, accountability, and responsible AI only",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are part of Build & Verify?",
-				a: [
-					"Clean Code, SOLID, Testing, TDD, Version Control, and CI",
-					"User Stories, UML, and Architecture only",
-					"Distributed Systems and Microservices only",
-					"Planning, risk, and Scrum only",
-				],
-				c: 0,
-			},
-			{
-				q: "A developer finishes a feature but the code contains duplicated logic and is difficult to modify. Which part of the course journey is most relevant?",
-				a: [
-					"Improve & Evolve, including code smells and refactoring",
-					"Foundations only",
-					"Professional Practice only",
-					"Project team formation",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is technical debt included in the Improve & Evolve portion of the course?",
-				a: [
-					"Software may accumulate problems that make future changes more difficult and require improvement",
-					"Technical debt means a project has borrowed money",
-					"Technical debt guarantees that software will become faster",
-					"Technical debt eliminates the need for maintenance",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topic belongs to Modern Software Engineering?",
-				a: [
-					"Distributed Systems, APIs, Microservices, Cloud, AI-Assisted SE, and Agentic SE",
-					"UML and requirements analysis, without distributed or cloud-based systems",
-					"Scrum and Extreme Programming practices, without modern architecture topics",
-					"Clean code and SOLID design principles, without cloud or AI-assisted work",
-				],
-				c: 0,
-			},
-			{
-				q: "A developer uses an AI system to help generate code but reviews the output before accepting it. Which course area does this relate to?",
-				a: [
-					"AI-Assisted Software Engineering and professional engineering responsibility",
-					"Forming a project team and assigning responsibilities without using engineering tools",
-					"Modeling software structure with UML diagrams without evaluating AI-generated code",
-					"Tracking source changes in version control without reviewing generated output",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the course include Professional Practice as part of software engineering?",
-				a: [
-					"Engineering involves responsibility, including human oversight, ethics, accountability, and responsible AI",
-					"Professional practice is limited to increasing the amount of code an engineer produces",
-					"Software engineering decisions have no consequences for users or other affected people",
-					"Professional conduct is intended to replace technical knowledge and engineering skills",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of lectures in the course?",
-				a: [
-					"To understand concepts, examples, real-world cases, and demonstrations",
-					"To complete and submit the entire team software project during class meetings",
-					"To replace practical labs and individual assignments with instructor presentations",
-					"To perform programming exercises without discussing concepts or real-world cases",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of labs?",
-				a: [
-					"To practice Git, testing, UML, refactoring, tools, and development workflows",
-					"To replace every lecture and cover all course concepts without demonstrations",
-					"To complete quizzes for marks without practicing software engineering skills",
-					"To avoid development tools and workflows while learning software engineering",
-				],
-				c: 0,
-			},
-			{
-				q: "What makes the assignments different from simple coding exercises?",
-				a: [
-					"They involve individual engineering challenges and require engineering decisions",
-					"They focus on memorizing programming syntax without making engineering decisions",
-					"They are completed only through team collaboration rather than individual work",
-					"They assess coding output while excluding software engineering concepts and practices",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the team project?",
-				a: [
-					"To build and evolve a real software system as an engineering team",
-					"To submit one final code file without development history",
-					"To practice programming individually without collaboration",
-					"To avoid using version control",
-				],
-				c: 0,
-			},
-			{
-				q: "A student receives feedback on a failed test, revises the implementation, and adapts the solution. Which course learning activity does this demonstrate?",
-				a: [
-					"Feedback and reflection",
-					"Project formation",
-					"Assessment weighting",
-					"Repository setup",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence best describes the broader learning cycle shown in the course?",
-				a: [
-					"Hear it → See it → Try it → Apply it → Explain it → Improve it",
-					"Hear it → Memorize it → Submit it → Forget it → Repeat it",
-					"Code it → Submit it → Ignore it → Finish it",
-					"Read it → Test it → Delete it → Replace it",
-				],
-				c: 0,
-			},
-			{
-				q: "What does 'Assessment = Show Me You Can Engineer' emphasize?",
-				a: [
-					"Students are expected to demonstrate engineering ability rather than simply produce working code",
-					"Students are evaluated exclusively on the speed at which they can produce code",
-					"Students can demonstrate achievement by memorizing course terminology alone",
-					"Assessment does not consider the decisions students make while engineering software",
-				],
-				c: 0,
-			},
-			{
-				q: "A student completes an assignment but cannot explain why they selected their architecture. Based on the course assessment philosophy, what is missing?",
-				a: [
-					"Engineering reasoning and justification for the decision",
-					"More lines of source code",
-					"A second programming language",
-					"A larger GitHub repository",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are specifically associated with Assignment A1?",
-				a: [
-					"Requirements, Process, Planning, and Risk",
-					"Testing, Quality, Refactoring, and Change",
-					"UML, Architecture, Trade-offs, and AI Critique",
-					"Cloud, APIs, and Microservices",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are specifically associated with Assignment A2?",
-				a: [
-					"Testing, Quality, Refactoring, and Change",
-					"Requirements, Process, Planning, and Risk",
-					"UML, Architecture, Trade-offs, and AI Critique",
-					"GitHub, teamwork, and project formation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which topics are specifically associated with Assignment A3?",
-				a: [
-					"UML, Architecture, Trade-offs, and AI Critique",
-					"Requirements, Process, Planning, and Risk",
-					"Testing, Quality, Refactoring, and Change",
-					"Only Scrum and XP",
-				],
-				c: 0,
-			},
-			{
-				q: "A team creates a working application, but the architecture is difficult to maintain. Which project evaluation category is most directly concerned with this issue?",
-				a: [
-					"Engineering Quality",
-					"Correctness only",
-					"Process Evidence only",
-					"Team Formation",
-				],
-				c: 0,
-			},
-			{
-				q: "A team can demonstrate that its application works, but cannot explain how it knows the system works. Which evaluation category is most directly affected?",
-				a: [
-					"Verification",
-					"Engineering Quality",
-					"Reasoning",
-					"Team Formation",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is 'Because it works' not always considered an engineering justification?",
-				a: [
-					"A working result does not explain why a particular decision was made or provide evidence of the engineering process",
-					"Working software has no value unless it is produced without any engineering process",
-					"Engineering decisions should be accepted without explaining their reasoning or evidence",
-					"A system cannot be checked against requirements once implementation is complete",
-				],
-				c: 0,
-			},
-			{
-				q: "A team chooses a database technology because it is popular but cannot explain how it fits the project's requirements. What would the course expect the team to provide?",
-				a: [
-					"Reasoning that explains and justifies the engineering decision",
-					"Only a screenshot of the database",
-					"More GitHub commits without explanations",
-					"A different programming language",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the first mandatory step in the project journey?",
-				a: [
-					"Team and project repository setup",
-					"Final Engineering Release",
-					"Iteration Release II",
-					"Demo and Engineering Defense",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the project use multiple engineering iterations instead of only one final submission?",
-				a: [
-					"The project is intended to be built and evolved through multiple stages of engineering work",
-					"Multiple iterations prevent students from using version control",
-					"The final release is not important",
-					"Iteration makes requirements unnecessary",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the project Requirements + Plan stage provide before later development?",
-				a: [
-					"A defined understanding of requirements and a plan for the project",
-					"A completed production application before design and implementation begin",
-					"A repository README without analyzed requirements or a plan for project work",
-					"A deployed software product before the team starts later development stages",
-				],
-				c: 0,
-			},
-			{
-				q: "A team waits until the night before submission to create its GitHub commits so the repository looks active. Why does this conflict with the course expectations?",
-				a: [
-					"GitHub is intended to show the actual story and evolution of the project, not manufactured history",
-					"GitHub repositories cannot record commits or preserve a history of project changes",
-					"Course teams are prohibited from creating branches while collaborating on assignments",
-					"Pull requests are intended for individual assignments and cannot be used by teams",
-				],
-				c: 0,
-			},
-			{
-				q: "What can GitHub commits tell an instructor about a project?",
-				a: [
-					"What changed during development",
-					"Which programming language the instructor prefers",
-					"How much money the project cost",
-					"Whether the project will never need maintenance",
-				],
-				c: 0,
-			},
-			{
-				q: "What can branches demonstrate in the project's GitHub repository?",
-				a: [
-					"How work was organized",
-					"Whether users liked the application",
-					"How many students are in the university",
-					"Whether the application is physically secure",
-				],
-				c: 0,
-			},
-			{
-				q: "What can pull requests and reviews demonstrate?",
-				a: [
-					"How team members collaborated and reviewed changes",
-					"Which requirements were written before the project began",
-					"How much cloud storage was purchased",
-					"Whether the application is guaranteed to be bug-free",
-				],
-				c: 0,
-			},
-			{
-				q: "What can issues and backlog information show?",
-				a: [
-					"What the team was working on",
-					"Which programming language is objectively best",
-					"How many lines of code are required for the project",
-					"Whether the instructor approved every commit",
-				],
-				c: 0,
-			},
-			{
-				q: "A team has extensive GitHub history showing commits, branches, pull requests, tests, and changes over time. Why is this valuable according to the slideshow?",
-				a: [
-					"The repository provides evidence of how the team engineered and evolved the software",
-					"GitHub automatically proves that the software has no defects",
-					"The repository replaces the need for testing",
-					"GitHub makes project requirements unnecessary",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the three major elements of successful software engineering?",
-				a: [
-					"People, Process, and Technology",
-					"Code, Hardware, and Networks",
-					"Users, Databases, and Servers",
-					"Planning, Coding, and Deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main role of the people involved in software engineering?",
-				a: [
-					"They provide skills, collaboration, communication, creativity, and human judgment",
-					"They are responsible only for writing source code and contribute no other skills",
-					"They coordinate informally so a defined software development process is unnecessary",
-					"They remove the need for software tools and technology throughout development",
-				],
-				c: 0,
-			},
-			{
-				q: "According to the slideshow, what is the main purpose of a software process?",
-				a: [
-					"To structure and coordinate how software development work gets done",
-					"To replace developers with automated tools",
-					"To ensure every project uses exactly the same model",
-					"To eliminate all changes to requirements",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can great technology become a liability when used without the right people and process?",
-				a: [
-					"Technology alone cannot replace human judgment, coordination, and engineering discipline",
-					"Using advanced technology inevitably creates software that is unreliable and difficult to maintain",
-					"Software developers cannot use technology tools as part of their engineering work",
-					"Technology tools prevent team members from communicating or coordinating their work",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence represents the Software Development Life Cycle presented?",
-				a: [
-					"Specification → Design → Implementation → Validation → Maintenance & Evolution",
-					"Design → Implementation → Specification → Maintenance → Validation",
-					"Implementation → Specification → Design → Validation → Maintenance",
-					"Validation → Design → Specification → Implementation → Maintenance",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Specification stage?",
-				a: [
-					"To specify what the software should do and its constraints",
-					"To convert the design into working code",
-					"To test individual units",
-					"To modify the system after release",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens during the Design stage?",
-				a: [
-					"The organization of the software's components is defined",
-					"Customer requirements are completely ignored",
-					"The system is immediately deployed",
-					"Only maintenance tasks are performed",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Implementation stage?",
-				a: [
-					"To convert the conceptual design into a real software system",
-					"To determine whether the customer wants the product",
-					"To gather only future requirements",
-					"To replace the software process",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Validation check?",
-				a: [
-					"Whether the software does what the customer wants",
-					"Whether developers used the same programming language",
-					"Whether the design document is long enough",
-					"Whether the project has enough developers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of Maintenance and Evolution?",
-				a: [
-					"To change the system in response to changing customer or market needs",
-					"To prevent any changes after deployment",
-					"To rewrite the entire system after every release",
-					"To remove customer feedback",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the Opportunistic model?",
-				a: [
-					"An ad-hoc approach where developers directly build the software without systematically applying software engineering principles",
-					"A rigorously structured lifecycle that defines formal verification activities for every stage",
-					"A development approach that relies exclusively on customer-facing prototypes for its planning",
-					"An iterative lifecycle that selects each activity according to a systematic risk analysis",
-				],
-				c: 0,
-			},
-			{
-				q: "A beginner immediately starts coding without defining requirements, design, testing, or maintenance plans. Which model does this most closely represent?",
-				a: ["Opportunistic development", "Waterfall", "V-Model", "Prototyping"],
-				c: 0,
-			},
-			{
-				q: "What is a major danger of the Opportunistic model?",
-				a: [
-					"Client requirements may not be properly met because there is no systematic process",
-					"Client requirements may become excessively detailed and slow the team down",
-					"Testing may begin before implementation is complete and disrupt development",
-					"Frequent changes may occur even when the system is well planned",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can Opportunistic development result in high maintenance costs?",
-				a: [
-					"There is no clear plan for maintenance and design can deteriorate, making future changes difficult",
-					"The model produces excessive documentation that must be maintained after every change",
-					"The model requires repeated testing stages that make each maintenance task more expensive",
-					"The model prevents developers from modifying the source code after the first release",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the central idea of the Waterfall model?",
-				a: [
-					"Complete one major stage before moving to the next, with defined outcomes for each stage",
-					"Continuously change requirements throughout development",
-					"Build multiple prototypes and discard them",
-					"Perform testing before defining requirements",
-				],
-				c: 0,
-			},
-			{
-				q: "Which project would be the best fit for the Waterfall model?",
-				a: [
-					"A project with stable, well-understood requirements and clear milestones and deliverables",
-					"A project whose requirements change frequently as users review each new version",
-					"A project in which customers need prototypes to discover their requirements",
-					"A project that depends on continual experiments to reduce technical uncertainty",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does Waterfall struggle when requirements change frequently?",
-				a: [
-					"Changes can require significant rework across design, code, and testing",
-					"Waterfall has no documentation",
-					"Waterfall does not have defined stages",
-					"Waterfall prevents developers from writing code",
-				],
-				c: 0,
-			},
-			{
-				q: "A government project has stable requirements, strict documentation requirements, and contract-driven milestones. Which process model may be appropriate?",
-				a: [
-					"Waterfall",
-					"Opportunistic",
-					"Evolutionary Prototyping",
-					"Only Agile",
-				],
-				c: 0,
-			},
-			{
-				q: "A company discovers a major requirement mistake late in a Waterfall project. Why could fixing it be expensive?",
-				a: [
-					"The mistake may affect completed design, code, and testing stages and require significant rework",
-					"Waterfall projects cannot define or document requirements at any stage of development",
-					"The Waterfall process automatically erases completed project work when requirements change",
-					"Waterfall projects prohibit testing, so teams must rebuild the system to check it",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes a limitation of Waterfall?",
-				a: [
-					"It provides structure and predictability but handles changing requirements poorly",
-					"It has no defined stages",
-					"It does not allow documentation",
-					"It is designed specifically for constantly changing requirements",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the V-Model?",
-				a: [
-					"An extension of Waterfall that connects development activities with corresponding testing activities",
-					"An ad-hoc process that skips implementation and has no planned testing activities",
-					"A lifecycle that removes requirements definition from the software development process",
-					"A development approach that builds prototypes but never implements a production system",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main difference between Verification and Validation in the V-Model?",
-				a: [
-					"Verification asks whether we are building the product right, while Validation asks whether we are building the right product",
-					"Verification asks what customers want, while Validation writes the code",
-					"Verification happens only after deployment, while Validation happens before requirements",
-					"There is no difference between them",
-				],
-				c: 0,
-			},
-			{
-				q: "A developer reviews a design against its specification without executing the software. Is this primarily verification or validation?",
-				a: ["Verification", "Validation", "Maintenance", "Implementation"],
-				c: 0,
-			},
-			{
-				q: "A testing team executes the completed software to determine whether it meets customer needs. Is this primarily verification or validation?",
-				a: ["Validation", "Verification", "Specification", "Design"],
-				c: 0,
-			},
-			{
-				q: "In the V-Model, what testing activity corresponds to Business Requirements?",
-				a: [
-					"Acceptance Testing",
-					"Unit Testing",
-					"Component Testing",
-					"System/Integration Testing",
-				],
-				c: 0,
-			},
-			{
-				q: "In the V-Model, what testing activity corresponds to Low-Level Design?",
-				a: [
-					"Unit Testing",
-					"Acceptance Testing",
-					"System Testing",
-					"Integration Testing",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the V-Model encourage thinking about testing while requirements and design are being created?",
-				a: [
-					"Development decisions on the left side guide corresponding testing activities on the right side",
-					"Testing must be finished before a team is allowed to document any requirements",
-					"Planning tests during design prevents developers from implementing the software",
-					"Connecting development and testing activities removes the need to validate the product",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a major strength of the V-Model?",
-				a: [
-					"Testing is considered early and systematically, with a clear relationship between development and testing",
-					"It guarantees that project teams will never need to revisit completed work",
-					"It is particularly effective when requirements change continuously throughout development",
-					"It completes development without producing or maintaining project documentation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a major limitation of the V-Model?",
-				a: [
-					"It remains relatively rigid and can have difficulty accommodating changing requirements",
-					"It has no connection between development and testing",
-					"It does not support defect detection",
-					"It has no defined development stages",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the central idea behind the Prototyping model?",
-				a: [
-					"Build an early version, let customers evaluate it, refine requirements, and repeat until requirements are better understood",
-					"Finalize every requirement before customers are shown any early version of the system",
-					"Withhold prototypes and customer feedback until the complete product is ready for deployment",
-					"Implement the production system immediately without experiments or intermediate versions",
-				],
-				c: 0,
-			},
-			{
-				q: "A customer cannot clearly explain what they want from a new application. Which process model is particularly appropriate according to the slideshow?",
-				a: [
-					"Prototyping",
-					"Waterfall",
-					"Opportunistic development",
-					"V-Model only",
-				],
-				c: 0,
-			},
-			{
-				q: "Why are prototypes useful when requirements are unclear?",
-				a: [
-					"Customers can evaluate something concrete and provide feedback that helps clarify missing or misunderstood requirements",
-					"Prototypes let developers determine requirements without involving customers at any stage",
-					"Evaluating a prototype guarantees the finished system will contain no software defects",
-					"Prototypes ensure that customer requirements remain fixed throughout development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the key difference between throw-away and evolutionary prototyping?",
-				a: [
-					"Throw-away prototypes are discarded after learning, while evolutionary prototypes are progressively refined toward the required system",
-					"Throw-away prototypes become the final product while evolutionary prototypes are discarded",
-					"Both approaches always produce the final system immediately",
-					"There is no difference between the two",
-				],
-				c: 0,
-			},
-			{
-				q: "A team creates a quick user-interface prototype to discover what customers actually want, then discards the prototype before building the real system. What type of prototyping is this?",
-				a: [
-					"Throw-away prototyping",
-					"Evolutionary prototyping",
-					"Waterfall prototyping",
-					"V-Model prototyping",
-				],
-				c: 0,
-			},
-			{
-				q: "A team repeatedly improves its prototype based on user feedback until the prototype becomes the required system. What type of prototyping is this?",
-				a: [
-					"Evolutionary prototyping",
-					"Throw-away prototyping",
-					"Opportunistic development",
-					"Waterfall",
-				],
-				c: 0,
-			},
-			{
-				q: "A customer assumes that a prototype is ready for production even though it was built only to answer specific questions. What problem does this demonstrate?",
-				a: [
-					"A prototype may be mistaken for a finished product even though its purpose is learning and evaluation",
-					"Waterfall can prevent teams from changing requirements after they have been documented",
-					"The V-Model cannot connect software development activities with testing activities",
-					"Customers are unable to review prototypes or provide feedback during development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main focus of the Spiral Model?",
-				a: [
-					"Identifying and reducing important risks throughout development",
-					"Completing all requirements before any development begins",
-					"Delivering the entire system before collecting feedback",
-					"Avoiding prototypes and experiments during development",
-				],
-				c: 0,
-			},
-			{
-				q: "A team understands the requirements for a new AI-based feature, but they are unsure whether the technology will perform accurately enough. Which process model best addresses this situation?",
-				a: [
-					"Spiral Model because it uses risk analysis to investigate uncertain solutions",
-					"Waterfall because all requirements should be completed before development",
-					"Opportunistic development because the team should immediately start coding",
-					"V-Model because testing only happens after the implementation is complete",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the four main sectors of the Spiral Model?",
-				a: [
-					"Determine objectives, identify and resolve risks, develop the next version, review and plan the next phase",
-					"Gather requirements, write documentation, deploy the system, retire the system",
-					"Design the interface, write code, release the product, collect complaints",
-					"Plan the entire project, build everything, test everything, deliver everything",
-				],
-				c: 0,
-			},
-			{
-				q: "In the Spiral Model, what happens during the 'Determine Objectives' sector?",
-				a: [
-					"The team identifies objectives, alternatives, and constraints for the next cycle",
-					"The team deploys the finished product to all users",
-					"The team performs only final acceptance testing",
-					"The team removes all previous prototypes from the project",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the 'Identify & Resolve Risks' sector in the Spiral Model?",
-				a: [
-					"To analyze risks, explore alternatives, and reduce uncertainty before making larger commitments",
-					"To ensure every requirement is permanently fixed before development starts",
-					"To replace all testing with customer interviews",
-					"To complete the final system documentation before coding begins",
-				],
-				c: 0,
-			},
-			{
-				q: "A Spiral Model loop has finished development and validation. What should happen next?",
-				a: [
-					"The team reviews what was learned and plans the next phase",
-					"The team automatically ends the entire project",
-					"The team returns to the original requirements without considering new information",
-					"The team discards the software regardless of its quality",
-				],
-				c: 0,
-			},
-			{
-				q: "What does moving outward through the Spiral Model loops generally represent?",
-				a: [
-					"More knowledge, more investment, and a more complete system",
-					"Less testing, less knowledge, and fewer project commitments",
-					"A reduction in requirements and a smaller final system",
-					"A move away from risk analysis toward completely fixed planning",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the first Spiral Model loop?",
-				a: [
-					"To explore whether the idea can work using techniques such as experiments, prototypes, or feasibility studies",
-					"To deliver every feature in the complete plan before evaluating technical feasibility",
-					"To finish the production system so it can be released without further development loops",
-					"To maintain an existing system without investigating the feasibility of new ideas",
-				],
-				c: 0,
-			},
-			{
-				q: "A team uses a small experiment to determine whether a new technology is feasible before committing significant resources. Which Spiral loop activity does this best represent?",
-				a: [
-					"Loop 1 — Explore",
-					"Loop 2 — Understand & Refine",
-					"Loop 3 — Develop Further",
-					"Later loops — Toward the Complete System",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of Loop 2 in the Spiral Model?",
-				a: [
-					"To understand what has been learned, refine requirements, and investigate remaining risks and alternatives",
-					"To release the complete production system to customers before evaluating remaining risks",
-					"To end all planning activities so the team can proceed without revisiting decisions",
-					"To perform final acceptance testing without refining requirements or examining alternatives",
-				],
-				c: 0,
-			},
-			{
-				q: "Which activities are associated with Loop 3 of the Spiral Model?",
-				a: [
-					"Design, implementation, and testing to further develop and validate the solution",
-					"Only brainstorming and identifying initial project objectives",
-					"Only gathering customer opinions without building anything",
-					"Only planning the project's budget and schedule",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement correctly describes the relationship between the Spiral Model and prototyping?",
-				a: [
-					"Prototypes can be used as risk-reduction techniques within the Spiral Model, but the Spiral Model is not the same as prototyping",
-					"The Spiral Model and prototyping are interchangeable names for the same development lifecycle",
-					"Spiral development prohibits prototypes because risks can only be assessed after implementation",
-					"The Spiral Model is another term for refining one prototype until it becomes the final system",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a major strength of the Spiral Model?",
-				a: [
-					"Major risks can be identified and addressed before larger commitments are made",
-					"All project requirements are guaranteed to remain unchanged",
-					"It eliminates the need for experienced risk analysis",
-					"It always requires exactly four development loops",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can the Spiral Model have significant management overhead?",
-				a: [
-					"Repeated risk analysis, development, and evaluation require additional effort",
-					"Every loop must produce a completely separate final product",
-					"The model does not allow any automation",
-					"The model requires every developer to work independently",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the Spiral Model require risk expertise?",
-				a: [
-					"Effective identification and analysis of important risks can be difficult",
-					"Every project must use the same predetermined risk list",
-					"Risk analysis is performed only after deployment",
-					"Risk expertise is needed to prevent developers from writing code",
-				],
-				c: 0,
-			},
-			{
-				q: "Which project is the best fit for the Spiral Model?",
-				a: [
-					"A large, complex system with significant technical uncertainty and high-risk decisions",
-					"A tiny project with no significant uncertainty and a very small scope",
-					"A simple program where requirements and implementation are already completely known",
-					"A small script that will be discarded after one use",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the key idea behind choosing a software process model?",
-				a: [
-					"Different projects have different needs, so the process should match the project's requirements, change, feedback, risk, and context",
-					"All projects should follow one standard process regardless of their scope or constraints",
-					"Agile should be chosen for every project without considering its risks or requirements",
-					"The process with the longest history is always the best fit for a new project",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main difference between Plan-Driven and Agile development?",
-				a: [
-					"Plan-Driven emphasizes more planning upfront, while Agile plans throughout development and adapts to change",
-					"Plan-Driven does not involve planning, while Agile requires all planning before coding",
-					"Plan-Driven uses testing while Agile does not",
-					"Agile requires all requirements to be finalized before development",
-				],
-				c: 0,
-			},
-			{
-				q: "How are requirements generally handled in Plan-Driven development compared with Agile development?",
-				a: [
-					"Plan-Driven defines requirements earlier, while Agile allows requirements to evolve",
-					"Plan-Driven avoids requirements, while Agile fixes every requirement permanently",
-					"Both approaches require all requirements to remain unchanged",
-					"Agile defines all requirements before development and Plan-Driven discovers them after deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "A project uses short iterations, regularly delivers increments, and incorporates changing requirements. Which approach does this describe?",
-				a: [
-					"Agile development",
-					"Opportunistic development",
-					"Traditional Waterfall development",
-					"Strictly plan-driven development",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement about planning in Agile is correct?",
-				a: [
-					"Agile involves planning throughout development rather than eliminating planning",
-					"Agile means the team does not need a plan",
-					"Agile requires every project decision to be made before development begins",
-					"Agile replaces planning with random development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can Agile be useful for software projects?",
-				a: [
-					"Teams often learn what they really need while building the software and receiving feedback",
-					"Software requirements never change once development begins",
-					"Agile prevents customers from changing priorities",
-					"Agile eliminates the need for users to provide feedback",
-				],
-				c: 0,
-			},
-			{
-				q: "A team delivers a working feature, receives user feedback, learns from it, and changes the next version. Which Agile cycle does this demonstrate?",
-				a: [
-					"Deliver → Feedback → Learn → Adapt → Deliver Again",
-					"Plan → Freeze → Document → Deploy → Stop",
-					"Design → Code → Ignore Feedback → Release → Repeat",
-					"Requirements → Contract → Implementation → Retirement",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the lecture emphasize that Agile is more than simply being fast?",
-				a: [
-					"Moving quickly without feedback can result in moving quickly in the wrong direction",
-					"Agile requires developers to avoid delivering software quickly",
-					"Agile means completing the entire project before collecting feedback",
-					"Being fast automatically guarantees software quality",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following best describes the Agile mindset?",
-				a: [
-					"Deliver value, collaborate, learn from feedback, embrace useful change, and improve continuously",
-					"Follow the original plan regardless of new information",
-					"Avoid customer involvement until the project is complete",
-					"Focus primarily on producing documentation instead of working software",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement is one of the four Agile Manifesto values?",
-				a: [
-					"Individuals and interactions over processes and tools",
-					"Processes and tools over individuals and interactions",
-					"Comprehensive documentation over working software",
-					"Following a plan over responding to change",
-				],
-				c: 0,
-			},
-			{
-				q: "A customer requests an important change after seeing the first working version of a system. According to the Agile Manifesto in practice, what should the team do?",
-				a: [
-					"Discuss the value and impact of the change, then adapt appropriately",
-					"Reject the request because the original requirements were finalized",
-					"Implement the change immediately without discussing its impact",
-					"Ignore the request until the entire system is completed",
-				],
-				c: 0,
-			},
-			{
-				q: "What does 'Working software over comprehensive documentation' mean in the Agile Manifesto?",
-				a: [
-					"Working software is valued more, while documentation still has value",
-					"Agile teams should never create documentation",
-					"Documentation is always more important than working software",
-					"Agile teams should only document the project after it is cancelled",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Agile theme focuses on delivering useful software early and frequently?",
-				a: ["Value", "Change", "People", "Quality & Improvement"],
-				c: 0,
-			},
-			{
-				q: "Which Agile theme emphasizes collaboration, communication, and trust within the team?",
-				a: ["People", "Value", "Change", "Quality & Improvement"],
-				c: 0,
-			},
-			{
-				q: "When is Agile particularly helpful?",
-				a: [
-					"When requirements may evolve, frequent delivery creates value, and customers can provide feedback",
-					"When requirements must never change and customer feedback is impossible",
-					"When the project cannot be divided into useful increments",
-					"When stakeholders are unavailable throughout development",
-				],
-				c: 0,
-			},
-			{
-				q: "A team cannot regularly access customers for feedback and the project requires strict regulatory traceability. What should the team recognize about Agile?",
-				a: [
-					"Agile may face challenges because customer availability and compliance requirements can affect how it is applied",
-					"Agile automatically eliminates the need for customer involvement and traceability",
-					"Agile requires the team to remove all documentation",
-					"Agile guarantees that regulatory requirements no longer apply",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can too little documentation become a problem for an Agile project?",
-				a: [
-					"It can make maintenance and onboarding more difficult",
-					"It guarantees that requirements will never change",
-					"It prevents working software from being delivered",
-					"It eliminates the need for technical discipline",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the relationship between Agile and Scrum?",
-				a: [
-					"Agile is a set of values, principles, and a mindset, while Scrum is one framework for applying Agile ideas",
-					"Agile and Scrum are exactly the same thing",
-					"Scrum is a software development language and Agile is a testing tool",
-					"Agile is a Scrum-specific documentation standard",
-				],
-				c: 0,
-			},
-			{
-				q: "A team argues that Agile means accepting every requirement change immediately. Which response is most accurate?",
-				a: [
-					"Agile welcomes useful change, but teams still need to discuss value, impact, and appropriate adaptation",
-					"Agile requires every requested change to be implemented immediately",
-					"Agile prohibits all requirement changes after development starts",
-					"Agile means requirements do not need to be evaluated",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind Extreme Programming (XP)?",
-				a: [
-					"Take proven software-development practices and apply them continuously and intensively",
-					"Avoid automated testing so developers can work faster",
-					"Complete all requirements before writing any code",
-					"Use large releases with long periods between feedback",
-				],
-				c: 0,
-			},
-			{
-				q: "When is XP particularly applicable?",
-				a: [
-					"When requirements change frequently, the team is small and collaborative, and automated testing is possible",
-					"When requirements never change and the team works independently",
-					"When customer feedback is unavailable and testing cannot be automated",
-					"When development consists of one large release with no intermediate versions",
-				],
-				c: 0,
-			},
-			{
-				q: "What does XP require regarding tests and builds?",
-				a: [
-					"All tests should run with each build and all tests must pass for the build to be accepted",
-					"Tests should only be performed after the entire project is completed",
-					"Only the newest feature needs to be tested after each release",
-					"Tests are optional when the development team is experienced",
-				],
-				c: 0,
-			},
-			{
-				q: "What is incremental planning in XP?",
-				a: [
-					"Selecting release stories based on available time and relative priority, then breaking stories into development tasks",
-					"Creating a complete detailed plan that cannot change during development",
-					"Allowing developers to choose features without considering priorities",
-					"Planning only after the final software release",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the goal of small releases in XP?",
-				a: [
-					"Develop minimal useful functionality that provides business value and release it frequently",
-					"Delay all releases until every planned feature is completed",
-					"Release large amounts of functionality as rarely as possible",
-					"Release unfinished software without collecting feedback",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the XP practice of simple design recommend?",
-				a: [
-					"Do enough design to meet the current requirements and no more",
-					"Design every possible future feature before development begins",
-					"Avoid design completely and immediately begin coding",
-					"Create the most complex architecture possible for future expansion",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Test-First Development in XP?",
-				a: [
-					"Writing automated unit tests for new functionality before implementing the functionality",
-					"Writing tests only after the software has been released",
-					"Testing only the user interface before writing the application logic",
-					"Allowing customers to manually test every line of code",
-				],
-				c: 0,
-			},
-			{
-				q: "A developer notices that an existing section of code can be simplified without changing its behavior. Which XP practice addresses this?",
-				a: [
-					"Refactoring",
-					"Collective Ownership",
-					"Planning Game",
-					"On-Site Customer",
-				],
-				c: 0,
-			},
-			{
-				q: "What is pair programming?",
-				a: [
-					"Two developers work together, checking each other's work and providing continuous support",
-					"Two customers independently write requirements for the same feature",
-					"Two teams develop completely separate versions of the same system",
-					"A developer writes code while another developer performs only project management",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of collective ownership in XP?",
-				a: [
-					"All developers share responsibility for the code so that no isolated islands of expertise develop",
-					"Only the original developer is allowed to modify a section of code",
-					"Each developer owns a permanent section of the system and cannot modify other areas",
-					"Customers are given direct control over the source code",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens during continuous integration in XP?",
-				a: [
-					"Completed work is integrated into the whole system and the unit tests must pass after integration",
-					"Developers wait until the end of the project before combining their code",
-					"Only documentation is integrated after each task",
-					"The entire system is rewritten after every completed task",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does XP promote a sustainable pace?",
-				a: [
-					"Excessive overtime can reduce code quality and medium-term productivity",
-					"Developers should work as many hours as possible to maximize output",
-					"Shorter work hours eliminate the need for testing",
-					"Sustainable pace allows teams to avoid releasing software frequently",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the role of the on-site customer in XP?",
-				a: [
-					"A representative of the end user is available to the team and brings system requirements to them",
-					"The customer writes all of the source code for the development team",
-					"The customer is responsible only for testing after deployment",
-					"The customer manages the development team's working hours",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of fine-grained feedback in XP?",
-				a: [
-					"To shorten the feedback loop so problems and misunderstandings can be discovered earlier",
-					"To reduce communication between developers and customers",
-					"To postpone feedback until after the final release",
-					"To eliminate the need for automated testing",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence best represents the continuous process emphasized in XP?",
-				a: [
-					"Integrate → Test → Improve → Deliver → Repeat",
-					"Plan → Freeze → Code → Stop → Deploy",
-					"Design → Document → Wait → Release → Retire",
-					"Code → Release → Ignore feedback → Rewrite → Stop",
-				],
-				c: 0,
-			},
-			{
-				q: "A development team wants to prevent knowledge about the system from becoming concentrated in one developer. Which XP practices are most directly relevant?",
-				a: [
-					"Collective ownership, pair programming, and shared understanding",
-					"Small releases, simple design, and planning only",
-					"Sprint planning, velocity, and product backlog",
-					"Acceptance criteria, user stories, and story points",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Scrum?",
-				a: [
-					"An Agile framework for organizing iterative development",
-					"A programming language used to implement Agile systems",
-					"A testing method that replaces unit testing",
-					"A documentation standard for software projects",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a Product Backlog?",
-				a: [
-					"A list of work the Scrum team may need to address",
-					"A list containing only completed features",
-					"A list of bugs that cannot be fixed",
-					"A schedule containing only developer vacations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which item could appear in a Product Backlog?",
-				a: [
-					"Features, user stories, engineering improvements, architecture work, documentation, or investigation",
-					"Only customer-facing features that will appear in the final interface",
-					"Only tasks assigned to the ScrumMaster",
-					"Only defects discovered after deployment",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of a Sprint?",
-				a: [
-					"To complete a selected amount of work within a fixed-length period and produce a product increment",
-					"To continue indefinitely until every Product Backlog item is completed",
-					"To replace the Product Backlog with a permanent project plan",
-					"To perform only documentation work",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens to unfinished work when a Sprint ends?",
-				a: [
-					"It does not extend the Sprint and returns to the Product Backlog",
-					"The Sprint is automatically extended until the work is finished",
-					"It is permanently deleted from the Product Backlog",
-					"It automatically becomes part of the next Sprint without replanning",
-				],
-				c: 0,
-			},
-			{
-				q: "What is velocity in Scrum?",
-				a: [
-					"An estimate of how much Product Backlog effort a team can cover in one Sprint",
-					"The number of developers assigned to a Scrum team",
-					"The number of bugs found during testing",
-					"The amount of time remaining before a Sprint ends",
-				],
-				c: 0,
-			},
-			{
-				q: "How should previous Sprint velocity be used?",
-				a: [
-					"Observed velocity can help the team determine how much work it can reasonably select for the next Sprint",
-					"Previous velocity should be ignored because every Sprint must contain the same amount of work",
-					"Velocity determines which programming language the team must use",
-					"Velocity guarantees that every future Sprint will have identical results",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Daily Scrum?",
-				a: [
-					"To review progress, identify problems, and coordinate what the team plans to do next",
-					"To allow the ScrumMaster to assign every task individually",
-					"To replace Sprint Reviews and Retrospectives",
-					"To create the entire Product Backlog from scratch each day",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence best represents the purpose of the end-of-Sprint review process?",
-				a: [
-					"Review the product → review how the team worked → learn → feed improvements into the next Sprint",
-					"Deploy the product → freeze requirements → stop testing → begin a new project",
-					"Write requirements → code everything → avoid feedback → repeat the same Sprint",
-					"Assign tasks → remove the Product Backlog → restart development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a user story?",
-				a: [
-					"A short description of functionality from the perspective of a user or stakeholder",
-					"A detailed technical design document written only for developers",
-					"A list of programming tasks without a user or business purpose",
-					"A complete specification of every system component",
-				],
-				c: 0,
-			},
-			{
-				q: "Which format best represents a typical user story?",
-				a: [
-					"As a <type of user>, I want <user requirement> so that <rationale or benefit>",
-					"The system must <technical implementation> using <programming language> because <developer preference>",
-					"Developer: <task>; Tester: <bug>; Customer: <deadline>",
-					"If <developer action>, then <database query>, because <technical constraint>",
-				],
-				c: 0,
-			},
-			{
-				q: "Which user story is strongest according to the lecture?",
-				a: [
-					"As a student, I want to book an available counselling appointment so that I can receive support without calling the clinic",
-					"As a user, I want a good website",
-					"As a student, I want login, booking, cancellation, payment, reminders, profile editing, and AI recommendations",
-					"Build the wellness system with all required features",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the 'I' in INVEST stand for?",
-				a: ["Independent", "Integrated", "Iterative", "Important"],
-				c: 0,
-			},
-			{
-				q: "What does the 'N' in INVEST mean?",
-				a: ["Negotiable", "Necessary", "Networked", "Normalized"],
-				c: 0,
-			},
-			{
-				q: "What does the 'V' in INVEST mean?",
-				a: ["Valuable", "Verified", "Versioned", "Visual"],
-				c: 0,
-			},
-			{
-				q: "What does the 'T' in INVEST mean?",
-				a: ["Testable", "Traceable", "Technical", "Timed"],
-				c: 0,
-			},
-			{
-				q: "What are the Three C's of a User Story?",
-				a: [
-					"Card → Conversation → Confirmation",
-					"Code → Compile → Commit",
-					"Customer → Coding → Completion",
-					"Create → Change → Correct",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Conversation in the Three C's?",
-				a: [
-					"To discuss the story with stakeholders and explore its real value and details",
-					"To automatically generate the source code for the story",
-					"To permanently finalize every technical implementation detail",
-					"To replace acceptance tests with informal discussion",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of acceptance criteria?",
-				a: [
-					"To define the conditions that must be satisfied for a user story to be accepted",
-					"To determine which developer should receive the story",
-					"To estimate the team's velocity without testing the story",
-					"To describe the complete architecture of the software",
-				],
-				c: 0,
-			},
-			{
-				q: "Which format is used for the acceptance-test structure shown in the lecture?",
-				a: [
-					"Given → When → Then",
-					"Who → What → Why",
-					"Plan → Build → Release",
-					"Card → Conversation → Confirmation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of the Planning Game?",
-				a: [
-					"To plan work by combining customer priorities with developer estimates and risk information",
-					"To allow developers to choose requirements without customer involvement",
-					"To create a fixed plan that cannot change during development",
-					"To replace user stories with technical documentation",
-				],
-				c: 0,
-			},
-			{
-				q: "Who participates in Release Planning?",
-				a: [
-					"The customer and developers",
-					"Only the developers",
-					"Only the customer",
-					"Only the project manager",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main goal of Release Planning?",
-				a: [
-					"Select user stories and decide the schedule",
-					"Convert every user story into programming tasks immediately",
-					"Assign individual tasks to specific developers",
-					"Review completed software from the previous iteration",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main goal of Iteration Planning?",
-				a: [
-					"Convert user stories into tasks and assign them",
-					"Determine the long-term business strategy of the organization",
-					"Select the product's entire feature set",
-					"Create the final project budget",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the customer's primary responsibility during the Planning Game?",
-				a: [
-					"Make decisions about requirements",
-					"Provide developer effort estimates",
-					"Calculate team velocity",
-					"Assign programming tasks to developers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the developer's responsibility during Release Planning?",
-				a: [
-					"Provide effort estimates, estimation confidence, risk assessment, and team velocity",
-					"Determine which requirements are most valuable to customers",
-					"Approve all business requirements without customer input",
-					"Set the organization's marketing priorities",
-				],
-				c: 0,
-			},
-			{
-				q: "During the Exploration phase of the Planning Game, what happens?",
-				a: [
-					"Customers provide or confirm stories while developers estimate difficulty, ask questions, and break large stories into smaller ones",
-					"Customers choose stories for release and developers begin implementation without estimating them",
-					"Developers assign every task to individuals before clarifying the customer stories",
-					"The team evaluates the finished product and closes the project before planning stories",
-				],
-				c: 0,
-			},
-			{
-				q: "During the Commitment phase of the Planning Game, what happens?",
-				a: [
-					"Customers prioritize stories by business value while developers consider risk and velocity before stories are selected",
-					"Developers write acceptance tests while customers perform software testing",
-					"Customers assign tasks directly to individual developers",
-					"Developers permanently freeze the Product Backlog",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Steering phase of the Planning Game?",
-				a: [
-					"Adjust the plan during the iteration as new stories, changes, or removals arise",
-					"Prevent any changes to the plan after the iteration begins",
-					"Estimate all future projects at the beginning of development",
-					"Replace the customer with the development team",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is exact effort estimation difficult?",
-				a: [
-					"Software work is difficult to predict precisely and estimates can be affected by complexity, uncertainty, and incomplete knowledge",
-					"Software tasks have fixed durations that remain identical across teams and project conditions",
-					"Developers receive complete information about every requirement before making an estimate",
-					"Software projects use the same technology, scope, and requirements, making estimates uniform",
-				],
-				c: 0,
-			},
-			{
-				q: "Which approach uses formulas derived from historical data for effort estimation?",
-				a: [
-					"Formal estimation models such as COCOMO, SLIM, and SEER-SEM",
-					"Group estimation through discussion and card-based planning poker sessions",
-					"Judgment provided exclusively by one or more experienced developers",
-					"Tracking completed story points to forecast a team's future iteration capacity",
-				],
-				c: 0,
-			},
-			{
-				q: "What is expert estimation?",
-				a: [
-					"Using the judgment and opinions of one or more expert developers to estimate effort",
-					"Using only a mathematical formula based on historical project data",
-					"Allowing customers to assign story points without developer input",
-					"Calculating effort only after the work has been completed",
-				],
-				c: 0,
-			},
-			{
-				q: "What is combination-based estimation?",
-				a: [
-					"Using both formal estimation models and expert judgment",
-					"Using only customer opinions",
-					"Using only the team's previous velocity",
-					"Using only the number of lines of code",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind story points?",
-				a: [
-					"They estimate relative effort by comparing one user story with another",
-					"They represent exact numbers of hours required to complete a story",
-					"They measure only the financial cost of a user story",
-					"They measure only the number of developers assigned to a story",
-				],
-				c: 0,
-			},
-			{
-				q: "Which three factors are considered when estimating story points?",
-				a: [
-					"Amount of work, complexity of work, and risk or uncertainty",
-					"Number of developers, project budget, and customer satisfaction",
-					"Programming language, documentation size, and office location",
-					"Schedule length, number of meetings, and number of customers",
-				],
-				c: 0,
-			},
-			{
-				q: "Story A requires more work, is technically more difficult, and has greater uncertainty than Story B. What should generally happen to their story-point estimates?",
-				a: [
-					"Story A should receive more story points than Story B",
-					"Story A should receive fewer story points than Story B",
-					"Both stories should automatically receive the same number of points",
-					"Story points cannot be used to compare the stories",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the lecture emphasize relative effort rather than absolute effort when using story points?",
-				a: [
-					"Comparing stories helps teams estimate difficulty without pretending that an exact amount of time can be predicted",
-					"Story points are intended to represent exact hours for every developer",
-					"Relative estimates eliminate the need to compare different stories",
-					"Story points are calculated directly from project salary costs",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can estimating software work directly in hours be difficult?",
-				a: [
-					"Humans are poor at estimating time and development work does not progress linearly",
-					"Hours always produce estimates that are too large",
-					"Software development always takes exactly the same amount of time",
-					"Hours cannot be used to measure any form of software work",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a characteristic of story points in Scrum according to the lecture?",
-				a: [
-					"They represent relative effort and may use a Fibonacci sequence such as 1, 2, 3, 5, 8, 13, and 21",
-					"They measure exact amounts of effort in one-hour units for every development task",
-					"They are calculated by counting the lines of code required to implement each story",
-					"They are assigned exclusively by the customer without estimates from developers",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens first in Planning Poker?",
-				a: [
-					"A story is selected for effort estimation",
-					"The highest estimate is automatically accepted",
-					"The customer assigns points to each developer",
-					"The team calculates its final velocity",
-				],
-				c: 0,
-			},
-			{
-				q: "During Planning Poker, what happens after everyone secretly selects an estimate?",
-				a: [
-					"Everyone reveals their cards simultaneously",
-					"The developer with the highest estimate automatically wins",
-					"Only the customer reveals their estimate",
-					"The lowest estimate becomes the final answer",
-				],
-				c: 0,
-			},
-			{
-				q: "During Planning Poker, two developers choose very different estimates. What should happen next?",
-				a: [
-					"The developers with the lowest and highest estimates explain their reasoning, then everyone revises their estimates",
-					"The team should accept the highest estimate without discussing why it was selected",
-					"The team should accept the lowest estimate without considering the other developer's reasoning",
-					"The team should remove the story from the Product Backlog whenever estimates differ",
-				],
-				c: 0,
-			},
-			{
-				q: "What is team velocity?",
-				a: [
-					"The amount of story points completed by a team during an iteration",
-					"The number of developers working during an iteration",
-					"The amount of time remaining in an iteration",
-					"The number of user stories currently in the Product Backlog",
-				],
-				c: 0,
-			},
-			{
-				q: "How can a team improve its estimates over multiple iterations?",
-				a: [
-					"Use previous performance, compare similar stories, and build domain knowledge from experience",
-					"Ignore previous iterations and estimate every story from scratch",
-					"Increase every estimate by the same number of story points",
-					"Allow customers to determine all future story-point values",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the 'Yesterday's Weather' rule suggest about future team velocity?",
-				a: [
-					"The team's recent performance is a useful guide because today's results are likely to be more similar to recent results than unrelated values",
-					"The team should plan to complete twice as much work as it finished in its most recent iteration",
-					"The team should ignore its previous results when forecasting what it can complete next",
-					"The team should use its highest recorded velocity as the guaranteed future rate",
-				],
-				c: 0,
-			},
-			{
-				q: "When should risk management take place?",
-				a: [
-					"At the start of a project, at the start of Agile iterations, and at the start of major phases",
-					"Only after the software is released and its risks can no longer affect development",
-					"Only when a customer reports a defect in the product after it has been deployed",
-					"Only after the final project review, when the team has finished all planned work",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the four steps of risk management presented in the lecture?",
-				a: [
-					"Risk identification, risk analysis, risk management planning, and risk review",
-					"Risk coding, risk testing, risk deployment, and risk retirement",
-					"Risk estimation, risk programming, risk release, and risk maintenance",
-					"Risk planning, coding, documentation, and customer approval",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is a project risk?",
-				a: [
-					"A risk affecting the project schedule, development process, or resources",
-					"A risk affecting only the quality of the finished software",
-					"A risk affecting only the organization's competitors",
-					"A risk affecting only the user interface design",
-				],
-				c: 0,
-			},
-			{
-				q: "A development team adopts a new game engine and is unsure whether it will perform well. What type of risk is this?",
-				a: ["Product risk", "Project risk", "Business risk", "Scheduling risk"],
-				c: 0,
-			},
-			{
-				q: "A competitor releases a new product and the company's sales may decrease. What type of risk is this?",
-				a: [
-					"Business risk",
-					"Product risk",
-					"Project risk",
-					"Implementation risk",
-				],
-				c: 0,
-			},
-			{
-				q: "When analyzing the risk of a user story, what does completeness measure?",
-				a: [
-					"How well the details of the story are known",
-					"How many developers are assigned to the story",
-					"How many lines of code the story requires",
-					"How much money the customer will spend",
-				],
-				c: 0,
-			},
-			{
-				q: "A user story is highly likely to change during development. Which risk-analysis factor does this describe?",
-				a: [
-					"High volatility",
-					"High completeness",
-					"High simplicity",
-					"Low complexity",
-				],
-				c: 0,
-			},
-			{
-				q: "A user story is technically difficult and complicated to implement. Which risk-analysis factor should receive a higher value?",
-				a: ["Complexity", "Completeness", "Volatility", "Priority"],
-				c: 0,
-			},
-			{
-				q: "A user story has a risk score of 5 using the lecture's completeness, volatility, and complexity scoring. How is the risk classified?",
-				a: ["High risk", "Low risk", "Medium risk", "No risk"],
-				c: 0,
-			},
-			{
-				q: "A user story has Complete = 0, Medium Volatility = 1, and Complex = 2. What is its total risk score and classification?",
-				a: [
-					"3, which is Medium risk",
-					"2, which is Medium risk",
-					"4, which is High risk",
-					"5, which is High risk",
-				],
-				c: 0,
-			},
-		],
-		quiz2: [
-			{
-				q: "What does the term code smell describe?",
-				a: [
-					"A surface indication that usually points to a deeper problem in the system",
-					"A testing technique used to prove that every method is correct",
-					"A visible software error that always prevents the program from running",
-					"A performance measurement that identifies slow hardware components",
-				],
-				c: 0,
-			},
-			{
-				q: "Which areas are examined when identifying and addressing code smells?",
-				a: [
-					"Code smells, test smells, and smell detection tools",
-					"Clean code rules, naming conventions, and exception handling",
-					"Refactoring, UML diagrams, and software architecture patterns",
-					"Unit testing, integration testing, and deployment automation",
-				],
-				c: 0,
-			},
-			{
-				q: "According to Martin Fowler, what is a code smell?",
-				a: [
-					"A coding convention that must be followed by every programming language",
-					"A performance issue that can only be detected while the program executes",
-					"A confirmed defect that causes the system to return an incorrect result",
-					"A surface indication that usually corresponds to a deeper problem in the system",
-				],
-				c: 3,
-			},
-			{
-				q: "How does a code smell differ from a software bug?",
-				a: [
-					"It does not necessarily stop the code from working, but it can degrade quality and maintainability",
-					"It is an error in test data that disappears when the application is restarted",
-					"It always prevents the application from compiling, but does not affect maintainability",
-					"It changes the program's external behaviour, but improves the internal design",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is technical debt compared with regular debt?",
-				a: [
-					"A developer can avoid maintenance costs by postponing all testing activities",
-					"A small amount of borrowed money becomes a software license after several years",
-					"A program's execution time decreases as more code is added over time",
-					"A small cost of addressing poor code now can become a much larger cost later",
-				],
-				c: 3,
-			},
-			{
-				q: "Which practices help prevent code smells from accumulating?",
-				a: [
-					"Use as few classes as possible, skip reviews, and postpone all maintenance",
-					"Preserve architecture, follow standards, update documentation, and test exhaustively",
-					"Prioritize speed, avoid documentation, minimize testing, and remove architecture rules",
-					"Add features quickly, duplicate existing code, and reduce resource usage",
-				],
-				c: 1,
-			},
-			{
-				q: "Why should developers discuss and recognize code smells during maintenance?",
-				a: [
-					"Developers should recognize recurring warning signs in the code they maintain",
-					"Code smells are only relevant when a project uses object-oriented programming",
-					"Teams should replace every existing class whenever a new feature is requested",
-					"Developers should avoid discussing code quality until a software failure occurs",
-				],
-				c: 0,
-			},
-			{
-				q: "Which description correctly matches the five code-smell categories?",
-				a: [
-					"Bloaters, inheritance errors, resource optimists, lazy tests, and message chains",
-					"Large classes, conditional statements, test failures, duplicated tests, and exceptions",
-					"Bloaters, object-orientation abusers, change preventers, dispensables, and couplers",
-					"Change preventers, design patterns, testing tools, documentation issues, and bugs",
-				],
-				c: 2,
-			},
-			{
-				q: "What makes a method an example of the Long Method smell?",
-				a: [
-					"It accepts too many objects and has become difficult to instantiate or test",
-					"It returns too many values and has become difficult to compile or execute",
-					"It calls too many external services and has become difficult to deploy",
-					"It contains too many lines and has become difficult to understand or maintain",
-				],
-				c: 3,
-			},
-			{
-				q: "What characterizes a God Class or Large Class?",
-				a: [
-					"A class has too many constructors but contains only a few fields",
-					"A class contains too many fields, methods, or lines of code",
-					"A class contains several short methods that each have one responsibility",
-					"A class inherits too many interfaces but contains no implementation methods",
-				],
-				c: 1,
-			},
-			{
-				q: "According to the lecture, when is a Long Parameter List smell present?",
-				a: [
-					"A class contains three or more public methods",
-					"A method contains more than five local variables",
-					"A method returns three or more values",
-					"A method contains three or more parameters",
-				],
-				c: 3,
-			},
-			{
-				q: "What is Primitive Obsession?",
-				a: [
-					"Replacing every class field with a separate inheritance relationship",
-					"Excessive use of primitive types instead of objects for tasks such as currency or ranges",
-					"Using primitive types only when a method has more than three parameters",
-					"Excessive use of objects instead of primitive types for simple calculations",
-				],
-				c: 1,
-			},
-			{
-				q: "What are Data Clumps?",
-				a: [
-					"Multiple classes inherit the same methods from a shared superclass",
-					"A single object stores primitive values that are never accessed together",
-					"The same set of variables appears together in different parts of the code",
-					"Several methods in one class contain different sets of unrelated variables",
-				],
-				c: 2,
-			},
-			{
-				q: "Which five categories are used in Martin Fowler's classification?",
-				a: [
-					"Conditional complexity, inheritance, divergent change, comments, and coupling",
-					"Bloaters, object-orientation abusers, change preventers, dispensables, and couplers",
-					"Bloaters, data classes, test smells, object relations, and code detectors",
-					"Long methods, large classes, duplicate code, dead code, and lazy classes",
-				],
-				c: 1,
-			},
-			{
-				q: "What is the recommended treatment for complex switch-case statements?",
-				a: [
-					"Use an object-oriented solution such as polymorphism",
-					"Move every case into a separate file and retain the central switch statement",
-					"Convert each case into a primitive field and store it in the calling class",
-					"Replace the switch with a longer sequence of nested conditional expressions",
-				],
-				c: 0,
-			},
-			{
-				q: "What does replacing a conditional with polymorphism aim to achieve?",
-				a: [
-					"Move behaviour into appropriate object types instead of relying on complex conditionals",
-					"Replace object types with numeric flags evaluated by a single method",
-					"Combine unrelated object behaviours into one shared conditional method",
-					"Move every conditional expression into the user interface layer",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Refused Bequest or Inheritance?",
-				a: [
-					"A superclass uses only a few of the methods declared by its subclasses",
-					"A subclass overrides every inherited method with an identical implementation",
-					"A subclass uses only a few of the methods inherited from its superclass",
-					"Two unrelated classes inherit methods from different parent classes",
-				],
-				c: 2,
-			},
-			{
-				q: "What describes Alternative Classes with Different Interfaces?",
-				a: [
-					"Two classes perform different tasks while sharing the same method signatures",
-					"Two methods perform the same task and are declared inside one class",
-					"Two classes perform the same tasks but use different class or method names",
-					"Two subclasses inherit the same interface but implement unrelated behaviours",
-				],
-				c: 2,
-			},
-			{
-				q: "Which statement about code smells is accurate?",
-				a: [
-					"Primitive obsession is caused by excessive use of inheritance",
-					"Switch statements can sometimes be replaced with polymorphism",
-					"A maximum of four parameters is recommended for every method",
-					"The term code smell was coined by Martin Fowler in the 1990s",
-				],
-				c: 1,
-			},
-			{
-				q: "Which category contains smells where a change in one place triggers many other changes?",
-				a: ["Bloaters", "Change Preventers", "Dispensables", "Couplers"],
-				c: 1,
-			},
-			{
-				q: "What is Divergent Change?",
-				a: [
-					"A method accesses another object's data more often than its own data",
-					"A simple change to a class triggers many unrelated method changes within that class",
-					"A simple change to one class triggers changes across many different classes",
-					"A class delegates one operation to another class without adding behaviour",
-				],
-				c: 1,
-			},
-			{
-				q: "What does the Divergent Change example illustrate?",
-				a: [
-					"Unrelated responsibilities grouped in one class can make a single change affect several methods",
-					"A subclass can inherit unnecessary methods from a class with unrelated responsibilities",
-					"A method can depend on a chain of objects to retrieve a value",
-					"A single responsibility split across many classes can make one change affect each class",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Shotgun Surgery?",
-				a: [
-					"A simple change in one class triggers many unrelated method changes in that same class",
-					"A class contains too many fields and methods to maintain efficiently",
-					"A simple change in one class triggers changes to multiple classes",
-					"A method delegates its entire task to another class without adding behaviour",
-				],
-				c: 2,
-			},
-			{
-				q: "Which five categories are used in Martin Fowler's code-smell grouping?",
-				a: [
-					"Large classes, long methods, primitive types, data clumps, and dead code",
-					"Inheritance, aggregation, composition, association, and generalization",
-					"Bloaters, object-orientation abusers, change preventers, dispensables, and couplers",
-					"Bloaters, test smells, resource optimism, message chains, and lazy classes",
-				],
-				c: 2,
-			},
-			{
-				q: "What is the Comments code smell described in the lecture?",
-				a: [
-					"A method is filled with explanatory comments because its code is not intuitive enough",
-					"A method contains no comments even though its implementation is already self-explanatory",
-					"A project uses comments to record the external resources required by its tests",
-					"A class contains comments that document every public field and getter method",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind self-documenting code?",
-				a: [
-					"Use abbreviations in method names so the source code takes up less space",
-					"Use clear names and structure so the code explains its intent without excessive comments",
-					"Move all implementation details into external documentation files",
-					"Add a detailed comment above every statement so the implementation is fully repeated",
-				],
-				c: 1,
-			},
-			{
-				q: "How should duplicated code generally be addressed?",
-				a: [
-					"Move all copies into one large method with a conditional for each original location",
-					"Replace each duplicated block with a new subclass containing the same code",
-					"Keep each copy separate and add comments explaining why it is repeated",
-					"Remove duplication by extracting a method or class that can be reused",
-				],
-				c: 3,
-			},
-			{
-				q: "What is a Lazy Class?",
-				a: [
-					"A class that takes a long time to execute because it contains many methods",
-					"A class that contains many fields but delegates all behaviour to its subclasses",
-					"A class that delays creating objects until every inherited method has been called",
-					"A class that does not do much and may no longer justify the cost of maintaining it",
-				],
-				c: 3,
-			},
-			{
-				q: "What characterizes a Data Class?",
-				a: [
-					"It contains public fields and getter/setter methods but little or no behaviour",
-					"It contains many private methods and performs most of the system's business logic",
-					"It stores repeated groups of variables that appear in unrelated methods",
-					"It contains only static methods and cannot be instantiated by client code",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Dead Code?",
-				a: [
-					"A method that is called frequently but returns an unchanged value",
-					"A class that contains public fields and no behaviour of its own",
-					"A variable, parameter, method, or class that is no longer used",
-					"A variable that is initialized only after an external resource is loaded",
-				],
-				c: 2,
-			},
-			{
-				q: "Which five categories are listed in Martin Fowler's code-smell classification?",
-				a: [
-					"Object-orientation abusers, test smells, assertion roulette, and resource optimism",
-					"Bloaters, object-orientation abusers, change preventers, dispensables, and couplers",
-					"Change preventers, code detectors, design patterns, and test fixtures",
-					"Bloaters, data clumps, dead code, lazy classes, and message chains",
-				],
-				c: 1,
-			},
-			{
-				q: "What is Feature Envy?",
-				a: [
-					"A method accesses another object's data more often than it accesses its own data",
-					"A method delegates a task to another class without using any of its data",
-					"A method contains many parameters that represent the same primitive value",
-					"A class accesses its own fields more often than it accesses another object's fields",
-				],
-				c: 0,
-			},
-			{
-				q: "What is Inappropriate Intimacy?",
-				a: [
-					"One class uses the internal fields or methods of another class",
-					"One class exposes only public methods and hides its internal implementation",
-					"A class contains several unrelated methods that should be moved elsewhere",
-					"Two classes perform similar tasks but use different method names",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a Message Chain?",
-				a: [
-					"A method that accesses another object's fields without calling its methods",
-					"A series of method calls in which each object depends on another object",
-					"A class that delegates one operation to a server through a single method",
-					"A sequence of unrelated messages sent by different actors to one object",
-				],
-				c: 1,
-			},
-			{
-				q: "What characterizes the Middle-man smell?",
-				a: [
-					"A class uses another class's internal fields to complete its own behaviour",
-					"A method accesses another object's data more often than its own data",
-					"A class performs only one task by delegating to another class",
-					"A class performs several unrelated tasks and owns too many methods",
-				],
-				c: 2,
-			},
-			{
-				q: "Which five categories are repeated in the lecture's summary?",
-				a: [
-					"Bloaters, object-orientation abusers, change preventers, dispensables, and couplers",
-					"Change preventers, long methods, comments, duplicate code, and dead code",
-					"Object-orientation abusers, inheritance, association, aggregation, and composition",
-					"Bloaters, lazy classes, test smells, message chains, and feature envy",
-				],
-				c: 0,
-			},
-			{
-				q: "Which smell occurs when one class accesses another class's internal fields or methods?",
-				a: [
-					"Feature Envy",
-					"Divergent Change",
-					"Inappropriate Intimacy",
-					"Refused Bequest",
-				],
-				c: 2,
-			},
-			{
-				q: "What is the main focus of Test Smells?",
-				a: [
-					"Code-quality problems that occur in software testing code",
-					"Runtime errors that occur only in production application code",
-					"Performance problems caused by external software dependencies",
-					"Design problems that occur only in object-oriented class hierarchies",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a Mystery Guest test smell?",
-				a: [
-					"A test checks multiple methods of a class in one test method",
-					"A test uses external resources, such as a file containing test data, and is not independent",
-					"A test assumes an external resource exists and is already in the required state",
-					"A test contains several assertions without explaining their purpose",
-				],
-				c: 1,
-			},
-			{
-				q: "What distinguishes an Eager Test from a Lazy Test?",
-				a: [
-					"An Eager Test repeats one assertion, while a Lazy Test checks multiple unrelated classes",
-					"An Eager Test checks multiple methods, while a Lazy Test has several tests checking the same method with the same fixture",
-					"An Eager Test assumes resources exist, while a Lazy Test uses external test data",
-					"An Eager Test checks another class, while a Lazy Test adds methods only for tests",
-				],
-				c: 1,
-			},
-			{
-				q: "What is Assertion Roulette?",
-				a: [
-					"A test method contains multiple assertions without explanations",
-					"A test class checks a different production class than its own counterpart",
-					"A test method depends on external files that are not initialized in setup",
-					"Several test methods check the same method using an identical fixture",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the For Testers Only smell?",
-				a: [
-					"Test code contains methods that exist only for production execution",
-					"Production code contains methods that exist only for testing purposes",
-					"A test method assumes that external resources have already been created",
-					"A production method checks several classes using the same fixture",
-				],
-				c: 1,
-			},
-			{
-				q: "Which statement best explains why developers should address code-quality problems deliberately?",
-				a: [
-					"Testing tools can automatically refactor every class without developer review",
-					"Code quality requires deliberate attention rather than simply allowing code to accumulate",
-					"Code comments are the only reliable way to preserve software design",
-					"Every code smell is a runtime bug that must be fixed before release",
-				],
-				c: 1,
-			},
-			{
-				q: "Which tool is listed as a popular code-smell detection tool?",
-				a: ["JUnit", "SonarQube", "JUnit Runner", "Maven"],
-				c: 1,
-			},
-			{
-				q: "Why can software that works correctly still require attention to code smells?",
-				a: [
-					"Working code is always well designed if it passes the available test suite",
-					"Code smells are errors that must be fixed by adding more comments",
-					"Code quality depends mainly on choosing a particular detection tool",
-					"Working code can still have deeper design problems that make it hard to change and maintain",
-				],
-				c: 3,
-			},
-			{
-				q: "Which resources would help a developer apply clean-code practices more consistently?",
-				a: [
-					"It points learners toward further material about code quality and code smells",
-					"It introduces new code-smell categories not discussed in the lecture",
-					"It provides test data files that must be loaded before running the examples",
-					"It lists the required software tools for building and deploying an application",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the practical value of recognizing code smells during software maintenance?",
-				a: [
-					"The lecture concludes with a software-engineering discussion and questions",
-					"The lecture introduces a new category of code smells for future study",
-					"The lecture compares the runtime performance of different detection tools",
-					"The lecture demonstrates a complete automated refactoring workflow",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary goal of refactoring?",
-				a: [
-					"To improve the internal structure of existing code without changing its external behaviour",
-					"To add new user-facing features while leaving the existing structure unchanged",
-					"To rewrite a working system in a different programming language",
-					"To increase execution speed by replacing the existing test suite",
-				],
-				c: 0,
-			},
-			{
-				q: "Which activities are central to improving existing code through refactoring?",
-				a: [
-					"Refactoring and the refactoring catalog",
-					"UML structure diagrams and behaviour diagrams",
-					"Clean code rules and technology reviews",
-					"Code smells and test-smell detection tools",
-				],
-				c: 0,
-			},
-			{
-				q: "What is refactoring?",
-				a: [
-					"A code optimization that changes the observable output of a method",
-					"A large change to external behaviour that adds a new software feature",
-					"A small change to internal code structure that does not change external behaviour",
-					"A rewrite that replaces the existing architecture with a new system",
-				],
-				c: 2,
-			},
-			{
-				q: "How do Fowler and Beck describe refactoring?",
-				a: [
-					"Changing external behaviour while preserving the original source-code structure",
-					"Adding features while improving performance and changing method signatures",
-					"Replacing the entire system while keeping its user interface unchanged",
-					"Changing internal structure while preserving behaviour and improving qualities such as understandability",
-				],
-				c: 3,
-			},
-			{
-				q: "Which activity is explicitly not considered refactoring in the lecture?",
-				a: [
-					"Moving a method to a more appropriate class",
-					"Adding a new feature to the software",
-					"Renaming a method while preserving its behaviour",
-					"Extracting a repeated code block into a method",
-				],
-				c: 1,
-			},
-			{
-				q: "Which statement summarizes the history of refactoring presented in the lecture?",
-				a: [
-					"Opdyke, Johnson, Griswold, Fowler, Beck, and others contributed to its development",
-					"Refactoring began with UML 2.5 and was later adopted by object-oriented languages",
-					"Martin Fowler first introduced refactoring in 1990 without earlier contributors",
-					"Kent Beck created the first refactoring catalog before Opdyke's research",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is a benefit of refactoring?",
-				a: [
-					"Adding new external features while keeping all internal structures unchanged",
-					"Improving design and making code easier to understand, debug, and change",
-					"Removing the need for tests by making every method self-validating",
-					"Guaranteeing faster execution regardless of the changes made to the code",
-				],
-				c: 1,
-			},
-			{
-				q: "When does the lecture recommend refactoring?",
-				a: [
-					"Only when the project has no automated tests or deadlines",
-					"Whenever a new feature is added, regardless of the current code structure",
-					"Only after a production release has been completed and archived",
-					"When code smells appear, before adding features, or before fixing bugs",
-				],
-				c: 3,
-			},
-			{
-				q: "When should developers consider not refactoring?",
-				a: [
-					"Whenever the code has a test suite that can be run after each change",
-					"Before adding a feature, even when the existing code is easy to understand",
-					"When the cost is too high, tests are absent, a deadline is near, or no clear benefit exists",
-					"Whenever a method contains duplicate code or a class has many responsibilities",
-				],
-				c: 2,
-			},
-			{
-				q: "What is the Rule of Three?",
-				a: [
-					"Refactor every code smell three times before adding a new feature",
-					"Write three test cases before making any internal code change",
-					"Create three alternative implementations before choosing a refactoring",
-					"After encountering similar bad code for a third time, refactor it",
-				],
-				c: 3,
-			},
-			{
-				q: "What is the purpose of having a solid test suite before refactoring?",
-				a: [
-					"Tests allow developers to change external behaviour without updating requirements",
-					"Automated tests help catch errors introduced by small structural changes",
-					"Tests automatically choose which refactoring technique should be applied",
-					"A test suite replaces the need to commit changes after refactoring",
-				],
-				c: 1,
-			},
-			{
-				q: "Which is one of Martin Fowler's six broad refactoring technique groups?",
-				a: [
-					"Optimizing database queries",
-					"Composing methods",
-					"Generating UML diagrams",
-					"Detecting runtime exceptions",
-				],
-				c: 1,
-			},
-			{
-				q: "What is the purpose of Moving Features Between Objects?",
-				a: [
-					"Changing method parameters while preserving the current class responsibilities",
-					"Replacing primitive values with richer data structures and constants",
-					"Combining several conditional expressions into one shared decision method",
-					"Moving behaviour or data to suitable classes and hiding implementation details",
-				],
-				c: 3,
-			},
-			{
-				q: "What does the Organizing Data technique group focus on?",
-				a: [
-					"Replacing primitives with richer class features and untangling class associations",
-					"Moving methods between classes and hiding delegate relationships",
-					"Extracting long methods and replacing temporary variables with queries",
-					"Replacing nested conditionals with polymorphism and guard clauses",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the goal of Simplifying Conditional Expressions?",
-				a: [
-					"Reducing the number of subclasses in an inheritance hierarchy",
-					"Reducing complexity in conditional logic",
-					"Reducing the number of fields stored inside data classes",
-					"Reducing the number of parameters passed between methods",
-				],
-				c: 1,
-			},
-			{
-				q: "What is the purpose of Simplifying Method Calls?",
-				a: [
-					"Making interfaces and interactions between classes simpler",
-					"Making object fields public so that callers can access them directly",
-					"Making class inheritance hierarchies deeper and more reusable",
-					"Making conditional expressions shorter without changing their logic",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Dealing with Generalization involve?",
-				a: [
-					"Moving conditional fragments into separate switch statements",
-					"Moving method parameters into a shared data object",
-					"Moving temporary variables into local method expressions",
-					"Moving methods and fields along the class inheritance hierarchy",
-				],
-				c: 3,
-			},
-			{
-				q: "What does the linked Refactoring Guru resource provide?",
-				a: [
-					"A checklist of naming conventions for clean source code",
-					"A list of test-smell categories and their detection tools",
-					"A guide to UML symbols used for class and sequence diagrams",
-					"A reference to the broader catalog of refactoring techniques",
-				],
-				c: 3,
-			},
-			{
-				q: "What does Replace Method with Method Object do?",
-				a: [
-					"Turns a separate class into a method that delegates all behaviour elsewhere",
-					"Replaces a method's parameters with a single primitive return value",
-					"Turns a complex method into a separate object that can hold its logic and data",
-					"Moves every method in a class into its superclass without changing structure",
-				],
-				c: 2,
-			},
-			{
-				q: "Why might a developer replace a method with a method object?",
-				a: [
-					"To ensure a method can return multiple unrelated values at once",
-					"To replace automated tests with a single reusable production method",
-					"To make a complex method's logic easier to organize and work with",
-					"To avoid creating objects when a method contains only a few statements",
-				],
-				c: 2,
-			},
-			{
-				q: "Which technique belongs to the Composing Methods group?",
-				a: [
-					"Extract Method",
-					"Pull Up Constructor Body",
-					"Move Field",
-					"Replace Type Code with Subclasses",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the Tiny Quiz Challenge emphasize about refactoring?",
-				a: [
-					"Refactoring is a multi-day rewrite that changes external behaviour",
-					"Refactoring is only appropriate after every code smell has been removed",
-					"Refactoring should continue without tests and should include bug fixes",
-					"Refactoring should be supported by tests and should not be confused with optimization",
-				],
-				c: 3,
-			},
-			{
-				q: "Which technique is listed under Moving Features Between Objects?",
-				a: [
-					"Move Method",
-					"Extract Variable",
-					"Consolidate Conditional Expression",
-					"Replace Magic Number with Symbolic Constant",
-				],
-				c: 0,
-			},
-			{
-				q: "Which refactoring is suggested for Feature Envy?",
-				a: [
-					"Move the method to the class whose data it uses most",
-					"Replace the method with a conditional expression in the client",
-					"Remove the data class and duplicate its fields in every caller",
-					"Move the fields into the class that currently contains the method",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the recommended treatment for a Middle-man smell?",
-				a: [
-					"Move the server's methods into the client while preserving the delegate",
-					"Add another delegation layer between the client and server",
-					"Replace the delegate with a new superclass and retain the middle-man",
-					"Remove the middle-man class when it only delegates work",
-				],
-				c: 3,
-			},
-			{
-				q: "Which is an example of an Organizing Data refactoring?",
-				a: [
-					"Extract Method",
-					"Replace Data Value with Object",
-					"Pull Up Method",
-					"Replace Conditional with Polymorphism",
-				],
-				c: 1,
-			},
-			{
-				q: "Which technique belongs to Simplifying Conditional Expressions?",
-				a: [
-					"Replace Array with Object",
-					"Replace Nested Conditional with Guard Clauses",
-					"Push Down Field",
-					"Introduce Parameter Object",
-				],
-				c: 1,
-			},
-			{
-				q: "Which technique belongs to Simplifying Method Calls?",
-				a: [
-					"Introduce Parameter Object",
-					"Change Value to Reference",
-					"Extract Superclass",
-					"Consolidate Duplicate Conditional Fragments",
-				],
-				c: 0,
-			},
-			{
-				q: "Which technique belongs to Dealing with Generalization?",
-				a: [
-					"Remove Parameter",
-					"Pull Up Method",
-					"Extract Variable",
-					"Replace Type Code with State/Strategy",
-				],
-				c: 1,
-			},
-			{
-				q: "What does the second Tiny Quiz Challenge ask learners to identify?",
-				a: [
-					"Techniques for primitive obsession and dead code, and whether comments are required",
-					"Techniques for Feature Envy and duplicate code, and whether lengthy cleanup is refactoring",
-					"Techniques for resource optimism and assertion roulette, and whether tests can be skipped",
-					"Techniques for aggregation and composition, and whether UML replaces code",
-				],
-				c: 1,
-			},
-			{
-				q: "How can an integrated development environment support refactoring?",
-				a: [
-					"An IDE can provide built-in support for common refactoring operations",
-					"An IDE can generate every UML diagram directly from requirements",
-					"An IDE can automatically replace the need for a test suite",
-					"An IDE can detect all design problems without developer review",
-				],
-				c: 0,
-			},
-			{
-				q: "Which practice is emphasized in the lecture's takeaways?",
-				a: [
-					"Make small changes, preserve behaviour, test, and commit regularly",
-					"Make large changes, introduce features, and test only after deployment",
-					"Optimize performance first, then decide whether the code's behaviour changed",
-					"Rewrite entire classes, remove automated tests, and defer commits",
-				],
-				c: 0,
-			},
-			{
-				q: "Which resources would help a developer apply clean-code practices more consistently?",
-				a: [
-					"It lists the IDE plugins required to run the lecture's examples",
-					"It provides an implementation of every refactoring technique in one file",
-					"It directs learners to further refactoring technique and catalog references",
-					"It introduces extra code-smell categories that replace the lecture's catalog",
-				],
-				c: 2,
-			},
-			{
-				q: "What is the long-term purpose of refactoring software?",
-				a: [
-					"Software quality depends on adding features faster than competitors",
-					"Software should be rewritten whenever its internal structure becomes complex",
-					"Software should avoid structural changes once its first release is complete",
-					"Software is continuously improved through changes that make it easier to understand and maintain",
-				],
-				c: 3,
-			},
-			{
-				q: "What is the main topic of this presentation?",
-				a: [
-					"Refactoring and the catalog of structural code transformations",
-					"UML diagrams and the relationships used to model software systems",
-					"Clean Code and the rules used to make software easier to understand and maintain",
-					"Code smells and the tools used to detect poor software design",
-				],
-				c: 2,
-			},
-			{
-				q: "Which activities are central to improving existing code through refactoring?",
-				a: [
-					"Code smells, test smells, and smell detection tools",
-					"Clean code, clean-code rules, and technology reviews",
-					"UML introductions, behaviour diagrams, and class relationships",
-					"Refactoring history, benefits, and technique catalogs",
-				],
-				c: 1,
-			},
-			{
-				q: "Which description best matches the lecture's definition of Clean Code?",
-				a: [
-					"Code that others can understand and enhance, while adding business value",
-					"Code that uses the fewest possible classes regardless of its business purpose",
-					"Code that contains extensive comments and exposes all internal data structures",
-					"Code that executes quickly and avoids using external libraries or dependencies",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes how developers improve their coding practices over time?",
-				a: [
-					"Developers should avoid changing code once it has passed its first test",
-					"Consistent practice helps developers improve their coding skills over time",
-					"Clean code can be achieved by following a checklist only once",
-					"Software quality depends mainly on using a particular programming language",
-				],
-				c: 1,
-			},
-			{
-				q: "Which set contains the clean-code rule categories listed in the lecture?",
-				a: [
-					"General, design, understandability, naming, function, comment, structure, data, exception, and test rules",
-					"Naming, UML, refactoring, code-smell, deployment, and architecture rules",
-					"Design, testing, debugging, networking, versioning, compilation, and packaging rules",
-					"General, deployment, inheritance, database, interface, performance, and security rules",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the Boy Scout Rule recommend?",
-				a: [
-					"Remove all comments and documentation before adding a new feature",
-					"Avoid modifying code that was written by another developer",
-					"Keep every existing implementation unchanged until a rewrite is approved",
-					"Leave the code cleaner than you found it",
-				],
-				c: 3,
-			},
-			{
-				q: "What is the purpose of keeping configurable data at a high level?",
-				a: [
-					"Move configuration values into each object that uses them independently",
-					"Make every variable configurable so that the system supports more options",
-					"Make customization visible and accessible without scattering configuration throughout the code",
-					"Hide all configuration inside low-level methods to prevent client changes",
-				],
-				c: 2,
-			},
-			{
-				q: "Why should multithreading code be separated from single-threaded code?",
-				a: [
-					"Concurrency bugs are more complex and harder to find or reproduce",
-					"Separating the code removes the need to synchronize shared resources",
-					"Multithreading code always runs more slowly when it is separated into classes",
-					"Single-threaded code cannot call methods that are used by multiple threads",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the Law of Demeter's main recommendation?",
-				a: [
-					"A class should access the internal fields of its collaborators directly",
-					"A class should know every object in the system to avoid repeated method calls",
-					"A class should know only its direct dependencies or collaborators",
-					"A class should delegate all behaviour to objects several levels away",
-				],
-				c: 2,
-			},
-			{
-				q: "Why does the lecture recommend polymorphism over switch-case constructs?",
-				a: [
-					"Switch statements prevent object-oriented code from using inheritance",
-					"Switch statements cannot be used when a class contains multiple methods",
-					"Polymorphism combines all conditional branches into one central method",
-					"Polymorphism can place behaviour in appropriate types instead of complex conditionals",
-				],
-				c: 3,
-			},
-			{
-				q: "What does consistency mean in the Understandability Tips section?",
-				a: [
-					"Use a different naming and formatting approach in every method",
-					"Use the same approach for similar things throughout the code",
-					"Use one variable name for different concepts to reduce the number of identifiers",
-					"Keep all similar methods in separate classes regardless of their responsibilities",
-				],
-				c: 1,
-			},
-			{
-				q: "Why use explanatory variables?",
-				a: [
-					"They reduce the number of statements by hiding the expression's purpose",
-					"They replace descriptive method names with shorter primitive identifiers",
-					"They communicate the intent and meaning of an expression",
-					"They allow a method to reuse the same temporary value across unrelated tasks",
-				],
-				c: 2,
-			},
-			{
-				q: "Why should developers prefer dedicated objects to primitive types?",
-				a: [
-					"Dedicated objects can encapsulate related values and avoid primitive obsession",
-					"Primitive types always create logical dependencies between methods",
-					"Primitive types cannot represent values used by more than one method",
-					"Dedicated objects eliminate the need for methods and class responsibilities",
-				],
-				c: 0,
-			},
-			{
-				q: "Which naming practice is recommended by the lecture?",
-				a: [
-					"Choose names that are similar across unrelated concepts and methods",
-					"Choose descriptive, unambiguous, pronounceable, and searchable names",
-					"Choose short, abbreviated, encoded, and interchangeable names",
-					"Choose names based on data type and avoid communicating intent",
-				],
-				c: 1,
-			},
-			{
-				q: "How should identifier length relate to scope?",
-				a: [
-					"Use the same name length for fields, parameters, locals, and loop variables",
-					"Use shorter names for long scopes and longer names for local loop variables",
-					"Use longer names for long scopes and shorter names for short scopes",
-					"Use long names only for temporary variables and short names for class fields",
-				],
-				c: 2,
-			},
-			{
-				q: "How should names reflect abstraction?",
-				a: [
-					"Classes or interfaces should generally be nouns, while methods should be verbs or verbal phrases",
-					"Classes should use action phrases, while methods should use object names",
-					"Classes and methods should both use abbreviations that describe their data types",
-					"Classes should generally be verbs, while methods should be nouns or adjectives",
-				],
-				c: 0,
-			},
-			{
-				q: "Which naming practice makes a method easier to understand?",
-				a: [
-					"A method name should be abbreviated when it has more than one parameter",
-					"A method name should hide whether it creates a value or returns an existing value",
-					"A method name should describe only its return type rather than its purpose",
-					"A descriptive method name should communicate what the method does and its side effects",
-				],
-				c: 3,
-			},
-			{
-				q: "Which combination of practices supports understandable, maintainable code?",
-				a: [
-					"Keep threaded and single-threaded code together, use noun-based method names, and make loop variables long",
-					"Prefer switch statements, use static methods for collaborators, and give all identifiers the same length",
-					"Avoid direct dependencies, initialize collaborators inside clients, and use long names for every local variable",
-					"Follow the Law of Demeter, use dependency injection, and keep loop-variable names short within their scope",
-				],
-				c: 3,
-			},
-			{
-				q: "Which statement about method naming is recommended?",
-				a: [
-					"Method names should be nouns and avoid describing the operation performed",
-					"Method names should be short even when their purpose becomes ambiguous",
-					"Method names should use type prefixes to reveal their implementation details",
-					"Method names should communicate intent and should not hide side effects",
-				],
-				c: 3,
-			},
-			{
-				q: "What is one of the Function/Method Rules?",
-				a: [
-					"A method should perform several tasks when they share the same return type",
-					"A method should be small, have few parameters, and do only one thing",
-					"A method should accept unused parameters to support future functionality",
-					"A method should be long enough to contain all related operations and branches",
-				],
-				c: 1,
-			},
-			{
-				q: "Why should methods avoid flag arguments?",
-				a: [
-					"A Boolean flag forces a method to use a static implementation",
-					"A Boolean flag prevents a method from returning a value to its caller",
-					"A Boolean flag can indicate that the method performs more than one thing",
-					"A Boolean flag makes every method depend on another method's response",
-				],
-				c: 2,
-			},
-			{
-				q: "Which statement about method behaviour is recommended?",
-				a: [
-					"Use static methods for every operation to simplify object construction",
-					"Add side effects to make methods more reusable across different classes",
-					"Prefer methods that return void and remain unused until future releases",
-					"Avoid unexpected side effects and dead methods that are never called",
-				],
-				c: 3,
-			},
-			{
-				q: "What is a key recommendation from the code example and method rules?",
-				a: [
-					"Use Boolean flags to select between several independent method behaviours",
-					"Combine multiple unrelated tasks into one method to reduce method count",
-					"Keep methods focused and avoid unexpected side effects beyond their return value",
-					"Retain unused parameters so the method can support more future use cases",
-				],
-				c: 2,
-			},
-			{
-				q: "What should comments record according to the lecture?",
-				a: [
-					"A copy of the code so future developers can restore it if deleted",
-					"A list of every variable's type and every method's return value",
-					"A line-by-line explanation of every operation in the implementation",
-					"The intent of the code rather than a repetition of its implementation",
-				],
-				c: 3,
-			},
-			{
-				q: "What does the newspaper metaphor recommend for source-code structure?",
-				a: [
-					"Group all variables at the end of the file and separate related methods",
-					"Align every statement horizontally and place unrelated methods together",
-					"Separate concepts vertically and place related code close together",
-					"Place the most detailed implementation first and the public interface last",
-				],
-				c: 2,
-			},
-			{
-				q: "Which formatting practice is recommended for source code?",
-				a: [
-					"Use whitespace meaningfully and maintain consistent indentation",
-					"Remove blank lines between unrelated concepts to reduce file length",
-					"Use horizontal alignment for every assignment and break indentation when needed",
-					"Align all method bodies to the same column regardless of nesting",
-				],
-				c: 0,
-			},
-			{
-				q: "Which rule applies to Object and Data Structures?",
-				a: [
-					"Hide internal structures and keep classes small with a single responsibility",
-					"Use static methods for all behaviour and inherit constants from base classes",
-					"Increase instance variables so each class can manage multiple responsibilities",
-					"Expose internal fields and let parent classes depend on their children",
-				],
-				c: 0,
-			},
-			{
-				q: "When should a method catch an exception?",
-				a: [
-					"Whenever it needs to use an exception as a replacement for control flow",
-					"Only when the exception can be ignored without changing program state",
-					"Whenever an exception occurs, even if it cannot respond to it",
-					"Only when it can react to the exception meaningfully",
-				],
-				c: 3,
-			},
-			{
-				q: "Why should exceptions not be used for control flow?",
-				a: [
-					"Exceptions always cause the program to terminate before cleanup can occur",
-					"Exceptions cannot be caught by methods that return values",
-					"Doing so makes it harder to separate real exceptional conditions from normal logic",
-					"Control flow requires every exception to be converted into a Boolean",
-				],
-				c: 2,
-			},
-			{
-				q: "Which set describes the Test Rules in the lecture?",
-				a: [
-					"Tests should be long, shared, dependent, and non-repeatable, with multiple assertions",
-					"Tests should inherit from production classes and use external resources without setup",
-					"Tests should execute slowly and rely on the order in which other tests run",
-					"Tests should be readable, fast, independent, and repeatable, with one assertion per test",
-				],
-				c: 3,
-			},
-			{
-				q: "Which set of concerns should developers consider when designing clean methods and source code?",
-				a: [
-					"Method abstraction level, side effects, source layout, inheritance knowledge, and exception handling",
-					"Code-smell categories, refactoring history, and detection tools",
-					"UML relationship types, actor roles, class attributes, and sequence lifelines",
-					"Naming conventions, package management, deployment, and application configuration",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main takeaway of the Clean Code lecture?",
-				a: [
-					"Write code with extensive comments and public fields to make every detail visible",
-					"Write code for computers by prioritizing compactness over clarity and consistency",
-					"Write code for people by keeping it understandable, focused, organized, and maintainable",
-					"Write code once and avoid revisiting it after the first successful execution",
-				],
-				c: 2,
-			},
-			{
-				q: "Which resources would help a developer apply clean-code practices more consistently?",
-				a: [
-					"It lists software packages required to compile and execute all lecture examples",
-					"It introduces a new clean-code category that replaces the ten rule groups",
-					"It provides further checklists, cheat sheets, and examples for clean-code practices",
-					"It provides a set of production tests that must be run before refactoring",
-				],
-				c: 2,
-			},
-			{
-				q: "What is the long-term purpose of refactoring software?",
-				a: [
-					"Clean code is defined by the number of comments included in each class",
-					"Clean code is achieved once the application passes its first compilation",
-					"Clean code should remain easy to read, understand, test, and maintain",
-					"Clean code requires every method to use static variables and public fields",
-				],
-				c: 2,
-			},
-			{
-				q: "What does Unified Modeling Language (UML) provide for software development?",
-				a: [
-					"A standardized visual language for specifying, visualizing, and documenting software systems",
-					"A programming language for implementing object-oriented classes and methods",
-					"A testing framework for verifying the runtime behaviour of software systems",
-					"A deployment notation for configuring servers and distributing executable files",
-				],
-				c: 0,
-			},
-			{
-				q: "Which set of concepts is central to using UML to model software systems?",
-				a: [
-					"Clean code rules, naming conventions, and source organization",
-					"Code smells, test smells, and software quality tools",
-					"Refactoring definitions, history, and technique catalogs",
-					"UML introduction, UML diagram types, and practical examples",
-				],
-				c: 3,
-			},
-			{
-				q: "What does UML stand for and what is its purpose?",
-				a: [
-					"Universal Modeling Logic, used to execute, test, deploy, and monitor software modules",
-					"Unified Method Language, used to compile, optimize, debug, and package software projects",
-					"Unified Modeling Language, used to specify, visualize, construct, and document software artifacts",
-					"Universal Markup Language, used to describe, store, transfer, and validate source code",
-				],
-				c: 2,
-			},
-			{
-				q: "What does system modeling provide?",
-				a: [
-					"A testing report that records all runtime errors and performance measurements",
-					"An abstract graphical representation that hides details and captures system perspectives",
-					"A complete implementation of the system that exposes every internal detail",
-					"A source-code listing that defines every method and variable in execution order",
-				],
-				c: 1,
-			},
-			{
-				q: "How does UML relate to Agile and XP according to the discussion?",
-				a: [
-					"Modeling and documentation must be considered alongside Agile priorities such as working code and collaboration",
-					"XP requires every UML diagram to be completed before any implementation begins",
-					"UML requires teams to prioritize documentation over people and working code",
-					"Agile methods prohibit diagrams because they are considered formal documentation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement matches the Agile Manifesto comparison shown?",
-				a: [
-					"Comprehensive documentation is valued over working software",
-					"Processes and tools are valued over people and interactions",
-					"Following a plan is valued over responding to change",
-					"People and interactions are valued over processes and tools",
-				],
-				c: 3,
-			},
-			{
-				q: "What is the focus of the XP Practices slide?",
-				a: [
-					"It presents themes and practices associated with Extreme Programming",
-					"It compares the different types of relationships in a class diagram",
-					"It explains the historical development of object-oriented programming",
-					"It lists the five structural diagrams defined by UML",
-				],
-				c: 0,
-			},
-			{
-				q: "In object-oriented terminology, what do attributes or fields represent?",
-				a: [
-					"The relationships connecting multiple classes in a system model",
-					"The data of an object, generally hidden from the outside world",
-					"The messages exchanged between objects during program execution",
-					"The behaviours of an object, generally exposed as public operations",
-				],
-				c: 1,
-			},
-			{
-				q: "What is an Association relationship?",
-				a: [
-					"An inheritance relationship in which one class derives from another",
-					"A whole-part relationship in which parts cannot exist independently",
-					"A whole-part relationship in which the whole completely owns its parts",
-					"A general relationship in which one class uses or relates to another class",
-				],
-				c: 3,
-			},
-			{
-				q: "What does HAS-A represent in the object relations discussion?",
-				a: [
-					"Aggregation or composition, where a class extends its capabilities using another object",
-					"Dependency, where one class permanently replaces another class's behaviour",
-					"Association only, where two classes have no relationship beyond inheritance",
-					"Generalization, where a subclass inherits the features of a parent class",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the two major types of UML diagrams?",
-				a: [
-					"Use-case diagrams and class diagrams",
-					"Static diagrams and dynamic diagrams",
-					"Association diagrams and inheritance diagrams",
-					"Structure diagrams and behaviour diagrams",
-				],
-				c: 3,
-			},
-			{
-				q: "Which diagram is listed as a structure diagram among the five popular UML diagrams?",
-				a: [
-					"Class Diagram",
-					"Sequence Diagram",
-					"Activity Diagram",
-					"Use-case Diagram",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main goal of a Use-Case Diagram?",
-				a: [
-					"To explain the order of messages exchanged between objects over time",
-					"To explain the internal data structure and static relationships of classes",
-					"To explain the control flow and parallel activities within a process",
-					"To explain intended system uses and the system's environment",
-				],
-				c: 3,
-			},
-			{
-				q: "What are the three components identified for a Use-Case Diagram?",
-				a: [
-					"Class, attribute, and operation",
-					"Actor, action, and association",
-					"State, transition, and entry action",
-					"Lifeline, activation, and reply",
-				],
-				c: 1,
-			},
-			{
-				q: "In the D2L use-case example, what does the diagram help represent?",
-				a: [
-					"The sequence of method calls required to authenticate a user",
-					"Actors and the actions they can perform in the system",
-					"The states that a student account moves through during a session",
-					"The internal fields and operations of each D2L class",
-				],
-				c: 1,
-			},
-			{
-				q: "What is the purpose of the Bank ATM use-case example?",
-				a: [
-					"To illustrate the inheritance hierarchy of bank account classes",
-					"To illustrate the internal control flow of an ATM transaction",
-					"To illustrate the order of synchronous calls among ATM objects",
-					"To illustrate actors and the actions available through an ATM system",
-				],
-				c: 3,
-			},
-			{
-				q: "What does an Activity Diagram explain?",
-				a: [
-					"The messages and replies exchanged between lifelines over time",
-					"The control flow or data flow of a system, including sequence and conditions",
-					"The static relationships and attributes that exist among classes",
-					"The intended uses and external actors of a software system",
-				],
-				c: 1,
-			},
-			{
-				q: "Which component of an Activity Diagram represents a decision point?",
-				a: [
-					"A decision node used to choose a path based on a condition",
-					"An object node used to represent stored data",
-					"A fork or join node used only to represent the start of a process",
-					"An action node used to represent a completed operation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which relationship represents inheritance: association, generalization, or aggregation?",
-				a: ["Association", "Aggregation", "Generalization", "Composition"],
-				c: 2,
-			},
-			{
-				q: "Which diagram type is best suited to showing the order of messages between objects?",
-				a: [
-					"Use-Case Diagram",
-					"Sequence Diagram",
-					"Activity Diagram",
-					"Class Diagram",
-				],
-				c: 1,
-			},
-			{
-				q: "What does a Sequence Diagram explain?",
-				a: [
-					"The static features and relationships that exist among classes",
-					"The intended uses and environment of a software system",
-					"The states and transitions of a finite state machine",
-					"The sequence and interchange of messages among lifelines",
-				],
-				c: 3,
-			},
-			{
-				q: "What is a lifeline in a Sequence Diagram?",
-				a: [
-					"A horizontal activity bar that represents a conditional decision",
-					"A named element or individual participant involved in message exchanges",
-					"A class attribute that stores the state of an external resource",
-					"A vertical connector that represents the full inheritance hierarchy",
-				],
-				c: 1,
-			},
-			{
-				q: "What is a synchronous call in a Sequence Diagram?",
-				a: [
-					"A message that represents the end of an object's lifetime",
-					"A message that transfers control to a parallel activity without a response",
-					"A message where execution stops while waiting for the object's reply",
-					"A message where execution continues without waiting for a reply",
-				],
-				c: 2,
-			},
-			{
-				q: "What does the Facebook OAuth 2.0 sequence example emphasize?",
-				a: [
-					"Actors, use cases, associations, and multiplicity constraints",
-					"Classes, attributes, operations, inheritance, and static relationships",
-					"States, entry actions, exit actions, and decision points",
-					"Actors, objects, lifelines, synchronous calls, replies, and vertical ordering",
-				],
-				c: 3,
-			},
-			{
-				q: "Which diagram is one of the four behaviour diagrams listed in the lecture?",
-				a: [
-					"Class Diagram",
-					"Component Diagram",
-					"State Diagram",
-					"Deployment Diagram",
-				],
-				c: 2,
-			},
-			{
-				q: "What does a State Machine Diagram explain?",
-				a: [
-					"The messages exchanged between objects and the order in which they reply",
-					"The discrete behaviour of a finite state machine and its possible states",
-					"The static structure of classes and the relationships between their fields",
-					"The intended uses of a system and the actors that initiate those uses",
-				],
-				c: 1,
-			},
-			{
-				q: "What does the Microwave Oven state-machine example encourage designers to check?",
-				a: [
-					"Whether all possible states and transitions have been considered",
-					"Whether every message call is synchronous and receives a reply",
-					"Whether all class attributes are public and all methods are static",
-					"Whether all actors can access every use case in the system",
-				],
-				c: 0,
-			},
-			{
-				q: "Which UML diagram is the main structure diagram among the five popular types?",
-				a: [
-					"State Diagram",
-					"Activity Diagram",
-					"Class Diagram",
-					"Use-Case Diagram",
-				],
-				c: 2,
-			},
-			{
-				q: "What does a Class Diagram explain?",
-				a: [
-					"Classes and their static relationships, features, constraints, and operations",
-					"The discrete states and event-driven transitions of a system",
-					"The sequence of messages exchanged by objects during runtime",
-					"The control flow and data flow through a business process",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Generalization represent in a Class Diagram?",
-				a: [
-					"A HAS-A relationship where parts cannot exist outside the whole",
-					"A HAS-A relationship where a whole object manages independent parts",
-					"An IS-A relationship where a specific class inherits from a more general class",
-					"An association where one class uses another without inheritance",
-				],
-				c: 2,
-			},
-			{
-				q: "What does Aggregation represent?",
-				a: [
-					"A HAS-A relationship where parts cannot exist outside the whole",
-					"A dependency where one class calls another class's private methods",
-					"An IS-A relationship where a subclass inherits the features of a parent",
-					"A HAS-A relationship where parts can exist or be managed outside the whole",
-				],
-				c: 3,
-			},
-			{
-				q: "What distinguishes Composition from Aggregation?",
-				a: [
-					"Composition represents any association between two unrelated classes",
-					"Composition represents an IS-A relationship between a specific and general class",
-					"Composition has parts that do not exist outside the whole, which manages them completely",
-					"Composition has parts that are managed independently outside the whole",
-				],
-				c: 2,
-			},
-			{
-				q: "What does the class diagram example communicate about Student, Instructor, and User?",
-				a: [
-					"Student and Instructor are associations of each other but have no Course",
-					"Student and Instructor inherit from Course, which inherits from User",
-					"Student and Instructor are Users, and both have a Course relationship",
-					"Course inherits from Student and Instructor, which are unrelated to User",
-				],
-				c: 2,
-			},
-			{
-				q: "Which relationship is used when part objects cannot exist outside the whole?",
-				a: ["Aggregation", "Association", "Generalization", "Composition"],
-				c: 3,
-			},
-			{
-				q: "Where can developers turn to deepen their understanding of UML diagrams and modeling?",
-				a: [
-					"To introduce extra UML relationship types not covered in the lecture",
-					"To point learners toward references and tools for further UML study",
-					"To list the required source files for implementing a class diagram",
-					"To provide a complete code implementation of the example system",
-				],
-				c: 1,
-			},
-			{
-				q: "What is the main takeaway of the UML lecture?",
-				a: [
-					"UML helps visualize, communicate, and design software structure and behaviour before coding",
-					"UML is limited to representing class inheritance in object-oriented systems",
-					"UML replaces implementation and testing by providing a complete system model",
-					"UML is primarily used to document code after the system has been deployed",
-				],
-				c: 0,
-			},
-			{
-				q: "How can UML diagrams help developers communicate a software design?",
-				a: [
-					"It presents a new relationship that replaces aggregation and composition",
-					"It summarizes the complete syntax for writing UML diagrams in code",
-					"It concludes the presentation and invites further discussion or questions",
-					"It introduces a sixth major UML diagram type for advanced systems",
-				],
-				c: 2,
-			},
-		],
-	},
-
-	CompGFX: {
-		test1: [
-			{
-				q: "Which of the following best describes imaging in computer graphics?",
-				a: [
-					"Representing two-dimensional images for visual display",
-					"Constructing three-dimensional objects from physical materials",
-					"Simulating changes in objects over a period of time",
-					"Calculating the movement of objects through three-dimensional space",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary purpose of modeling in computer graphics?",
-				a: [
-					"Representing three-dimensional objects and their geometry",
-					"Converting rendered images into different colour models",
-					"Simulating changes in an animation over time",
-					"Applying filters to improve the appearance of photographs",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes rendering?",
-				a: [
-					"Constructing two-dimensional images from three-dimensional models",
-					"Creating three-dimensional geometry from sampled image pixels",
-					"Recording the physical movements of a person for later analysis",
-					"Dividing a two-dimensional image into smaller regions for processing",
-				],
-				c: 0,
-			},
-			{
-				q: "In computer graphics, what does animation primarily involve?",
-				a: [
-					"Simulating changes in objects or scenes over time",
-					"Representing the geometry of objects using polygon meshes",
-					"Converting continuous image values into discrete colour levels",
-					"Constructing two-dimensional images from static three-dimensional models",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is an example of image processing rather than 3D modeling?",
-				a: [
-					"Applying a filter to modify an existing image",
-					"Constructing a polygon mesh to represent a character",
-					"Creating a solid object using constructive solid geometry",
-					"Defining a parametric curve to represent part of a model",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of sampling in image representation?",
-				a: [
-					"Representing an image by taking measurements at discrete spatial locations",
-					"Determining how a 3D model should respond to lighting",
-					"Defining the joints and degrees of freedom of an animated figure",
-					"Combining multiple solid objects into a single geometric representation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes quantization in image representation?",
-				a: [
-					"Mapping measured image values to a finite set of representable levels",
-					"Increasing the number of geometric surfaces in a 3D model",
-					"Calculating how light travels between objects in a scene",
-					"Defining the sequence of key poses used in an animation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is aliasing associated with in computer graphics?",
-				a: [
-					"Artifacts that can occur when continuous visual information is represented discretely",
-					"The process of combining solid objects using geometric operations",
-					"The organization of objects into a hierarchical scene graph",
-					"The simulation of coordinated movements among many animated characters",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is listed as an image-processing operation?",
-				a: [
-					"Morphing an image from one appearance or shape toward another",
-					"Creating a polygon mesh to represent a complex 3D object",
-					"Applying inverse kinematics to determine joint configurations",
-					"Using a scene graph to organize objects in a 3D environment",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the role of texture mapping in the 3D rendering pipeline?",
-				a: [
-					"Applying image-based surface detail to a three-dimensional model",
-					"Converting a sequence of keyframes into motion-capture recordings",
-					"Dividing three-dimensional space into smaller spatial regions",
-					"Reconstructing a continuous image from a set of sampled values",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best distinguishes direct and global illumination as topics in rendering?",
-				a: [
-					"They concern approaches to representing how illumination affects a scene",
-					"They describe different ways to organize animation keyframes",
-					"They are methods for converting polygon meshes into point clouds",
-					"They refer to different techniques for sampling two-dimensional images",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of viewing transformations in the rendering pipeline?",
-				a: [
-					"To establish how a scene is positioned and viewed from a viewing perspective",
-					"To determine the number of colours available in a raster image",
-					"To record the movement of joints during a live performance",
-					"To convert a collection of surfaces into a solid using geometric operations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which geometric representation describes an object using a collection of points in space?",
-				a: ["Point cloud", "Polygon mesh", "Scene graph", "Keyframe sequence"],
-				c: 0,
-			},
-			{
-				q: "What is a polygon mesh primarily used to represent?",
-				a: [
-					"A surface using connected polygonal elements",
-					"An animation using a sequence of timed poses",
-					"A photograph using a finite grid of colour values",
-					"A hierarchy describing relationships between scene objects only",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes parametric curves and surfaces in 3D modeling?",
-				a: [
-					"They use parameters to define geometric curves or surfaces",
-					"They store only the final two-dimensional pixels of a rendered image",
-					"They record the positions of people using motion-capture equipment",
-					"They simulate lighting by tracing the paths of individual rays",
-				],
-				c: 0,
-			},
-			{
-				q: "What is constructive solid geometry primarily concerned with?",
-				a: [
-					"Constructing complex solids using operations on simpler geometric solids",
-					"Animating crowds by coordinating the movement of individual characters",
-					"Changing image colours through quantization and filtering",
-					"Recording facial expressions for use in keyframe animation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind procedural modeling?",
-				a: [
-					"Generating geometric models through defined procedures or rules",
-					"Manually changing every pixel of a finished rendered image",
-					"Recording a person's movements and directly displaying the recordings",
-					"Using a viewing transformation to determine the camera perspective",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes a scene graph in computer graphics?",
-				a: [
-					"A hierarchical structure for organizing objects and their relationships in a scene",
-					"A sequence of image samples used to reconstruct a photograph",
-					"A collection of recorded movements used to animate a character",
-					"A technique for combining colours into a raster image",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of motion capture in animation?",
-				a: [
-					"Recording real-world movement data for use in digital animation",
-					"Automatically generating all object geometry from polygonal surfaces",
-					"Converting a rendered scene into a collection of sampled pixels",
-					"Applying geometric operations to combine several solid objects",
-				],
-				c: 0,
-			},
-			{
-				q: "How does inverse kinematics differ conceptually from forward kinematics?",
-				a: [
-					"Inverse kinematics determines joint configurations from a desired end position, while forward kinematics calculates the resulting position from joint configurations",
-					"Inverse kinematics reconstructs images from samples, while forward kinematics applies image filters",
-					"Inverse kinematics records real-world motion, while forward kinematics creates polygon meshes",
-					"Inverse kinematics calculates colour values, while forward kinematics determines texture coordinates",
-				],
-				c: 0,
-			},
-			{
-				q: "Computer graphics is used only for entertainment and has no applications in scientific or educational settings.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Subdivision surfaces are included among the topics related to three-dimensional object representations and modeling.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Rendering and modeling refer to exactly the same process because both involve creating three-dimensional objects.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "The slideshow identifies computer-aided design, scientific visualization, training, education, e-commerce, and computer art as applications of computer graphics.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Photorealistic and non-photorealistic graphics are both identified as possible goals of computer graphics.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Why are different representations used to model 3D objects in computer graphics?",
-				a: [
-					"Different tasks have different requirements for acquisition, rendering, manipulation, animation, and analysis",
-					"Different representations are required because every 3D object must use a different programming language",
-					"Different representations are used primarily to ensure all objects require identical amounts of storage",
-					"Different representations are necessary because computers cannot display objects defined using other methods",
-				],
-				c: 0,
-			},
-			{
-				q: "How can the choice of a data structure influence a computer graphics application?",
-				a: [
-					"It determines which algorithms can be applied and how efficiently they operate",
-					"It determines the physical dimensions of the computer running the application",
-					"It ensures that every representation produces an identical rendering time",
-					"It prevents the application from converting objects into other representations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes a range image?",
-				a: [
-					"A two-dimensional grid whose pixel values represent distances or depth from a viewpoint",
-					"An unstructured collection of three-dimensional points without a fixed spatial arrangement",
-					"A hierarchy of solid objects combined through Boolean operations",
-					"A connected collection of polygons that approximates an object's surface",
-				],
-				c: 0,
-			},
-			{
-				q: "How can a range camera or scanner determine depth information?",
-				a: [
-					"It illuminates an object and uses the captured pattern together with known camera and light positions and orientations",
-					"It records the object's colour and assumes that every pixel has the same depth",
-					"It divides the object into voxels and measures the temperature of each volume element",
-					"It connects sampled surface points into polygons and calculates depth from their colours",
-				],
-				c: 0,
-			},
-			{
-				q: "What distinguishes a point cloud from a range image?",
-				a: [
-					"A point cloud is an unstructured set of 3D points, while a range image organizes depth measurements in a 2D grid",
-					"A point cloud represents only solid interiors, while a range image represents only object colours",
-					"A point cloud requires a fixed grid, while a range image contains points with unrestricted spatial organization",
-					"A point cloud uses Boolean operations, while a range image uses hierarchical object instances",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement describes how a point cloud can be acquired?",
-				a: [
-					"A 3D scanner measures distances to unobstructed surface locations, using contact or non-contact methods",
-					"A rendering pipeline calculates the object's final colours and stores them as depth measurements",
-					"A scene graph combines simple solids and records the resulting object's temperature",
-					"A parametric equation generates every surface point without requiring measurements or geometric definitions",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a common purpose of collecting points on an object's external surface?",
-				a: [
-					"The collected points can later be used to reconstruct the object's surface",
-					"The points automatically define every joint required for character animation",
-					"The points directly specify all illumination calculations for the final image",
-					"The points eliminate the need for any geometric representation of the object",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes a polygonal mesh?",
-				a: [
-					"A connected collection of polygons, commonly triangles, used to represent a 3D surface",
-					"A regular three-dimensional array storing properties throughout a solid's interior",
-					"A mathematical equation whose zero values define an implicit surface",
-					"A hierarchy of simpler solid objects combined through Boolean operations",
-				],
-				c: 0,
-			},
-			{
-				q: "How do subdivision surfaces produce smoother or more complex geometry?",
-				a: [
-					"They repeatedly refine an original coarse mesh according to a subdivision rule",
-					"They increase image resolution by adding more pixels to the rendered image",
-					"They rotate a curve around an axis to generate a surface of revolution",
-					"They classify spatial regions into solid and empty cells using a binary tree",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a parametric surface define its geometry?",
-				a: [
-					"Parameters such as u and v are varied to trace a continuous set of three-dimensional points",
-					"All points are selected independently without a mathematical relationship between them",
-					"The object is divided into volume pixels, each storing a separate occupancy value",
-					"The surface is defined exclusively by combining simpler solids through intersection and difference",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens to an ellipsoid's shape when its three radii are equal in the examples presented?",
-				a: [
-					"The surface becomes a sphere",
-					"The surface becomes a flat polygonal mesh",
-					"The surface becomes an unstructured point cloud",
-					"The surface becomes a rectangular voxel grid",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes an implicit surface?",
-				a: [
-					"It consists of points satisfying an equation such as f(x, y, z) = 0",
-					"It consists exclusively of connected triangular polygons with explicitly stored vertices",
-					"It is generated only by rotating a curve around a specified axis",
-					"It is a collection of depth values organized in a two-dimensional image",
-				],
-				c: 0,
-			},
-			{
-				q: "For the implicit function, what do negative and positive function values indicate?",
-				a: [
-					"Negative values indicate points inside the surface, while positive values indicate points outside",
-					"Negative values indicate points outside the surface, while positive values indicate points inside",
-					"Negative values indicate the surface itself, while positive values always indicate the object's boundary",
-					"Negative and positive values both indicate points that must lie directly on the surface",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the stated advantage of parametric surfaces for rendering?",
-				a: [
-					"Their parameters allow efficient traversal or marching along the surface",
-					"Their equations automatically eliminate all storage requirements for geometric information",
-					"Their structure makes every Boolean operation trivial regardless of the represented object",
-					"Their points remain unchanged in number and position under every geometric transformation",
-				],
-				c: 0,
-			},
-			{
-				q: "According to the slideshow, what is an advantage of implicit surfaces?",
-				a: [
-					"Their equation can make intersection calculations efficient",
-					"Their regular grid guarantees that rotations preserve the exact voxel count",
-					"Their hierarchy allows the same object definition to be reused without transformations",
-					"Their connected polygons make subdivision rules unnecessary for smooth surfaces",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a voxel?",
-				a: [
-					"A volume pixel representing a sample in a regular three-dimensional array",
-					"A polygon that connects three or more points on a surface",
-					"A parameter that traces a curve across a three-dimensional model",
-					"A node that stores only the parent-child relationships of a scene graph",
-				],
-				c: 0,
-			},
-			{
-				q: "Which set of properties could be stored within individual voxels?",
-				a: [
-					"Occupancy, colour, density, and temperature",
-					"Parent nodes, child nodes, and animation keyframe timestamps only",
-					"Polygon connectivity, subdivision rules, and camera orientation only",
-					"Curve parameters, surface intersections, and Boolean operation sequences only",
-				],
-				c: 0,
-			},
-			{
-				q: "Why are voxels useful for representing the interiors of solid objects?",
-				a: [
-					"A 3D grid can store information throughout an object's volume rather than only along its surface",
-					"They represent every object using a continuous equation without any discrete samples",
-					"They require every object to have the same number of surface polygons",
-					"They store only external surface points and cannot represent interior properties",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a major storage disadvantage of a dense voxel grid with n samples along each dimension?",
-				a: [
-					"Its storage requirement grows proportionally to n cubed",
-					"Its storage requirement remains constant regardless of grid resolution",
-					"Its storage requirement grows proportionally only to the square root of n",
-					"Its storage requirement depends exclusively on the number of surface polygons",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean that voxel representations are not affine invariant in the rotation example?",
-				a: [
-					"A shape can occupy a different number of grid cells after rotation even though its actual shape has not changed",
-					"A voxel object cannot be rotated because its three-dimensional grid has no coordinate system",
-					"A rotation always changes the object's physical shape and therefore requires a new geometric definition",
-					"A voxel grid preserves every occupied cell during rotation without introducing approximation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which combination lists advantages of voxel representations?",
-				a: [
-					"Simple and intuitive representation, consistent complexity, and straightforward Boolean operations",
-					"Continuous surface definition, minimal storage, and exact preservation under rotation",
-					"Efficient surface traversal, automatic smoothness, and compact parametric equations",
-					"Reusable object definitions, hierarchical animation, and independent local coordinate systems",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a binary space partitioning (BSP) tree represent an object?",
-				a: [
-					"It recursively divides space using lines or planes and stores the resulting partitions in a binary tree",
-					"It stores a regular grid of volume samples with colour and density in each cell",
-					"It describes a surface by varying two parameters to generate continuous 3D points",
-					"It repeatedly refines a coarse polygon mesh using a sequence of subdivision rules",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main idea behind constructive solid geometry (CSG)?",
-				a: [
-					"Representing complex solids as hierarchies of Boolean operations on simpler shapes",
-					"Representing an object's surface as an unstructured collection of measured 3D points",
-					"Representing object depth as pixel values in a two-dimensional image",
-					"Representing animation by recording and replaying the positions of moving joints",
-				],
-				c: 0,
-			},
-			{
-				q: "Which operations are identified as fundamental Boolean operations in constructive solid geometry?",
-				a: [
-					"Union, intersection, and difference",
-					"Sampling, reconstruction, and quantization",
-					"Translation, rotation, and colour correction",
-					"Subdivision, interpolation, and texture mapping",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a swept volume differ conceptually from a surface of revolution?",
-				a: [
-					"A swept volume moves a curve along another curve's path, while a surface of revolution rotates a curve about an axis",
-					"A swept volume stores interior temperature values, while a surface of revolution stores only object colours",
-					"A swept volume divides space with planes, while a surface of revolution combines solids using intersection",
-					"A swept volume samples a two-dimensional image, while a surface of revolution records motion capture",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary purpose of a scene graph in 3D modeling?",
-				a: [
-					"Organizing objects into a hierarchy that describes their spatial and logical relationships",
-					"Storing every point in a model as an independent sample with no relationships",
-					"Representing a solid exclusively through a regular array of volume pixels",
-					"Converting captured depth measurements directly into a final two-dimensional image",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the difference between an object definition and an instance in a scene graph?",
-				a: [
-					"A definition describes the object's geometry, while an instance places it in the scene using transformations such as translation, rotation, or scaling",
-					"A definition stores the object's rendered pixels, while an instance records its physical temperature",
-					"A definition records animation timing, while an instance converts the animation into a point cloud",
-					"A definition describes the camera position, while an instance replaces the object's geometry with voxels",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is a possible component of a scene graph node?",
-				a: [
-					"A geometry representation, modeling transformation, parent or child relationships, or bounding volume",
-					"A mandatory collection of depth pixels without any geometric or hierarchical information",
-					"A list of image filters that replaces all object definitions and transformations",
-					"A set of Boolean operations that cannot contain references to other objects",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an advantage of scene graphs?",
-				a: [
-					"They support reusable object definitions, hierarchical processing, and articulated animation",
-					"They eliminate the need for geometry by storing only the final rendered image",
-					"They guarantee that every object uses the same coordinate system and transformation",
-					"They prevent objects from appearing multiple times within a single scene",
-				],
-				c: 0,
-			},
-			{
-				q: "The slideshow states that every fundamental 3D representation has sufficient expressive power to model any geometric object's shape, and that all geometric operations can be performed using any fundamental representation.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "A range image and a point cloud are identical because both must store every 3D point in a fixed two-dimensional grid.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "A voxel representation can store information about the interior of a solid, but a dense grid can require substantial storage as its resolution increases.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "An implicit surface is defined by varying parameters u and v to trace out a continuous set of three-dimensional points.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Scene graphs can support the reuse of a geometric object definition by placing multiple instances of that object into a scene.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What is a 3D polygonal mesh designed to represent?",
-				a: [
-					"A two-dimensional surface embedded in three-dimensional space",
-					"A solid represented exclusively by a regular grid of volume samples",
-					"A sequence of images used to simulate changes over time",
-					"A mathematical equation that defines all points inside a solid",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best describes the structure of a polygonal mesh?",
-				a: [
-					"It consists of polygons arranged to represent a surface in 3D space",
-					"It consists of independent points without any connections between them",
-					"It consists of image pixels arranged in a two-dimensional grid",
-					"It consists of simple solids combined using Boolean operations",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary purpose of a vertex table in a polygonal mesh?",
-				a: [
-					"To record the vertices that define the geometry of the mesh",
-					"To record the lighting conditions used to render every polygon",
-					"To store the animation timing for each face of the model",
-					"To describe the hierarchy of objects within a scene graph",
-				],
-				c: 0,
-			},
-			{
-				q: "What information does a face table typically contain in the mesh representation discussed in the slideshow?",
-				a: [
-					"References to the vertices that make up each face",
-					"The colour and temperature of every point inside the solid",
-					"The sequence of camera positions used to view the model",
-					"The mathematical parameters used to define a continuous surface",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can multiple faces in a polygonal mesh reference the same vertex?",
-				a: [
-					"Adjacent faces can share vertices along their common boundaries",
-					"Every face must have a completely separate copy of every vertex",
-					"Shared vertices are required to store the colour of each image pixel",
-					"Vertices can only be shared when the mesh represents a flat surface",
-				],
-				c: 0,
-			},
-			{
-				q: "What is an important relationship between vertex tables and face tables?",
-				a: [
-					"Face entries refer to vertices recorded in the vertex table",
-					"Vertex entries must contain the complete vertex list of every face",
-					"Face entries store only the transformations applied to the whole model",
-					"Vertex entries specify the order in which the model is rendered",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is sharing vertex references useful when representing a polygonal mesh?",
-				a: [
-					"It allows connected faces to use common geometric points rather than duplicating them",
-					"It ensures that each polygon has a separate coordinate system",
-					"It removes the need to describe which vertices belong to each face",
-					"It converts a surface mesh into a collection of independent volume pixels",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement best explains how a polygonal mesh represents a 3D object's surface?",
-				a: [
-					"Vertices define geometric points, and faces connect selected vertices to form polygons",
-					"Pixels store depth values, and each pixel directly represents a complete polygon",
-					"Equations classify all points as inside or outside without using vertices",
-					"A hierarchy of Boolean operations combines simpler solid objects into a surface",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the role of MeshLab in the material covered by this slideshow?",
-				a: [
-					"It is used to display and examine examples of polygonal meshes",
-					"It is used exclusively to create equations for implicit surfaces",
-					"It automatically records real-world motion for character animation",
-					"It is used to calculate the temperature stored in individual voxels",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the standard OBJ file example in the slideshow?",
-				a: [
-					"To demonstrate a file-based representation of a 3D polygonal mesh",
-					"To demonstrate how to record animation timing from motion capture",
-					"To demonstrate how to store an image using colour quantization",
-					"To demonstrate how to organize lighting sources in a rendering pipeline",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is it useful to represent polygon faces using vertex references instead of describing every face independently?",
-				a: [
-					"It provides a structured way to describe connected geometry and shared points",
-					"It guarantees that the mesh can only contain triangular faces",
-					"It prevents the mesh from being loaded into 3D visualization software",
-					"It removes the distinction between vertices and faces in the model",
-				],
-				c: 0,
-			},
-			{
-				q: "What kind of information would be needed to construct a vertex table for a triangular prism?",
-				a: [
-					"The coordinates of the prism's vertices",
-					"The camera's complete animation sequence",
-					"The temperature and density of every internal voxel",
-					"The lighting and shading settings for each rendered pixel",
-				],
-				c: 0,
-			},
-			{
-				q: "What kind of information would be needed to construct a face table for a triangular prism?",
-				a: [
-					"The vertex references that define each polygonal face",
-					"The colour values of every pixel in the final image",
-					"The parameters of every light source in the scene",
-					"The sequence of transformations applied to the viewing camera",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the slideshow use a triangular prism as a practice question for vertex and face tables?",
-				a: [
-					"It provides a geometric object whose vertices and faces can be represented in tables",
-					"It demonstrates how a continuous surface is defined by an implicit equation",
-					"It demonstrates how volume samples store properties throughout an object's interior",
-					"It demonstrates how a hierarchy of animated joints records human movement",
-				],
-				c: 0,
-			},
-			{
-				q: "A 3D polygonal mesh represents a two-dimensional surface embedded in three-dimensional space.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "In a polygonal mesh, each face must use entirely separate vertices that cannot be shared with other faces.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "A face table can describe a polygon by listing references to the vertices that form that face.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow introduces vertex and face tables as part of understanding polygonal mesh representations.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The standard OBJ file example in the slideshow uses an example file named example_cube.obj.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "MeshLab is mentioned as a tool for displaying examples of polygonal meshes.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow states that polygonal meshes can only represent objects made entirely from triangular faces.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "A vertex table and a face table serve identical purposes because both store only the coordinates of vertices.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "The slideshow includes writing vertex and face tables for a triangular prism as a practice exercise.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "A polygonal mesh represents a surface using polygons rather than representing it exclusively as a regular 3D array of voxels.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "In the mesh representation described in the slideshow, faces refer to vertices that define their geometry.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow's outline includes more polygonal mesh examples, vertex and face tables, and the standard OBJ file format.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "An OBJ file example is used to demonstrate a representation unrelated to polygonal meshes.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "The slideshow introduces vertex and face tables as a way to describe the structure of a polygonal mesh.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "A triangular prism practice exercise requires thinking about how the object's vertices and faces can be represented using tables.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What is the primary purpose of subdivision surfaces in computer graphics?",
-				a: [
-					"To create more complex and smoother surfaces by repeatedly refining a coarse mesh",
-					"To represent an object's interior using a regular three-dimensional array of samples",
-					"To calculate lighting by tracing rays through a rendered scene",
-					"To record the positions of joints during real-world character movement",
-				],
-				c: 0,
-			},
-			{
-				q: "Which industries commonly use subdivision surfaces according to the slideshow?",
-				a: [
-					"Film and game industries",
-					"Database administration and network security industries",
-					"Spreadsheet development and word processing industries",
-					"Operating system development and computer manufacturing industries",
-				],
-				c: 0,
-			},
-			{
-				q: "Which two steps are repeatedly applied in subdivision surface methods?",
-				a: [
-					"Topology refinement and geometry refinement",
-					"Image sampling and image reconstruction",
-					"Lighting calculation and texture mapping",
-					"Object acquisition and motion capture",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens during topology refinement?",
-				a: [
-					"Faces are split to create a more refined mesh structure",
-					"Existing vertex positions are averaged without changing the mesh structure",
-					"Lighting values are calculated for every surface point",
-					"The object is converted into a two-dimensional image",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens during geometry refinement?",
-				a: [
-					"Vertex positions are updated using weighted averaging rules",
-					"Faces are divided into smaller faces without changing any vertex positions",
-					"The mesh is converted into a hierarchy of Boolean operations",
-					"The camera is moved to change the viewing transformation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the limit surface in subdivision modeling?",
-				a: [
-					"The smooth surface approached by repeatedly applying subdivision refinements",
-					"The original coarse mesh before any subdivision operation occurs",
-					"The boundary of the screen area in which the model is displayed",
-					"The set of edges that are permanently excluded from all geometric calculations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following is a factor that distinguishes different subdivision schemes?",
-				a: [
-					"The type of input mesh they accept",
-					"The programming language used to create the modeling application",
-					"The number of lights required to display the final surface",
-					"The file extension used to store the finished rendered image",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a consideration when choosing a topology refinement rule for a subdivision scheme?",
-				a: [
-					"Whether the rule is straightforward to implement and produces the desired mesh structure",
-					"Whether the rule eliminates the need to store vertex positions",
-					"Whether the rule converts every surface into a point cloud",
-					"Whether the rule guarantees that all meshes contain the same number of faces",
-				],
-				c: 0,
-			},
-			{
-				q: "What is an important goal of geometry refinement rules?",
-				a: [
-					"Providing smoothness guarantees for the resulting limit surface",
-					"Ensuring that every face is represented by a separate coordinate system",
-					"Preventing the mesh from being refined more than once",
-					"Converting the mesh into an image without performing rendering",
-				],
-				c: 0,
-			},
-			{
-				q: "Which type of mesh is used as the input for linear subdivision in the slideshow?",
-				a: [
-					"A quadrilateral mesh",
-					"A triangular mesh only",
-					"A point cloud with no faces",
-					"A voxel grid containing volume samples",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the topology refinement rule for linear subdivision?",
-				a: [
-					"Split every quadrilateral into four smaller quadrilaterals at the midpoints",
-					"Split every triangle into four triangles by inserting a new point at its centre",
-					"Replace every vertex with a separate polygonal solid",
-					"Rotate each quadrilateral around an axis to generate a surface of revolution",
-				],
-				c: 0,
-			},
-			{
-				q: "Which statement about vertices in linear subdivision is consistent with the slideshow?",
-				a: [
-					"The refinement process distinguishes new vertices, new vertices on existing edges, and existing vertices",
-					"Every vertex is removed and replaced by a point selected independently of its neighbours",
-					"Only vertices located at the centre of each original face are retained",
-					"All vertices must be positioned on the same plane after refinement",
-				],
-				c: 0,
-			},
-			{
-				q: "How are vertex positions updated during linear subdivision?",
-				a: [
-					"Using weighted averages that depend on the type of vertex being updated",
-					"By randomly selecting new coordinates within the object's bounding volume",
-					"By copying the camera position to every vertex in the mesh",
-					"By assigning every vertex the same coordinates as the original mesh centre",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is linear subdivision described as a useful example even though it is not common in practice?",
-				a: [
-					"It demonstrates the basic process of topology and geometry refinement",
-					"It is the only subdivision scheme that can represent smooth surfaces",
-					"It eliminates the need for geometry refinement in every modeling application",
-					"It is required before any triangular mesh can be displayed in Blender",
-				],
-				c: 0,
-			},
-			{
-				q: "Which type of mesh does Loop subdivision use as its input?",
-				a: [
-					"A triangular mesh",
-					"A quadrilateral mesh only",
-					"A regular two-dimensional image grid",
-					"A point cloud with no connectivity information",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the topology refinement rule for Loop subdivision?",
-				a: [
-					"Split every triangle into four smaller triangles",
-					"Split every quadrilateral into four smaller quadrilaterals",
-					"Replace each triangle with a single voxel",
-					"Combine adjacent triangles until the entire object becomes one polygon",
-				],
-				c: 0,
-			},
-			{
-				q: "What do the terms odd and even vertices refer to in the context of Loop subdivision?",
-				a: [
-					"Different vertex categories that use different geometry refinement weights",
-					"Two different file formats used to store triangular meshes",
-					"The two types of lighting used to shade a subdivided surface",
-					"Two alternative methods for representing an object's interior with voxels",
-				],
-				c: 0,
-			},
-			{
-				q: "Why might a subdivision scheme need special rules for extraordinary vertices and boundaries?",
-				a: [
-					"These mesh locations require consideration beyond the ordinary vertex refinement rules",
-					"These locations cannot be represented using vertices or faces",
-					"These locations are always removed before the first subdivision iteration",
-					"These locations can only appear in a mesh used for image processing",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of allowing non-stationary subdivision rules?",
-				a: [
-					"To change subdivision behaviour locally for additional effects or specific mesh requirements",
-					"To force every mesh region to undergo exactly the same number of refinements",
-					"To ensure that all vertices remain fixed throughout every refinement step",
-					"To prevent a subdivision algorithm from using triangular faces",
-				],
-				c: 0,
-			},
-			{
-				q: "What is adaptive subdivision intended to achieve?",
-				a: [
-					"A good approximation of a smooth limit surface while staying within a limited triangle budget",
-					"The maximum possible number of triangles regardless of storage or processing costs",
-					"A representation in which all triangles have identical sizes and positions",
-					"A method that removes all curvature from a three-dimensional surface",
-				],
-				c: 0,
-			},
-			{
-				q: "Which measures can help evaluate the quality of an adaptive subdivision approximation?",
-				a: [
-					"The projected screen area of final triangles and the local surface curvature",
-					"The number of textures in the scene and the colour of the background",
-					"The file size of the original mesh and the name of the modeling software",
-					"The number of lights in the scene and the duration of the animation",
-				],
-				c: 0,
-			},
-			{
-				q: "How does adaptive subdivision control the amount of refinement across a surface?",
-				a: [
-					"It stops subdivision at different levels according to a quality-based stopping criterion",
-					"It subdivides every triangle until all regions contain the same number of vertices",
-					"It removes the original mesh and replaces it with a single polygon",
-					"It randomly selects regions to refine without considering approximation quality",
-				],
-				c: 0,
-			},
-			{
-				q: "Why might vertices be projected onto the limit surface during adaptive subdivision?",
-				a: [
-					"To help refined geometry approximate the intended smooth limit surface",
-					"To convert vertex coordinates into camera positions for rendering",
-					"To assign a unique colour to every triangle in the original mesh",
-					"To ensure that all vertices are moved to the centre of the object",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of balanced subdivision?",
-				a: [
-					"To ensure neighbouring subdivision levels differ by no more than one",
-					"To ensure every face has exactly the same number of vertices",
-					"To prevent any two triangles from sharing an edge",
-					"To make every vertex have the same position after refinement",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an advantage of subdivision surfaces identified in the slideshow?",
-				a: [
-					"They provide a relatively simple method for describing complex surfaces and are fairly easy to implement",
-					"They guarantee that intersections between all meshes can be computed easily",
-					"They eliminate the need to define an initial mesh",
-					"They require less geometric information than every other representation in all situations",
-				],
-				c: 0,
-			},
-			{
-				q: "Which difficulty associated with subdivision surfaces is identified in the slideshow?",
-				a: [
-					"Specifying the initial mesh may not be intuitive, and computing mesh intersections is difficult",
-					"Subdivision surfaces cannot represent complex shapes or smooth boundaries",
-					"Subdivision surfaces can only be used in applications designed for film production",
-					"Subdivision surfaces cannot be implemented using computer algorithms",
-				],
-				c: 0,
-			},
-			{
-				q: "Linear subdivision and Loop subdivision use identical input meshes and identical topology refinement rules.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Subdivision surfaces are generated by repeatedly refining a coarse mesh to produce a more complex and smoother surface.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Topology refinement changes the mesh structure, while geometry refinement updates vertex positions through weighted averaging.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Adaptive subdivision can use local surface curvature and projected screen area when deciding how to refine a mesh.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Which of the following best describes a translation in two-dimensional computer graphics?",
-				a: [
-					"Moving a point by adding horizontal and vertical displacement values to its coordinates",
-					"Changing a point's size by multiplying its coordinates by scaling factors",
-					"Changing the shape of an object by adding one coordinate to the other",
-					"Rotating a point around the origin using sine and cosine values",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of a scaling transformation?",
-				a: [
-					"To change an object's size by multiplying its coordinates by scaling factors",
-					"To move an object to a new position without changing its size",
-					"To reflect an object across an axis while preserving its dimensions",
-					"To change an object's position by adding translation values to its coordinates",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a shear transformation modify a two-dimensional object?",
-				a: [
-					"It shifts coordinates in one direction according to the coordinate in another direction",
-					"It moves every point by the same horizontal and vertical displacement",
-					"It multiplies all coordinates by the same factor to change the object's size",
-					"It rotates every point around the origin while preserving its orientation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which mathematical functions are used in the two-dimensional rotation equations presented in the slideshow?",
-				a: [
-					"Sine and cosine of the rotation angle",
-					"Exponential and logarithmic functions of the coordinates",
-					"Square roots and absolute values of the coordinates",
-					"Only addition and multiplication of translation values",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main advantage of representing transformations using matrices?",
-				a: [
-					"They provide a convenient and efficient way to represent and combine transformations",
-					"They eliminate the need to represent object coordinates mathematically",
-					"They ensure that every transformation preserves the original object's size",
-					"They allow translation to be represented by any two-by-two matrix",
-				],
-				c: 0,
-			},
-			{
-				q: "What does multiplying a transformation matrix by a column vector accomplish?",
-				a: [
-					"It applies the represented transformation to the point",
-					"It converts the point into a polygonal face table",
-					"It automatically generates a three-dimensional mesh from an image",
-					"It determines the lighting and shading values of the point",
-				],
-				c: 0,
-			},
-			{
-				q: "Which group contains only linear two-dimensional transformations identified in the slideshow?",
-				a: [
-					"Scaling, rotation, shear, and reflection",
-					"Translation, scaling, rotation, and perspective projection",
-					"Translation, reflection, texture mapping, and lighting",
-					"Translation, shearing, rendering, and image reconstruction",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can a general two-dimensional translation not be represented using only a two-by-two matrix acting on ordinary point coordinates?",
-				a: [
-					"A two-by-two matrix represents linear transformations, and translation does not generally map the origin to itself",
-					"A two-by-two matrix can represent scaling but cannot represent rotation or reflection",
-					"A two-by-two matrix requires every point to have three-dimensional coordinates",
-					"A two-by-two matrix can only transform points whose coordinates are both positive",
-				],
-				c: 0,
-			},
-			{
-				q: "Which property is satisfied by linear transformations according to the slideshow?",
-				a: [
-					"The origin maps to the origin, and parallel lines remain parallel",
-					"The origin can move to any location, and parallel lines may intersect",
-					"Every line becomes curved, and coordinate ratios are not preserved",
-					"Every point moves by the same displacement regardless of the transformation",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of homogeneous coordinates in two-dimensional transformations?",
-				a: [
-					"They add a third coordinate so transformations such as translation can be represented using three-by-three matrices",
-					"They add a third spatial dimension so every two-dimensional point becomes a three-dimensional object",
-					"They eliminate the need for matrices when applying rotation and scaling",
-					"They represent each point using its colour, depth, and lighting intensity",
-				],
-				c: 0,
-			},
-			{
-				q: "In homogeneous coordinates, how is a point represented by (x, y, w) interpreted when w is nonzero?",
-				a: [
-					"Its ordinary coordinates are (x/w, y/w)",
-					"Its ordinary coordinates are (x multiplied by w, y multiplied by w)",
-					"Its ordinary coordinates are (x+w, y+w)",
-					"Its ordinary coordinates are (w/x, w/y)",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a homogeneous coordinate representation of (x, y, 0) indicate in the slideshow?",
-				a: [
-					"A point at infinity",
-					"The origin of the coordinate system",
-					"A point whose ordinary coordinates are (x, y)",
-					"A point that must be translated to become a valid finite point",
-				],
-				c: 0,
-			},
-			{
-				q: "Which homogeneous coordinate vector is explicitly identified as not allowed in the slideshow?",
-				a: ["(0, 0, 0)", "(1, 0, 1)", "(0, 1, 1)", "(2, 3, 1)"],
-				c: 0,
-			},
-			{
-				q: "How are affine transformations defined in the slideshow?",
-				a: [
-					"As combinations of linear transformations and translations",
-					"As combinations of image filters and texture mapping",
-					"As transformations that only change an object's size",
-					"As transformations that always preserve the origin's position",
-				],
-				c: 0,
-			},
-			{
-				q: "Which property distinguishes affine transformations from linear transformations?",
-				a: [
-					"An affine transformation does not necessarily map the origin to the origin",
-					"An affine transformation cannot map lines to lines",
-					"An affine transformation always changes parallel lines into intersecting lines",
-					"An affine transformation cannot be composed with another transformation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean that affine transformations are closed under composition?",
-				a: [
-					"Combining affine transformations produces another affine transformation",
-					"Combining affine transformations always cancels their effects",
-					"Affine transformations can only be combined if they use identical matrices",
-					"Affine transformations cannot be combined with translations",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is matrix multiplication useful when combining several transformations?",
-				a: [
-					"It allows a sequence of transformations to be represented by a composite matrix",
-					"It ensures that transformations can be applied in any order with identical results",
-					"It eliminates the need to know which transformation should occur first",
-					"It converts every nonlinear transformation into a translation",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean that matrix multiplication is associative?",
-				a: [
-					"The grouping of matrices in a product can change without changing the product's result",
-					"The order of matrices can always be reversed without changing the result",
-					"Multiplying any two transformation matrices always produces the identity matrix",
-					"Every matrix multiplication produces the same result regardless of its operands",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the order of transformations matter when combining transformation matrices?",
-				a: [
-					"Matrix multiplication is not commutative, so reversing the order can change the result",
-					"Matrix multiplication is not associative, so changing grouping always changes the result",
-					"Transformation matrices can only be multiplied when their entries are identical",
-					"The order matters only when all transformations are translations",
-				],
-				c: 0,
-			},
-			{
-				q: "How can a rotation around an arbitrary point (a, b) be performed using the method in the slideshow?",
-				a: [
-					"Translate the point to the origin, rotate around the origin, and translate back",
-					"Rotate around the origin, scale the object, and remove the original vertices",
-					"Translate the point away from the origin, reflect it, and discard the translation",
-					"Scale around the origin, rotate around the new position, and convert to homogeneous coordinates",
-				],
-				c: 0,
-			},
-			{
-				q: "Which matrix composition represents scaling around an arbitrary point (a, b) according to the slideshow?",
-				a: [
-					"M = T(a,b) * S(sx,sy) * T(-a,-b)",
-					"M = S(sx,sy) * T(a,b) * T(-a,-b)",
-					"M = T(-a,-b) * S(sx,sy) * T(a,b)",
-					"M = T(a,b) * T(-a,-b) * S(sx,sy)",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the key difference between the homogeneous coordinate systems used for two-dimensional and three-dimensional transformations?",
-				a: [
-					"Two-dimensional points use three homogeneous coordinates, while three-dimensional points use four",
-					"Two-dimensional points use four homogeneous coordinates, while three-dimensional points use three",
-					"Both systems use exactly two coordinates because the extra coordinates are only used for rotation",
-					"Three-dimensional transformations do not use homogeneous coordinates or matrices",
-				],
-				c: 0,
-			},
-			{
-				q: "Which matrix size is generally used to represent three-dimensional modeling transformations in the slideshow?",
-				a: [
-					"A four-by-four matrix",
-					"A two-by-two matrix",
-					"A three-by-three matrix only",
-					"A one-by-four matrix",
-				],
-				c: 0,
-			},
-			{
-				q: "Which axes are specifically identified for basic three-dimensional rotation transformations?",
-				a: [
-					"The X, Y, and Z axes",
-					"Only the X and Y axes",
-					"Only the vertical and horizontal screen axes",
-					"The camera, lighting, and viewing axes",
-				],
-				c: 0,
-			},
-			{
-				q: "The slideshow states that linear transformations include scaling, rotation, shear, and reflection, but not translation.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "A two-by-two matrix is sufficient to represent every two-dimensional transformation, including general translation, using ordinary point coordinates.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Affine transformations preserve lines and parallelism, but they do not necessarily map the origin to the origin.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Matrix multiplication is commutative, meaning that reversing the order of two transformation matrices always produces the same result.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Three-dimensional modeling transformations can be represented using four-by-four matrices and combined through matrix multiplication, with the order of transformations mattering.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What objects are included in Blender's default scene?",
-				a: [
-					"A cube, a camera, and a light",
-					"A sphere, a camera, and a plane",
-					"A cylinder, a light, and a mesh grid",
-					"A cube, a camera, and a rendering engine",
-				],
-				c: 0,
-			},
-			{
-				q: "Which mouse action is used to orient the 3D view in Blender according to the slideshow?",
-				a: [
-					"Hold the middle mouse button and move the mouse",
-					"Hold Shift and the left mouse button",
-					"Scroll the mouse wheel while holding Alt",
-					"Hold Ctrl and the right mouse button",
-				],
-				c: 0,
-			},
-			{
-				q: "How can you pan the 3D view in Blender using the mouse?",
-				a: [
-					"Hold Shift and the middle mouse button",
-					"Hold Ctrl and the left mouse button",
-					"Scroll the mouse wheel without moving the mouse",
-					"Hold Alt and the right mouse button",
-				],
-				c: 0,
-			},
-			{
-				q: "Which action is used to zoom the 3D view in Blender?",
-				a: [
-					"Scroll with the middle mouse button or hold Ctrl with the middle mouse button",
-					"Hold Shift and the middle mouse button while moving horizontally",
-					"Click the left mouse button repeatedly over the object",
-					"Hold Alt and the left mouse button while rotating the view",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of Object Mode in Blender as demonstrated in the slideshow?",
-				a: [
-					"Select, move, rotate, and scale entire objects",
-					"Edit only individual vertices and edges of a mesh",
-					"Create materials and assign lighting properties to faces",
-					"Automatically generate a smooth subdivision surface",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of Edit Mode in Blender?",
-				a: [
-					"Modify mesh components such as vertices, edges, and faces",
-					"Change only the position of the camera and lights",
-					"Adjust the zoom and orientation of the 3D view",
-					"Add objects without changing existing mesh geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "Which mesh components can be edited in Edit Mode according to the slideshow?",
-				a: [
-					"Vertices, edges, and faces",
-					"Only vertices and cameras",
-					"Only faces and lights",
-					"Objects, cameras, and materials only",
-				],
-				c: 0,
-			},
-			{
-				q: "What happens when the Subdivide operation is applied to selected mesh geometry?",
-				a: [
-					"It adds additional geometry by splitting the selected mesh elements",
-					"It removes the selected vertices and merges the surrounding faces",
-					"It converts the entire mesh into a camera object",
-					"It automatically translates the selected geometry to the origin",
-				],
-				c: 0,
-			},
-			{
-				q: "In the demonstrated subdivision example, what action follows selecting the top four vertices of the cube?",
-				a: [
-					"Right-click and choose Subdivide",
-					"Open Object Mode and select Scale",
-					"Add a cylinder through the Mesh menu",
-					"Apply a Subdivision Surface modifier to the entire scene",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Move or Translate operation in Blender?",
-				a: [
-					"Change the position of a selected object or mesh component",
-					"Change the viewing direction without changing object coordinates",
-					"Create new vertices along every selected edge",
-					"Smooth a mesh by adding a subdivision modifier",
-				],
-				c: 0,
-			},
-			{
-				q: "Which operation changes an object's orientation?",
-				a: ["Rotate", "Inset Faces", "Loop Cut", "Subdivide"],
-				c: 0,
-			},
-			{
-				q: "Which operation changes an object's size?",
-				a: ["Scale", "Translate", "Knife", "Inset Faces"],
-				c: 0,
-			},
-			{
-				q: "What does the Inset Faces tool do in the demonstrated modeling workflow?",
-				a: [
-					"Creates a face inside an existing face",
-					"Deletes half of the selected mesh faces",
-					"Adds a camera at the center of the selected face",
-					"Smooths all edges and vertices of the mesh",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Extrude Region operation?",
-				a: [
-					"Extends a selected face or region to create additional geometry",
-					"Moves the 3D view without changing the mesh",
-					"Removes vertices from the selected region",
-					"Converts a polygon mesh into an image reference",
-				],
-				c: 0,
-			},
-			{
-				q: "Which pair of tools is demonstrated for adding structure around a shape in Edit Mode?",
-				a: [
-					"Loop Cut and Extrude",
-					"Zoom and Pan",
-					"Rotate and Toggle X-Ray",
-					"Camera and Light",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Loop Cut tool in the slideshow's modeling examples?",
-				a: [
-					"Add cuts that introduce additional mesh geometry around a shape",
-					"Change the camera's viewing angle without altering the mesh",
-					"Apply a material to every face in a selected region",
-					"Automatically create a smooth surface without adding edges",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the Knife Tool used for in the demonstrated workflow?",
-				a: [
-					"Creating cuts in a mesh by selecting points and confirming the cut",
-					"Scaling an entire object around its center",
-					"Adding a light source inside a mesh",
-					"Automatically converting triangles into quadrilaterals",
-				],
-				c: 0,
-			},
-			{
-				q: "After making a cut with the Knife Tool in the demonstrated example, what additional operation is performed?",
-				a: [
-					"Select and delete half of the faces",
-					"Apply a Subdivision Surface modifier to the camera",
-					"Move the light to the origin",
-					"Convert the mesh into a reference image",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the slideshow demonstrate creating a cylinder in Blender?",
-				a: [
-					"Use Object Mode and choose Add, then Mesh, then Cylinder",
-					"Use Edit Mode and choose Add, then Camera, then Cylinder",
-					"Use the Knife Tool to convert a cube into a cylinder",
-					"Use Inset Faces to create a cylinder automatically",
-				],
-				c: 0,
-			},
-			{
-				q: "What modeling approach is suggested for creating repeated patterns on a mesh?",
-				a: [
-					"Use Loop Cut several times, select faces, and extrude them",
-					"Repeatedly scale the camera and rotate the light",
-					"Delete all faces and use only the original vertices",
-					"Apply the Subdivision Surface modifier without adding any cuts",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the Subdivision Surface modifier demonstrated with an IcoSphere?",
-				a: [
-					"Make the mesh appear smoother by increasing subdivision levels",
-					"Create an image reference from the existing mesh",
-					"Remove all faces and retain only the original vertices",
-					"Move the object along the X, Y, and Z axes",
-				],
-				c: 0,
-			},
-			{
-				q: "In the IcoSphere example, what effect does increasing the subdivision level have?",
-				a: [
-					"The object becomes progressively smoother",
-					"The object automatically changes into a cylinder",
-					"The object loses its camera and lighting settings",
-					"The object becomes less detailed as the level increases",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the slideshow caution that subdivision may not work well when modeling a chair with a more regular shape?",
-				a: [
-					"The Subdivision Surface modifier does not always produce the desired shape for every model",
-					"Subdivision can only be applied to objects containing no faces",
-					"The modifier works only on image references, not on meshes",
-					"Subdivision automatically deletes every extruded region",
-				],
-				c: 0,
-			},
-			{
-				q: "Which modeling method is demonstrated for creating a chair seat, legs, and back?",
-				a: [
-					"Start with a cube and use Loop Cut and Extrude",
-					"Start with a camera and use Inset Faces and Pan",
-					"Start with a light and use the Knife Tool to create a reference image",
-					"Start with an IcoSphere and use only the Subdivision Surface modifier",
-				],
-				c: 0,
-			},
-			{
-				q: "Which sequence is demonstrated as one way to model a chess piece from a cylinder?",
-				a: [
-					"Select the top face, then extrude and scale it",
-					"Select the camera, then subdivide and translate it",
-					"Select the bottom face, then delete every vertex",
-					"Select the light, then use Loop Cut and Toggle X-Ray",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one use of an image reference when modeling in Blender?",
-				a: [
-					"Providing visual guidance for constructing a 3D model, such as a cat",
-					"Automatically converting any image into a fully modeled 3D object",
-					"Replacing all vertices and faces with a camera",
-					"Removing the need to manipulate mesh geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "Which approach does the slideshow recommend when beginning to create a 3D model?",
-				a: [
-					"Start with a primitive mesh and build upon it",
-					"Begin by deleting every object and creating all geometry without primitives",
-					"Create a reference image and avoid using mesh components",
-					"Apply subdivision repeatedly before adding any geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "The slideshow recommends using Loop Cut or the Knife Tool to add vertices, edges, and faces when building a mesh.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The Subdivision Surface modifier is guaranteed to work well for every type of 3D model, including regular shapes such as a chair.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "The slideshow recommends repeatedly moving vertices and extruding faces to extend smaller parts of a larger shape.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of UV mapping in 3D modeling?",
-				a: [
-					"Mapping parts of a 2D image onto the surface of a 3D model",
-					"Converting a 3D model into a lighting parameter file",
-					"Changing the position of a model along the X, Y, and Z axes",
-					"Increasing the number of vertices in a mesh automatically",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Blender feature is used to assign a texture image to a 3D object's material?",
-				a: [
-					"Image Texture",
-					"Subdivision Surface",
-					"Loop Cut",
-					"Extrude Region",
-				],
-				c: 0,
-			},
-			{
-				q: "Where does the slideshow instruct users to go to add a new material to an object?",
-				a: [
-					"Material Properties in the right panel",
-					"UV Editor in the left panel",
-					"Object Mode in the top toolbar",
-					"Image menu in the UV Editor",
-				],
-				c: 0,
-			},
-			{
-				q: "After creating a new material, which sequence is described for selecting an image texture?",
-				a: [
-					"Surface, Background, Color dot, Image Texture, then Open",
-					"Surface, Subdivision, Extrude, then Open",
-					"UV Editor, Mark Seam, Translate, then Save",
-					"Object Mode, Mesh, Cylinder, then Image Texture",
-				],
-				c: 0,
-			},
-			{
-				q: "After selecting an image texture for a material, what additional step may be needed to see it on the object?",
-				a: [
-					"Adjust the settings near the top right to display the texture",
-					"Delete the material and recreate the object's mesh",
-					"Export the object as an OBJ file before viewing it",
-					"Apply the Knife Tool to every face of the object",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Blender workspace does the slideshow recommend selecting to work with UV layouts?",
-				a: ["UV Editing", "Animation", "Compositing", "Scripting"],
-				c: 0,
-			},
-			{
-				q: "In the UV Unwrap example, what transformation is applied after selecting one vertex in the left panel?",
-				a: ["Translate", "Rotate", "Scale", "Extrude"],
-				c: 0,
-			},
-			{
-				q: "In the next UV Unwrap example, what transformation is applied after selecting four vertices in the left panel?",
-				a: ["Rotate", "Translate", "Subdivide", "Inset Faces"],
-				c: 0,
-			},
-			{
-				q: "What is a UV seam used for in the demonstrated UV mapping workflow?",
-				a: [
-					"Marking edges where the sphere's surface can be separated for mapping",
-					"Identifying the edges that should be deleted from the mesh",
-					"Specifying the direction of the sphere's rotation",
-					"Defining where the object's material must be removed",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the slideshow demonstrate selecting edges around the UV sphere to mark a seam?",
-				a: [
-					"Hold Shift and left-click edges around the sphere's equator",
-					"Hold Ctrl and right-click vertices around the sphere's poles",
-					"Hold Alt and scroll over the sphere's surface",
-					"Hold Shift and middle-click faces around the sphere's center",
-				],
-				c: 0,
-			},
-			{
-				q: "After selecting the desired edges around the sphere, which command marks the UV seam?",
-				a: [
-					"Mark Seam from the UV menu",
-					"Extrude Region from the Mesh menu",
-					"Add Material from the Image menu",
-					"Subdivision Surface from the Object menu",
-				],
-				c: 0,
-			},
-			{
-				q: "Where does the slideshow instruct users to open the 2D Earth image for UV mapping?",
-				a: [
-					"In the UV Editor, through Image > Open",
-					"In Material Properties, through Subdivision > Open",
-					"In Object Mode, through Mesh > Open",
-					"In the 3D viewport, through Camera > Open",
-				],
-				c: 0,
-			},
-			{
-				q: "In the Earth texture example, what is the relationship between the 2D image and the 3D sphere?",
-				a: [
-					"Parts of the 2D Earth image are mapped onto corresponding faces of the sphere",
-					"The 2D image replaces the sphere's geometry entirely",
-					"The 2D image is used only to determine the sphere's rotation",
-					"Each pixel in the image becomes a separate camera object",
-				],
-				c: 0,
-			},
-			{
-				q: "Which object does the slideshow instruct users to add for the Earth UV mapping example?",
-				a: ["A UV Sphere", "A Cylinder", "A Cube", "An IcoSphere"],
-				c: 0,
-			},
-			{
-				q: "In the Earth texture example, what must be added to the sphere in addition to loading the image in the UV Editor?",
-				a: [
-					"A material that uses the Earth image as its texture",
-					"A camera with the image assigned as its geometry",
-					"A subdivision modifier that contains the image file",
-					"A light source named after the image file",
-				],
-				c: 0,
-			},
-			{
-				q: "What file extension is used for the mesh when exporting from Blender in the demonstrated workflow?",
-				a: [".obj", ".mtl", ".jpg", ".uv"],
-				c: 0,
-			},
-			{
-				q: "What additional file does Blender create alongside the OBJ file in the demonstrated export process?",
-				a: [
-					"An MTL file containing material or lighting parameters",
-					"A JPG file containing the complete 3D mesh",
-					"A UV file containing only the camera settings",
-					"A PNG file containing all the object's vertices",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the role of the MTL file in the export workflow described in the slideshow?",
-				a: [
-					"It stores material-related information, including lighting parameters",
-					"It stores the complete geometry of the mesh instead of the OBJ file",
-					"It contains the original 2D texture image itself",
-					"It records the steps used to translate vertices in Blender",
-				],
-				c: 0,
-			},
-			{
-				q: "Which application is used in the slideshow to open the exported mesh with its texture?",
-				a: ["MeshLab", "Photoshop", "Unity", "Visual Studio"],
-				c: 0,
-			},
-			{
-				q: "How does the slideshow instruct users to open the exported OBJ file in MeshLab?",
-				a: [
-					"Drag and drop the OBJ file directly into MeshLab",
-					"Open the MTL file in Blender and export it as a JPG",
-					"Copy the mesh vertices into the UV Editor manually",
-					"Import the texture image first and convert it into an OBJ file",
-				],
-				c: 0,
-			},
-			{
-				q: "Which line may need to be added to the MTL file to specify the Earth texture image?",
-				a: [
-					"map_Kd earth_2Dmap.jpg",
-					"texture_uv earth_2Dmap.obj",
-					"image_map earth_2Dmap.mtl",
-					"surface_Kd earth_2Dmap.png",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of the line `map_Kd earth_2Dmap.jpg` in the demonstrated workflow?",
-				a: [
-					"It identifies the image file used as the diffuse texture map",
-					"It defines the number of vertices in the exported mesh",
-					"It specifies the position of the camera relative to the sphere",
-					"It instructs Blender to subdivide the sphere into additional faces",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following best describes the workflow for applying an image texture to a Blender model?",
-				a: [
-					"Create a material, select an Image Texture, open the image, and adjust the display settings",
-					"Export the model first, delete its material, and create a UV seam in MeshLab",
-					"Create a camera, add a light, and use the Knife Tool to load the image",
-					"Subdivide every face, translate the vertices, and save the scene as a JPG",
-				],
-				c: 0,
-			},
-			{
-				q: "The slideshow demonstrates that UV mapping can be used to apply a 2D Earth map to a 3D sphere.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "In the UV Unwrap examples, selected vertices in the left panel can be translated or rotated.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow states that Blender exports an OBJ file without creating any accompanying MTL file.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "The slideshow recommends marking a seam around selected edges of the UV sphere before continuing with the UV mapping workflow.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow demonstrates opening an exported OBJ file in MeshLab by dragging and dropping it into the application.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What does it mean for a line, curve, or surface to be represented parametrically?",
-				a: [
-					"Its points are defined by functions of one or more parameters",
-					"Its geometry is stored only as a collection of disconnected triangles",
-					"Its shape is determined exclusively by lighting and material properties",
-					"Its coordinates must remain constant throughout the model",
-				],
-				c: 0,
-			},
-			{
-				q: "As parameter u varies from 0 to 1, what does a 2D parametric curve produce?",
-				a: [
-					"Points with coordinates defined by fx(u) and fy(u)",
-					"Points with three coordinates defined by fx(u), fy(u), and fz(u)",
-					"A surface defined by independent parameters u and v",
-					"A fixed point that does not depend on the parameter",
-				],
-				c: 0,
-			},
-			{
-				q: "Which coordinate functions are used to describe points on a 3D parametric line or curve in the slideshow?",
-				a: [
-					"fx(u), fy(u), and fz(u)",
-					"fx(u,v) and fy(u,v) only",
-					"fx(u), fy(v), and fz(w)",
-					"fx(v), fy(v), and fz(v) only",
-				],
-				c: 0,
-			},
-			{
-				q: "How many independent parameters are used in the slideshow's general representation of a parametric 3D surface?",
-				a: [
-					"Two parameters, u and v",
-					"One parameter, u",
-					"Three parameters, u, v, and w",
-					"Four parameters, x, y, z, and w",
-				],
-				c: 0,
-			},
-			{
-				q: "What determines the boundary of a parametric line in the slideshow's formulation?",
-				a: [
-					"Functions that define its x and y coordinates using a parameter",
-					"A collection of material properties and lighting values",
-					"A matrix that must contain only translation values",
-					"A set of faces that must form a closed polygon mesh",
-				],
-				c: 0,
-			},
-			{
-				q: "Which shape is used as an example of a parametric curve?",
-				a: ["An ellipse", "A cube", "A polygon mesh", "A subdivision sphere"],
-				c: 0,
-			},
-			{
-				q: "How can arbitrary parametric curves be defined using the approach introduced in the slideshow?",
-				a: [
-					"Use blending functions to combine control points",
-					"Use only a single fixed coordinate without control points",
-					"Apply lighting parameters to a polygon mesh",
-					"Represent the curve exclusively as a rectangular surface",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the role of control points in the blending-function approach to parametric curves?",
-				a: [
-					"They provide points that the blending functions use to define the curve",
-					"They determine the lighting settings of the curve's material",
-					"They specify the number of cameras needed to render the curve",
-					"They replace the parameter with a fixed coordinate value",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the term 'piecewise parametric curve' mean in the slideshow?",
-				a: [
-					"A curve divided into segments, each defined by a subset of control points",
-					"A single curve that must use every control point at the same time",
-					"A curve whose coordinates are defined only by surface parameters",
-					"A curve represented exclusively by one straight line segment",
-				],
-				c: 0,
-			},
-			{
-				q: "Which two types of cubic parametric curves are specifically listed in the slideshow?",
-				a: [
-					"Cubic B-spline and cubic Bézier",
-					"Cubic ellipse and cubic polygon",
-					"Cubic translation and cubic rotation",
-					"Cubic mesh and cubic voxel",
-				],
-				c: 0,
-			},
-			{
-				q: "How many control points are specified for the cubic Bézier curve example?",
-				a: [
-					"Four control points",
-					"Two control points",
-					"Three control points",
-					"Eight control points",
-				],
-				c: 0,
-			},
-			{
-				q: "As parameter t goes from 0 to 1 in the cubic Bézier example, what happens?",
-				a: [
-					"Points on the curve are traced out",
-					"The control points are automatically deleted",
-					"The curve is converted into a 3D surface",
-					"The parameter becomes a lighting coefficient",
-				],
-				c: 0,
-			},
-			{
-				q: "Which two methods for generating cubic Bézier curves are described in the slideshow?",
-				a: [
-					"Using a formula and drawing the curve geometrically",
-					"Using a camera and applying a texture",
-					"Using polygon subdivision and deleting faces",
-					"Using translation matrices and rotating the coordinate system",
-				],
-				c: 0,
-			},
-			{
-				q: "What can be done with multiple Bézier curves to create a longer curve?",
-				a: [
-					"Connect the curves together",
-					"Convert all control points into surface normals",
-					"Remove the parameter from each curve",
-					"Replace the curves with a single quadrilateral face",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of blending functions in a cubic curve representation?",
-				a: [
-					"To determine how control points contribute to points on the curve",
-					"To calculate the lighting parameters stored in a material file",
-					"To determine which camera observes the curve",
-					"To specify how a polygon mesh is exported to another application",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a parametric surface use to define its 3D coordinates?",
-				a: [
-					"Functions of two parameters, u and v",
-					"A single parameter that defines only x and y",
-					"Four independent parameters that each represent a coordinate axis",
-					"A fixed list of lighting parameters without coordinate functions",
-				],
-				c: 0,
-			},
-			{
-				q: "Which set of functions matches the slideshow's representation of a parametric surface?",
-				a: [
-					"x=fx(u,v), y=fy(u,v), z=fz(u,v)",
-					"x=fx(u), y=fy(u), z=fz(u) only",
-					"x=fx(v), y=fy(w), z=fz(t)",
-					"x=fx(u,v), y=fy(u), z=fz(v,w)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which examples are used to illustrate parametric surfaces in the slideshow?",
-				a: [
-					"A quadrilateral and an ellipsoid",
-					"A cube and a camera",
-					"A cylinder and a polygonal line",
-					"A Bézier curve and a B-spline curve",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a piecewise parametric surface divided into?",
-				a: [
-					"Parametric patches",
-					"Independent lighting systems",
-					"Camera coordinate frames",
-					"Unrelated control-point matrices",
-				],
-				c: 0,
-			},
-			{
-				q: "How are parametric patches defined according to the slideshow?",
-				a: [
-					"By blending control points to determine points on the patch",
-					"By storing only a list of disconnected vertices",
-					"By assigning a separate camera to every surface point",
-					"By replacing all surface coordinates with material colours",
-				],
-				c: 0,
-			},
-			{
-				q: "What does Q(u,v) represent in the discussion of parametric patches?",
-				a: [
-					"A point on the patch defined using the parameters u and v",
-					"The number of control points in a cubic curve",
-					"A matrix that stores only surface lighting parameters",
-					"The fixed origin of every patch regardless of its shape",
-				],
-				c: 0,
-			},
-			{
-				q: "In the parametric patch formulation, what does matrix M describe?",
-				a: [
-					"The blending functions for a parametric cubic curve, such as Bézier or B-spline",
-					"The camera projection used to render the surface",
-					"The material properties used to colour the surface",
-					"The number of vertices that must be deleted from the control mesh",
-				],
-				c: 0,
-			},
-			{
-				q: "Which two types of patches are specifically illustrated in the slideshow?",
-				a: [
-					"B-spline patches and Bézier patches",
-					"Voxel patches and camera patches",
-					"Translation patches and rotation patches",
-					"Polygon patches and lighting patches",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is listed as an advantage of parametric surfaces?",
-				a: [
-					"Points on the surface are easy to enumerate",
-					"Continuity constraints are always trivial to maintain",
-					"Surface intersections are always easy to find",
-					"The control mesh can use any arrangement without restrictions",
-				],
-				c: 0,
-			},
-			{
-				q: "Which limitation of parametric surfaces is identified in the slideshow?",
-				a: [
-					"The control mesh must consist of quadrilaterals",
-					"The surface cannot describe complex shapes",
-					"Points on the surface cannot be calculated",
-					"Parametric surfaces cannot be used for 3D modeling",
-				],
-				c: 0,
-			},
-			{
-				q: "Which difficulty is listed among the disadvantages of parametric surfaces?",
-				a: [
-					"Maintaining continuity constraints can be difficult",
-					"Generating points on the surface is impossible",
-					"The method cannot use blending functions",
-					"Parametric surfaces cannot be divided into patches",
-				],
-				c: 0,
-			},
-			{
-				q: "Which application of parametric surfaces is described in the slideshow?",
-				a: [
-					"Designing smooth 3D shapes such as cars and ships",
-					"Representing only the movement of a camera",
-					"Storing material and lighting parameters for exported meshes",
-					"Creating polygonal edges without defining surface geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "How are parametric curves used in keyframe animation according to the slideshow?",
-				a: [
-					"An artist specifies control points and smooth curves are generated along them",
-					"An artist specifies lighting values and the software generates polygon faces",
-					"The animator manually enters every point without using a curve",
-					"The curves automatically replace all keyframes with a single fixed point",
-				],
-				c: 0,
-			},
-			{
-				q: "A parametric 3D surface uses two parameters, u and v, to define its points in three-dimensional space.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "A cubic Bézier curve in the slideshow's example is defined using four control points, and its points are traced as t ranges from 0 to 1.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slideshow states that parametric surfaces have no difficulty maintaining continuity constraints or finding intersections.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "What does OpenGL stand for?",
-				a: [
-					"Open Graphics Library",
-					"Open Geometry Language",
-					"Object Graphics Layer",
-					"Optimized Graphics Library",
-				],
-				c: 0,
-			},
-			{
-				q: "What is OpenGL primarily used for?",
-				a: [
-					"Creating 2D and 3D graphics, including rendering, modeling, imaging, and animation",
-					"Designing databases and managing files for graphics applications",
-					"Automatically converting photographs into complete 3D models",
-					"Creating user interfaces without handling graphical objects",
-				],
-				c: 0,
-			},
-			{
-				q: "How does OpenGL compare to graphics software such as Blender?",
-				a: [
-					"OpenGL provides a more general, low-level programming approach",
-					"OpenGL is a high-level modeling interface that requires no programming",
-					"OpenGL only supports editing textures on existing models",
-					"OpenGL is a file format used exclusively to store Blender scenes",
-				],
-				c: 0,
-			},
-			{
-				q: "What does OpenGL allow programmers to create?",
-				a: [
-					"Their own 2D and 3D virtual worlds",
-					"Only flat images with no geometric descriptions",
-					"Only prebuilt objects that cannot be transformed",
-					"Only animations that use previously recorded video",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following does OpenGL consider a geometric primitive?",
-				a: [
-					"Points, lines, polygons, and images",
-					"Cameras, keyboards, and mouse controls",
-					"Materials, lighting settings, and animation timelines only",
-					"Complete scenes, applications, and operating systems",
-				],
-				c: 0,
-			},
-			{
-				q: "How can OpenGL be used to construct a 3D scene?",
-				a: [
-					"Create objects from geometric primitives and arrange them in 3D space",
-					"Import a finished video and convert each frame into a polygon",
-					"Use lighting alone to generate all object geometry",
-					"Create a texture image and treat it as the entire virtual world",
-				],
-				c: 0,
-			},
-			{
-				q: "What does selecting a vantage point accomplish when creating a scene in OpenGL?",
-				a: [
-					"It determines the viewpoint from which the composed scene is viewed",
-					"It changes the number of vertices used to define every object",
-					"It assigns the same colour to every polygon in the scene",
-					"It converts all 3D objects into independent 2D images",
-				],
-				c: 0,
-			},
-			{
-				q: "According to the slideshow, how can the colour of an object be determined in OpenGL?",
-				a: [
-					"By assigning colour directly, using lighting, applying textures, or combining these methods",
-					"Only by assigning a fixed colour before creating the geometry",
-					"Only by calculating shadows from the camera position",
-					"Only by loading an external image as the object's geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the purpose of converting mathematical object descriptions and colour information into pixels?",
-				a: [
-					"To produce the displayed image on the screen",
-					"To convert all objects into editable control points",
-					"To determine the source code's programming language",
-					"To replace geometric primitives with texture files",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a wireframe rendering in the examples intended to demonstrate?",
-				a: [
-					"A view constructed from primitives such as lines and polygons that can reveal objects through other objects",
-					"A rendering that displays only textures and hides all object boundaries",
-					"A rendering that removes all geometry and displays only lighting",
-					"A view in which every object is represented as a solid, opaque colour",
-				],
-				c: 0,
-			},
-			{
-				q: "In which year does the slideshow state that OpenGL was developed?",
-				a: ["1992", "1982", "2002", "2012"],
-				c: 0,
-			},
-			{
-				q: "Which of the following is listed as an area where OpenGL is widely used?",
-				a: [
-					"Virtual reality, visualization, flight simulation, and video games",
-					"Word processing, spreadsheet calculation, and database indexing",
-					"Audio compression, email delivery, and network routing",
-					"Document formatting, file archiving, and operating system installation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which alternative graphics and game programming technology is mentioned for comparison with OpenGL?",
-				a: [
-					"Microsoft DirectX",
-					"Adobe Photoshop",
-					"Microsoft Excel",
-					"Blender's UV Editor",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the main purpose of drawing primitives in OpenGL?",
-				a: [
-					"To use basic geometric elements as building blocks for shapes and scenes",
-					"To automatically generate lighting without any object geometry",
-					"To create texture files without defining any objects",
-					"To store complete scenes as a sequence of camera movements",
-				],
-				c: 0,
-			},
-			{
-				q: "How could an approximate circle be drawn using geometric primitives, based on the slideshow's discussion?",
-				a: [
-					"Connect multiple points with line segments arranged around a circular path",
-					"Use a single point and enlarge it until it becomes a circle",
-					"Apply a translation to a straight line without changing its shape",
-					"Place several textures on a square without changing its geometry",
-				],
-				c: 0,
-			},
-			{
-				q: "Which OpenGL function is shown for translating an object in 2D?",
-				a: [
-					"glTranslatef(tx, ty, 0.0)",
-					"glRotatef(angle, 0.0, 0.0, 1.0)",
-					"glScalef(sx, sy, 1.0)",
-					"glTranslatef(angle, sx, sy)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which OpenGL function is shown for rotating a 2D object around the z-axis?",
-				a: [
-					"glRotatef(angle, 0.0, 0.0, 1.0)",
-					"glTranslatef(tx, ty, 0.0)",
-					"glScalef(sx, sy, 1.0)",
-					"glRotatef(tx, ty, angle)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which OpenGL function is shown for scaling an object in 2D?",
-				a: [
-					"glScalef(sx, sy, 1.0)",
-					"glTranslatef(tx, ty, 0.0)",
-					"glRotatef(angle, 0.0, 0.0, 1.0)",
-					"glScalef(angle, tx, ty)",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the third argument of glTranslatef(tx, ty, 0.0) represent in the 2D example?",
-				a: [
-					"The translation along the z-axis, set to zero for the 2D transformation",
-					"The rotation angle used to orient the object",
-					"The scaling factor applied to the object's height",
-					"The number of primitives used to draw the object",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the slideshow demonstrate about the order of 2D transformations?",
-				a: [
-					"Changing the order of transformations can produce different results",
-					"Transformations always produce identical results regardless of their order",
-					"Translation must always be performed after scaling",
-					"Rotation can only be applied before an object is created",
-				],
-				c: 0,
-			},
-			{
-				q: "Which OpenGL function is shown for translating an object in 3D?",
-				a: [
-					"glTranslatef(tx, ty, tz)",
-					"glTranslatef(tx, ty, 0.0) only",
-					"glRotatef(angle, 1.0, 0.0, 0.0)",
-					"glScalef(sx, sy, sz)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which axis is specified by the rotation call glRotatef(angle, 1.0, 0.0, 0.0)?",
-				a: [
-					"The x-axis",
-					"The y-axis",
-					"The z-axis",
-					"The axis defined by the object's translation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which rotation call specifies rotation around the y-axis?",
-				a: [
-					"glRotatef(angle, 0.0, 1.0, 0.0)",
-					"glRotatef(angle, 1.0, 0.0, 0.0)",
-					"glRotatef(angle, 0.0, 0.0, 1.0)",
-					"glTranslatef(0.0, angle, 0.0)",
-				],
-				c: 0,
-			},
-			{
-				q: "Which OpenGL function is shown for scaling an object in 3D?",
-				a: [
-					"glScalef(sx, sy, sz)",
-					"glScalef(sx, sy, 1.0) only",
-					"glTranslatef(sx, sy, sz)",
-					"glRotatef(sx, sy, sz, 0.0)",
-				],
-				c: 0,
-			},
-			{
-				q: "What does a negative scaling factor such as -0.5 in glScalef(2.0, -0.5, 1.0) indicate?",
-				a: [
-					"Scaling along that axis includes a reflection of the coordinate direction",
-					"The object cannot be displayed because all scaling factors must be positive",
-					"The object is translated by negative half a unit along that axis",
-					"The object rotates by negative half a degree around that axis",
-				],
-				c: 0,
-			},
-			{
-				q: "OpenGL can convert mathematical descriptions of objects and their colour information into pixels for display.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Applying a translation and then a rotation always produces the same result as applying the rotation and then the translation.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "OpenGL is described in the slideshow as a multi-platform graphics library used in applications such as virtual reality and video games.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "Which objects are included in Blender's default scene?",
-				a: [
-					"A cube, a camera, and a light",
-					"A sphere, a cylinder, and a camera",
-					"A plane, a light, and a mesh grid",
-					"A cube, a material, and a texture",
-				],
-				c: 0,
-			},
-			{
-				q: "Which mouse control is used to zoom the 3D viewport in Blender, according to the slides?",
-				a: [
-					"Scroll with the middle mouse button",
-					"Hold Shift and the middle mouse button",
-					"Hold the middle mouse button and press Enter",
-					"Left-click the object and drag horizontally",
-				],
-				c: 0,
-			},
-			{
-				q: "How do you orient or rotate the view in Blender's 3D viewport using the demonstrated mouse controls?",
-				a: [
-					"Hold the middle mouse button and move the mouse",
-					"Hold Shift and the middle mouse button",
-					"Scroll the mouse wheel while holding Ctrl",
-					"Hold the left mouse button and press Shift",
-				],
-				c: 0,
-			},
-			{
-				q: "How do you pan the 3D viewport using the mouse controls described in the slides?",
-				a: [
-					"Hold Shift and the middle mouse button",
-					"Hold Ctrl and the left mouse button",
-					"Hold the middle mouse button without moving the mouse",
-					"Scroll the mouse wheel while holding Alt",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Blender mode is used to select, move, rotate, and scale an entire object?",
-				a: [
-					"Object Mode",
-					"Edit Mode",
-					"UV Editing mode only",
-					"Material Preview mode",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Blender mode allows you to modify individual vertices, edges, and faces of a mesh?",
-				a: [
-					"Edit Mode",
-					"Object Mode",
-					"Camera View mode",
-					"Material Properties mode",
-				],
-				c: 0,
-			},
-			{
-				q: "You want to move a single vertex without moving the entire object. Which approach should you use?",
-				a: [
-					"Enter Edit Mode, select the vertex, and translate it",
-					"Stay in Object Mode and scale the entire object",
-					"Open Material Properties and change the surface colour",
-					"Open the UV Editor and mark a seam on the object",
-				],
-				c: 0,
-			},
-			{
-				q: "Which operation would you use to change the position of an object or selected mesh component?",
-				a: ["Move or Translate", "Rotate", "Scale", "Subdivide"],
-				c: 0,
-			},
-			{
-				q: "Which operation would you use to change the orientation of a selected object?",
-				a: ["Rotate", "Translate", "Inset Faces", "Loop Cut"],
-				c: 0,
-			},
-			{
-				q: "Which operation changes the size of a selected object or mesh component?",
-				a: ["Scale", "Knife", "Mark Seam", "Extrude Region"],
-				c: 0,
-			},
-			{
-				q: "You want to add more geometry by splitting selected mesh elements. Which operation from the slides should you use?",
-				a: ["Subdivide", "Inset Faces", "Translate", "Mark Seam"],
-				c: 0,
-			},
-			{
-				q: "Which tool creates additional cuts in a mesh to add edges and faces around a shape?",
-				a: ["Loop Cut", "Pan", "Image Texture", "Material Properties"],
-				c: 0,
-			},
-			{
-				q: "You want to create a cut through a mesh by choosing points and confirming the cut. Which tool should you use?",
-				a: [
-					"Knife Tool",
-					"Subdivision Surface modifier",
-					"UV Editor",
-					"Extrude Region",
-				],
-				c: 0,
-			},
-			{
-				q: "Which tool creates a smaller face inside an existing face?",
-				a: ["Inset Faces", "Loop Cut", "Knife Tool", "Translate"],
-				c: 0,
-			},
-			{
-				q: "You select a face and want to extend it outward or inward to create additional geometry. Which tool should you use?",
-				a: ["Extrude Region", "Mark Seam", "Rotate View", "Image Texture"],
-				c: 0,
-			},
-			{
-				q: "You want to create a more detailed shape by adding cuts and extending selected faces. Which combination of tools best matches the modeling techniques shown in the slides?",
-				a: [
-					"Loop Cut and Extrude",
-					"Zoom and Pan",
-					"Mark Seam and Image Texture",
-					"Camera and Light",
-				],
-				c: 0,
-			},
-			{
-				q: "Which Blender option is demonstrated for making a mesh smoother by increasing its subdivision level?",
-				a: [
-					"Subdivision Surface modifier",
-					"Knife Tool",
-					"Inset Faces",
-					"UV Unwrap",
-				],
-				c: 0,
-			},
-			{
-				q: "You want to add a cylinder to a Blender scene. Which menu sequence is shown in the slides?",
-				a: [
-					"Object Mode > Add > Mesh > Cylinder",
-					"Edit Mode > UV > Mark Seam > Cylinder",
-					"Material Properties > Surface > Background > Cylinder",
-					"UV Editing > Image > Open > Cylinder",
-				],
-				c: 0,
-			},
-			{
-				q: "Which workspace should you choose to work with UV layouts in Blender?",
-				a: [
-					"UV Editing",
-					"Object Mode",
-					"Material Properties",
-					"3D Viewport only",
-				],
-				c: 0,
-			},
-			{
-				q: "You want to mark a seam on a UV sphere. What sequence matches the demonstrated workflow?",
-				a: [
-					"Enter Edit Mode, select edges, then choose Mark Seam from the UV menu",
-					"Enter Object Mode, select faces, then choose Extrude Region",
-					"Open Material Properties, select a colour, then choose Subdivide",
-					"Open the UV Editor, select an image, then choose Loop Cut",
-				],
-				c: 0,
-			},
-			{
-				q: "Where do you go to assign an image texture to an object's material in the demonstrated Blender workflow?",
-				a: [
-					"Material Properties, then Surface and Image Texture",
-					"The Knife Tool, then the UV menu",
-					"Object Mode, then the camera settings",
-					"The Loop Cut tool, then the Subdivision menu",
-				],
-				c: 0,
-			},
-			{
-				q: "After selecting Image Texture for a material, which action loads an image file?",
-				a: [
-					"Click Open and choose the texture file",
-					"Choose Mark Seam and select a mesh edge",
-					"Use Extrude Region to create a new face",
-					"Select Subdivide and choose an image from the viewport",
-				],
-				c: 0,
-			},
-			{
-				q: "When exporting a textured mesh from Blender using the workflow in the slides, which file is created for the mesh?",
-				a: ["An OBJ file", "An MTL file only", "A JPG file", "A UV file"],
-				c: 0,
-			},
-			{
-				q: "Blender's Edit Mode can be used to edit vertices, edges, and faces, while Object Mode is used to manipulate an entire object.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "The slides demonstrate using Blender's Material Properties to assign an image texture to a model.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-		],
-		lautest: [
-			{
-				q: "How can this object be represented in a computer?",
-				a: ["Point Cloud", "Voxel Grid", "Polygon Mesh", "Parametric Surface"],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image1.png",
-			},
-			{
-				q: "How can this object be represented in a computer?",
-				a: ["CSG", "SVG", "Point Cloud", "Parametric Surface"],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image21.png",
-			},
-			{
-				q: "How can this object be represented in a computer?",
-				a: ["Voxel", "SVG", "Point Cloud", "Parametric Surface"],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image22.png",
-			},
-			{
-				q: "How can this object be represented in a computer?",
-				a: [
-					"Polygonal Mesh",
-					"Voxel Grid",
-					"Polygon Dividor",
-					"Parametric Surface",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image23.png",
-			},
-			{
-				q: "Which tables are used to represent the vertices and faces of a triangular pyramid?",
-				a: [
-					"A vertex table and a face table",
-					"A coordinate table and a transformation table",
-					"A polygon table and a texture table",
-					"A normal table and a lighting table",
-				],
-				c: 0,
-			},
-			{
-				q: "A range image is the same as a usual image.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Why is a range image different from a usual image?",
-				a: [
-					"It represents distance or depth information for points in a scene",
-					"It only stores the colours used to shade a three-dimensional model",
-					"It records the order in which objects appear in a scene",
-					"It stores only the edges and faces of a polygon mesh",
-				],
-				c: 0,
-			},
-			{
-				q: "A point cloud should have the same density of points everywhere.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "Why might a point cloud have different point densities in different parts of a scene?",
-				a: [
-					"Some regions may require more points to capture more detail accurately",
-					"Every region must contain exactly the same number of points",
-					"Point density is determined only by the colours of the objects",
-					"Point clouds cannot represent surfaces with varying detail",
-				],
-				c: 0,
-			},
-			{
-				q: "What do the three equations shown on the image define?",
-				a: [
-					"The surface of an ellipsoid",
-					"The surface area of a cube",
-					"The position of a 3D object in Blender",
-					"How far a 3D object has to travel",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image2.png",
-			},
-			{
-				q: "Explain how these three equations shown on the image define the surface of an ellipsoid?",
-				a: [
-					"U and V are parameters between 0° to 360°. We place the values into the equations to get the 3D points of an ellipsoid.",
-					"U and V are parameters between 0° to 180°. We place the values into the equations to get the 3D points of an ellipsoid.",
-					"U and V are coordinates between 0° to 360°. We place the values into the equations to get the 2D points of an ellipsoid.",
-					"U and V are parameters between 0° to 360°. We place the values into the equations to get the 3D points of a cylinder.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image2.png",
-			},
-			{
-				q: "What does the equation f(x, y, z) = 0 (on surface) define?",
-				a: [
-					"An equation used in Blender to conduct rotational properties",
-					"The point lies outside of the object ",
-					"an Implicit Surface",
-					"The point lies on the sides of the object",
-				],
-				c: 2,
-			},
-			{
-				q: "Explain how the equation f(x, y, z) = 0 (on surface) defines an Implicit Surface",
-				a: [
-					"All points that satisfy the equation are points that lie on the surface",
-					"All points that satisfy the equation are points that lie inside the surface",
-					"All points that satisfy the equation are points that lie outside the surface",
-					"All points that satisfy the equation are points that define the surface's vertices",
-				],
-				c: 0,
-			},
-			{
-				q: "Voxels are affine invariant.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "What does it mean that voxels are not affine invariant?",
-				a: [
-					"Transformation can cause voxels to take up a different number of pixels",
-					"Transformation does not change the size or shape of voxels",
-					"Transformation can cause voxels to preserve their original positions",
-					"Transformation prevents voxels from representing 3D objects",
-				],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "Why are voxels only an approximate representation?",
-				a: [
-					"They cannot represent a smooth surface",
-					"They cannot store any information about object positions",
-					"They only work when a model contains triangular faces",
-					"They cannot ensure every object has the same coordinates",
-				],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "In the scene graph shown, if a new object intersects the rectangle at node B, what should we do to see whether this new object intersects with any of the other objects?",
-				a: [
-					"Check Node C first, then move up to Node A and test every object in the scene graph",
-					"Avoid computation with Node C and go down the Node B tree to check if it intersects with any of its children",
-					"Restart the intersection test from the root node and compare the new object against every leaf node",
-					"Ignore the Node B subtree and check only the objects stored in Node A and Node C",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image3.png",
-			},
-			{
-				q: "Why don't we store every possible mesh for Subdivision Surfaces and select the one we need?",
-				a: [
-					"Storing every level of detail would require too much memory",
-					"Subdivision Surfaces cannot produce more than one mesh",
-					"Every subdivision iteration removes the original mesh",
-					"Meshes cannot be stored in computer memory",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image4.png",
-			},
-			{
-				q: "After two iterations of topology refinement in Loop Subdivision, what happens to the gray triangle?",
-				a: [
-					"It is subdivided into smaller triangles",
-					"It is replaced by a single larger triangle",
-					"It is removed from the mesh",
-					"It changes into a rectangular face",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image5.png",
-			},
-			{
-				q: "How would you apply the subdivision rule shown in the image? FIX",
-				a: [
-					"Move the red vertex to the average position of all surrounding vertices, giving each vertex an equal weight.",
-					"Multiply the red vertex's position by (\frac12), multiply each blue vertex's position by (\frac14), and add the weighted positions together.",
-					"Multiply the red vertex's position by (\frac14), multiply each blue vertex's position by (\frac12), and add the weighted positions together.",
-					"Use the rule to remove all vertices from the mesh",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image6.png",
-			},
-			{
-				q: "In Linear Subdivision, what is the new value of the point (2,2,2) after one iteration?",
-				a: [
-					"(1.67, 1.67, 1.67)",
-					"(1.5, 1.5, 1.5)",
-					"(1.33, 1.33, 1.33)",
-					"(2.67, 2.67, 2.67)",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image7.png",
-			},
-			{
-				q: "What do the displayed formulas for scaling 2D objects in 2D space mean? FIX",
-				a: [
-					"They change an object's size along the coordinate axes",
-					"They rotate an object around the origin",
-					"They move an object without changing its size",
-					"They reflect an object across the Y axis",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image8.png",
-			},
-			{
-				q: "Why does the displayed matrix perform a 2D mirror over the Y axis?",
-				a: [
-					"It reverses the x-coordinate while keeping the y-coordinate unchanged",
-					"It reverses the y-coordinate while keeping the x-coordinate unchanged",
-					"It adds the same value to both coordinates",
-					"It swaps the x- and y-coordinates",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image9.png",
-			},
-			{
-				q: "Why does the displayed matrix perform a 3D translation?",
-				a: [
-					"It adds displacement values to a point's coordinates",
-					"It changes the point's size along all three axes",
-					"It reverses the direction of the point's coordinates",
-					"It converts the point into a surface normal",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image10.png",
-			},
-			{
-				q: "True or False: Matrix multiplication is associative.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 0,
-			},
-			{
-				q: "What does it mean that matrix multiplication is associative for the matrices T, R, and S?",
-				a: [
-					"The grouping of the matrix multiplications can change without changing the result",
-					"The order of the matrices can change without changing the result",
-					"The matrices must all contain the same values",
-					"The matrices must be multiplied by their inverses",
-				],
-				c: 0,
-			},
-			{
-				q: "True or False: Matrix multiplication is commutative.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-			},
-			{
-				q: "What does it mean that matrix multiplication is not commutative?",
-				a: [
-					"Changing the order of transformations will change the result",
-					"Changing the grouping of matrices always changes the result",
-					"Every matrix multiplication produces the identity matrix",
-					"Matrices cannot be multiplied in a sequence",
-				],
-				c: 0,
-			},
-			{
-				q: "In the Blender screenshot, what is the relationship between the left and right windows, especially regarding the image?",
-				a: [
-					"The left image maps onto the right image as a texture",
-					"The windows display two unrelated projects",
-					"The right image is a duplicate of the left image with no changes",
-					"The windows show different parts of the same project in separate workspaces",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image11.png",
-			},
-			{
-				q: "This formula is a type of line in the OBJ file format. For the cube shown, how many such lines would there be? How many v, vt, and vn lines are there?",
-				a: ["(8, 14, 6)", "(12, 8, 16)", "(10, 10, 10)", "(6, 14, 8)"],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image12.png",
-			},
-			{
-				q: "For a line segment with P₀ = (1,2) and P₁ = (3,4), what point is obtained when u = 0.25?",
-				a: ["(1.5, 2.5)", "(2, 3)", "(2.5, 3.5)", "(3, 4)"],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image13.png",
-			},
-			{
-				q: "Why should the blending function B₁(u) for the parametric curve start with the shape shown in the image?",
-				a: [
-					"It helps control how the associated control point influences the curve",
-					"It ensures that every control point has zero influence",
-					"It makes the curve a straight line in every case",
-					"It determines the colour of the curve at each point",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image14.png",
-			},
-			{
-				q: "This is the formula for a cubic Bézier curve. How would you use these blending functions to create points on the curve?",
-				a: [
-					"Evaluate the functions at values of u and combine the control points using the results",
-					"Use the functions to calculate the colour of each control point",
-					"Apply each function once to create a separate polygon face",
-					"Use the functions to determine the camera's viewing direction",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image15.png",
-			},
-			{
-				q: "This is the formula for a Parametric patch. Explain how you would use it to create points on such a surface.",
-				a: [
-					"Evaluate the blending functions for u and v and combine the control points",
-					"Use u and v only to determine the surface's colour",
-					"Apply the formula to calculate the number of vertices in a cube",
-					"Use the formula to rotate the camera around the surface",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image16.png",
-			},
-			{
-				q: "Write the sequence of OpenGL 2D transformations that maps the given shape on the left to the shape on the right.",
-				a: [
-					"glTranslatef(2.0, 3.0, 0.0);\nglRotatef(45.0, 0.0, 0.0, 1.0);\nglScalef(1.0, 2.0, 1.0);",
-					"glScalef(1.0, 2.0, 1.0);\nglRotatef(45.0, 0.0, 0.0, 1.0);\nglTranslatef(2.0, 3.0, 0.0);",
-					"glTranslatef(2.0, 3.0, 0.0);\nglScalef(1.0, 2.0, 1.0);",
-					"glRotatef(45.0, 0.0, 0.0, 1.0);\nglTranslatef(2.0, 3.0, 0.0);\nglScalef(1.0, 2.0, 1.0);",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image17.png",
-				interaction: {
-					type: "opengl-transform-sequence",
-					solution: [
-						{ function: "translate", tx: 2, ty: 3 },
-						{ function: "rotate", angle: 45 },
-						{ function: "scale", sx: 1, sy: 2 },
-					],
-				},
-			},
-			{
-				q: "True or False: The OpenGL code shown draws three points and three triangles.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image18.png",
-			},
-			{
-				q: "Why doesn't the OpenGL code shown draw three points and three triangles?",
-				a: [
-					"GL_POINTS draws three points, but GL_TRIANGLES uses three vertices to draw only one triangle",
-					"Each vertex automatically creates a separate triangle",
-					"OpenGL requires six vertices to draw three triangles",
-					"GL_POINTS and GL_TRIANGLES both draw only one shape",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image18.png",
-			},
-			{
-				q: "Which gluLookAt() parameters would position the camera as shown?",
-				a: [
-					"gluLookAt(eyeX, eyeY, eyeZ, centerX, centerY, centerZ, upX, upY, upZ)",
-					"gluLookAt(centerX, centerY, centerZ, eyeX, eyeY, eyeZ, upX, upY, upZ)",
-					"gluLookAt(eyeX, eyeY, eyeZ, upX, upY, upZ, centerX, centerY, centerZ)",
-					"gluLookAt(eyeX, eyeY, centerX, eyeZ, centerZ, upX, upY, upZ, upZ)",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/image19.png",
-			},
-			{
-				q: "Which 3D model representation stores depth or distance measurements for pixels in an image?",
-				a: ["Range image", "Point cloud", "Polygonal mesh", "Scene graph"],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation stores a collection of points sampled from an object's surface?",
-				a: ["CSG", "Point cloud", "BSP tree", "Subdivision surface"],
-				c: 1,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation describes an object's surface using vertices, edges, and polygonal faces?",
-				a: ["Implicit surface", "Voxel model", "Polygonal mesh", "Range image"],
-				c: 2,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation creates smoother surfaces by repeatedly refining a polygonal mesh?",
-				a: ["Scene graph", "Subdivision surface", "CSG", "Point cloud"],
-				c: 1,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation defines a surface using parameters and functions to calculate points on it?",
-				a: ["Parametric surface", "BSP tree", "Voxel model", "Range image"],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation defines a surface using an equation that determines whether points lie on, inside, or outside it?",
-				a: ["Polygonal mesh", "Scene graph", "Implicit surface", "Point cloud"],
-				c: 2,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation divides space into a regular grid of volumetric elements?",
-				a: ["Voxel model", "Parametric surface", "Polygonal mesh", "BSP tree"],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation recursively partitions space using planes to organize objects or regions?",
-				a: [
-					"Subdivision surface",
-					"BSP tree",
-					"Range image",
-					"Sweep representation",
-				],
-				c: 1,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation constructs complex solid objects by combining primitives using operations such as union, intersection, and difference?",
-				a: [
-					"Point cloud",
-					"Scene graph",
-					"Constructive Solid Geometry (CSG)",
-					"Implicit surface",
-				],
-				c: 2,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation creates a shape by moving a 2D profile along a specified path?",
-				a: [
-					"Sweep representation",
-					"Range image",
-					"BSP tree",
-					"Subdivision surface",
-				],
-				c: 0,
-				i: false,
-			},
-			{
-				q: "Which 3D model representation organizes objects and their relationships in a hierarchical structure?",
-				a: [
-					"Voxel model",
-					"Polygonal mesh",
-					"Scene graph",
-					"Parametric surface",
-				],
-				c: 2,
-				i: false,
-			},
-			{
-				q: "Take a primitive 3D shape with 10 vertices. Write a vertex table for the shape.",
-				a: [
-					"Enter the X, Y, and Z coordinates for vertices v0 through v9",
-					"Enter one camera position for each face",
-					"Enter the material and colour for each vertex",
-					"Enter the face normals in place of vertex coordinates",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/Image20.png",
-				interaction: {
-					type: "mesh-table",
-					table: "vertices",
-					rowPrefix: "v",
-					columnHeaders: ["X", "Y", "Z"],
-					correctTable: [
-						["2", "0", "0"],
-						["1", "2", "0"],
-						["-1", "2", "0"],
-						["-2", "0", "0"],
-						["0", "-2", "0"],
-						["2", "0", "3"],
-						["1", "2", "3"],
-						["-1", "2", "3"],
-						["-2", "0", "3"],
-						["0", "-2", "3"],
-					],
-				},
-			},
-			{
-				q: "Take a primitive 3D shape with 10 vertices. Write a face table for the shape. The vertex table has been provided in the image.",
-				a: [
-					"Enter the vertex numbers for each face, separated by commas",
-					"Enter the X, Y, and Z coordinates for each face",
-					"Enter a texture name for each vertex",
-					"Enter one camera position for each face",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxmidtermpractice/Image20.png",
-				interaction: {
-					type: "mesh-table",
-					table: "faces",
-					rowPrefix: "f",
-					columnHeaders: ["Vertex numbers (comma-separated)"],
-					correctTable: [
-						["V1, V2, V3, V4, V5"],
-						["V6, V7, V8, V9, V10"],
-						["V1, V2, V7, V6"],
-						["V2, V3, V8, V7"],
-						["V3, V4, V9, V8"],
-						["V4, V5, V10, V9"],
-						["V5, V1, V6, V10"],
-					],
-				},
-			},
-			{
-				q: "For a triangular pyramid, how would you use Loop Subdivision to update the location of one vertex?",
-				a: [
-					"Apply the Loop Subdivision vertex-update rule to the vertex and its neighbours",
-					"Move the vertex to the origin regardless of its neighbours",
-					"Replace the vertex with a texture coordinate",
-					"Delete the vertex and leave its adjacent faces unchanged",
-				],
-				c: 0,
-				i: false,
-			},
-		],
-		lautest2: [
-			{
-				q: "In a pixel art drawing program such as Piskel, what is the primary function of the Color Picker (Eyedropper) tool?",
-				a: [
-					"To sample and select an existing color directly from a pixel on the canvas",
-					"To fill a contiguous enclosed area of pixels with color",
-					"To automatically smooth out jaggies along diagonal lines",
-					"To resize the overall grid dimensions of the canvas",
-				],
-				c: 0,
-			},
-			{
-				q: "In a pixel art drawing program such as Piskel, what is the primary function of the Paint Bucket tool?",
-				a: [
-					"To fill a contiguous region of matching pixels with a selected color",
-					"To sample a color from an existing pixel on the canvas",
-					"To draw single-pixel precise outlines around shapes",
-					"To create smooth anti-aliased gradients automatically",
-				],
-				c: 0,
-			},
-			{
-				q: "When drawing pixel art, what constitutes a 'bad line' on the pixel grid?",
-				a: [
-					"A line whose pixel step ratios change or vary along its length, creating jaggies or doubles",
-					"A straight horizontal or vertical line made of a single continuous row of pixels",
-					"A diagonal line that maintains a consistent 1:1 or 1:2 pixel step ratio throughout",
-					"A curved line that gradually transitions its pixel ratio smoothly (e.g., 4-3-2-1-1-2-3-4)",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art, what best describes what 'jaggies' are?",
-				a: [
-					"Stair-step artifacts or jagged distortions along lines caused by inconsistent pixel step ratios",
-					"Unwanted extra pixels that connect diagonally at corners, creating thick spots",
-					"Smooth color transitions created by blending intermediate shades along boundaries",
-					"Distortions caused by reducing the total number of colors in an image palette",
-				],
-				c: 0,
-			},
-			{
-				q: "How do you fix jaggies along a line or curve in pixel artwork?",
-				a: [
-					"Adjust the pixel placement so that the step ratios are consistent or transition smoothly along the length of the line",
-					"Flood-fill adjacent background pixels using the paint bucket tool to blur the edges",
-					"Double the number of pixels at every step corner to make the line thicker",
-					"Scale down the canvas grid size without changing the original pixel coordinates",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art, what best describes what 'doubles' are?",
-				a: [
-					"Pixels that are connected to two or more adjacent pixels along an outline, creating unwanted thick spots or corners",
-					"Pixels that are rendered with twice the normal opacity or brightness",
-					"Duplicate layers created when copying and pasting artwork in an editor",
-					"Pixels that change color dynamically during a color cycling animation",
-				],
-				c: 0,
-			},
-			{
-				q: "How do you fix 'doubles' in a pixel artwork?",
-				a: [
-					"Erase or remove the redundant extra pixels along the line so that it maintains a clean, single-pixel width",
-					"Apply a Gaussian blur filter to smooth out the extra pixels into the background",
-					"Increase the canvas grid size from 32x32 to 64x64 to hide the extra pixels",
-					"Use the Paint Bucket tool to fill the surrounding area with an intermediate shade",
-				],
-				c: 0,
-			},
-			{
-				q: "Use the mini Piskel below to fix the jaggies and doubles in cat_outline. Open the Canvas, choose the Eraser or Pencil, and clean the outline.",
-				a: [
-					"I repaired the outline so it has consistent steps and no redundant pixels",
-					"I left the jaggies and doubles unchanged",
-					"I filled the entire canvas with a solid color",
-					"I blurred the image instead of editing individual pixels",
-				],
-				c: 0,
-				i: false,
-				interaction: {
-					type: "piskel-practice",
-					width: 32,
-					height: 32,
-					pixels:
-						"12,6 13,6 17,6 18,6 12,7 14,7 17,7 19,7 12,8 15,8 16,8 19,8 11,9 20,9 11,10 20,10 11,11 20,11 10,12 21,12 10,13 21,13 9,14 22,14 9,15 22,15 9,16 22,16 9,17 22,17 8,18 23,18 8,19 23,19 26,19 27,19 8,20 23,20 25,20 28,20 8,21 23,21 26,21 28,21 8,22 12,22 19,22 23,22 26,22 28,22 8,23 12,23 14,23 17,23 19,23 23,23 24,23 25,23 28,23 9,24 12,24 14,24 17,24 19,24 22,24 27,24 10,25 11,25 12,25 14,25 15,25 16,25 17,25 19,25 20,25 21,25 22,25 23,25 24,25 25,25 26,25 12,26 13,26 14,26 17,26 18,26 19,26",
-					solutionPixels:
-						"13,6 18,6 12,7 14,7 17,7 19,7 12,8 15,8 16,8 19,8 11,9 20,9 11,10 20,10 11,11 20,11 10,12 21,12 10,13 21,13 9,14 22,14 9,15 22,15 9,16 22,16 9,17 22,17 8,18 23,18 8,19 23,19 26,19 27,19 8,20 23,20 25,20 28,20 8,21 23,21 26,21 28,21 8,22 12,22 19,22 23,22 26,22 28,22 8,23 12,23 14,23 17,23 19,23 23,23 24,23 25,23 28,23 9,24 12,24 14,24 17,24 19,24 22,24 27,24 10,25 11,25 12,25 14,25 15,25 16,25 17,25 19,25 20,25 21,25 23,25 24,25 25,25 26,25 12,26 13,26 14,26 17,26 18,26 19,26",
-				},
-			},
-			{
-				q: "In pixel art anti-aliasing, how do you determine which boundary pixels along an edge should be adjusted?",
-				a: [
-					"Select pixels along the boundary or diagonal steps between distinct color regions where harsh, irregular transitions occur",
-					"Select all pixels along the outer border of the entire canvas grid",
-					"Select only the interior pixels located at the center of the largest shape",
-					"Select pixels that already share identical color values with all adjacent neighbors",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art anti-aliasing, what intermediate colors should be assigned to the adjusted boundary pixels?",
-				a: [
-					"In-between (blend) colors calculated between the foreground object color and the background color to soften the edge transition",
-					"Pure black or pure white regardless of the colors of the surrounding regions",
-					"Highly saturated primary colors to sharpen the boundary contrast",
-					"Random palette colors to create a dithered noise texture",
-				],
-				c: 0,
-			},
-			// {
-			// 	q: "Anti-alias the blue_green_pattern in the mini Piskel. Add intermediate blue-green blend pixels along the pattern boundary.",
-			// 	a: [
-			// 		"I identified the blue-green boundary pixels and replaced selected edge pixels with intermediate blue-green blend colors.",
-			// 		"I deleted every boundary pixel and left the canvas transparent.",
-			// 		"I filled the pattern with one solid color.",
-			// 		"I used only the original blue and green colors without any intermediate edge pixels.",
-			// 	],
-			// 	c: 0,
-			// 	i: false,
-			// 	interaction: {
-			// 		type: "piskel-practice",
-			// 		width: 32,
-			// 		height: 32,
-			// 		palette: ["#0000ff", "#0080c0", "#008080", "#40c040", "#00ff00"],
-			// 		pixels:
-			// 			"................................\n................................\n................................\n................................\n................................\n................................\n................................\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGGGGGGG.......\n.....BBBBBBBBBBBBBBGGBGBB.......\n.....BBBBBBBBBBBBBBBBGBGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBBGGGGGGGGGG.......\n.....BBBBBBBBBBBBGGBGBGBG.......\n.....BBBBBBBBBBBBGBGBGBGG.......\n.....BBBBBBBBBBBBBBGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n.....BBBBBBBBBGGGGGGGGGGG.......\n................................\n................................",
-			// 		solutionChangedPixels:
-			// 			"12,12:#008080 14,13:#0080c0 16,18:#40c040 14,23:#008080 17,23:#0080c0 19,24:#40c040",
-			// 	},
-			// },
-			{
-				q: "Select all warm, or happy, colors.",
-				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
-				c: 0,
-				i: false,
-				interaction: {
-					type: "multi-select",
-					options: [
-						"Red",
-						"Orange",
-						"Yellow",
-						"Blue",
-						"Purple",
-						"Brown",
-						"Grey",
-					],
-					correctAnswers: ["Red", "Orange", "Yellow"],
-				},
-			},
-			{
-				q: "Select all cool, or sad, colors.",
-				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
-				c: 3,
-				i: false,
-				interaction: {
-					type: "multi-select",
-					options: [
-						"Red",
-						"Orange",
-						"Yellow",
-						"Blue",
-						"Purple",
-						"Brown",
-						"Grey",
-					],
-					correctAnswers: ["Blue", "Purple"],
-				},
-			},
-			{
-				q: "Select all neutral colors.",
-				a: ["Red", "Orange", "Yellow", "Blue", "Purple", "Brown", "Grey"],
-				c: 5,
-				i: false,
-				interaction: {
-					type: "multi-select",
-					options: [
-						"Red",
-						"Orange",
-						"Yellow",
-						"Blue",
-						"Purple",
-						"Brown",
-						"Grey",
-					],
-					correctAnswers: ["Brown", "Grey"],
-				},
-			},
-			{
-				q: "In pixel art, how is 'color cycling' performed to simulate motion (such as flowing water, fire, or rising smoke)?",
-				a: [
-					"By sequentially shifting palette colors so that the colors visually move along the intended direction of motion without changing pixel positions",
-					"By recalculating and moving the physical pixel x,y coordinates frame by frame across the canvas",
-					"By dynamically scaling the grid resolution while applying 3D spline keyframe interpolation",
-					"By applying a convolution filter that randomly scatters pixel colors across the screen",
-				],
-				c: 0,
-			},
-			{
-				q: "Given a specific light source location in a pixel artwork, how do you determine which pixels on an object to edit for highlights and shadows?",
-				a: [
-					"Identify surfaces directly facing toward the light source to add highlights (tints) and surfaces facing away to add shadows (shades)",
-					"Color all outer boundary pixels along the edges of the object inward toward the center (pillow shading)",
-					"Select pixels randomly across the flat fill area regardless of light direction",
-					"Edit only the diagonal corner pixels to perform anti-aliasing",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art, how does the Hue Shift method define what colors to edit pixels to when applying highlights (tints) versus shadows (shades)?",
-				a: [
-					"Tints decrease Hue and Saturation while increasing Brightness; shades increase Hue and Saturation while decreasing Brightness",
-					"Tints increase Hue and Saturation while decreasing Brightness; shades decrease Hue and Saturation while increasing Brightness",
-					"Tints and shades are created exclusively by blending pure white or pure black over the base color",
-					"Tints double the RGB values, while shades halve the RGB values without shifting Hue",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art, what is the primary purpose of 'shading', and what common shading error should be avoided?",
-				a: [
-					"Shading uses color gradients based on a light source to create 3D depth, and artists should avoid 'pillow shading', which incorrectly shades inward equally from all outer edges.",
-					"Shading scales up the resolution of the canvas grid to hide pixelation, and artists should avoid using dark color palettes.",
-					"Shading replaces line outlines with anti-aliased pixels, and artists should avoid using more than one color shade per object.",
-					"Shading shifts the hue of diagonal lines, and artists should avoid drawing smooth curves.",
-				],
-				c: 0,
-			},
-			{
-				q: "In pixel art, what is 'dithering' and why is it used?",
-				a: [
-					"Dithering uses interleaved pixel patterns (such as checkerboards or dot grids) of a limited set of colors to simulate smooth color gradients or in-between shades.",
-					"Dithering automatically detects and erases duplicate pixels along single-pixel outlines.",
-					"Dithering increases spatial resolution by interpolating extra pixels between existing grid cells.",
-					"Dithering shifts palette colors sequentially across frames to animate water or fire without moving pixels.",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the three primary sources of error that lead to information loss when representing continuous images as digital point samples?",
-				a: [
-					"Intensity quantization, spatial aliasing, and temporal aliasing",
-					"Pillow shading, banding, and jaggies",
-					"Direct illumination, global illumination, and specular reflection",
-					"Forward kinematics, inverse kinematics, and cyclic coordinate descent",
-				],
-				c: 0,
-			},
-			{
-				q: "In image processing, how is brightness typically adjusted for a digital image, and how are pixel values constrained?",
-				a: [
-					"By multiplying pixel values by a scaling constant c (c &gt; 1 to brighten, c &lt; 1 to darken) and clamping results between 0 and 255",
-					"By adding a constant shift to all pixels without enforcing any upper or lower bounding limits",
-					"By swapping the red and blue color channels across all pixels on the grid",
-					"By calculating a 2D derivative filter and taking finite difference convolutions",
-				],
-				c: 0,
-			},
-			{
-				q: "How is image contrast adjusted relative to mean luminance (L)?",
-				a: [
-					"By scaling each color channel's deviation from mean luminance using a factor s: Color\_new = L + s \* (Color - L)",
-					"By multiplying all pixels by mean luminance and dividing by 255",
-					"By subtracting mean luminance from all pixels to turn the image completely black",
-					"By shifting palette indices sequentially without modifying pixel brightness",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a 2D convolution filter process a digital image to compute new pixel values?",
-				a: [
-					"By sliding a matrix kernel across the image grid, multiplying overlapping filter weights with neighbor pixel values, and summing the products together",
-					"By sequentially shifting color palette indices over time while keeping pixel grid coordinates stationary",
-					"By scaling pixel coordinate dimensions to eliminate stair-step jaggies along diagonal lines",
-					"By tracing rays from a camera position to calculate intersections with geometric primitives",
-				],
-				c: 0,
-			},
-			{
-				q: "What does this filter do?",
-				a: [
-					"Gaussian smoothing (blurring) and noise reduction by computing a center-weighted average of neighboring pixels",
-					"Edge detection by calculating spatial intensity differences along image boundaries",
-					"High-pass sharpening by amplifying high-frequency contrast details",
-					"Color cycling animation by shifting palette indices sequentially over time",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image1.png",
-			},
-			{
-				q: "In image processing, what is the primary function of a Horizontal Sobel filter?",
-				a: [
-					"To compute horizontal spatial derivatives along adjacent columns, detecting vertical edges and lines in an image",
-					"To compute vertical spatial derivatives along adjacent rows, detecting horizontal edges and lines in an image",
-					"To apply uniform Gaussian blurring across all pixels to reduce high-frequency noise",
-					"To shift palette colors sequentially over time to create a color cycling animation",
-				],
-				c: 0,
-			},
-			{
-				q: "In image processing, what is the primary function of a Vertical Sobel filter?",
-				a: [
-					"To compute vertical spatial derivatives along adjacent rows, detecting horizontal edges and lines in an image",
-					"To compute horizontal spatial derivatives along adjacent columns, detecting vertical edges and lines in an image",
-					"To scale pixel values by a constant factor c to adjust global image contrast",
-					"To sample pixel colors directly from the canvas using an eyedropper tool",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is Motion Capture primarily used in 3D animation and game development?",
-				a: [
-					"To easily record the naturalness, subtlety, and complex nuance of real human motion that is tedious to keyframe manually",
-					"To generate 3D polygonal surface meshes from 2D raster images automatically",
-					"To bypass spatial aliasing and intensity quantization errors during image rendering",
-					"To eliminate the need for joint degrees of freedom in skeletal rigging",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following represents the main alternatives to Motion Capture for generating 3D character motion?",
-				a: [
-					"Keyframe animation (with spline interpolation), Forward/Inverse Kinematics, and physics-based or procedural animation",
-					"Color cycling, dithering, and anti-aliasing pixel placement",
-					"Horizontal and vertical Sobel filtering combined with Gaussian blurring",
-					"Ray casting, direct illumination, and bounding volume hierarchy acceleration",
-				],
-				c: 0,
-			},
-			{
-				q: "Which motion capture system offers high accuracy and facial tracking capabilities but suffers from camera occlusions and requires manual post-processing?",
-				a: [
-					"Optical Motion Capture",
-					"Magnetic Motion Capture",
-					"Mechanical Motion Capture",
-					"Inertial Trackers",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary technical limitation of Inertial Trackers when used for motion capture?",
-				a: [
-					"Rapid accumulated integration drift error over time, requiring periodic resetting",
-					"Frequent line-of-sight occlusions caused by overlapping body parts",
-					"High sensitivity to interference from surrounding metallic objects",
-					"A strict 2–3 meter radius boundary around a central transmitter",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle of animation defines the rigidity and mass of an object by distorting its shape during movement while keeping its total volume strictly constant?",
-				a: [
-					"Squash and Stretch",
-					"Slow In and Slow Out",
-					"Secondary Action",
-					"Straight Ahead Action",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle of animation uses the frame spacing of an action to define the weight, mass, size, and emotional state of an object or character?",
-				a: ["Timing", "Follow Through", "Staging", "Secondary Action"],
-				c: 0,
-			},
-			{
-				q: "Which principle prepares the audience for a major action through a preliminary movement, such as crouching down before a jump or pulling back a foot before kicking?",
-				a: [
-					"Anticipation",
-					"Secondary Action",
-					"Exaggeration",
-					"Slow In and Slow Out",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle ensures that an idea, expression, or mood is unmistakably clear to the audience by directing their focus to the main focal point (often utilizing clear silhouettes)?",
-				a: ["Staging", "Squash and Stretch", "Arcs", "Follow Through"],
-				c: 0,
-			},
-			{
-				q: "Which principle describes loose appendages continuing to move past a stopping point (Follow Through) and starting a new motion before the previous one completes (Overlapping Action)?",
-				a: [
-					"Follow Through and Overlapping Action",
-					"Straight Ahead vs. Pose-to-Pose",
-					"Exaggeration",
-					"Slow In and Slow Out",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle contrasts creating motion sequentially frame-by-frame for spontaneous action (Straight Ahead) with planning key poses first and filling inbetweens for controlled timing (Pose-to-Pose)?",
-				a: [
-					"Straight Ahead Action and Pose-to-Pose Action",
-					"Forward Kinematics vs. Inverse Kinematics",
-					"Color Cycling and Palette Swapping",
-					"Follow Through and Overlapping Action",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle adjusts inbetween frame spacing closer to extreme poses so that objects accelerate smoothly out of one pose and decelerate into the next?",
-				a: [
-					"Slow In and Slow Out",
-					"Squash and Stretch",
-					"Follow Through",
-					"Secondary Action",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle dictates that natural visual paths of action for living forms follow curved pathways rather than stiff, linear trajectories?",
-				a: ["Arcs", "Staging", "Exaggeration", "Appeal"],
-				c: 0,
-			},
-			{
-				q: "Which principle accentuates the core essence of an emotion, action, or design to make it more believable and entertaining without breaking the scene's internal logic?",
-				a: ["Exaggeration", "Timing", "Anticipation", "Straight Ahead Action"],
-				c: 0,
-			},
-			{
-				q: "Which principle refers to a subordinate action that results directly from a primary action (such as facial expressions shifting during body movement) to heighten scene interest?",
-				a: [
-					"Secondary Action",
-					"Anticipation",
-					"Overlapping Action",
-					"Squash and Stretch",
-				],
-				c: 0,
-			},
-			{
-				q: "Which principle creates charm, pleasing design, and character charisma while explicitly avoiding stiff, symmetrical 'twin' poses?",
-				a: ["Appeal", "Staging", "Timing", "Arcs"],
-				c: 0,
-			},
-			{
-				q: "Which of the following room examples represents a 1 Degree-of-Freedom (DOF) hinge joint?",
-				a: [
-					"A standard room door connected to its frame, rotating strictly around a single axis",
-					"A swivel desktop camera mount allowing full pitch, roll, and yaw rotations",
-					"A computer mouse moving across a flat desk in two translational directions",
-					"A ceiling fan attached via a multi-directional ball-and-socket mount",
-				],
-				c: 0,
-			},
-			{
-				q: "Which of the following room examples represents a 3 Degrees-of-Freedom (DOF) gimbal joint?",
-				a: [
-					"Your elbow joint allowing flexion/extension and pronation/supination",
-					"A cabinet door that opens and closes along a single fixed hinge axis",
-					"A laptop lid opening and closing relative to its keyboard base",
-					"A desk drawer pulling straight out along a linear track",
-				],
-				c: 0,
-			},
-
-			{
-				q: "For the robot arm on the right, how many degrees of freedom does it have?",
-				a: ["3", "4", "5", "6"],
-				c: 3,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image2.png",
-			},
-
-			{
-				q: "In 3D keyframe animation (such as in Blender), how should keyframe timing be adjusted to make a bouncing ball appear lighter?",
-				a: [
-					"Move keyframes closer together to reduce frame counts, causing the ball to move faster and react quickly due to lower mass and momentum",
-					"Space keyframes farther apart to increase overall frame duration and slow down all movements",
-					"Keep keyframes evenly spaced at equal intervals without accelerating or decelerating",
-					"Lock all keyframe position channels to prevent spatial movement",
-				],
-				c: 0,
-			},
-			{
-				q: "How should scale keyframes be modified on impact to communicate that a bouncing ball is lighter and more flexible?",
-				a: [
-					"Increase squash deformation on the impact keyframe (flattening along the impact axis while expanding horizontally), and stretch along the path of action before/after impact",
-					"Lock scale values strictly to (1.0, 1.0, 1.0) to maintain rigid geometric symmetry",
-					"Scale down the ball's dimensions equally in all directions by 50% upon hitting the ground",
-					"Invert the scale values so the ball expands vertically and shrinks horizontally during ground contact",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary operational difference between Forward Kinematics (FK) and Inverse Kinematics (IK) in character posing?",
-				a: [
-					"In FK, the animator specifies joint angles to compute end-effector positions; in IK, the animator specifies the target end-effector position to compute required joint angles.",
-					"In FK, character motion is calculated using physical forces; in IK, motion is keyframed frame-by-frame by hand.",
-					"In FK, joints are restricted to 1 Degree-of-Freedom hinges; in IK, joints operate as 3 Degree-of-Freedom gimbals.",
-					"In FK, end-effector locations are fixed in space; in IK, joint rotations cannot be modified after rigging.",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is Inverse Kinematics (IK) computationally more challenging to solve than Forward Kinematics (FK)?",
-				a: [
-					"IK can yield multiple possible joint angle solutions for a single target position or no solution if the target is out of reach, requiring complex optimization algorithms.",
-					"IK requires rendering ray-surface intersections across the entire 3D mesh before computing bone locations.",
-					"IK converts vector skeleton transforms into 2D raster point samples, causing spatial aliasing errors.",
-					"IK requires manual keyframe placement for every intermediate frame without computer interpolation.",
-				],
-				c: 0,
-			},
-			{
-				q: "What key similarity is shared between Forward Kinematics and Inverse Kinematics?",
-				a: [
-					"Both systems operate on hierarchical skeletal chains of joints and links to pose articulated structures for keyframe animation.",
-					"Both systems rely on 2D convolution filters to detect spatial intensity boundaries.",
-					"Both systems cycle color palette indices over time to simulate physical motion without moving mesh vertices.",
-					"Both systems resolve temporal aliasing artifacts by adjusting camera shutter speeds.",
-				],
-				c: 0,
-			},
-			{
-				q: "In Cyclic Coordinate Descent (CCD) for Inverse Kinematics, in what order are joint axes 1 through 5 evaluated for a robotic arm whose Joint 1 is at the base and Joint 5 is closest to the end-effector?",
-				a: [
-					"Axis 5 -&gt; Axis 4 -&gt; Axis 3 -&gt; Axis 2 -&gt; Axis 1 (starting closest to the end-effector and moving toward the base)",
-					"Axis 1 -&gt; Axis 2 -&gt; Axis 3 -&gt; Axis 4 -&gt; Axis 5 (starting at the base and moving toward the end-effector)",
-					"Axis 1 and Axis 5 simultaneously, followed by Axis 2, Axis 3, and Axis 4",
-					"In random sequence determined at each solver iteration",
-				],
-				c: 0,
-			},
-			{
-				q: "In Inverse Kinematics using Cyclic Coordinate Descent (CCD), how many times is each joint evaluated before the solver stops?",
-				a: [
-					"It repeats iteratively until the end-effector reaches the target, or until a pre-specified maximum iteration limit is reached",
-					"Exactly once per skeletal hierarchy chain regardless of target distance",
-					"Always exactly 10 times, after which it produces an analytical error",
-					"Zero times, because CCD evaluates joint rotations simultaneously in a single matrix pass",
-				],
-				c: 0,
-			},
-			{
-				q: "For the blue robot arm, what happens to the circled joint (the outermost joint) in the first step of Cyclic Coordinate Descent?",
-				a: [
-					"The joint rotates to minimize the distance between the end-effector (tip) and the green target point.",
-					"The joint moves directly toward the target without rotating.",
-					"The joint closest to the base rotates first.",
-					"All joints rotate simultaneously toward the target.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image3.png",
-			},
-			{
-				q: "In the Jacobian method for Inverse Kinematics, what do the 3 rows and N columns of the Jacobian matrix (J) represent for a single end-effector?",
-				a: [
-					"Rows represent spatial Cartesian coordinates (ex, ey, ez) of the end-effector in 3D world space, and columns represent each of the N joint DOFs (q1, q2, ..., qn)",
-					"Rows represent animation frame numbers, and columns represent 2D pixel grid indices",
-					"Rows represent joint rotation angles, and columns represent bone material densities",
-					"Rows represent light source positions, and columns represent camera FOV angles",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image4.png",
-			},
-			{
-				q: "For the Jacobian method, what do these two lines mean?",
-				a: [
-					"Calculate the required changes to the joint degrees of freedom using the pseudo-inverse of the Jacobian, then apply those changes by updating the joint positions/angles by a small step.",
-					"Calculate the distance to the target, then move the entire arm directly toward it.",
-					"Calculate the rotation of the end-effector, then reset all joint angles.",
-					"Calculate the current joint positions, then move every joint simultaneously to the target.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image5.png",
-			},
-			{
-				q: "For Cyclic Coordinate Descent, what happens to this bone structure from this point onwards?",
-				a: [
-					"Bone 2 rotates first around its joint to minimize the distance between the end-effector and target. Then Bone 1 rotates, and the process repeats.",
-					"Bone 1 rotates first, followed by Bone 2.",
-					"Both bones rotate simultaneously toward the target.",
-					"The bones move independently without changing their joint angles.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image6.png",
-			},
-
-			{
-				q: "In the Boids model, what is the primary purpose of the 'Separation' rule?",
-				a: [
-					"To avoid crowding and prevent collisions with nearby flockmates",
-					"To match heading direction and movement speed with nearby flockmates",
-					"To steer toward the average center position of nearby flockmates",
-					"To push boids away from static environment obstacles",
-				],
-				c: 0,
-			},
-			{
-				q: "In the Boids model, how does the 'Alignment' rule govern an individual boid's steering?",
-				a: [
-					"It steers the boid to match its velocity (speed and heading direction) with nearby flockmates",
-					"It calculates the shortest path to an external target point in world space",
-					"It forces all boids to maintain identical 3D scale transforms across frames",
-					"It steers the boid away from the center of mass of the local group",
-				],
-				c: 0,
-			},
-			{
-				q: "In the Boids model, what is the function of the 'Cohesion' rule?",
-				a: [
-					"To steer each boid toward the average position (flock center) of its nearby flockmates to keep the group together",
-					"To maintain a mandatory minimum distance between adjacent boids to prevent overlapping meshes",
-					"To align the local coordinate system of each boid with global world axes",
-					"To accelerate boids out of scene boundaries back into view",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the Seek steering behavior calculate a boid's desired velocity relative to a target?",
-				a: [
-					"It sets a vector pointing directly from the boid's current position toward the target position at maximum speed",
-					"It sets a vector pointing directly away from the target position at maximum speed",
-					"It calculates the average velocity of all surrounding boids in the neighborhood",
-					"It projects a perpendicular offset vector relative to a 3D path curve",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary difference in desired velocity calculation between Seek and Flee steering behaviors?",
-				a: [
-					"Seek sets desired velocity toward the target (target - boid position), while Flee sets desired velocity directly away from the target (boid position - target)",
-					"Seek uses joint rotation angles, while Flee uses end-effector world coordinates",
-					"Seek applies a 2D convolution matrix, while Flee scales luminance contrast",
-					"Seek requires global illumination, while Flee uses direct ray casting",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the Arrival steering behavior modify a boid's desired velocity as it approaches a target point?",
-				a: [
-					"It scales desired speed down proportionally to the remaining distance once inside a slowing radius, enabling a smooth stop at the target",
-					"It maintains maximum speed through the target and reverses direction immediately after passing it",
-					"It pushes the boid away at maximum speed whenever the target is within a 3-meter boundary",
-					"It matches the average velocity vector of all nearby flockmates to maintain group formation",
-				],
-				c: 0,
-			},
-			{
-				q: "How does the Path Following steering behavior determine whether a boid needs to apply a steering force?",
-				a: [
-					"It predicts the boid's future position, projects it onto the path spine, and applies a Seek force if the projected point strays outside the path corridor radius",
-					"It locks the boid's transform strictly to a spline curve parameter t, preventing any lateral deviation",
-					"It applies a constant Flee vector away from all path waypoints to avoid environmental collisions",
-					"It calculates the Jacobian inverse matrix of the boid's local skeletal chain at every frame",
-				],
-				c: 0,
-			},
-			{
-				q: "What underlying basic steering behavior is triggered when a boid strays outside its path boundary during Path Following?",
-				a: [
-					"Seek (directed toward a target point projected further ahead along the path spine)",
-					"Flee (directed away from the center of mass of nearby flockmates)",
-					"Obstacle Avoidance (producing outward repelling vectors from static geometry)",
-					"Forward Kinematics (evaluating joint rotation angles explicitly)",
-				],
-				c: 0,
-			},
-			{
-				q: "What are the primary inputs required by a Ray Casting rendering function?",
-				a: [
-					"A 3D scene (containing a camera, light sources, and surface geometry) along with target image dimensions (width and height)",
-					"A 2D raster bitmap, a 3x3 Gaussian convolution matrix, and a color gradient palette",
-					"An articulated skeleton hierarchy, joint rotation angles, and end-effector target positions",
-					"A set of keyframe splines, squash and stretch scale factors, and boid neighborhood radii",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the primary output generated by a Ray Casting algorithm?",
-				a: [
-					"A 2D image where each pixel stores the radiance computed at the first ray-surface intersection point in the 3D scene",
-					"A 3D polygonal mesh generated by subdividing coarse control cages",
-					"A list of joint rotation increments derived from a Jacobian inverse solver",
-					"A 1D array of velocity steering vectors for crowd boids",
-				],
-				c: 0,
-			},
-			{
-				q: "Geometrically on a continuous View Plane, how many mathematical points P exist versus computationally during digital Ray Casting?",
-				a: [
-					"Infinitely many points geometrically on a continuous plane, but exactly width x height discrete sample points P when discretized into a digital pixel grid",
-					"Exactly 256 points geometrically, and infinitely many points when rendered to a digital pixel grid",
-					"Always exactly 4 points P corresponding strictly to the four corners of the camera frustum",
-					"Zero points P, because light rays intersect scene primitives directly without passing through a view plane",
-				],
-				c: 0,
-			},
-			{
-				q: "In the 3D parametric ray equation P = P0 + tV, what does the parameter 't' represent?",
-				a: [
-					"A scalar parameter representing distance along direction vector V from origin P0 to point P",
-					"The 3D Cartesian coordinates of the virtual camera lens center",
-					"The color intensity value of the background environment map",
-					"The 2D pixel index along the height of the target view plane",
-				],
-				c: 0,
-			},
-			{
-				q: "Why are Ray-Triangle intersection tests essential in 3D ray casting and ray tracing?",
-				a: [
-					"Because triangles are the primary geometric primitive for complex 3D meshes, and finding the closest triangle intersection identifies the visible surface at a pixel",
-					"Because triangles convert 3D vertex coordinates into 2D raster pixels without evaluating light source radiance",
-					"Because testing triangles eliminates the need for bounding volume hierarchy acceleration structures",
-					"Because triangles automatically enforce joint rotation limits in character inverse kinematics",
-				],
-				c: 0,
-			},
-			{
-				q: "When a ray does not intersect a simple bounding volume, skipping the intersection tests for all objects contained inside that volume makes the ray tracing computation:",
-				a: [
-					"Faster, because it immediately prunes expensive ray-primitive intersection tests for all enclosed objects",
-					"Slower, because bounding volume tests add algorithmic overhead without eliminating candidate primitives",
-					"Neither faster nor slower, because bounding volumes are only used for camera view plane projections",
-					"Slower, because it requires re-evaluating joint rotation angles across the entire scene graph",
-				],
-				c: 0,
-			},
-			{
-				q: "How does a Bounding Volume Hierarchy (BVH) organize bounding volumes across a scene graph?",
-				a: [
-					"It arranges bounding volumes in a tree hierarchy where the bounding volume of an interior node contains all of its child nodes",
-					"It partitions 3D space into a uniform grid of fixed-size cubic cells",
-					"It projects all mesh geometry onto a flat 2D view plane without parent-child nodes",
-					"It sorts surface primitives strictly by their material transparency coefficients",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does hierarchical bounding volume traversal accelerate ray-scene intersection testing?",
-				a: [
-					"If a ray misses a parent node's bounding volume, the algorithm can skip testing all child primitives inside that branch",
-					"It replaces 3D vector equations with 2D convolution matrix multiplication",
-					"It forces all secondary shadow rays to evaluate at a fixed constant speed",
-					"It locks all camera frustum angles to prevent spatial aliasing distortions",
-				],
-				c: 0,
-			},
-			{
-				q: "If a ray intersects the bounding box of node 3 in a Bounding Volume Hierarchy, what do we do?",
-				a: [
-					"Ignore node 3 because the ray has already intersected its bounding box.",
-					"Test the bounding boxes of node 3's children (D, E, and F), then test the actual objects in any intersected leaf nodes.",
-					"Immediately test every object in the entire scene.",
-					"Stop tracing the ray because an intersection has been found.",
-				],
-				c: 1,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image7.png",
-			},
-			{
-				q: "For the Uniform Grid and ray in the figure, which objects do we not need to perform ray intersection with?",
-				a: ["A and B", "D, E, and F", "A, D, and E", "B, C, and F"],
-				c: 1,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image8.png",
-			},
-			{
-				q: "In the figure with the red rectangle and blue circle, explain why the grid is split up this way.",
-				a: [
-					"To create smaller cells around objects and larger cells in empty areas, reducing unnecessary intersection tests.",
-					"To make every grid cell the same size.",
-					"To ensure rays intersect every object in the scene.",
-					"To increase the number of intersection tests performed.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image9.png",
-			},
-			{
-				q: "What does the bottom part of the fraction do in the lighting formula?",
-				a: [
-					"Controls how much light intensity decreases with distance from the light source through constant, linear, and quadratic attenuation.",
-					"Controls the direction the light travels.",
-					"Determines how reflective the object's surface is.",
-					"Controls the angle at which light reflects toward the viewer.",
-				],
-				c: 0,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image10.png",
-			},
-			{
-				q: "For a Spot Light, why do we take the dot product of vectors D and L?",
-				a: [
-					"To calculate the distance between the light source and the object.",
-					"To determine how closely the light's direction aligns with the direction toward the object, controlling spotlight falloff.",
-					"To determine how much light reflects off the object's surface.",
-					"To calculate the angle between the viewer and the reflected light.",
-				],
-				c: 1,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image11.png",
-			},
-			{
-				q: "For the specular component of Phong's model, what is the effect of taking the dot product of vectors V and R?",
-				a: [
-					"Determines how much light is absorbed by the surface.",
-					"Calculates the distance between the viewer and the object.",
-					"Measures how closely the viewer's direction aligns with the reflected light direction, controlling specular brightness.",
-					"Determines the direction of the light source.",
-				],
-				c: 2,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image12.png",
-			},
-			{
-				q: "In a 3D mesh of an indoor room scene, which polygon surface would have a non-zero Emission component (IE) in its illumination calculation?",
-				a: [
-					"A polygon belonging to a ceiling light fixture panel or light bulb emitting light directly into the room",
-					"A polygon belonging to a wooden desk surface reflecting diffuse light from an overhead lamp",
-					"A polygon belonging to a glass mirror reflecting sharp specular highlights",
-					"A polygon belonging to a carpeted floor receiving indirect ambient light",
-				],
-				c: 0,
-			},
-			{
-				q: "If there are X number of light sources, how many diffuse component terms do we compute? How many ambient terms do we compute?",
-				a: [
-					"X diffuse terms and X ambient terms.",
-					"1 diffuse term and X ambient terms.",
-					"X diffuse terms and 1 ambient term.",
-					"1 diffuse term and 1 ambient term.",
-				],
-				c: 2,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image13.png",
-			},
-			{
-				q: "If there are X number of light sources, how many diffuse component terms do we compute? How many ambient terms do we compute?",
-				a: [
-					"X diffuse terms and X ambient terms.",
-					"1 diffuse term and X ambient terms.",
-					"X diffuse terms and 1 ambient term.",
-					"1 diffuse term and 1 ambient term.",
-				],
-				c: 2,
-				i: "./assets/quizimages/lau-gfxfinalpractice/image14.png",
-			},
-		],
-	},
 };
 
 window.questionCodes = {

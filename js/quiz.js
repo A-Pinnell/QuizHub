@@ -725,6 +725,18 @@ const activeQuizTheme = mixedStudyActive
 				? "blended"
 				: "quizhub"
 		: selectedQuizTheme;
+const courseQuizCatalog = window.QuizHubDevScenes.quizCatalog;
+const courseFinalExamQuiz = (courseQuizCatalog[category] || []).find(
+	(quiz) => quiz.id === "finalExam",
+);
+const isCourseFinalExam =
+	requestedQuiz === "finalExam" &&
+	Array.isArray(courseFinalExamQuiz?.focusSections);
+const courseFinalExamSections = isCourseFinalExam
+	? courseFinalExamQuiz.focusSections.filter((section) =>
+			Array.isArray(questionBank[category]?.finalExam?.[section.id]),
+		)
+	: [];
 const socIndiReviewKey =
 	requestedQuiz === "reviewQuiz"
 		? "review"
@@ -741,7 +753,12 @@ const socIndiReviewSections =
 		: null;
 const availableReviewSections = socIndiReviewSections
 	? Object.keys(socIndiReviewSections)
-	: [];
+	: courseFinalExamSections.map((section) => section.id);
+const hasSelectableReviewSections =
+	Boolean(socIndiReviewSections) || courseFinalExamSections.length > 0;
+const sectionFocusTitle = isCourseFinalExam
+	? "slide content"
+	: "review sections";
 const requestedReviewSections = params.get("reviewSections");
 let selectedReviewSections =
 	requestedReviewSections === null
@@ -810,6 +827,11 @@ function getSelectedQuestionBank(
 	bankSource = questionBank,
 	requireExactQuiz = false,
 ) {
+	if (courseFinalExamSections.length) {
+		return selectedReviewSections.flatMap(
+			(section) => bankSource[category]?.finalExam?.[section] || [],
+		);
+	}
 	if (!socIndiReviewSections) {
 		return resolveQuestionBank(
 			category,
@@ -1983,8 +2005,14 @@ if (requestedTimeLimit !== null) {
 	if (timeOption) timeOption.checked = true;
 }
 
-if (socIndiReviewSections) {
+if (hasSelectableReviewSections) {
 	reviewSectionTrigger.hidden = false;
+	document.getElementById("reviewSectionTitle").textContent =
+		`Choose ${sectionFocusTitle}`;
+	document.querySelector(".review-section-description").textContent =
+		isCourseFinalExam
+			? "Choose one or more slide-content groups to include."
+			: "Choose one or more sections to include.";
 	availableReviewSections.forEach((section) => {
 		const label = document.createElement("label");
 		label.className = "review-section-choice";
@@ -1993,7 +2021,10 @@ if (socIndiReviewSections) {
 		checkbox.value = section;
 		checkbox.checked = selectedReviewSections.includes(section);
 		const text = document.createElement("span");
-		text.textContent = section;
+		text.textContent = isCourseFinalExam
+			? courseFinalExamSections.find((item) => item.id === section)?.label ||
+				section
+			: section;
 		label.append(checkbox, text);
 		reviewSectionChoices.appendChild(label);
 		checkbox.addEventListener("change", () => {
@@ -2007,13 +2038,13 @@ if (socIndiReviewSections) {
 			selectedQuestionCount = Number.parseInt(countInput.value, 10);
 			countMax.textContent = `of ${totalAvailable}`;
 			setupCount.textContent = `${totalAvailable} question${totalAvailable === 1 ? "" : "s"} available in the selected sections.`;
-			reviewSectionTrigger.textContent = `Choose review sections (${selectedReviewSections.length} selected)`;
+			reviewSectionTrigger.textContent = `Choose ${sectionFocusTitle} (${selectedReviewSections.length} selected)`;
 			updateQuickPlayVisibility();
 			setupError.textContent = "";
 			publishPartySettings();
 		});
 	});
-	reviewSectionTrigger.textContent = `Choose review sections (${selectedReviewSections.length} selected)`;
+	reviewSectionTrigger.textContent = `Choose ${sectionFocusTitle} (${selectedReviewSections.length} selected)`;
 	reviewSectionTrigger.addEventListener("click", () =>
 		reviewSectionDialog.showModal(),
 	);
@@ -2612,7 +2643,7 @@ function publishPartySettings() {
 		perQuestionTimeMinutes: Number.isInteger(questionMinutes)
 			? questionMinutes
 			: null,
-		reviewSections: socIndiReviewSections ? selectedReviewSections : [],
+		reviewSections: hasSelectableReviewSections ? selectedReviewSections : [],
 	};
 	partyConnection
 		.send({ type: "quiz-config", code: partyRoomCode, config })
@@ -3474,7 +3505,7 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 	networkAnswerPending = false;
 	stopCompetitionCaptcha();
 	updatePartyScoreDisplay();
-	if (Array.isArray(config.reviewSections) && socIndiReviewSections) {
+	if (Array.isArray(config.reviewSections) && hasSelectableReviewSections) {
 		selectedReviewSections = config.reviewSections.filter((section) =>
 			availableReviewSections.includes(section),
 		);
@@ -6173,7 +6204,7 @@ function finishQuiz(reason = "complete") {
 		seen: history.length,
 		completed: reason === "complete",
 		endReason: reason,
-		...(socIndiReviewSections
+		...(hasSelectableReviewSections
 			? { reviewSections: selectedReviewSections }
 			: {}),
 		...(isStatisticsPracticeQuiz
@@ -6562,7 +6593,7 @@ function handleNetworkGameOver(message) {
 			seen: history.length,
 			completed: message.reason !== "ended",
 			endReason: message.reason || "complete",
-			reviewSections: socIndiReviewSections ? selectedReviewSections : [],
+			reviewSections: hasSelectableReviewSections ? selectedReviewSections : [],
 		};
 		try {
 			sessionStorage.setItem("lakeheadQuizResults", JSON.stringify(result));
@@ -6595,8 +6626,8 @@ function readTimingSettings() {
 }
 
 function validateSetup() {
-	if (socIndiReviewSections && selectedReviewSections.length === 0) {
-		setupError.textContent = "Choose at least one review section.";
+	if (hasSelectableReviewSections && selectedReviewSections.length === 0) {
+		setupError.textContent = `Choose at least one ${sectionFocusTitle} section.`;
 		return false;
 	}
 
@@ -6733,7 +6764,9 @@ function beginQuiz() {
 					orderMode,
 					timeLimitMinutes,
 					perQuestionTimeMinutes,
-					reviewSections: socIndiReviewSections ? selectedReviewSections : [],
+					reviewSections: hasSelectableReviewSections
+						? selectedReviewSections
+						: [],
 				},
 			})
 			.catch((error) => {
