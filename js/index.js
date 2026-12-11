@@ -1514,20 +1514,6 @@ document
 	.getElementById("archivedCoursesButton")
 	?.addEventListener("click", openArchivedCourses);
 document
-	.getElementById("archivedCoursesToggle")
-	?.addEventListener("click", (event) => {
-		const toggle = event.currentTarget;
-		const showArchivedCourses = toggle.getAttribute("aria-pressed") !== "true";
-		const archivedCoursesButton = document.getElementById(
-			"archivedCoursesButton",
-		);
-		archivedCoursesButton.hidden = !showArchivedCourses;
-		toggle.setAttribute("aria-pressed", String(showArchivedCourses));
-		toggle.textContent = showArchivedCourses
-			? "Hide archived courses"
-			: "Show archived courses";
-	});
-document
 	.querySelectorAll("[data-close-archived-courses]")
 	.forEach((element) =>
 		element.addEventListener("click", closeArchivedCourses),
@@ -2112,6 +2098,13 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 3.3.2
+- Improved Party Mode Host Display for multi-part questions, including larger content, answer feedback, and Competition Mode controls.
+- Archived Courses now remains available from the main menu, with its visibility toggle moved to the Party Mode lobby.
+- Added alternating Word Match questions to Cloud Computing and Computer Architecture final exams.
+- Word Match randomly hides one to three course-specific terms for players to type.
+
+
 Version 3.3.1
 - Moved Technology, Society and Indigenous People (SOCI-2755) to Archived Courses.
 - Added Cloud Computing and Computer Architecture Final Exam Quick Play options.

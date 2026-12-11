@@ -26,6 +26,7 @@
   const mixedStudyError=document.getElementById("partyMixedError");
   const mixedStudyChoices=document.getElementById("partyMixedSources");
   const categorySelect=document.getElementById("partyCategory");
+  const archivedCoursesToggle=document.getElementById("partyArchivedCoursesToggle");
   const quizSelect=document.getElementById("partyQuiz");
   const lobbyMusic=document.getElementById("partyLobbyMusic");
   const optionsButton=document.getElementById("partyOptionsButton");
@@ -561,6 +562,21 @@
   categorySelect.addEventListener("change",()=>{
     renderQuizOptions();
     updateLaunchAvailability();
+  });
+  archivedCoursesToggle.addEventListener("click",()=>{
+    const showArchived=archivedCoursesToggle.getAttribute("aria-pressed")!=="true";
+    archivedCoursesToggle.setAttribute("aria-pressed",String(showArchived));
+    archivedCoursesToggle.textContent=showArchived
+      ?"Hide archived courses"
+      :"Show archived courses";
+    categorySelect.querySelectorAll("[data-archived-course]").forEach((option)=>{
+      option.hidden=!showArchived;
+    });
+    if(!showArchived&&categorySelect.selectedOptions[0]?.hasAttribute("data-archived-course")){
+      categorySelect.value="CompArch";
+      renderQuizOptions();
+      updateLaunchAvailability();
+    }
   });
   quizSelect.addEventListener("change",()=>updateLaunchAvailability());
   quizModeSelect.addEventListener("change",renderQuizMode);

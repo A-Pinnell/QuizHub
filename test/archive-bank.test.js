@@ -26,3 +26,17 @@ test("archived course banks are split from the regular bank and merge when loade
 		"function",
 	);
 });
+
+test("archived courses stay visible in the main menu and toggle in the party lobby", () => {
+	const mainMenu = fs.readFileSync("index.html", "utf8");
+	const archivedButton = mainMenu.match(
+		/<button(?=[^>]*id="archivedCoursesButton")[^>]*>[\s\S]*?<\/button>/,
+	);
+	assert.ok(archivedButton);
+	assert.doesNotMatch(mainMenu, /id="archivedCoursesToggle"/);
+	assert.doesNotMatch(archivedButton[0], /\shidden(?:\s|>)/);
+
+	const partyLobby = fs.readFileSync("party-lobby.html", "utf8");
+	assert.match(partyLobby, /id="partyArchivedCoursesToggle"/);
+	assert.match(partyLobby, /data-archived-course hidden/);
+});

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <title>QuizHub Party Lobby</title>
-<link rel="stylesheet" href="css/party-lobby.css?v=competition-mode-smooth-theme-v1">
+<link rel="stylesheet" href="css/party-lobby.css?v=archived-course-toggle-v1">
 <link rel="stylesheet" href="css/party-notifications.css?v=party-score-fade">
 <link rel="stylesheet" href="css/preferences.css">
 <link rel="stylesheet" href="css/cover-screen.css">
@@ -16,7 +16,7 @@
 <script src="js/mixed-study.js" defer></script>
 <script src="js/party-config.js?v=nethub-d1-v1" defer></script>
 <script src="js/party-client.js?v=join-leave-notices" defer></script>
-<script src="js/party-lobby.js?v=competition-mode-theme-v1" defer></script>
+<script src="js/party-lobby.js?v=archived-course-toggle-v1" defer></script>
 </head>
 <body>
 <audio id="partyLobbyMusic" src="music/Party.mp3" loop preload="auto"></audio>
@@ -104,13 +104,16 @@
       <label for="partyCategory">Course</label>
       <select id="partyCategory">
         <option value="CompArch">Computer Architecture</option>
-        <option value="CompGFX">Computer Graphics</option>
+        <option value="CompGFX" data-archived-course hidden>Computer Graphics (Archived)</option>
         <option value="CloudComp">Cloud Computing</option>
-        <option value="SocIndi">Society, Individuals and Technology</option>
-        <option value="DataSci">Data Science</option>
-        <option value="SoftEngi">Software Engineering</option>
+        <option value="SocIndi" data-archived-course hidden>Society, Individuals and Technology (Archived)</option>
+        <option value="DataSci" data-archived-course hidden>Data Science (Archived)</option>
+        <option value="SoftEngi" data-archived-course hidden>Software Engineering (Archived)</option>
         <option value="NetHub">NetHub uploads</option>
       </select>
+      <button class="party-secondary party-archived-courses-toggle"
+        id="partyArchivedCoursesToggle" type="button" aria-pressed="false"
+        aria-controls="partyCategory">Show archived courses</button>
       <label for="partyQuiz">Quiz</label>
       <select id="partyQuiz"></select>
     </div>

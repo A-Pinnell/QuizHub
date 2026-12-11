@@ -462,6 +462,19 @@ body.compgfx-mode .question-image-view {
 	cursor: default;
 	opacity: 0.62;
 }
+.multi-part-option.correct,
+.multi-part-option.wrong {
+	color: #fff;
+	opacity: 1;
+}
+.multi-part-option.correct {
+	border-color: var(--quiz-success-color);
+	background: var(--quiz-success-color);
+}
+.multi-part-option.wrong {
+	border-color: var(--quiz-danger-color);
+	background: var(--quiz-danger-color);
+}
 .multi-part-written-input {
 	display: block;
 	width: 100%;
@@ -505,6 +518,32 @@ body.compgfx-mode .question-image-view {
 .multi-part-review li p {
 	margin: 6px 0;
 	line-height: 1.45;
+}
+.party-multipart-review {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 12px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.party-multipart-review li {
+	padding: 14px;
+	border: 1px solid var(--quiz-panel-border);
+	border-left-width: 6px;
+	border-radius: 10px;
+	background: var(--quiz-panel-bg);
+}
+.party-multipart-review li.party-answer-correct {
+	border-left-color: var(--quiz-success-color);
+}
+.party-multipart-review li.party-answer-incorrect {
+	border-left-color: var(--quiz-danger-color);
+}
+.party-multipart-review p {
+	margin: 6px 0 0;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
 }
 @keyframes multiPartStepIn {
 	from {
@@ -946,6 +985,47 @@ body.competition-icey-active::before {
 	margin: 0 0 16px;
 }
 .short-answer-submit {
+	min-height: 48px;
+	font-weight: 800;
+}
+.word-match-builder {
+	display: grid;
+	gap: 12px;
+	width: min(100%, 1000px);
+	margin-inline: auto;
+	position: relative;
+	z-index: 2;
+}
+.word-match-builder[hidden] {
+	display: none !important;
+}
+.word-match-instructions {
+	margin: 0;
+	font-weight: 800;
+}
+.word-match-answer {
+	margin: 0;
+	font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+	line-height: 1.8;
+}
+.word-match-blank {
+	width: clamp(130px, 22vw, 260px);
+	max-width: 100%;
+	margin: 0 5px;
+	padding: 4px 8px;
+	border: 0;
+	border-bottom: 3px solid var(--quiz-course-text);
+	border-radius: 4px 4px 0 0;
+	background: rgba(255, 255, 255, 0.9);
+	color: #17212b;
+	font: inherit;
+	text-align: center;
+}
+.word-match-blank:focus-visible {
+	outline: 3px solid var(--quiz-course-text);
+	outline-offset: 2px;
+}
+.word-match-submit {
 	min-height: 48px;
 	font-weight: 800;
 }
@@ -2530,9 +2610,50 @@ body.host-display-active .panel {
 	animation: none;
 }
 body.host-display-active .quiz-content {
-	display: block;
+	display: flex;
 	flex: 1;
 	min-height: 0;
+	flex-direction: column;
+}
+body.host-display-active .multi-part-builder {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+body.host-display-active .multi-part-step {
+	width: min(100%, 1600px);
+	padding: clamp(24px, 3vw, 56px);
+}
+body.host-display-active .multi-part-progress {
+	font-size: clamp(1rem, 1.5vw, 1.5rem);
+}
+body.host-display-active .multi-part-prompt {
+	font-size: clamp(2rem, 4vw, 4rem);
+}
+body.host-display-active .multi-part-options {
+	gap: clamp(12px, 1.5vh, 24px);
+}
+body.host-display-active .multi-part-option {
+	padding: clamp(16px, 2vh, 28px) clamp(20px, 2.5vw, 40px);
+	font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+	text-align: center;
+}
+body.host-display-active .multi-part-option:disabled {
+	opacity: 1;
+}
+body.host-display-active .multi-part-written-input,
+body.host-display-active .multi-part-submit {
+	display: none !important;
+}
+body.host-display-active .party-multipart-review {
+	font-size: clamp(1rem, 1.6vw, 1.6rem);
+}
+body.host-display-active .quiz-content .motivation.visible {
+	display: block !important;
+	margin: 12px auto 0;
+	color: var(--quiz-question-text);
+	font-size: clamp(1.1rem, 2vw, 2rem);
+	line-height: 1.35;
 }
 body.host-display-active .quiz-content > .softengi-composer {
 	display: flex;

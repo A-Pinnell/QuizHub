@@ -74,7 +74,7 @@
 
 		await new Promise((resolve, reject) => {
 			const script = document.createElement("script");
-			script.src = "./js/quiz.js?v=party-multipart-v1";
+			script.src = "./js/quiz.js?v=word-match-final-exams-v1";
 			script.addEventListener("load", resolve, { once: true });
 			script.addEventListener(
 				"error",

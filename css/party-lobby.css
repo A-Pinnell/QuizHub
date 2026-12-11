@@ -416,6 +416,10 @@ h2 {
 	color: #fff;
 	font: inherit;
 }
+.party-archived-courses-toggle {
+	width: 100%;
+	margin-top: 8px;
+}
 .party-mixed-study {
 	min-width: 0;
 	margin: 16px 0 0;

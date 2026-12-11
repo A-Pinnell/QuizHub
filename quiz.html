@@ -68,7 +68,7 @@
 				document.documentElement.classList.add("native-app");
 			}
 		</script>
-		<link rel="stylesheet" href="css/quiz.css?v=multi-part-questions-v2" />
+		<link rel="stylesheet" href="css/quiz.css?v=word-match-final-exams-v1" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/quiz-music-picker.css" />
@@ -91,11 +91,12 @@
 		<script src="./js/party-client.js?v=join-leave-notices" defer></script>
 		<script src="./js/quiz-music-picker.js" defer></script>
 		<script src="./js/short-answer.js" defer></script>
+		<script src="./js/word-match.js" defer></script>
 		<script src="./js/multi-part.js?v=multi-part-questions-v1" defer></script>
 		<script
 			type="module"
 			src="./js/semantic-short-answer-runtime.js?v=semantic-local-7"></script>
-		<script src="./js/quiz-bootstrap.js?v=party-multipart-v1" defer></script>
+		<script src="./js/quiz-bootstrap.js?v=word-match-final-exams-v1" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
@@ -395,6 +396,12 @@
 									type="radio"
 									name="questionPresentation"
 									value="mixed" /><span>Mixed (experimental)</span></label
+							>
+							<label class="choice" id="wordMatchPresentationChoice" hidden
+								><input
+									type="radio"
+									name="questionPresentation"
+									value="word-match" /><span>Word Match</span></label
 							>
 						</fieldset>
 						<p
@@ -1318,6 +1325,22 @@
 								id="shortAnswerSubmit"
 								type="button">
 								SUBMIT ANSWER
+							</button>
+						</section>
+						<section
+							class="word-match-builder"
+							id="wordMatchBuilder"
+							aria-label="Complete the missing course terms"
+							hidden>
+							<p class="word-match-instructions">
+								Fill in the missing course terms.
+							</p>
+							<p class="word-match-answer" id="wordMatchAnswer"></p>
+							<button
+								class="control word-match-submit"
+								id="wordMatchSubmit"
+								type="button">
+								CHECK WORDS
 							</button>
 						</section>
 
