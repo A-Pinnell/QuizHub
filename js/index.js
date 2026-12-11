@@ -1514,6 +1514,20 @@ document
 	.getElementById("archivedCoursesButton")
 	?.addEventListener("click", openArchivedCourses);
 document
+	.getElementById("archivedCoursesToggle")
+	?.addEventListener("click", (event) => {
+		const toggle = event.currentTarget;
+		const showArchivedCourses = toggle.getAttribute("aria-pressed") !== "true";
+		const archivedCoursesButton = document.getElementById(
+			"archivedCoursesButton",
+		);
+		archivedCoursesButton.hidden = !showArchivedCourses;
+		toggle.setAttribute("aria-pressed", String(showArchivedCourses));
+		toggle.textContent = showArchivedCourses
+			? "Hide archived courses"
+			: "Show archived courses";
+	});
+document
 	.querySelectorAll("[data-close-archived-courses]")
 	.forEach((element) =>
 		element.addEventListener("click", closeArchivedCourses),

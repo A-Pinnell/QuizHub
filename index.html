@@ -265,6 +265,14 @@
 				</header>
 				<main class="menu-area">
 					<button
+						class="archived-courses-toggle"
+						id="archivedCoursesToggle"
+						type="button"
+						aria-pressed="false"
+						aria-controls="archivedCoursesButton">
+						Show archived courses
+					</button>
+					<button
 						class="mixed-study-launch"
 						id="mixedStudyLaunch"
 						type="button">
@@ -322,6 +330,7 @@
 									class="card course-card archived-courses-button menu-action-archived"
 									id="archivedCoursesButton"
 									type="button"
+									hidden
 									aria-haspopup="dialog"
 									aria-controls="archivedCoursesModal">
 									<div class="card-content">

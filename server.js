@@ -1760,9 +1760,9 @@ function handleMessage(socket, rawMessage) {
         room.partyOptions.competitionMode = false;
       }
       const validQuizzes = {
-        CompArch: ["quiz1", "quiz2", "quiz3", "quiz4", "test1", "binary", "hexadecimal"],
+        CompArch: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1", "binary", "hexadecimal"],
         CompGFX: ["test1", ...(room.excludedQuizzesEnabled ? ["lautest"] : [])],
-        CloudComp: ["quiz1", "quiz2", "quiz3", "quiz4", "test1"],
+        CloudComp: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1"],
         SocIndi: ["reviewQuiz", "textbookQuiz"],
         DataSci: ["test1", ...(room.excludedQuizzesEnabled ? ["lautest"] : [])],
         SoftEngi: ["test1"]
