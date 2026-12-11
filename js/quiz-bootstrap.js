@@ -3,7 +3,7 @@
 
 	function needsArchivedQuestionBank() {
 		const params = new URLSearchParams(window.location.search);
-		const archivedCourses = new Set(["CompGFX", "DataSci", "SoftEngi"]);
+		const archivedCourses = new Set(["CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
 		const category = params.get("category");
 		if (archivedCourses.has(category)) return true;
 		if (category !== "MixedStudy") return false;
@@ -74,7 +74,7 @@
 
 		await new Promise((resolve, reject) => {
 			const script = document.createElement("script");
-			script.src = "./js/quiz.js?v=competition-captcha-v2";
+			script.src = "./js/quiz.js?v=party-multipart-v1";
 			script.addEventListener("load", resolve, { once: true });
 			script.addEventListener(
 				"error",

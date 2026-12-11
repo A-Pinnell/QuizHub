@@ -2,7 +2,13 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { createJson, createPdf, createPdfWithImages, wrapText } = require("../js/quiz-export.js");
+const {
+	answerForQuestion,
+	createJson,
+	createPdf,
+	createPdfWithImages,
+	wrapText,
+} = require("../js/quiz-export.js");
 const { quizCatalog } = require("../js/dev-scenes.js");
 
 function pdfPageStreams(pdfBytes) {
@@ -68,6 +74,53 @@ test("quiz PDF answer key includes structured table solutions", () => {
 	const answerKey = streams.find((stream) => stream.includes("(ANSWER KEY)"));
 	assert.match(answerKey, /\(1\. v0: 1, 2, 3\)/);
 	assert.match(answerKey, /\(v1: 4, 5, 6\)/);
+});
+
+test("multi-part questions and their separate answers are included in quiz exports", () => {
+	const question = {
+		q: "Complete each part.",
+		a: ["Complete the parts below."],
+		c: 0,
+		interaction: {
+			type: "multi-part",
+			parts: [
+				{
+					type: "multiple-choice",
+					prompt: "Which design improves throughput?",
+					options: ["Pipelining", "Polling"],
+					correctIndex: 0,
+				},
+				{
+					type: "written",
+					prompt: "Why?",
+					answer: "It overlaps instruction stages.",
+				},
+			],
+		},
+	};
+	const answer = answerForQuestion(question);
+	assert.equal(
+		answer,
+		"Part 1: Pipelining | Part 2: It overlaps instruction stages.",
+	);
+
+	const streams = pdfPageStreams(
+		createPdf({ title: "Multi-part Quiz", questions: [question] }),
+	);
+	const questionPage = streams.find((stream) =>
+		stream.includes("(Complete each part.)"),
+	);
+	const answerKey = streams.find((stream) => stream.includes("(ANSWER KEY)"));
+	assert.ok(questionPage);
+	assert.match(questionPage, /Which design improves throughput/);
+	assert.match(questionPage, /A\. Pipelining/);
+	assert.match(questionPage, /Written response:/);
+	assert.match(answerKey, /\(1\. Part 1: Pipelining \| Part 2: It overlaps/);
+	assert.match(answerKey, /\(instruction stages\.\)/);
+	const json = JSON.parse(
+		createJson({ title: "Multi-part Quiz", questions: [question] }),
+	);
+	assert.equal(json.questions[0].correctAnswer, answer);
 });
 
 test("quiz PDF embeds question images beside their questions", async () => {

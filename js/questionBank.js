@@ -7890,18 +7890,802 @@ window.questionBank = {
 			},
 		],
 		finalExam: {
-			instructionPipelining: [
+			OperatingSystemSupport: [
+				// Slide 1 - Operating System Support
+				{
+					q: "The operating system is responsible for managing resources and supporting program execution.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
 				// Slide 2 - Learning Objectives
 				{
-					q: "What is the main purpose of instruction pipelining?",
+					q: "Which of the following is a memory management concept covered in this lecture?",
 					a: [
-						"Reduce the execution time of every individual instruction",
-						"Increase instruction throughput through overlapping execution",
-						"Reduce the number of operations required per instruction",
-						"Allow instructions to bypass the processor's control unit",
+						"Database indexing",
+						"Network routing",
+						"Paging and page tables",
+						"Compiler optimization",
+					],
+					c: 2,
+				},
+				{
+					q: "The lecture includes understanding process states, the process control block, and context switching.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - Objectives and Functions
+				{
+					q: "What are the two primary objectives of an operating system listed on this slide?",
+					a: [
+						"Security and portability",
+						"Convenience and efficiency",
+						"Speed and compatibility",
+						"Reliability and scalability",
 					],
 					c: 1,
 				},
+				{
+					q: "Convenience refers to making the computer easier to use.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Layers and Views of a Computer System
+				{
+					q: "Which layer sits directly above computer hardware in the illustrated system?",
+					a: [
+						"Application programs",
+						"Utilities",
+						"Operating system",
+						"End-user interface",
+					],
+					c: 2,
+				},
+				{
+					q: "Application programs are shown as a layer between utilities and the end user.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Operating System Services
+				{
+					q: "Which of the following is identified as an operating system service?",
+					a: [
+						"Designing application interfaces",
+						"Creating programming languages",
+						"Controlled access to files",
+						"Manufacturing hardware components",
+					],
+					c: 2,
+				},
+				{
+					q: "Error detection and response are among the services provided by an operating system.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - System Calls and User/Kernel Mode
+				{
+					q: "How do applications request operating-system services?",
+					a: [
+						"Through system calls",
+						"Through direct memory replacement",
+						"Through compiler instructions",
+						"Through hardware installation",
+					],
+					c: 0,
+				},
+				{
+					q: "User and kernel execution modes help protect the operating system from unauthorized operations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - O/S as a Resource Manager
+				{
+					q: "What is the kernel, as described on this slide?",
+					a: [
+						"A storage device for user files",
+						"The portion containing frequently used OS functions",
+						"A program that replaces the processor",
+						"A section reserved exclusively for applications",
+					],
+					c: 1,
+				},
+				{
+					q: "The operating system determines how much processor time is devoted to particular user programs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Types of Operating System
+				{
+					q: "Which operating system type is associated with multitasking?",
+					a: [
+						"Single-program system",
+						"Batch-only system",
+						"Multiprogramming system",
+						"Hardware-only system",
+					],
+					c: 2,
+				},
+				{
+					q: "Interactive and batch systems are both included in the operating system types listed on this slide.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Early Systems (History)
+				{
+					q: "What was a major scheduling problem in early computer systems?",
+					a: [
+						"Users reserved processor time using sign-up sheets",
+						"The OS assigned every job a separate processor",
+						"Programs were automatically scheduled by a monitor",
+						"Users could execute unlimited jobs simultaneously",
+					],
+					c: 0,
+				},
+				{
+					q: "Early computer systems in the late 1940s to mid-1950s generally operated without an operating system.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Simple Batch Systems (History)
+				{
+					q: "What was the role of the resident monitor in a simple batch system?",
+					a: [
+						"Compile every program while it was running",
+						"Control the sequence of jobs in a batch",
+						"Allow users to directly control hardware",
+						"Allocate separate processors to every job",
+					],
+					c: 1,
+				},
+				{
+					q: "After a job finishes, control returns to the monitor so it can read the next job.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Memory Layout for Resident Monitor
+				{
+					q: "Why was a timer a desirable hardware feature for a resident monitor?",
+					a: [
+						"To increase available memory",
+						"To prevent a job from monopolizing the system",
+						"To automatically compile user programs",
+						"To eliminate the need for interrupts",
+					],
+					c: 1,
+				},
+				{
+					q: "Privileged instructions, such as I/O operations, were intended to be executed only by the monitor.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Multi-programmed Batch Systems
+				{
+					q: "Why was processor utilization poor in a single-program system?",
+					a: [
+						"The processor waited while slow I/O operations completed",
+						"The operating system used every available memory location",
+						"Multiple programs competed for the same processor",
+						"The processor could not execute arithmetic instructions",
+					],
+					c: 0,
+				},
+				{
+					q: "The example on this slide indicates that the computer spends over 96% of its time waiting for I/O devices.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Multi-Programming with Two Programs
+				{
+					q: "What happens when one program in a multiprogramming system must wait for I/O?",
+					a: [
+						"The operating system shuts down the processor",
+						"The processor switches to another program",
+						"The waiting program is permanently removed",
+						"The processor remains idle until the I/O finishes",
+					],
+					c: 1,
+				},
+				{
+					q: "Multiprogramming with two programs requires enough memory to hold the operating system and both user programs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Multi-Programming with Three Programs
+				{
+					q: "What central modern operating-system concept is highlighted by multiprogramming with three programs?",
+					a: [
+						"Virtualization",
+						"Multitasking",
+						"Disk partitioning",
+						"Memory compaction",
+					],
+					c: 1,
+				},
+				{
+					q: "Multiprogramming allows the processor to switch between programs rather than waiting for one program to finish all its operations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Utilization
+				{
+					q: "What is a major benefit of multiprogramming illustrated by the utilization diagrams?",
+					a: [
+						"Reducing the need for main memory",
+						"Eliminating all I/O operations",
+						"Improving resource utilization by overlapping activity",
+						"Allowing only one process to occupy memory",
+					],
+					c: 2,
+				},
+				{
+					q: "Multiprogramming can improve processor utilization by allowing another job to execute while one job waits for I/O.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Time Sharing Systems
+				{
+					q: "What distinguishes a time-sharing system?",
+					a: [
+						"Each user receives a dedicated physical processor",
+						"The processor's time is shared among multiple users",
+						"Only batch jobs are allowed to execute",
+						"Users must wait for all other programs to finish",
+					],
+					c: 1,
+				},
+				{
+					q: "In a time-sharing system, the operating system interleaves user programs in short bursts or quanta of computation.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Scheduling
+				{
+					q: "Which scheduling type decides which available process will execute on the processor next?",
+					a: [
+						"Long-term scheduling",
+						"Medium-term scheduling",
+						"Short-term scheduling",
+						"I/O scheduling",
+					],
+					c: 2,
+				},
+				{
+					q: "I/O scheduling determines which pending I/O request will be handled by an available I/O device.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Long Term Scheduling
+				{
+					q: "What does the long-term scheduler primarily control?",
+					a: [
+						"The degree of multiprogramming",
+						"The order of individual CPU instructions",
+						"The allocation of cache blocks",
+						"The order of memory addresses",
+					],
+					c: 0,
+				},
+				{
+					q: "Once a job is submitted, it becomes a process for the short-term scheduler or a swapped-out job for the medium-term scheduler.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Medium Term Scheduling
+				{
+					q: "What operating-system function is closely associated with medium-term scheduling?",
+					a: [
+						"Instruction decoding",
+						"Swapping processes in and out",
+						"Selecting the next CPU instruction",
+						"Managing application file formats",
+					],
+					c: 1,
+				},
+				{
+					q: "Medium-term scheduling can involve memory management when virtual memory is not available.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Short Term Scheduler
+				{
+					q: "Why does the short-term scheduler execute more frequently than the long-term scheduler?",
+					a: [
+						"It makes fine-grained decisions about which process runs next",
+						"It determines which programs users are allowed to install",
+						"It controls when new jobs enter the system",
+						"It manages the entire swapping function",
+					],
+					c: 0,
+				},
+				{
+					q: "The short-term scheduler is also called the dispatcher on this slide.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Five State Process Model
+				{
+					q: "In the five-state process model, which state describes a process waiting for a resource such as I/O?",
+					a: ["New", "Ready", "Running", "Waiting"],
+					c: 3,
+				},
+				{
+					q: "A process in the ready state is waiting for access to the processor rather than waiting for an I/O resource.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Process Control Block
+				{
+					q: "Which process control block field stores the address of the next instruction to execute?",
+					a: [
+						"Priority",
+						"Program counter",
+						"Memory pointers",
+						"Accounting information",
+					],
+					c: 1,
+				},
+				{
+					q: "The process control block can contain I/O status information and accounting information.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Scheduling Example
+				{
+					q: "When process B is selected, its saved context data are restored so execution can continue where it left off.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Key Elements of O/S for multiprogramming
+				{
+					q: "What does the short-term queue contain?",
+					a: [
+						"All jobs stored on disk",
+						"Processes waiting for I/O devices",
+						"Processes in the ready state",
+						"Completed processes awaiting deletion",
+					],
+					c: 2,
+				},
+				{
+					q: "The slide identifies round-robin scheduling and priority levels as possible ways to select processes from the short-term queue.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Process Scheduling
+				{
+					q: "Where is a process request placed before it becomes a ready process?",
+					a: [
+						"The I/O queue",
+						"The long-term queue",
+						"The short-term queue",
+						"The halted queue",
+					],
+					c: 1,
+				},
+				{
+					q: "The processor alternates between executing operating-system instructions and executing user processes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 26 - Operating Systems on Multicore Processors
+				{
+					q: "What is one responsibility of an operating system on a multicore processor?",
+					a: [
+						"Scheduling runnable threads across multiple CPU cores",
+						"Assigning every process its own physical memory chip",
+						"Preventing all threads from executing simultaneously",
+						"Removing synchronization between shared resources",
+					],
+					c: 0,
+				},
+				{
+					q: "The operating system must manage the trade-off between parallel execution and shared-resource contention.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 27 - Memory Management
+				{
+					q: "How is memory divided in a uniprogramming system?",
+					a: [
+						"Into a section for the OS and a section for one executing program",
+						"Into equal sections for multiple active processes",
+						"Entirely between the operating system and disk cache",
+						"Into separate sections for every available CPU core",
+					],
+					c: 0,
+				},
+				{
+					q: "In a multiprogramming system, the user portion of memory is subdivided and shared among active processes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 28 - Swapping
+				{
+					q: "What problem does swapping help address?",
+					a: [
+						"The processor's inability to execute multiple instructions",
+						"CPU idle time caused by slow I/O operations",
+						"The lack of privileged instructions",
+						"The inability to store files on disk",
+					],
+					c: 1,
+				},
+				{
+					q: "Increasing main memory is presented as a possible solution, although it is expensive and can lead to larger programs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 29 - What is Swapping?
+				{
+					q: "Where are processes in the long-term queue stored in the swapping model?",
+					a: [
+						"In CPU registers",
+						"In the processor cache",
+						"On disk",
+						"In the I/O controller",
+					],
+					c: 2,
+				},
+				{
+					q: "If all processes in main memory are blocked, the system may swap out a blocked process and bring in a ready one.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 30 - Partitioning
+				{
+					q: "In fixed-sized partitioning, how is a process assigned to a partition according to the slide?",
+					a: [
+						"It is placed in the largest available partition",
+						"It is fitted into the smallest partition that can hold it",
+						"It is divided equally across every partition",
+						"It is always assigned the first available partition",
+					],
+					c: 1,
+				},
+				{
+					q: "A process requiring 3 MB placed in a 4 MB partition leaves 1 MB of wasted memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 31 - Fixed Partitioning
+				{
+					q: "What is a characteristic of fixed partitioning illustrated on this slide?",
+					a: [
+						"Memory is divided into predefined sections",
+						"Each process receives exactly its requested memory size",
+						"Partitions are continuously resized during execution",
+						"Processes are stored only in disk-based queues",
+					],
+					c: 0,
+				},
+				{
+					q: "Fixed-size partitions must all be equal in size.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 32 - Variable Sized Partitions (1)
+				{
+					q: "How much memory is initially allocated to a process under variable-sized partitioning?",
+					a: [
+						"A fixed amount determined at system startup",
+						"Exactly the amount required by the process",
+						"The entire remaining user memory area",
+						"An amount equal to the largest available partition",
+					],
+					c: 1,
+				},
+				{
+					q: "Variable-sized partitioning can leave a small unused space at the end of memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 33 - Variable Sized Partitions (2)
+				{
+					q: "What is compaction intended to accomplish?",
+					a: [
+						"Move processes to disk permanently",
+						"Combine scattered free spaces into one larger free block",
+						"Divide large processes into smaller instructions",
+						"Increase the number of fixed-size partitions",
+					],
+					c: 1,
+				},
+				{
+					q: "Joining adjacent free spaces is one solution to the fragmentation caused by variable-sized partitions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 34 - Effect of Dynamic Partitioning
+				{
+					q: "What memory-management problem can develop as variable-sized partitions are repeatedly allocated and released?",
+					a: [
+						"Fragmentation",
+						"Instruction pipelining",
+						"Register overflow",
+						"Cache coherence",
+					],
+					c: 0,
+				},
+				{
+					q: "Dynamic partitioning can result in scattered free spaces between allocated memory regions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 35 - Relocation
+				{
+					q: "How does the processor convert a logical address into a physical address in the relocation method described?",
+					a: [
+						"By multiplying the logical address by the process size",
+						"By adding the process's base address to the logical address",
+						"By subtracting the memory size from the logical address",
+						"By replacing the logical address with a page number",
+					],
+					c: 1,
+				},
+				{
+					q: "A process is guaranteed to load into the same memory location every time it executes.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 36 - Logical and Physical Addresses…
+				{
+					q: "Which component translates logical addresses into physical addresses?",
+					a: [
+						"The I/O controller",
+						"The process scheduler",
+						"The Memory Management Unit",
+						"The instruction decoder",
+					],
+					c: 2,
+				},
+				{
+					q: "A physical address identifies the actual location of data in the computer's main memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 37 - Paging
+				{
+					q: "What are the equal-sized chunks of physical memory called in paging?",
+					a: ["Pages", "Page frames", "Segments", "Partitions"],
+					c: 1,
+				},
+				{
+					q: "A process using paging must occupy contiguous page frames in physical memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 38 - Allocation of Free Frames
+				{
+					q: "What does the operating system maintain to support the allocation of page frames?",
+					a: [
+						"A list of free frames",
+						"A list of unused CPU registers",
+						"A queue of completed instructions",
+						"A table of available I/O commands",
+					],
+					c: 0,
+				},
+				{
+					q: "Paging allows a process's pages to be placed in non-contiguous physical page frames.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 39 - Logical and Physical Addresses - Paging
+				{
+					q: "The page table identifies the physical frame location associated with each page of a process.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 40 - Virtual Memory
+				{
+					q: "What is demand paging?",
+					a: [
+						"Loading every page of a process before execution",
+						"Bringing pages into memory as they are required",
+						"Dividing physical memory into variable-sized partitions",
+						"Keeping all processes permanently on disk",
+					],
+					c: 1,
+				},
+				{
+					q: "A page fault occurs when a required page is not currently in memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 41 - Thrashing
+				{
+					q: "What happens during thrashing?",
+					a: [
+						"The processor spends most of its time swapping pages instead of executing instructions",
+						"The operating system permanently disables virtual memory",
+						"The processor executes every process without interruption",
+						"The memory manager stops replacing pages",
+					],
+					c: 0,
+				},
+				{
+					q: "Reducing the number of running processes is listed as one possible solution to thrashing.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 42 - Bonus
+				{
+					q: "Why can virtual memory allow a process larger than available physical memory to run?",
+					a: [
+						"The entire process is copied into processor registers",
+						"Only the pages currently required need to be in main memory",
+						"The operating system automatically increases physical RAM",
+						"All process instructions are executed directly from the disk",
+					],
+					c: 1,
+				},
+				{
+					q: "Virtual memory provides the user with the perception of a larger memory space than the available physical main memory.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 43 - Translation Lookaside Buffer
+				{
+					q: "What problem does the Translation Lookaside Buffer help reduce?",
+					a: [
+						"Repeated page-table memory accesses during address translation",
+						"The amount of disk space required for program files",
+						"The number of processes waiting for I/O",
+						"The need to store instructions in main memory",
+					],
+					c: 0,
+				},
+				{
+					q: "The TLB is a special cache that stores recently used page-table entries.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 44 - TLB Operation
+				{
+					q: "What does the processor check first when using the TLB for address translation?",
+					a: [
+						"Whether the required page-table entry is in the TLB",
+						"Whether the process has completed execution",
+						"Whether the corresponding disk block is empty",
+						"Whether the CPU cache contains the entire process",
+					],
+					c: 0,
+				},
+				{
+					q: "A TLB is used to make address translation more efficient by caching recent page-table entries.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 45 - TLB and Cache Operation
+				{
+					q: "After a physical address has been generated, what does the memory system consult to check whether the required block is present?",
+					a: [
+						"The long-term queue",
+						"The process control block",
+						"The main memory cache",
+						"The I/O scheduling queue",
+					],
+					c: 2,
+				},
+				{
+					q: "If the required page-table entry is not present in the TLB, it must be accessed from the page table.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 46 - Segmentation
+				{
+					q: "How does segmentation differ from paging in terms of programmer visibility?",
+					a: [
+						"Segmentation is visible to the programmer, while paging usually is not",
+						"Paging is visible to the programmer, while segmentation usually is not",
+						"Both are always visible to the programmer",
+						"Neither is ever visible to the programmer",
+					],
+					c: 0,
+				},
+				{
+					q: "Segmentation commonly allocates different segments to a program and its data.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 47 - Advantages of Segmentation
+				{
+					q: "Which is an advantage of segmentation identified on this slide?",
+					a: [
+						"It prevents programs from sharing memory",
+						"It simplifies the handling of growing data structures",
+						"It requires every program to occupy contiguous physical memory",
+						"It eliminates the need for memory protection",
+					],
+					c: 1,
+				},
+				{
+					q: "Segmentation can support sharing and protection, and some systems combine it with paging.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 48 - Operating Systems, Virtual Machines and Containers
+				{
+					q: "What role does a hypervisor play in a virtualized environment?",
+					a: [
+						"It allows multiple virtual machines to share hardware",
+						"It replaces the operating system kernel in every container",
+						"It assigns every application a separate physical computer",
+						"It prevents multiple operating systems from using one machine",
+					],
+					c: 0,
+				},
+				{
+					q: "Containers isolate applications while sharing the host operating system kernel.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 49 - Summary
+				{
+					q: "What mechanism caches recently used virtual-to-physical address translations?",
+					a: [
+						"The process control block",
+						"The TLB",
+						"The long-term scheduler",
+						"The I/O controller",
+					],
+					c: 1,
+				},
+				{
+					q: "Thrashing occurs when paging activity overwhelms useful processing work.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			instructionPipelining: [
+				// Slide 2 - Learning Objectives
 				{
 					q: "Instruction pipelining improves potential CPU throughput by overlapping instruction execution.",
 					a: ["True", "False", "BLANK", "BLANK"],
@@ -7961,16 +8745,6 @@ window.questionBank = {
 
 				// Slide 6 - Classic Five-Stage Instruction Pipeline
 				{
-					q: "What does the MEM stage represent in a classic five-stage pipeline?",
-					a: [
-						"Reading registers and identifying the operation",
-						"Performing arithmetic and address calculations",
-						"Accessing memory for loads and stores",
-						"Writing calculated results into registers",
-					],
-					c: 2,
-				},
-				{
 					q: "The ID stage performs instruction decoding and register reading.",
 					a: ["True", "False", "BLANK", "BLANK"],
 					c: 0,
@@ -8011,16 +8785,6 @@ window.questionBank = {
 				},
 
 				// Slide 9 - Effect of a Conditional Branch
-				{
-					q: "What happens when a conditional branch is taken after incorrect instructions have entered the pipeline?",
-					a: [
-						"The processor completes the incorrect instructions before branching",
-						"The processor clears instructions that are no longer useful",
-						"The processor restarts the branch instruction from its first stage",
-						"The processor delays the branch until all instructions finish",
-					],
-					c: 1,
-				},
 				{
 					q: "When a branch is taken, instructions that are no longer useful may need to be flushed from the pipeline.",
 					a: ["True", "False", "BLANK", "BLANK"],
@@ -10348,16 +11112,6 @@ window.questionBank = {
 
 				// Slide 6 - General Superscalar Organization
 				{
-					q: "What allows a superscalar processor to execute multiple instructions in parallel?",
-					a: [
-						"Multiple execution units capable of handling independent operations",
-						"One execution unit operating at several clock frequencies",
-						"A single instruction decoder that executes instructions sequentially",
-						"A larger instruction cache that removes all data dependencies",
-					],
-					c: 0,
-				},
-				{
 					q: "A general superscalar organization uses multiple execution paths to process independent instructions.",
 					a: ["True", "False", "BLANK", "BLANK"],
 					c: 0,
@@ -10432,16 +11186,6 @@ window.questionBank = {
 				},
 
 				// Slide 11 - Register Renaming and WAW Hazards
-				{
-					q: "How does register renaming eliminate a false WAW dependency?",
-					a: [
-						"By assigning different physical destination registers to the instructions",
-						"By forcing the instructions to finish in their original execution order",
-						"By preventing the newer instruction from writing its result",
-						"By moving both results into the same physical register",
-					],
-					c: 0,
-				},
 				{
 					q: "In the example, R1 is ultimately associated with P11 because it contains the newer instruction's result.",
 					a: ["True", "False", "BLANK", "BLANK"],
@@ -11427,6 +12171,1200 @@ window.questionBank = {
 					q: "Modern superscalar processors use techniques such as register renaming, speculative execution, and in-order retirement to improve performance while preserving correct results.",
 					a: ["True", "False", "BLANK", "BLANK"],
 					c: 0,
+				},
+			],
+			MultiPart: [
+				{
+					q: "Instruction pipelining improves processor performance by allowing different stages of multiple instructions to overlap.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What is the main purpose of instruction pipelining?",
+								options: [
+									"Reduce the execution time of every individual instruction",
+									"Increase instruction throughput through overlapping execution",
+									"Reduce the number of operations required per instruction",
+									"Allow instructions to bypass the processor's control unit",
+								],
+								correctIndex: 1,
+								explanation:
+									"Pipelining increases instruction throughput by allowing multiple instructions to occupy different execution stages simultaneously.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Explain the difference between instruction throughput and instruction latency.",
+								answer:
+									"Throughput is the number of instructions completed within a given amount of time, while latency is the time required for one instruction to complete.",
+								keywords: [
+									"throughput",
+									"instructions completed",
+									"latency",
+									"time for one instruction",
+								],
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 3 — Why does pipelining not necessarily reduce the time required for one individual instruction to complete?",
+								answer:
+									"An individual instruction still has to pass through all of the pipeline stages. Pipelining overlaps the execution of different instructions rather than eliminating the stages an individual instruction must complete.",
+								keywords: [
+									"all stages",
+									"overlapping",
+									"multiple instructions",
+									"does not eliminate stages",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — What is the theoretical maximum speedup of an ideal pipeline with k stages?",
+								options: [
+									"A speedup approaching the number of pipeline stages",
+									"A speedup approaching half the number of stages",
+									"A speedup approaching the number of instructions executed",
+									"A speedup approaching twice the number of stages",
+								],
+								correctIndex: 0,
+								explanation:
+									"An ideal pipeline can theoretically approach a speedup equal to its number of stages, although real-world limitations reduce this.",
+							},
+						],
+					},
+				},
+				{
+					q: "A classic five-stage instruction pipeline divides instruction execution into separate stages that can process different instructions simultaneously.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — Which sequence correctly identifies the five stages of a classic instruction pipeline?",
+								options: [
+									"Fetch, Decode, Execute, Memory, Write Back",
+									"Fetch, Calculate, Store, Decode, Complete",
+									"Decode, Fetch, Memory, Execute, Write Back",
+									"Fetch, Execute, Decode, Write Back, Memory",
+								],
+								correctIndex: 0,
+								explanation:
+									"The five stages are Instruction Fetch (IF), Instruction Decode (ID), Execute (EX), Memory Access (MEM), and Write Back (WB).",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Briefly explain the purpose of each of the five pipeline stages.",
+								answer:
+									"IF retrieves the instruction from memory. ID decodes the instruction and reads the required registers. EX performs the operation or calculates an address. MEM accesses data memory for load and store instructions. WB writes the result into the destination register.",
+								keywords: [
+									"IF",
+									"fetch",
+									"ID",
+									"decode",
+									"registers",
+									"EX",
+									"execute",
+									"MEM",
+									"memory",
+									"WB",
+									"write back",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which pipeline stage accesses data memory for load and store instructions?",
+								options: [
+									"Instruction Fetch (IF)",
+									"Instruction Decode (ID)",
+									"Execute (EX)",
+									"Memory Access (MEM)",
+								],
+								correctIndex: 3,
+								explanation:
+									"The MEM stage performs the data memory access required by load and store instructions.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 4 — Explain how multiple instructions can be processed simultaneously in a five-stage pipeline.",
+								answer:
+									"Different instructions occupy different pipeline stages during the same clock cycle. For example, one instruction may be executing while another is being decoded and another is being fetched.",
+								keywords: [
+									"different instructions",
+									"different stages",
+									"same clock cycle",
+									"overlap",
+									"simultaneously",
+								],
+							},
+						],
+					},
+				},
+				{
+					q: "Conditional branches can interrupt the normal flow of a pipeline when the processor follows an incorrect execution path.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What happens when a conditional branch is taken after incorrect instructions have entered the pipeline?",
+								options: [
+									"The processor completes the incorrect instructions before branching",
+									"The processor clears instructions that are no longer useful",
+									"The processor restarts the branch instruction from its first stage",
+									"The processor delays the branch until all instructions finish",
+								],
+								correctIndex: 1,
+								explanation:
+									"Instructions from the incorrect execution path must be flushed so that the processor can continue from the correct branch destination.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Explain why instructions must be flushed after a branch misprediction.",
+								answer:
+									"The processor may have fetched and started executing instructions from the wrong branch path. These instructions must be discarded because they should not affect the program's final results.",
+								keywords: [
+									"wrong path",
+									"incorrect instructions",
+									"discarded",
+									"branch destination",
+									"correct execution",
+								],
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 3 — How can flushing instructions affect processor performance?",
+								answer:
+									"Flushing wastes work that the processor has already performed. The pipeline must recover and fetch instructions from the correct path, causing delays and reducing instruction throughput.",
+								keywords: [
+									"wasted work",
+									"pipeline recovery",
+									"delay",
+									"throughput",
+									"stall",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — What is the main reason modern processors use branch prediction?",
+								options: [
+									"To avoid waiting for every branch outcome before continuing execution",
+									"To eliminate the need for conditional instructions in programs",
+									"To ensure every instruction completes in a single clock cycle",
+									"To prevent instructions from being fetched before decoding",
+								],
+								correctIndex: 0,
+								explanation:
+									"Branch prediction allows the processor to predict the likely branch outcome and continue fetching and executing instructions without waiting for the branch to be resolved.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 5 — Explain how branch prediction and speculative execution work together.",
+								answer:
+									"Branch prediction estimates which path a conditional branch will take. Speculative execution allows the processor to begin executing instructions along that predicted path before the branch outcome is confirmed. If the prediction is incorrect, the speculative work is discarded.",
+								keywords: [
+									"predict",
+									"branch outcome",
+									"speculative execution",
+									"predicted path",
+									"discarded if incorrect",
+								],
+							},
+						],
+					},
+				},
+				{
+					q: "Register renaming allows modern processors to eliminate false register dependencies and support out-of-order execution.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What is a WAW (Write After Write) hazard?",
+								options: [
+									"An instruction reads a register before an earlier instruction writes to it",
+									"Two instructions attempt to write to the same architectural register",
+									"An instruction writes to a register before another instruction reads it",
+									"Two instructions attempt to access the same memory location",
+								],
+								correctIndex: 1,
+								explanation:
+									"A WAW hazard occurs when two instructions write to the same architectural register, potentially causing an incorrect result if they complete out of order.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Explain why two instructions writing to the same architectural register can cause a problem when instructions complete out of order.",
+								answer:
+									"If a newer instruction finishes before an older instruction, the older instruction may finish later and overwrite the newer result. This can leave the register containing an incorrect value.",
+								keywords: [
+									"out of order",
+									"older instruction",
+									"newer instruction",
+									"overwrite",
+									"incorrect value",
+								],
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 3 — Explain how register renaming eliminates a false WAW dependency.",
+								answer:
+									"Register renaming assigns different physical registers to instructions that write to the same architectural register. This prevents their results from overwriting each other during execution.",
+								keywords: [
+									"different physical registers",
+									"architectural register",
+									"separate results",
+									"false dependency",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — What is the purpose of the Register Alias Table (RAT)?",
+								options: [
+									"It tracks which physical register currently holds each architectural register's latest value",
+									"It records the order in which instructions are fetched from memory",
+									"It determines which execution unit handles each instruction type",
+									"It stores completed instructions until they are written to memory",
+								],
+								correctIndex: 0,
+								explanation:
+									"The RAT maps architectural registers to the physical registers currently holding their latest values.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — Which dependency cannot be eliminated through register renaming?",
+								options: [
+									"RAW — Read After Write",
+									"WAR — Write After Read",
+									"WAW — Write After Write",
+									"Both WAR and WAW",
+								],
+								correctIndex: 0,
+								explanation:
+									"RAW is a true data dependency because an instruction genuinely needs a value produced by an earlier instruction. Register renaming cannot remove that requirement.",
+							},
+						],
+					},
+				},
+				{
+					q: "Superscalar processors improve instruction-level parallelism by allowing multiple independent instructions to be issued and processed during the same clock cycle.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What is the central idea behind superscalar execution?",
+								options: [
+									"Multiple independent instructions can be processed in parallel during the same clock cycle",
+									"Every instruction must pass through the same execution unit sequentially",
+									"Instructions are divided into smaller programs that run on separate computers",
+									"The processor executes only one instruction until its results are committed",
+								],
+								correctIndex: 0,
+								explanation:
+									"Superscalar processors can issue multiple instructions in one clock cycle and use multiple execution units to process independent operations.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Why must instructions be independent for a processor to execute them simultaneously?",
+								answer:
+									"Instructions with dependencies may require results from earlier instructions before they can execute. Independent instructions do not rely on each other's results and can therefore execute in parallel.",
+								keywords: [
+									"dependencies",
+									"earlier results",
+									"independent",
+									"parallel execution",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which instruction pair contains a true data dependency?",
+								options: [
+									"ADD R1, R2, R3 followed by MOVE R4, R5",
+									"ADD R1, R2, R3 followed by MOVE R3, R1",
+									"ADD R1, R2, R3 followed by ADD R6, R7, R8",
+									"MOVE R4, R5 followed by MOVE R6, R7",
+								],
+								correctIndex: 1,
+								explanation:
+									"The MOVE instruction needs the value produced in R1 by the preceding ADD instruction.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 4 — Why might a 4-wide processor be unable to execute four instructions during the same cycle?",
+								answer:
+									"The processor may not have enough suitable execution units, or the instructions may have dependencies that prevent simultaneous execution. Resource conflicts and unavailable operands can also limit the number issued.",
+								keywords: [
+									"execution units",
+									"dependencies",
+									"resource conflicts",
+									"operands",
+									"issue width",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — What is the purpose of the reorder buffer in a modern superscalar CPU?",
+								options: [
+									"To store instructions before they are decoded",
+									"To ensure completed instructions retire in program order",
+									"To assign architectural registers to memory addresses",
+									"To predict the destination of conditional branches",
+								],
+								correctIndex: 1,
+								explanation:
+									"The reorder buffer allows instructions to execute out of order while ensuring their results are committed in the original program order.",
+							},
+						],
+					},
+				},
+				{
+					q: "Virtual memory uses paging and address translation to allow processes to use memory independently of the physical locations where their data is stored.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What information makes up a logical address when using paging?",
+								options: [
+									"A frame number and a process identifier",
+									"A page number and a relative address within the page",
+									"A base address and a segment size",
+									"A cache tag and a memory controller number",
+								],
+								correctIndex: 1,
+								explanation:
+									"A logical address contains a page number and an offset identifying a location within that page.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 2 — Explain how a page table translates a logical address into a physical address.",
+								answer:
+									"The page table uses the logical address's page number to find the corresponding physical frame number. The original offset is then combined with that frame number to form the physical address.",
+								keywords: [
+									"page number",
+									"page table",
+									"frame number",
+									"offset",
+									"physical address",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — What happens when a required page is not currently in main memory?",
+								options: [
+									"The processor permanently terminates the process",
+									"The operating system generates a page fault",
+									"The page is automatically converted into a physical frame",
+									"The processor skips the instruction requiring the page",
+								],
+								correctIndex: 1,
+								explanation:
+									"A page fault occurs when a process references a page that is not currently in main memory.",
+							},
+							{
+								type: "written",
+								prompt: "Part 4 — What happens after a page fault occurs?",
+								answer:
+									"The operating system handles the page fault by locating the required page on secondary storage and bringing it into a physical memory frame. The process can then continue once the page is available.",
+								keywords: [
+									"operating system",
+									"page fault",
+									"secondary storage",
+									"physical frame",
+									"load page",
+									"resume",
+								],
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — What problem does the Translation Lookaside Buffer (TLB) help reduce?",
+								options: [
+									"Repeated page-table memory accesses during address translation",
+									"The amount of disk space required for program files",
+									"The number of processes waiting for I/O",
+									"The need to store instructions in main memory",
+								],
+								correctIndex: 0,
+								explanation:
+									"The TLB caches recently used page-table entries to make virtual-to-physical address translation faster.",
+							},
+							{
+								type: "written",
+								prompt:
+									"Part 6 — Explain the difference between a TLB hit and a TLB miss.",
+								answer:
+									"A TLB hit occurs when the required page-table entry is found in the TLB, allowing translation to proceed quickly. A TLB miss occurs when the entry is not found, so the processor must access the page table to obtain the translation.",
+								keywords: [
+									"TLB hit",
+									"entry found",
+									"TLB miss",
+									"entry not found",
+									"page table",
+									"translation",
+								],
+							},
+						],
+					},
+				},
+
+				{
+					q: "A computer's CPU contains several components and registers that work together to execute instructions.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does CPU stand for?",
+								options: [
+									"Central Processing Unit",
+									"Computer Processing Utility",
+									"Central Program Unit",
+									"Computer Performance Unit",
+								],
+								correctIndex: 0,
+								explanation:
+									"CPU stands for Central Processing Unit. It executes instructions and performs the main processing tasks of a computer.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does ALU stand for?",
+								options: [
+									"Arithmetic Logic Unit",
+									"Automated Loading Unit",
+									"Advanced Logical Utility",
+									"Arithmetic Linking Utility",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Arithmetic Logic Unit performs arithmetic calculations and logical operations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — What is the primary responsibility of the Control Unit (CU)?",
+								options: [
+									"Coordinate and control CPU operations",
+									"Permanently store program instructions",
+									"Perform all arithmetic calculations",
+									"Provide long-term data storage",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Control Unit directs and coordinates the activities required to execute instructions.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What does the Program Counter (PC) contain?",
+								options: [
+									"The address of the next instruction",
+									"The result of the latest calculation",
+									"The instruction currently being decoded",
+									"The address of the current data value",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Program Counter holds the address of the next instruction to be fetched.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — What is the purpose of the Instruction Register (IR)?",
+								options: [
+									"Hold the instruction currently being executed",
+									"Store the address of the next instruction",
+									"Hold data being transferred to memory",
+									"Store the results of arithmetic operations",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Instruction Register holds the instruction that the CPU is currently processing.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 6 — Which pair correctly describes the MAR and MBR?",
+								options: [
+									"MAR holds a memory address; MBR holds transferred data",
+									"MAR holds an instruction; MBR holds the next address",
+									"MAR performs calculations; MBR controls instruction execution",
+									"MAR stores program counters; MBR stores operation codes",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Memory Address Register (MAR) holds the address being accessed, while the Memory Buffer Register (MBR) holds data being transferred to or from memory.",
+							},
+						],
+					},
+				},
+				{
+					q: "A five-stage instruction pipeline divides instruction execution into smaller stages that can overlap.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What does IF stand for in a five-stage pipeline?",
+								options: [
+									"Instruction Fetch",
+									"Instruction Format",
+									"Internal Function",
+									"Instruction Forward",
+								],
+								correctIndex: 0,
+								explanation:
+									"IF stands for Instruction Fetch, where the CPU retrieves an instruction from memory.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does ID stand for?",
+								options: [
+									"Instruction Decode",
+									"Instruction Dispatch",
+									"Internal Data",
+									"Input Division",
+								],
+								correctIndex: 0,
+								explanation:
+									"ID stands for Instruction Decode, where the instruction is interpreted and its required operands are identified.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What does EX stand for?",
+								options: ["Execute", "Extract", "Exchange", "Examine"],
+								correctIndex: 0,
+								explanation:
+									"EX is the Execute stage, where operations such as arithmetic calculations or address calculations are performed.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What does MEM stand for?",
+								options: [
+									"Memory Access",
+									"Memory Execution",
+									"Main Execution",
+									"Memory Exchange",
+								],
+								correctIndex: 0,
+								explanation:
+									"MEM is the Memory Access stage, which handles memory operations such as loads and stores.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 5 — What does WB stand for?",
+								options: [
+									"Write Back",
+									"Work Buffer",
+									"Word Branch",
+									"Write Buffer",
+								],
+								correctIndex: 0,
+								explanation:
+									"WB is the Write Back stage, where the result is written into a destination register.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 6 — Which stage normally accesses data memory for a load or store instruction?",
+								options: [
+									"Instruction Fetch",
+									"Instruction Decode",
+									"Execute",
+									"Memory Access",
+								],
+								correctIndex: 3,
+								explanation:
+									"The MEM stage accesses data memory when an instruction performs a load or store.",
+							},
+						],
+					},
+				},
+				{
+					q: "Flynn's Taxonomy classifies computer architectures according to the number of instruction streams and data streams they process.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does SISD stand for?",
+								options: [
+									"Single Instruction, Single Data",
+									"Single Instruction, Shared Data",
+									"Sequential Instruction, Single Data",
+									"Shared Instruction, Shared Data",
+								],
+								correctIndex: 0,
+								explanation:
+									"SISD stands for Single Instruction, Single Data. It describes a traditional sequential computer processing one instruction stream and one data stream.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does SIMD stand for?",
+								options: [
+									"Single Instruction, Multiple Data",
+									"Single Instruction, Managed Data",
+									"Sequential Instruction, Multiple Data",
+									"Shared Instruction, Multiple Data",
+								],
+								correctIndex: 0,
+								explanation:
+									"SIMD stands for Single Instruction, Multiple Data. The same instruction is applied to multiple data elements.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What does MISD stand for?",
+								options: [
+									"Multiple Instruction, Single Data",
+									"Multiple Instruction, Shared Data",
+									"Managed Instruction, Single Data",
+									"Multiple Input, Single Data",
+								],
+								correctIndex: 0,
+								explanation:
+									"MISD stands for Multiple Instruction, Single Data. Multiple instruction streams operate on the same data stream.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What does MIMD stand for?",
+								options: [
+									"Multiple Instruction, Multiple Data",
+									"Multiple Instruction, Managed Data",
+									"Multiple Input, Multiple Data",
+									"Managed Instruction, Multiple Data",
+								],
+								correctIndex: 0,
+								explanation:
+									"MIMD stands for Multiple Instruction, Multiple Data. Different processors can execute different instructions on different data.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — Which architecture applies the same instruction to many data elements simultaneously?",
+								options: ["SISD", "SIMD", "MISD", "MIMD"],
+								correctIndex: 1,
+								explanation:
+									"SIMD applies one instruction across multiple data elements, making it useful for vector and data-parallel operations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 6 — Which architecture allows multiple processors to execute different instruction streams on different data?",
+								options: ["SISD", "SIMD", "MISD", "MIMD"],
+								correctIndex: 3,
+								explanation:
+									"MIMD supports independent instruction streams and data streams across multiple processors.",
+							},
+						],
+					},
+				},
+				{
+					q: "RISC and CISC are two approaches to designing a processor's instruction set architecture.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does RISC stand for?",
+								options: [
+									"Reduced Instruction Set Computer",
+									"Rapid Instruction System Controller",
+									"Reduced Internal Storage Computer",
+									"Register Instruction Set Control",
+								],
+								correctIndex: 0,
+								explanation:
+									"RISC stands for Reduced Instruction Set Computer. It emphasizes a relatively simple instruction set.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does CISC stand for?",
+								options: [
+									"Complex Instruction Set Computer",
+									"Central Instruction System Controller",
+									"Complex Internal Storage Computer",
+									"Combined Instruction Set Control",
+								],
+								correctIndex: 0,
+								explanation:
+									"CISC stands for Complex Instruction Set Computer. It supports a larger and more complex set of instructions.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which characteristic is commonly associated with RISC?",
+								options: [
+									"A simpler instruction set",
+									"A larger set of complex instructions",
+									"Instructions with many addressing modes",
+									"Instructions that always access memory",
+								],
+								correctIndex: 0,
+								explanation:
+									"RISC architectures generally use simpler instructions that are designed for efficient execution.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Which characteristic is commonly associated with CISC?",
+								options: [
+									"A larger set of complex instructions",
+									"Only simple register operations",
+									"A requirement for fixed-length instructions",
+									"A restriction to one addressing mode",
+								],
+								correctIndex: 0,
+								explanation:
+									"CISC architectures provide more complex instructions, sometimes allowing a single instruction to perform several operations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — Which approach is commonly associated with a load/store architecture?",
+								options: ["RISC", "CISC", "MISD", "SISD"],
+								correctIndex: 0,
+								explanation:
+									"RISC commonly uses a load/store approach, where memory is accessed through explicit load and store instructions while arithmetic operations work mainly on registers.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 6 — Which statement best describes the difference between RISC and CISC?",
+								options: [
+									"RISC emphasizes simpler instructions; CISC supports more complex instructions",
+									"RISC uses multiple processors; CISC uses only one processor",
+									"RISC processes multiple data streams; CISC processes one data stream",
+									"RISC requires virtual memory; CISC requires physical memory",
+								],
+								correctIndex: 0,
+								explanation:
+									"The main distinction is their instruction-set design: RISC favors simpler instructions, while CISC includes more complex instructions.",
+							},
+						],
+					},
+				},
+				{
+					q: "Virtual memory uses memory-management mechanisms to provide processes with an organized address space and manage access to physical memory.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does MMU stand for?",
+								options: [
+									"Memory Management Unit",
+									"Main Memory Utility",
+									"Memory Mapping User",
+									"Multiple Memory Unit",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Memory Management Unit handles memory-related operations such as translating virtual addresses into physical addresses.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does TLB stand for?",
+								options: [
+									"Translation Lookaside Buffer",
+									"Temporary Location Buffer",
+									"Translated Logical Block",
+									"Transfer Lookup Base",
+								],
+								correctIndex: 0,
+								explanation:
+									"The Translation Lookaside Buffer is a cache that stores recently used virtual-to-physical address translations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What is a page in virtual memory?",
+								options: [
+									"A fixed-size block of virtual memory",
+									"A variable-size section of a CPU register",
+									"A physical processor execution unit",
+									"A temporary copy of an instruction",
+								],
+								correctIndex: 0,
+								explanation:
+									"Virtual memory is divided into fixed-size blocks called pages.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What is a page frame?",
+								options: [
+									"A fixed-size block of physical memory",
+									"A section of a virtual address",
+									"A record containing CPU instructions",
+									"A temporary storage location in a register",
+								],
+								correctIndex: 0,
+								explanation:
+									"Physical memory is divided into fixed-size blocks called page frames. A virtual page can be placed into a page frame.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 5 — What is a page table used for?",
+								options: [
+									"Map virtual pages to physical page frames",
+									"Store the instructions waiting to execute",
+									"Record the order of CPU pipeline stages",
+									"Determine which processes receive CPU time",
+								],
+								correctIndex: 0,
+								explanation:
+									"The page table stores the mappings used to translate virtual page numbers into physical page-frame locations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 6 — What is a page fault?",
+								options: [
+									"An access to a page that is not currently in physical memory",
+									"An error caused by a full CPU instruction register",
+									"A failure to locate the next instruction in a pipeline",
+									"An attempt to access a register that does not exist",
+								],
+								correctIndex: 0,
+								explanation:
+									"A page fault occurs when a process accesses a virtual page that is not currently resident in physical memory.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 7 — What is demand paging?",
+								options: [
+									"Loading pages into memory when they are needed",
+									"Loading every page before a process begins",
+									"Keeping all virtual pages permanently in cache",
+									"Moving instructions directly into CPU registers",
+								],
+								correctIndex: 0,
+								explanation:
+									"Demand paging loads a page into physical memory when it is first needed rather than loading every page in advance.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 8 — What does thrashing describe?",
+								options: [
+									"Excessive paging that reduces useful processing",
+									"Repeated execution of the same CPU instruction",
+									"A processor switching between pipeline stages",
+									"A cache storing too many recently used values",
+								],
+								correctIndex: 0,
+								explanation:
+									"Thrashing occurs when the system spends excessive time moving pages between memory and storage instead of performing useful work.",
+							},
+						],
+					},
+				},
+				{
+					q: "Parallel computer architectures use different processor and memory organizations to perform operations on data.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — Which statement describes SIMD processing?",
+								options: [
+									"One instruction operates on multiple data elements",
+									"Multiple instructions operate on one data element",
+									"Each processor executes one instruction sequentially",
+									"Processors execute unrelated programs without coordination",
+								],
+								correctIndex: 0,
+								explanation:
+									"SIMD performs the same operation on multiple data elements using a single instruction stream.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — Which statement describes MIMD processing?",
+								options: [
+									"Multiple processors execute different instructions on different data",
+									"One processor executes one instruction on multiple data",
+									"Multiple processors execute the same instruction on one data item",
+									"One processor executes multiple instructions in a fixed sequence",
+								],
+								correctIndex: 0,
+								explanation:
+									"MIMD allows multiple processors to execute different instruction streams on different data.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which type of workload is particularly suitable for SIMD?",
+								options: [
+									"Applying the same operation to many data elements",
+									"Executing unrelated tasks with different instructions",
+									"Running separate operating systems on different machines",
+									"Processing instructions that depend on unpredictable results",
+								],
+								correctIndex: 0,
+								explanation:
+									"SIMD is useful when the same operation must be repeated across many data elements, such as vector or image-processing operations.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Which architecture is commonly associated with multicore processors executing independent tasks?",
+								options: ["SISD", "SIMD", "MISD", "MIMD"],
+								correctIndex: 3,
+								explanation:
+									"MIMD supports multiple processors or cores executing different instructions on different data.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — What is the key difference between SIMD and MIMD?",
+								options: [
+									"SIMD uses one instruction stream; MIMD uses multiple instruction streams",
+									"SIMD uses multiple processors; MIMD uses only one processor",
+									"SIMD uses physical memory; MIMD uses virtual memory",
+									"SIMD executes sequentially; MIMD cannot execute in parallel",
+								],
+								correctIndex: 0,
+								explanation:
+									"SIMD applies one instruction stream to multiple data elements, whereas MIMD allows different instruction streams to execute independently.",
+							},
+						],
+					},
+				},
+				{
+					q: "Cache memory improves performance by keeping frequently or recently accessed data closer to the CPU.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What is temporal locality?",
+								options: [
+									"Recently accessed data is likely to be accessed again soon",
+									"Nearby memory locations are likely to be accessed together",
+									"Data is permanently stored in the fastest memory",
+									"Instructions are always executed in their original order",
+								],
+								correctIndex: 0,
+								explanation:
+									"Temporal locality means that recently accessed data or instructions are likely to be accessed again in the near future.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What is spatial locality?",
+								options: [
+									"Nearby memory locations are likely to be accessed soon",
+									"Recently accessed data is likely to be accessed again",
+									"Data is copied to registers after every instruction",
+									"Memory locations are accessed in random order",
+								],
+								correctIndex: 0,
+								explanation:
+									"Spatial locality means that accessing one memory location makes it likely that nearby locations will be accessed soon.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — A program repeatedly accesses the same variable inside a loop. Which principle does this demonstrate?",
+								options: [
+									"Temporal locality",
+									"Spatial locality",
+									"Virtual addressing",
+									"Instruction pipelining",
+								],
+								correctIndex: 0,
+								explanation:
+									"Repeatedly accessing the same variable demonstrates temporal locality because the same data is used again shortly after its previous access.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — A program reads consecutive elements of an array. Which principle does this demonstrate?",
+								options: [
+									"Temporal locality",
+									"Spatial locality",
+									"Branch prediction",
+									"Out-of-order execution",
+								],
+								correctIndex: 1,
+								explanation:
+									"Reading consecutive array elements demonstrates spatial locality because nearby memory locations are accessed.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — Which ordering correctly describes a typical cache hierarchy from fastest to slowest?",
+								options: [
+									"L1, L2, L3, Main Memory",
+									"Main Memory, L3, L2, L1",
+									"L3, Main Memory, L1, L2",
+									"L2, L1, Main Memory, L3",
+								],
+								correctIndex: 0,
+								explanation:
+									"L1 is generally the smallest and fastest cache, followed by L2 and L3. Main memory is larger but slower.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 6 — What happens during a cache hit?",
+								options: [
+									"The requested data is found in the cache",
+									"The requested data must be retrieved from storage",
+									"The cache is cleared before the next instruction",
+									"The processor pauses until memory is rewritten",
+								],
+								correctIndex: 0,
+								explanation:
+									"A cache hit occurs when the requested data is already stored in the cache, allowing it to be accessed without retrieving it from a slower memory level.",
+							},
+						],
+					},
+				},
+				{
+					q: "Multiprocessor systems can use different memory organizations and processor arrangements, including UMA, NUMA, SMP, and clusters.",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does UMA stand for?",
+								options: [
+									"Uniform Memory Access",
+									"Unified Machine Architecture",
+									"Universal Memory Allocation",
+									"Uniform Machine Access",
+								],
+								correctIndex: 0,
+								explanation:
+									"UMA stands for Uniform Memory Access. Memory access time is generally the same for each processor.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does NUMA stand for?",
+								options: [
+									"Non-Uniform Memory Access",
+									"Networked Unified Memory Architecture",
+									"Non-Universal Machine Access",
+									"Numerical Memory Allocation",
+								],
+								correctIndex: 0,
+								explanation:
+									"NUMA stands for Non-Uniform Memory Access. Memory access time depends on where the memory is located relative to the processor.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What is the main characteristic of UMA?",
+								options: [
+									"All processors have approximately equal memory access time",
+									"Each processor can only access its own private memory",
+									"Memory access time depends on the processor's location",
+									"Processors must communicate through separate networks",
+								],
+								correctIndex: 0,
+								explanation:
+									"In UMA systems, processors share a common memory space with approximately uniform access times.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What is the main characteristic of NUMA?",
+								options: [
+									"Memory access time varies depending on memory location",
+									"Every processor has identical access time to all memory",
+									"Processors cannot share data with one another",
+									"All memory must be accessed through external storage",
+								],
+								correctIndex: 0,
+								explanation:
+									"In NUMA systems, a processor can access its local memory faster than memory attached to another processor.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 5 — What does SMP stand for?",
+								options: [
+									"Symmetric Multiprocessing",
+									"Shared Memory Processing",
+									"Sequential Machine Programming",
+									"Systematic Multiprocessor Performance",
+								],
+								correctIndex: 0,
+								explanation:
+									"SMP stands for Symmetric Multiprocessing. It describes a system with multiple comparable processors sharing resources under one operating system.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 6 — What is a computer cluster?",
+								options: [
+									"A group of interconnected computers working together",
+									"A single processor containing several execution stages",
+									"A memory unit shared by registers inside one CPU",
+									"A collection of instructions stored in a cache",
+								],
+								correctIndex: 0,
+								explanation:
+									"A cluster connects multiple computers so they can work together as a coordinated system.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 7 — Which statement best distinguishes a cluster from a typical shared-memory multiprocessor?",
+								options: [
+									"A cluster consists of interconnected computers rather than processors sharing one main memory",
+									"A cluster must use one processor while a multiprocessor uses several",
+									"A cluster cannot execute tasks in parallel while a multiprocessor can",
+									"A cluster stores instructions in cache while a multiprocessor uses registers",
+								],
+								correctIndex: 0,
+								explanation:
+									"A cluster combines separate computers connected through a network, while a shared-memory multiprocessor has multiple processors accessing shared system memory.",
+							},
+						],
+					},
 				},
 			],
 		},
@@ -19305,5683 +21243,2307 @@ window.questionBank = {
 					c: 0,
 				},
 			],
+			Week9_Thursday: [
+				// Slide 1 - Multi-Cloud Architecture Implementation & Operations
+				{
+					q: "What is the main focus of multi-cloud implementation and operations?",
+					a: [
+						"Using multiple providers while coordinating portability, security, governance, and operations",
+						"Moving all organizational workloads into one standardized cloud environment",
+						"Replacing cloud-native services with manually managed infrastructure",
+						"Separating application development from infrastructure and security management",
+					],
+					c: 0,
+				},
+				{
+					q: "Successful multi-cloud operations require more than simply deploying workloads to multiple cloud providers.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 3 - Designing for Portability
+				{
+					q: "Why should application state be kept outside the compute layer when designing portable workloads?",
+					a: [
+						"To ensure application instances can be replaced without losing persistent data",
+						"To prevent applications from using databases or external storage services",
+						"To make every application instance responsible for its own permanent data",
+						"To ensure application state is stored within provider-specific container images",
+					],
+					c: 0,
+				},
+				{
+					q: "Externalizing configuration through environment variables, config maps, and secret managers can help applications run across different environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Designing for Portability
+				{
+					q: "In the portability architecture diagram, what is the purpose of using the same container image across Cloud A, Cloud B, and a private cloud?",
+					a: [
+						"To ensure each environment uses identical infrastructure and networking services",
+						"To allow application logic to be deployed consistently while environment-specific configuration is supplied separately",
+						"To eliminate the need for external databases and object storage",
+						"To require every provider to use the same proprietary container platform",
+					],
+					c: 1,
+				},
+				{
+					q: "A portable application separates business logic from provider-specific infrastructure and keeps persistent state outside replaceable compute resources.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Containers & Kubernetes Federation
+				{
+					q: "What is a major advantage of using a multi-cluster federation approach instead of one Kubernetes cluster spanning multiple clouds?",
+					a: [
+						"It removes the need for workload placement and service discovery",
+						"It guarantees that every cluster shares the same physical network",
+						"It provides stronger isolation and independent scaling across clusters",
+						"It eliminates coordination requirements between cloud environments",
+					],
+					c: 2,
+				},
+				{
+					q: "A single Kubernetes cluster spanning multiple clouds can introduce networking and latency complexity because nodes communicate across provider boundaries.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Infrastructure as Code Across Clouds
+				{
+					q: "Which tool uses a Kubernetes-native control plane to provision and manage infrastructure across different providers?",
+					a: ["Crossplane", "CloudFormation", "OpenTelemetry", "Prometheus"],
+					c: 0,
+				},
+				{
+					q: "A shared IaC module strategy can provide common abstractions while still allowing provider-specific extensions when necessary.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - CI/CD for Multi-Cloud
+				{
+					q: "What is the purpose of environment promotion in a unified multi-cloud CI/CD pipeline?",
+					a: [
+						"To rebuild application artifacts separately for every deployment environment",
+						"To allow developers to bypass testing when deploying to secondary providers",
+						"To maintain a consistent progression from development through testing and production",
+						"To prevent the same approved artifact from being used across multiple environments",
+					],
+					c: 2,
+				},
+				{
+					q: "GitOps stores declarative desired state in version control and synchronizes that state with the corresponding cloud environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Data Management Strategies
+				{
+					q: "What is a major concern when using asynchronous data replication across cloud providers?",
+					a: [
+						"Replicas must always update simultaneously before any write can complete",
+						"Replicas may temporarily contain different data, requiring conflict resolution",
+						"Data cannot be transferred between databases that use different regions",
+						"Applications must stop processing requests whenever a replication event occurs",
+					],
+					c: 1,
+				},
+				{
+					q: "Partitioning data by region or sovereignty can help organizations satisfy data placement requirements and reduce unnecessary cross-cloud operations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Consistency Models
+				{
+					q: "Which consistency model ensures that a user can immediately see their own updates, even if other replicas have not fully converged?",
+					a: [
+						"Strong consistency",
+						"Eventual consistency",
+						"Causal consistency",
+						"Read-your-writes consistency",
+					],
+					c: 3,
+				},
+				{
+					q: "Strong consistency generally provides immediate agreement between readers but can introduce additional latency and cost in distributed environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Observability Across Clouds
+				{
+					q: "What does distributed tracing provide in a multi-cloud environment?",
+					a: [
+						"A way to follow requests as they move through services across different clouds",
+						"A method of automatically replicating application databases between providers",
+						"A centralized system for provisioning cloud accounts and infrastructure",
+						"A way to replace application logs with aggregated billing information",
+					],
+					c: 0,
+				},
+				{
+					q: "Consistent labels, trace IDs, and service maps help correlate monitoring information across different cloud environments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Security Architecture
+				{
+					q: "What is the purpose of combining CSPM and CWPP solutions in a multi-cloud security architecture?",
+					a: [
+						"To manage application releases and distribute container images",
+						"To monitor cloud configuration posture and protect running workloads",
+						"To synchronize databases and resolve conflicts between replicas",
+						"To allocate cloud spending and generate cost forecasts",
+					],
+					c: 1,
+				},
+				{
+					q: "A centralized key management strategy can coordinate encryption governance while still using provider-specific key stores.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Zero Trust in Multi-Cloud
+				{
+					q: "What does the principle of 'deny by default' mean in a zero-trust architecture?",
+					a: [
+						"All services within the same cloud network are automatically trusted",
+						"Only external users must authenticate before accessing applications",
+						"Communication is blocked unless it has been explicitly authorized",
+						"Network access is granted permanently after a user successfully signs in",
+					],
+					c: 2,
+				},
+				{
+					q: "Zero trust relies on continuous verification, least-privilege access, and identity-based decisions rather than automatically trusting network location.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Policy as Code
+				{
+					q: "What is the purpose of tools such as Checkov, tfsec, and Terrascan?",
+					a: [
+						"To identify infrastructure configuration and security violations before deployment",
+						"To synchronize application databases between different cloud providers",
+						"To automatically distribute user requests across multiple cloud regions",
+						"To collect distributed traces from running application containers",
+					],
+					c: 0,
+				},
+				{
+					q: "Open Policy Agent and Gatekeeper can evaluate policies during Kubernetes admission and runtime operations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Landing Zones & Control Planes
+				{
+					q: "What is a landing zone in a multi-cloud architecture?",
+					a: [
+						"A temporary environment used exclusively for application performance testing",
+						"A pre-configured cloud foundation containing security, identity, networking, and governance controls",
+						"A centralized database that stores copies of all cloud provider configurations",
+						"A deployment environment that allows teams to bypass organizational policies",
+					],
+					c: 1,
+				},
+				{
+					q: "An account factory can automate the creation of new cloud accounts or projects using approved templates and configurations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Service Mesh in Multi-Cloud
+				{
+					q: "Which feature allows a service mesh to authenticate both communicating services and encrypt their traffic?",
+					a: [
+						"DNS-based routing",
+						"Connection pooling",
+						"Mutual TLS (mTLS)",
+						"Database replication",
+					],
+					c: 2,
+				},
+				{
+					q: "Service meshes can provide traffic shaping, retries, observability, and policy enforcement, but they also introduce operational complexity and resource overhead.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - API Gateways & Traffic Management
+				{
+					q: "How can an API gateway support a consistent developer experience in a multi-cloud architecture?",
+					a: [
+						"By requiring clients to connect directly to provider-specific backend services",
+						"By providing a common external interface while routing requests to different cloud backends",
+						"By storing all application data within the gateway instead of backend services",
+						"By preventing different cloud environments from using separate application services",
+					],
+					c: 1,
+				},
+				{
+					q: "Weighted routing can gradually direct a percentage of requests toward a new deployment or cloud environment.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Disaster Recovery & Business Continuity
+				{
+					q: "What does Recovery Point Objective (RPO) measure?",
+					a: [
+						"The maximum acceptable amount of data loss measured in time",
+						"The maximum time required to restore an application after disruption",
+						"The amount of computing capacity reserved in a secondary cloud",
+						"The time required to detect a failure and begin a failover process",
+					],
+					c: 0,
+				},
+				{
+					q: "Having workloads deployed across multiple cloud providers automatically guarantees that an organization has a working disaster recovery plan.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 18 - Performance Optimization
+				{
+					q: "Why is data locality important in a multi-cloud architecture?",
+					a: [
+						"It ensures every application uses the same database provider",
+						"It reduces the need for persistent connections between application services",
+						"It keeps compute resources close to the data they frequently access",
+						"It allows all data transfers to avoid encryption and network monitoring",
+					],
+					c: 2,
+				},
+				{
+					q: "Connection pooling reduces repeated connection setup overhead by reusing established connections.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Vendor Lock-in Mitigation
+				{
+					q: "Which practice helps reduce vendor lock-in by making application interfaces and operational practices more consistent?",
+					a: [
+						"Increasing reliance on proprietary provider-specific SDKs",
+						"Using open standards such as Kubernetes, OpenTelemetry, SQL, and S3-compatible APIs",
+						"Avoiding abstraction layers and standardized application interfaces",
+						"Keeping all migration procedures undocumented until a provider change is required",
+					],
+					c: 1,
+				},
+				{
+					q: "Using multiple cloud providers automatically eliminates vendor lock-in, even when applications rely heavily on proprietary services from each provider.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 20 - FinOps for Multi-Cloud
+				{
+					q: "Which activity belongs to the 'Inform' stage of the FinOps model?",
+					a: [
+						"Rightsizing compute resources and eliminating unused infrastructure",
+						"Assigning budget ownership and allocating costs to departments",
+						"Creating unified cost visibility, shared tagging, and anomaly alerts",
+						"Migrating workloads to different providers to reduce network latency",
+					],
+					c: 2,
+				},
+				{
+					q: "Chargeback allocates cloud costs to responsible teams or business units, while showback reports their spending without necessarily transferring the charge.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Compliance & Regulatory
+				{
+					q: "What does data residency refer to when managing multi-cloud workloads?",
+					a: [
+						"The geographic location where data is stored or processed",
+						"The amount of time data remains available in a database",
+						"The number of cloud providers that maintain a copy of the data",
+						"The process of encrypting data before transferring it between providers",
+					],
+					c: 0,
+				},
+				{
+					q: "A cloud provider's certification automatically guarantees that every application deployed by a customer is compliant with applicable regulations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 22 - Organizational Models
+				{
+					q: "What is a major advantage of a federated organizational model for multi-cloud management?",
+					a: [
+						"It allows every team to select tools and policies without shared standards",
+						"It centralizes every deployment decision within a single approval team",
+						"It combines shared platform capabilities and guardrails with application-team autonomy",
+						"It removes the need for centralized identity, security, and observability services",
+					],
+					c: 2,
+				},
+				{
+					q: "A decentralized model can provide teams with flexibility and speed, but may create inconsistent controls, duplicated effort, and difficult cost management.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Tooling Landscape
+				{
+					q: "Which group contains tools primarily associated with multi-cloud observability?",
+					a: [
+						"Terraform, Pulumi, Crossplane, and CloudFormation",
+						"Kubernetes, Anthos, Azure Arc, and Rancher",
+						"Wiz, Prisma Cloud, Lacework, and Orca",
+						"OpenTelemetry, Datadog, Dynatrace, New Relic, and Grafana",
+					],
+					c: 3,
+				},
+				{
+					q: "The tooling landscape presents examples of products within different categories rather than prescribing one mandatory tool for every organization.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Multi-Cloud Maturity Model
+				{
+					q: "Which maturity level involves policy-as-code, automated disaster recovery, an embedded FinOps culture, and portable platforms?",
+					a: ["Aware", "Managed", "Optimized", "Ad-hoc"],
+					c: 2,
+				},
+				{
+					q: "At the Adaptive maturity level, workload placement decisions are continuously informed by cost, risk, performance, and business requirements.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 25 - Implementation Roadmap & Summary
+				{
+					q: "Which sequence correctly represents the five stages of the multi-cloud implementation roadmap?",
+					a: [
+						"Foundation, Assess, Migrate, Platform, Optimize",
+						"Assess & Strategize, Foundation, Platform, Migrate & Modernize, Optimize & Govern",
+						"Assess, Platform, Foundation, Optimize, Migrate",
+						"Migrate, Foundation, Assess, Govern, Platform",
+					],
+					c: 1,
+				},
+			],
+			Week10_Tuesday: [
+				// Slide 1 - Cloud Data Engineering Foundations
+				{
+					q: "What is the primary purpose of cloud data engineering?",
+					a: [
+						"Designing user interfaces for cloud applications",
+						"Building reliable systems to move, transform, and deliver data",
+						"Managing virtual machines and network hardware",
+						"Developing statistical models for business predictions",
+					],
+					c: 1,
+				},
+				{
+					q: "Cloud data engineering focuses only on storing information and does not involve transforming or delivering it.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 3 - What Is Cloud Data Engineering?
+				{
+					q: "Which sequence represents the four fundamental stages of a cloud data pipeline?",
+					a: [
+						"Store, ingest, serve, transform",
+						"Ingest, store, transform, serve",
+						"Transform, serve, ingest, store",
+						"Serve, transform, store, ingest",
+					],
+					c: 1,
+				},
+				{
+					q: "Data latency measures the time between data being generated and becoming available to the systems that need it.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - Data Engineering vs. Related Disciplines
+				{
+					q: "Which responsibility is most closely associated with a data engineer?",
+					a: [
+						"Developing predictive models and statistical experiments",
+						"Creating business reports and visualizations",
+						"Maintaining reliable data pipelines and infrastructure",
+						"Defining business metrics and semantic models",
+					],
+					c: 2,
+				},
+				{
+					q: "Analytics engineers commonly work with semantic models, dbt transformations, and consistent business metrics.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - The Modern Data Stack
+				{
+					q: "Which modern data stack layer coordinates task execution and manages dependencies between pipeline activities?",
+					a: ["Ingestion", "Storage", "Orchestration", "Serving and BI"],
+					c: 2,
+				},
+				{
+					q: "Apache Airflow, Dagster, and Prefect are examples of tools used for pipeline orchestration.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Data Lake, Data Warehouse, and Lakehouse
+				{
+					q: "What distinguishes a data lake from a traditional data warehouse?",
+					a: [
+						"A lake primarily stores raw data using schema-on-read",
+						"A lake only supports structured SQL tables",
+						"A lake enforces all schemas before storing data",
+						"A lake is designed exclusively for business intelligence",
+					],
+					c: 0,
+				},
+				{
+					q: "A lakehouse combines characteristics of data lakes and warehouses, including ACID capabilities on object storage.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Batch vs. Streaming Processing
+				{
+					q: "What is a key characteristic of Kappa architecture?",
+					a: [
+						"It maintains separate batch and speed processing layers",
+						"It processes only scheduled historical datasets",
+						"It uses a stream-first pipeline for processing and reprocessing data",
+						"It eliminates the need for event ingestion",
+					],
+					c: 2,
+				},
+				{
+					q: "Micro-batch processing groups incoming events into small time windows and processes them frequently.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - ETL vs. ELT
+				{
+					q: "What is the primary difference between ETL and ELT?",
+					a: [
+						"ETL uses streaming, while ELT uses batch processing",
+						"ETL transforms before loading, while ELT transforms after loading",
+						"ETL stores raw data, while ELT cannot retain source data",
+						"ETL requires cloud warehouses, while ELT requires local servers",
+					],
+					c: 1,
+				},
+				{
+					q: "ELT can use the computing capabilities of a cloud data warehouse to perform transformations after loading raw data.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Cloud Object Storage for Data
+				{
+					q: "Why can partitioning a dataset by date improve query performance?",
+					a: [
+						"It converts all records into a relational schema",
+						"It eliminates the need for data transformations",
+						"It allows queries to scan only relevant subsets of data",
+						"It automatically removes duplicate records",
+					],
+					c: 2,
+				},
+				{
+					q: "Parquet and ORC are column-oriented formats that can improve efficiency for analytical queries reading selected columns.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Data Ingestion Patterns
+				{
+					q: "What is the main advantage of incremental ingestion compared with repeatedly performing a full load?",
+					a: [
+						"It transfers only new or changed data",
+						"It eliminates the need to identify data sources",
+						"It automatically transforms all incoming records",
+						"It requires every source to publish real-time events",
+					],
+					c: 0,
+				},
+				{
+					q: "Change Data Capture can identify inserted, updated, and deleted records in a source database.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Transformation Layer
+				{
+					q: "What is the purpose of a quality gate in a data transformation pipeline?",
+					a: [
+						"To determine which cloud provider hosts the pipeline",
+						"To prevent data failing defined requirements from being published",
+						"To automatically increase available storage capacity",
+						"To replace orchestration with manual execution",
+					],
+					c: 1,
+				},
+				{
+					q: "Apache Spark supports large-scale transformations by distributing processing across multiple machines.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Pipeline Orchestration
+				{
+					q: "What does a directed acyclic graph (DAG) represent in Apache Airflow?",
+					a: [
+						"The physical layout of a cloud storage system",
+						"The relationships and dependencies between pipeline tasks",
+						"The structure of a relational database schema",
+						"The network connections between cloud providers",
+					],
+					c: 1,
+				},
+				{
+					q: "Backfills allow historical periods or missing data to be processed after a pipeline interruption or change.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Data Modeling Fundamentals
+				{
+					q: "Which data modelling approach uses a central fact table surrounded by dimension tables?",
+					a: [
+						"Snowflake schema",
+						"Data Vault",
+						"Star schema",
+						"Medallion architecture",
+					],
+					c: 2,
+				},
+				{
+					q: "In medallion architecture, Bronze represents raw data, Silver represents cleaned data, and Gold represents business-ready data.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Data Quality Dimensions
+				{
+					q: "A transaction is accidentally recorded twice, causing totals to be overstated. Which data quality dimension is violated?",
+					a: ["Accuracy", "Timeliness", "Completeness", "Uniqueness"],
+					c: 3,
+				},
+				{
+					q: "A dataset can be complete but still inaccurate if all required fields are present but contain incorrect values.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Schema Management and Evolution
+				{
+					q: "What is the purpose of a schema registry?",
+					a: [
+						"To store complete copies of all database records",
+						"To centrally manage schema definitions and data contracts",
+						"To schedule transformations across multiple pipelines",
+						"To encrypt data before it enters cloud storage",
+					],
+					c: 1,
+				},
+				{
+					q: "Schema-on-read interprets the structure of data when it is queried rather than enforcing it when the data is loaded.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Major Cloud Data Platforms
+				{
+					q: "Which AWS service is primarily associated with analytical data warehousing?",
+					a: ["Amazon Redshift", "Amazon Kinesis", "Amazon S3", "AWS Glue"],
+					c: 0,
+				},
+				{
+					q: "Google Cloud Pub/Sub is identified as an event ingestion service in the platform comparison.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Metadata, Catalog, and Discovery
+				{
+					q: "What is the primary purpose of data lineage?",
+					a: [
+						"To determine how much storage a dataset requires",
+						"To track data from its sources through transformations to consumers",
+						"To define permissions for individual database users",
+						"To automatically remove outdated records from storage",
+					],
+					c: 1,
+				},
+				{
+					q: "A business glossary establishes shared definitions for business terms and metrics across an organization.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Security Foundations for Data Platforms
+				{
+					q: "What does the principle of least privilege require?",
+					a: [
+						"Giving all users identical access permissions",
+						"Allowing services to access every available dataset",
+						"Providing only the permissions necessary for assigned responsibilities",
+						"Removing authentication requirements for internal systems",
+					],
+					c: 2,
+				},
+				{
+					q: "Encryption at rest protects stored information, while TLS helps protect information transmitted between systems.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Cost Drivers in Cloud Data Platforms
+				{
+					q: "Which practice can help reduce storage costs for data that is rarely accessed?",
+					a: [
+						"Moving older information to colder storage tiers",
+						"Keeping all information in frequently accessed storage",
+						"Increasing the number of active compute clusters",
+						"Replicating every dataset across additional regions",
+					],
+					c: 0,
+				},
+				{
+					q: "Cross-region replication and data leaving a cloud environment can introduce additional data transfer costs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Observability for Data Pipelines
+				{
+					q: "What does data freshness monitoring measure?",
+					a: [
+						"The number of columns in a dataset",
+						"The time since a critical table was last successfully updated",
+						"The total storage capacity available to a pipeline",
+						"The number of users accessing a data catalog",
+					],
+					c: 1,
+				},
+				{
+					q: "Schema drift alerts help detect unexpected changes to dataset columns or data types that could affect downstream systems.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Common Anti-Patterns
+				{
+					q: "What is pipeline sprawl?",
+					a: [
+						"Using a single pipeline for several related transformations",
+						"Accumulating many uncoordinated jobs without shared standards",
+						"Organizing datasets into clearly defined ownership groups",
+						"Replacing manual jobs with automated orchestration",
+					],
+					c: 1,
+				},
+				{
+					q: "Over-engineering occurs when teams introduce unnecessary architectural complexity for workloads that could use simpler solutions.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Foundational Best Practices
+				{
+					q: "What does idempotency mean when designing data pipelines?",
+					a: [
+						"A pipeline can only be executed once successfully",
+						"A pipeline produces different results on every execution",
+						"Re-running a job does not create incorrect or duplicated results",
+						"A pipeline automatically removes all historical data",
+					],
+					c: 2,
+				},
+				{
+					q: "Treating data as a product includes providing clear ownership, SLAs, documentation, and versioning.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Technology Snapshot
+				{
+					q: "Which combination correctly matches technologies with their primary data platform responsibilities?",
+					a: [
+						"Airflow for storage, Spark for ingestion, and S3 for orchestration",
+						"Kafka for ingestion, dbt for transformation, and Airflow for orchestration",
+						"Snowflake for ingestion, Parquet for orchestration, and Spark for cataloguing",
+						"Fivetran for serving, BigQuery for ingestion, and Dagster for storage",
+					],
+					c: 1,
+				},
+				{
+					q: "BigQuery, Snowflake, Redshift, and Synapse are identified as warehouse technologies in the technology snapshot.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Key Takeaways
+				{
+					q: "What is the main relationship between batch and streaming processing?",
+					a: [
+						"Streaming completely replaces batch in modern platforms",
+						"Batch is only useful for processing unstructured data",
+						"They are complementary approaches suited to different requirements",
+						"Both require identical processing schedules and latency",
+					],
+					c: 2,
+				},
+				{
+					q: "Selecting cloud services alone guarantees a reliable data platform without additional architectural design.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 25 - Summary and Next Steps
+				{
+					q: "Which combination represents the operational foundations emphasized at the end of the lecture?",
+					a: [
+						"Quality, schema management, metadata, security, cost, and observability",
+						"Interface design, application testing, networking, and processor scheduling",
+						"Hardware maintenance, compiler optimization, memory allocation, and caching",
+						"User authentication, software licensing, virtualization, and interface design",
+					],
+					c: 0,
+				},
+				{
+					q: "A successful cloud data platform must deliver trusted data reliably and economically to the people and systems that depend on it.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			Week11_Thursday: [
+				// Slide 1 - Cloud AI/ML Services
+				{
+					q: "What is a primary benefit of using cloud-based AI/ML services?",
+					a: [
+						"Organizations can access AI capabilities without maintaining expensive hardware",
+						"Organizations no longer need to prepare or manage training data",
+						"Organizations can eliminate the need for machine learning expertise",
+						"Organizations can avoid monitoring deployed models",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud AI/ML services allow organizations to use advanced machine learning capabilities without purchasing and maintaining their own dedicated GPU infrastructure.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 4 - What is Cloud AI/ML?
+				{
+					q: "Which resource can cloud AI/ML platforms provide on demand for machine learning workloads?",
+					a: [
+						"GPUs and TPUs with scalable computing resources",
+						"Physical servers that organizations must permanently own",
+						"Dedicated storage devices that cannot be resized",
+						"Local processors that cannot access cloud resources",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud AI/ML platforms can support the full machine learning process, from data preparation through deployment and monitoring.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Why Cloud for AI/ML?
+				{
+					q: "How does elastic computing benefit organizations running AI workloads?",
+					a: [
+						"It allows computing resources to scale according to demand",
+						"It permanently reserves the same computing capacity",
+						"It prevents organizations from using specialized hardware",
+						"It requires organizations to purchase additional servers",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud AI platforms can accelerate experimentation through managed notebooks, AutoML services, and pre-built models.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - The Cloud AI/ML Lifecycle
+				{
+					q: "Which stage of the AI/ML lifecycle evaluates model accuracy, fairness, and explainability?",
+					a: ["Data", "Train", "Evaluate", "Deploy"],
+					c: 2,
+				},
+				{
+					q: "The monitoring stage can track model drift, performance, security issues, and operational costs after deployment.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Major Cloud AI Platforms
+				{
+					q: "Which Google Cloud service provides a unified machine learning platform?",
+					a: [
+						"Amazon SageMaker",
+						"Azure Machine Learning",
+						"Google Vertex AI",
+						"Amazon Bedrock",
+					],
+					c: 2,
+				},
+				{
+					q: "AWS Bedrock provides access to foundation models for generative AI applications.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Generative AI in the Cloud
+				{
+					q: "What is the primary purpose of Retrieval-Augmented Generation (RAG)?",
+					a: [
+						"Combining language models with retrieval systems to provide relevant information",
+						"Replacing language models with traditional relational databases",
+						"Training foundation models entirely without external data",
+						"Preventing language models from accessing organizational information",
+					],
+					c: 0,
+				},
+				{
+					q: "LoRA is a parameter-efficient fine-tuning technique that can help customize foundation models.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - MLOps Capabilities in Cloud
+				{
+					q: "What is the purpose of a model registry in an MLOps environment?",
+					a: [
+						"To centrally store and manage approved model versions",
+						"To collect raw data from external applications",
+						"To automatically generate training datasets",
+						"To provide network access to deployed endpoints",
+					],
+					c: 0,
+				},
+				{
+					q: "Experiment tracking records parameters, metrics, and artifacts so teams can compare and reproduce training experiments.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Data Preparation & Feature Stores
+				{
+					q: "What is the main purpose of feature engineering?",
+					a: [
+						"Transforming raw data into meaningful variables for machine learning",
+						"Encrypting deployed models before making them available",
+						"Replacing training datasets with pre-built foundation models",
+						"Reducing the number of users accessing a cloud platform",
+					],
+					c: 0,
+				},
+				{
+					q: "Feature stores help maintain consistency between features used during model training and those used in production.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Responsible AI & Governance
+				{
+					q: "Which responsible AI principle focuses on documenting model behavior through model cards and explanations?",
+					a: ["Fairness", "Transparency", "Accountability", "Privacy"],
+					c: 1,
+				},
+				{
+					q: "Differential privacy and federated learning are approaches that can support privacy protection in AI systems.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Security Considerations for AI Workloads
+				{
+					q: "Which security measure helps prevent unauthorized access to training datasets and AI resources?",
+					a: [
+						"Applying least-privilege identity and access permissions",
+						"Allowing all users to share administrator credentials",
+						"Exposing machine learning endpoints to public networks",
+						"Disabling access controls during model training",
+					],
+					c: 0,
+				},
+				{
+					q: "Model inversion and data poisoning are examples of threats that organizations should consider when securing AI workloads.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Cost Management & Optimization
+				{
+					q: "Which technique can reduce inference costs when low-latency responses are not required?",
+					a: [
+						"Using batch processing",
+						"Increasing model precision",
+						"Keeping every endpoint permanently active",
+						"Running every prediction on dedicated hardware",
+					],
+					c: 0,
+				},
+				{
+					q: "Spending alerts, resource tagging, chargeback processes, and idle resource detection are cost governance practices.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - Cloud AI Architecture Patterns
+				{
+					q: "Which architecture pattern combines cloud-based model training with local inference on edge devices?",
+					a: [
+						"Batch training pipeline",
+						"Online inference",
+						"Hybrid edge architecture",
+						"Human-in-the-loop architecture",
+					],
+					c: 2,
+				},
+				{
+					q: "A RAG application combines embeddings, a vector database, and a language model to generate context-aware responses.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - Real-World Use Cases
+				{
+					q: "Which AI application is commonly associated with the manufacturing industry?",
+					a: [
+						"Personalized product recommendations",
+						"Predictive maintenance and quality inspection",
+						"Medical image analysis and drug discovery",
+						"Automatic captioning and content moderation",
+					],
+					c: 1,
+				},
+				{
+					q: "Financial institutions can use machine learning for fraud detection, credit risk assessment, and document processing.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - Common Challenges
+				{
+					q: "What does model drift refer to in a machine learning system?",
+					a: [
+						"A gradual decrease in model performance as real-world conditions change",
+						"An increase in available computing resources during training",
+						"A process that automatically improves model accuracy",
+						"A reduction in the amount of data stored in a feature store",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud AI projects can face challenges involving insufficient labeled data, skills shortages, unpredictable costs, and evolving regulations.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Cloud AI Best Practices
+				{
+					q: "Why should organizations treat machine learning models as software assets?",
+					a: [
+						"To manage them through version control, testing, and CI/CD processes",
+						"To avoid tracking model changes after deployment",
+						"To prevent models from being evaluated before release",
+						"To eliminate the need for monitoring and documentation",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud AI best practices recommend applying least privilege, monitoring model drift, and integrating responsible AI throughout the model lifecycle.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Summary & Next Steps
+				{
+					q: "Which combination correctly represents major cloud AI platform offerings?",
+					a: [
+						"AWS SageMaker and Bedrock, Azure ML and OpenAI, Google Vertex AI and Gemini",
+						"AWS Vertex AI and Gemini, Azure SageMaker and Bedrock, Google ML and OpenAI",
+						"AWS OpenAI and Vertex AI, Azure Bedrock and Gemini, Google SageMaker and ML",
+						"AWS Gemini and Azure Bedrock, Azure Vertex AI, Google OpenAI and SageMaker",
+					],
+					c: 0,
+				},
+				{
+					q: "Building scalable cloud AI solutions requires attention to security, governance, responsible AI, and cost management.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			Week12_Tuesday: [
+				// Slide 1 - Cloud Governance & FinOps
+				{
+					q: "What is the main purpose of combining cloud governance and FinOps?",
+					a: [
+						"To balance cloud agility with security, compliance, and financial accountability",
+						"To eliminate the need for cloud infrastructure management",
+						"To ensure all cloud resources are controlled by finance departments",
+						"To replace cloud providers with privately managed infrastructure",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud governance and FinOps help organizations ensure that cloud adoption delivers business value while maintaining appropriate controls.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 2 - Learning Objectives
+				{
+					q: "Which practice helps organizations automatically enforce cloud governance requirements?",
+					a: [
+						"Policy-as-code",
+						"Manual resource provisioning",
+						"Unrestricted account creation",
+						"Unstructured cost reporting",
+					],
+					c: 0,
+				},
+
+				// Slide 3 - What is Cloud Governance?
+				{
+					q: "Which statement best describes cloud governance?",
+					a: [
+						"A framework of policies, processes, and controls that guide cloud usage",
+						"A service that automatically selects the cheapest cloud provider",
+						"A financial system used exclusively to calculate monthly invoices",
+						"A security tool designed only to protect physical data centers",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud governance is exclusively an IT responsibility and does not require participation from finance, legal, or business stakeholders.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 1,
+				},
+
+				// Slide 4 - Why Cloud Governance Matters
+				{
+					q: "Which governance benefit helps prevent departments from creating unmanaged cloud resources?",
+					a: [
+						"Cost control",
+						"Operational clarity",
+						"Business alignment",
+						"Architecture standardization",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud governance improves operational clarity by establishing ownership, responsibilities, and escalation procedures.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 5 - Governance Pillars
+				{
+					q: "Which governance pillar establishes approved designs, landing zones, and technology standards?",
+					a: ["Compliance", "Architecture", "Operations", "Security"],
+					c: 1,
+				},
+				{
+					q: "The five major governance pillars are cost, security, compliance, operations, and architecture.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 6 - Shared Responsibility & Governance
+				{
+					q: "Which responsibility generally belongs to the cloud customer rather than the cloud provider?",
+					a: [
+						"Maintaining physical data center infrastructure",
+						"Managing hypervisor availability",
+						"Classifying organizational data",
+						"Operating the provider's network fabric",
+					],
+					c: 2,
+				},
+				{
+					q: "The governance layer establishes policies, monitors enforcement, handles exceptions, and supports continuous improvement.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 7 - Cloud Operating Models
+				{
+					q: "Which cloud operating model combines a central platform team with decentralized domain teams?",
+					a: ["Centralized", "Federated", "Decentralized", "Independent"],
+					c: 1,
+				},
+				{
+					q: "A decentralized operating model maximizes team flexibility but can increase configuration drift and governance risks.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 8 - Policies & Standards
+				{
+					q: "Which policy category governs data classification, retention, residency, and sharing?",
+					a: [
+						"Security policies",
+						"Change policies",
+						"Architecture standards",
+						"Data policies",
+					],
+					c: 3,
+				},
+				{
+					q: "Naming and tagging standards help organizations consistently identify cloud resources and track their costs.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 9 - Landing Zones & Guardrails
+				{
+					q: "What is the primary purpose of a cloud landing zone?",
+					a: [
+						"Providing a preconfigured and secure foundation for cloud deployments",
+						"Automatically reducing the price of cloud services",
+						"Replacing identity management with network restrictions",
+						"Allowing teams to create environments without shared standards",
+					],
+					c: 0,
+				},
+				{
+					q: "An account factory automates the provisioning of new cloud accounts or subscriptions using established organizational standards.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 10 - Compliance Frameworks
+				{
+					q: "Which compliance framework specifically addresses the protection of payment card information?",
+					a: ["ISO 27001", "PCI DSS", "SOC 2", "GDPR"],
+					c: 1,
+				},
+				{
+					q: "GDPR and PIPEDA are privacy regulations that govern aspects of collecting, storing, and processing personal information.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 11 - Continuous Compliance
+				{
+					q: "What does a shift-left approach to compliance involve?",
+					a: [
+						"Validating controls earlier during design and development",
+						"Performing compliance checks only after deployment",
+						"Moving security responsibilities entirely to auditors",
+						"Replacing automated evidence collection with annual reviews",
+					],
+					c: 0,
+				},
+				{
+					q: "Continuous compliance aims to maintain audit readiness through ongoing evidence collection rather than relying only on periodic audits.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 12 - Cloud Risk Management
+				{
+					q: "After identifying and assessing a cloud risk, what is the next stage in the risk management process?",
+					a: ["Report", "Monitor", "Treat", "Identify"],
+					c: 2,
+				},
+				{
+					q: "Risk treatment strategies can include mitigating, transferring, accepting, or avoiding a risk.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 13 - Change Management
+				{
+					q: "Which type of change is pre-approved and generally considered low risk?",
+					a: [
+						"Emergency change",
+						"Normal change",
+						"Standard change",
+						"Unplanned change",
+					],
+					c: 2,
+				},
+				{
+					q: "Infrastructure as Code can make pull requests and deployment pipelines part of an organization's official change audit trail.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 14 - What is FinOps?
+				{
+					q: "What is the primary goal of FinOps?",
+					a: [
+						"Maximizing business value from cloud spending",
+						"Reducing every cloud expense regardless of its purpose",
+						"Transferring all cloud decisions to finance departments",
+						"Eliminating the use of variable cloud pricing",
+					],
+					c: 0,
+				},
+				{
+					q: "FinOps is an ongoing cultural and operational practice rather than a one-time cost reduction project.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 15 - FinOps Principles
+				{
+					q: "What does the FinOps principle of ownership at the edge mean?",
+					a: [
+						"Cloud providers are responsible for every organizational expense",
+						"Teams consuming cloud resources are accountable for their spending",
+						"Only finance departments can make resource optimization decisions",
+						"Central FinOps teams directly manage every cloud workload",
+					],
+					c: 1,
+				},
+				{
+					q: "FinOps decisions should focus on business value delivered rather than always selecting the lowest-priced service.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 16 - FinOps Lifecycle
+				{
+					q: "During which FinOps lifecycle phase do organizations perform rightsizing and remove unnecessary resources?",
+					a: ["Inform", "Optimize", "Operate", "Report"],
+					c: 1,
+				},
+				{
+					q: "The Inform phase includes spending visibility, allocation, forecasting, benchmarking, and anomaly detection.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 17 - Cost Visibility & Allocation
+				{
+					q: "How can organizations allocate cloud spending to individual departments or applications?",
+					a: [
+						"Using tags, labels, and organizational hierarchies",
+						"Using encryption keys and network routing tables",
+						"Using deployment regions and availability zones alone",
+						"Using service-level agreements and support contracts",
+					],
+					c: 0,
+				},
+				{
+					q: "Shared expenses such as networking, platform infrastructure, and support services may require fair allocation methods.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 18 - Budgets & Alerts
+				{
+					q: "What is the purpose of a forecast alert in cloud cost management?",
+					a: [
+						"Notifying teams when projected spending may exceed a budget",
+						"Reporting only expenses that have already been paid",
+						"Automatically preventing all new resource deployments",
+						"Identifying security vulnerabilities in cloud configurations",
+					],
+					c: 0,
+				},
+				{
+					q: "Anomaly detection identifies unusual spending patterns by comparing current costs against historical baselines.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 19 - Unit Economics
+				{
+					q: "Which metric is an example of cloud unit economics?",
+					a: [
+						"Total number of cloud accounts",
+						"Cost per transaction",
+						"Number of deployed availability zones",
+						"Total number of employee devices",
+					],
+					c: 1,
+				},
+				{
+					q: "Unit economics connects technical spending to measurable business outcomes such as cost per user or cost per order.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 20 - Multi-Cloud FinOps Challenges
+				{
+					q: "Why is data normalization important when managing costs across multiple cloud providers?",
+					a: [
+						"It converts different billing exports into a common structure",
+						"It forces providers to use identical pricing models",
+						"It automatically removes all resource costs from invoices",
+						"It replaces provider-specific reservation strategies",
+					],
+					c: 0,
+				},
+				{
+					q: "Different pricing models, discount structures, and commitment strategies can make multi-cloud cost comparisons difficult.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 21 - Integrating Governance & FinOps
+				{
+					q: "What is one benefit of integrating governance and FinOps into shared organizational processes?",
+					a: [
+						"Combining financial, security, and compliance information for better decisions",
+						"Separating cost management from technical resource decisions",
+						"Removing the need for organizational policies and standards",
+						"Allowing teams to bypass budget and security requirements",
+					],
+					c: 0,
+				},
+				{
+					q: "Cloud Centers of Excellence and FinOps forums can provide shared spaces for technical, security, and financial stakeholders to collaborate.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 22 - Governance & FinOps Maturity
+				{
+					q: "Which maturity level introduces policy-as-code, unit economics, and continuous optimization?",
+					a: ["Defined", "Managed", "Optimized", "Ad-hoc"],
+					c: 2,
+				},
+				{
+					q: "At the Adaptive maturity level, organizations can make real-time cloud placement and spending decisions aligned with business value.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 23 - Implementation Roadmap
+				{
+					q: "What is an appropriate early step when implementing cloud governance and FinOps?",
+					a: [
+						"Establishing a CCoE mandate, operating model, and stakeholder map",
+						"Automating every policy before defining organizational standards",
+						"Introducing commitment purchases before reviewing cloud spending",
+						"Removing existing tagging requirements across cloud environments",
+					],
+					c: 0,
+				},
+				{
+					q: "The implementation roadmap introduces cost visibility and budgets before progressing toward more advanced automation and continuous compliance.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+
+				// Slide 24 - Summary & Key Takeaways
+				{
+					q: "Which practice helps improve governance consistency compared with relying primarily on manual reviews?",
+					a: [
+						"Policy-as-code and automated continuous controls",
+						"Periodic manual inspections without automated enforcement",
+						"Independent resource creation without shared standards",
+						"One-time cost reviews without ongoing monitoring",
+					],
+					c: 0,
+				},
+				{
+					q: "Governance and FinOps maturity improves through continuous measurement, optimization, and refinement of organizational practices.",
+					a: ["True", "False", "BLANK", "BLANK"],
+					c: 0,
+				},
+			],
+			MultiPart: [
+				// Week 7 — Cloud Databases
+
+				{
+					q: "Which two measurements help organizations define their database disaster-recovery requirements?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What does Recovery Time Objective (RTO) measure?",
+								options: [
+									"The maximum acceptable time required to restore a service after an outage",
+									"The maximum amount of data that can be permanently stored in a database",
+									"The amount of time between scheduled database backup operations",
+									"The maximum number of requests a database can process during recovery",
+								],
+								correctIndex: 0,
+								explanation:
+									"RTO defines the acceptable amount of time required to restore a service after a disruption.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — What does Recovery Point Objective (RPO) measure?",
+								options: [
+									"The maximum acceptable time required to restore database infrastructure",
+									"The maximum acceptable amount of data loss measured in time",
+									"The minimum amount of storage required for database backups",
+									"The time needed to transfer a database between cloud providers",
+								],
+								correctIndex: 1,
+								explanation:
+									"RPO defines how much data loss an organization can tolerate, expressed as a period of time.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — A company has an RTO of two hours and an RPO of fifteen minutes. What does this mean?",
+								options: [
+									"The database must be restored within fifteen minutes, with two hours of data loss permitted",
+									"The database must be restored within two hours, with no more than fifteen minutes of data loss",
+									"The database must be backed up every two hours and restored every fifteen minutes",
+									"The database must remain available for two hours before backups can be performed",
+								],
+								correctIndex: 1,
+								explanation:
+									"RTO is the recovery time limit, while RPO is the acceptable data-loss window.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Which change would generally require a more demanding disaster-recovery arrangement?",
+								options: [
+									"Increasing the acceptable recovery time and allowing more data loss",
+									"Reducing the acceptable recovery time and allowing less data loss",
+									"Increasing the number of database users without changing recovery requirements",
+									"Reducing database monitoring while maintaining the same backup schedule",
+								],
+								correctIndex: 1,
+								explanation:
+									"Lower RTO and RPO targets require faster recovery and more frequent or continuous data protection.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "Why does operating a cloud database require more than simply deploying it?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — Which combination best describes the ongoing responsibilities of operating a cloud database?",
+								options: [
+									"Securing information, managing access, monitoring performance, controlling costs, and preparing for failures",
+									"Maintaining physical servers, replacing hardware, and manually managing every provider service",
+									"Developing application interfaces, designing websites, and managing customer-facing features",
+									"Purchasing database hardware, installing operating systems, and maintaining physical data centres",
+								],
+								correctIndex: 0,
+								explanation:
+									"Cloud database operations include security, access management, monitoring, cost management, and recovery planning.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — Who is generally responsible for configuring database user permissions in a managed cloud database?",
+								options: [
+									"The customer, because it controls access to its users and application data",
+									"The cloud provider, because it automatically determines every application permission",
+									"The database hardware manufacturer, because it controls the underlying storage",
+									"The internet service provider, because it manages connections to the database",
+								],
+								correctIndex: 0,
+								explanation:
+									"The customer remains responsible for configuring permissions and managing access to its data.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — Why is database monitoring important?",
+								options: [
+									"It identifies performance problems, resource constraints, and unusual activity",
+									"It automatically eliminates the need for backups and recovery procedures",
+									"It prevents all database failures by increasing available storage",
+									"It transfers responsibility for database security to the cloud provider",
+								],
+								correctIndex: 0,
+								explanation:
+									"Monitoring helps administrators identify performance issues, resource usage, and potential problems.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Why should organizations prepare recovery procedures before a database failure occurs?",
+								options: [
+									"To ensure administrators can restore services and verify that recovery was successful",
+									"To guarantee that database outages will never affect application availability",
+									"To remove the need for database backups and replication",
+									"To ensure the cloud provider automatically restores every application component",
+								],
+								correctIndex: 0,
+								explanation:
+									"Prepared and tested recovery procedures help organizations respond to failures and restore operations.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What is the purpose of a database backup strategy?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What does Point-in-Time Recovery (PITR) allow administrators to do?",
+								options: [
+									"Restore a database to a selected moment within its configured retention period",
+									"Automatically replicate every database change to all available cloud regions",
+									"Increase database storage capacity without changing existing records",
+									"Restore only the database structure while permanently discarding its records",
+								],
+								correctIndex: 0,
+								explanation:
+									"PITR allows a database to be restored to a selected point in time within its retention period.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — An employee accidentally deletes customer records. Which capability would help recover the information from before the deletion?",
+								options: [
+									"Point-in-Time Recovery, which restores the database to an earlier selected time",
+									"Connection Pooling, which reuses database connections between application requests",
+									"Storage Tiering, which moves older records into lower-cost storage categories",
+									"Read Scaling, which distributes database read requests across multiple instances",
+								],
+								correctIndex: 0,
+								explanation:
+									"PITR can restore the database to a moment before the accidental deletion.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — What is the main difference between database backups and replication?",
+								options: [
+									"Backups preserve recoverable copies, while replication copies changes between database systems",
+									"Backups distribute live queries, while replication only stores database structures",
+									"Backups prevent all accidental changes, while replication automatically reverses deletions",
+									"Backups improve query performance, while replication replaces database monitoring",
+								],
+								correctIndex: 0,
+								explanation:
+									"Backups provide recoverable copies of data. Replication keeps another database or replica updated with changes.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Why should an organization test its database restoration procedures?",
+								options: [
+									"To confirm that backups can be restored and that the recovered database works correctly",
+									"To ensure the database never needs another backup after its first restoration",
+									"To eliminate the need to configure backup retention requirements",
+									"To guarantee that all replicated databases contain identical information at every moment",
+								],
+								correctIndex: 0,
+								explanation:
+									"Testing verifies that backup files and restoration procedures actually work when recovery is required.",
+							},
+						],
+					},
+				},
+
+				// Week 9 — Multi-Cloud Architecture
+
+				{
+					q: "What is the main focus of multi-cloud implementation and operations?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does multi-cloud architecture involve?",
+								options: [
+									"Using two or more public cloud providers as part of an organization's IT environment",
+									"Combining multiple applications within a single public cloud provider",
+									"Moving all organizational workloads from public clouds to private data centres",
+									"Using several physical servers managed within one organization's local network",
+								],
+								correctIndex: 0,
+								explanation:
+									"Multi-cloud involves using multiple public cloud providers within an IT environment.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — What is one reason organizations try to make applications portable across cloud providers?",
+								options: [
+									"To reduce dependence on provider-specific services and make workloads easier to move",
+									"To ensure every application must run simultaneously on every available provider",
+									"To eliminate the need for separate cloud accounts and security configurations",
+									"To guarantee that all cloud providers offer identical services and pricing",
+								],
+								correctIndex: 0,
+								explanation:
+									"Portability can reduce vendor lock-in and provide more flexibility when choosing where workloads run.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Why should application state be kept separate from the compute layer when designing portable applications?",
+								options: [
+									"It makes it easier to replace or move application instances without losing their stored state",
+									"It ensures that application instances never need to communicate with databases",
+									"It automatically synchronizes every application between different cloud providers",
+									"It prevents applications from using external storage or managed cloud services",
+								],
+								correctIndex: 0,
+								explanation:
+									"Separating state from compute allows application instances to be replaced or moved without relying on local instance storage.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Which challenge becomes more important when operating across multiple cloud providers?",
+								options: [
+									"Coordinating identity, networking, security, data placement, and operational costs",
+									"Eliminating all differences between provider services without additional configuration",
+									"Using a single provider-specific management service for every cloud environment",
+									"Removing the need for monitoring because each provider manages its own infrastructure",
+								],
+								correctIndex: 0,
+								explanation:
+									"Multi-cloud environments require coordination across providers for security, identity, networking, data, and costs.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What is the purpose of environment promotion in a unified multi-cloud CI/CD pipeline?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What is the typical progression of environments in a deployment pipeline?",
+								options: [
+									"Development, testing, staging, and production",
+									"Production, development, storage, and testing",
+									"Testing, production, development, and deployment",
+									"Staging, production, source control, and development",
+								],
+								correctIndex: 0,
+								explanation:
+									"Applications normally progress through development, testing, staging, and production.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does environment promotion mean?",
+								options: [
+									"Moving an approved application artifact through progressively more controlled environments",
+									"Rebuilding the application independently for every environment and cloud provider",
+									"Allowing developers to deploy directly to production without completing testing",
+									"Replacing the application artifact whenever it moves into another environment",
+								],
+								correctIndex: 0,
+								explanation:
+									"Environment promotion moves an approved artifact through the deployment stages.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Why should the same approved artifact be used across environments?",
+								options: [
+									"It reduces differences between tested software and the software eventually deployed",
+									"It allows each environment to contain different application source code",
+									"It eliminates the need for testing when deploying to production",
+									"It ensures that environment-specific configuration is stored inside the artifact",
+								],
+								correctIndex: 0,
+								explanation:
+									"Using the same artifact reduces inconsistencies between development, testing, and production deployments.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — What is the role of GitOps in a deployment pipeline?",
+								options: [
+									"It stores declarative desired state in version control and synchronizes it with cloud environments",
+									"It automatically rewrites application source code whenever a deployment fails",
+									"It replaces version control with manually configured cloud resources",
+									"It prevents infrastructure changes from being tracked or reviewed",
+								],
+								correctIndex: 0,
+								explanation:
+									"GitOps uses version-controlled desired state and synchronizes that configuration with running environments.",
+							},
+						],
+					},
+				},
+
+				{
+					q: 'What does the principle of "deny by default" mean in a zero-trust architecture?',
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does deny by default mean?",
+								options: [
+									"Communication is blocked unless it has been explicitly authorized",
+									"All services within the same cloud network are automatically trusted",
+									"Network access is permanently granted after a user signs in once",
+									"Only users connecting from outside the organization must be authenticated",
+								],
+								correctIndex: 0,
+								explanation:
+									"Deny by default means access is blocked unless an explicit authorization rule permits it.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — What does continuous verification mean in zero-trust security?",
+								options: [
+									"Access decisions continue to be evaluated rather than trusting a connection permanently",
+									"Users only need to authenticate the first time they access an application",
+									"Systems automatically trust requests originating from internal networks",
+									"Applications receive permanent access after passing an initial security check",
+								],
+								correctIndex: 0,
+								explanation:
+									"Zero trust continuously verifies identities and access conditions instead of assuming ongoing trust.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which statement best describes least-privilege access?",
+								options: [
+									"Users and services receive only the permissions necessary to perform their responsibilities",
+									"Every authenticated user receives administrator permissions within their cloud environment",
+									"Users receive identical permissions so that access management remains consistent",
+									"Applications are allowed to access every network resource after authentication",
+								],
+								correctIndex: 0,
+								explanation:
+									"Least privilege limits permissions to only what is required for a particular task.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — An employee attempts to access a database that is not required for their job. How should a zero-trust system respond?",
+								options: [
+									"Deny the request because the employee does not have explicit permission",
+									"Allow access because the employee has already signed into the company network",
+									"Allow temporary administrator access because the database is internally hosted",
+									"Grant access automatically if the employee has accessed another database before",
+								],
+								correctIndex: 0,
+								explanation:
+									"Access should only be granted when the request meets the required identity and authorization policies.",
+							},
+						],
+					},
+				},
+
+				// Week 10 — Cloud Data Engineering
+
+				{
+					q: "Which sequence represents the four fundamental stages of a cloud data pipeline?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — Which sequence correctly identifies the four fundamental stages?",
+								options: [
+									"Store, ingest, serve, transform",
+									"Ingest, store, transform, serve",
+									"Transform, serve, ingest, store",
+									"Serve, transform, store, ingest",
+								],
+								correctIndex: 1,
+								explanation:
+									"The four stages are ingestion, storage, transformation, and serving.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What happens during the ingestion stage?",
+								options: [
+									"Data is collected and brought into the pipeline from its sources",
+									"Data is presented to users through reports and analytical applications",
+									"Data is cleaned and converted into formats required by downstream systems",
+									"Data is permanently removed after its processing requirements are completed",
+								],
+								correctIndex: 0,
+								explanation:
+									"Ingestion brings data from source systems into the pipeline.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — What is the main purpose of the transformation stage?",
+								options: [
+									"To clean, organize, and convert data into useful formats",
+									"To collect information from external systems for the first time",
+									"To provide dashboards and reports directly to end users",
+									"To manage cloud provider accounts and infrastructure permissions",
+								],
+								correctIndex: 0,
+								explanation:
+									"Transformation prepares data by cleaning and converting it into useful structures.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What happens during the serving stage?",
+								options: [
+									"Processed data is made available to applications, analytics, and business intelligence tools",
+									"Raw data is collected from databases and external information sources",
+									"Data is temporarily stored before being transferred into the pipeline",
+									"Source records are identified and captured through change tracking",
+								],
+								correctIndex: 0,
+								explanation:
+									"Serving makes processed data available to the systems and users that need it.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What is the primary difference between ETL and ELT?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What does ETL stand for?",
+								options: [
+									"Extract, Transform, Load",
+									"Evaluate, Transfer, Link",
+									"Extract, Transfer, Launch",
+									"Execute, Transform, Log",
+								],
+								correctIndex: 0,
+								explanation: "ETL stands for Extract, Transform, Load.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — What is the order of operations in an ETL process?",
+								options: [
+									"Data is extracted, transformed, and then loaded into its destination",
+									"Data is loaded, extracted, and then transformed within its destination",
+									"Data is transformed, loaded, and then extracted from its source",
+									"Data is loaded, transformed, and then extracted from its destination",
+								],
+								correctIndex: 0,
+								explanation:
+									"ETL performs transformations before loading the processed data into its destination.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What does ELT change compared with ETL?",
+								options: [
+									"It loads extracted data before performing transformations",
+									"It transforms all data before extracting it from its source",
+									"It eliminates the need to extract data from source systems",
+									"It requires data to be transformed outside the cloud environment",
+								],
+								correctIndex: 0,
+								explanation:
+									"ELT loads the extracted data first and performs transformations afterward.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Why is ELT particularly useful with cloud data warehouses?",
+								options: [
+									"It can use the warehouse's computing capabilities to transform data after loading",
+									"It eliminates the need for storage by transforming data during ingestion",
+									"It prevents raw data from being retained in the destination system",
+									"It requires all transformations to run on the original source database",
+								],
+								correctIndex: 0,
+								explanation:
+									"ELT can take advantage of cloud warehouse computing resources to perform transformations after loading.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What distinguishes a data lake from a traditional data warehouse?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What is a key characteristic of a data lake?",
+								options: [
+									"It primarily stores raw data and commonly uses schema-on-read",
+									"It only supports structured SQL tables with predefined schemas",
+									"It requires every record to be transformed before being stored",
+									"It is designed exclusively for producing business intelligence reports",
+								],
+								correctIndex: 0,
+								explanation:
+									"Data lakes can store raw data in different formats and commonly use schema-on-read.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What does schema-on-read mean?",
+								options: [
+									"The structure of the data is interpreted when it is accessed or read",
+									"Every record must follow a predefined structure before it can be stored",
+									"Data is automatically converted into relational tables during ingestion",
+									"The database removes the need to define structures for analytical queries",
+								],
+								correctIndex: 0,
+								explanation:
+									"Schema-on-read applies or interprets a structure when the stored data is accessed.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which statement best describes a traditional data warehouse?",
+								options: [
+									"It organizes prepared data into structured formats for reporting and analysis",
+									"It stores only unprocessed files without defining their structure",
+									"It is designed primarily for storing application backups and media files",
+									"It prevents users from performing analytical queries against stored information",
+								],
+								correctIndex: 0,
+								explanation:
+									"Traditional data warehouses organize structured, prepared data for analytical workloads.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 4 — What does a lakehouse combine?",
+								options: [
+									"Characteristics of data lakes and data warehouses, including ACID capabilities on object storage",
+									"Traditional relational databases and physical data centre networking",
+									"Real-time event processing and application deployment automation",
+									"Cloud object storage and identity management without analytical capabilities",
+								],
+								correctIndex: 0,
+								explanation:
+									"A lakehouse combines aspects of lakes and warehouses, including support for ACID capabilities on object storage.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What is a key characteristic of Kappa architecture?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What is the main characteristic of Kappa architecture?",
+								options: [
+									"It uses a stream-first pipeline for processing and reprocessing data",
+									"It maintains separate batch and speed processing layers",
+									"It processes only scheduled historical datasets",
+									"It eliminates the need for event ingestion",
+								],
+								correctIndex: 0,
+								explanation:
+									"Kappa architecture uses a stream-first approach for processing and reprocessing data.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — How does Kappa architecture differ from Lambda architecture?",
+								options: [
+									"Kappa uses a streaming-based approach, while Lambda separates batch and speed processing layers",
+									"Kappa uses only batch processing, while Lambda relies exclusively on streaming",
+									"Kappa eliminates data processing, while Lambda requires all data to be stored permanently",
+									"Kappa requires separate databases for every event, while Lambda uses one database",
+								],
+								correctIndex: 0,
+								explanation:
+									"Kappa uses a stream-first pipeline, whereas Lambda uses separate batch and speed processing layers.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What is micro-batch processing?",
+								options: [
+									"Grouping incoming events into small time windows and processing them frequently",
+									"Processing all historical information once at the end of each year",
+									"Processing each event individually without grouping or scheduling",
+									"Storing incoming events without performing any processing operations",
+								],
+								correctIndex: 0,
+								explanation:
+									"Micro-batch processing groups events into small windows and processes those groups frequently.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — Which workload would be a suitable example of stream-first processing?",
+								options: [
+									"Continuously processing incoming events from an application as they arrive",
+									"Generating a report from a fixed historical dataset once every year",
+									"Manually exporting database records whenever an administrator requests them",
+									"Creating a monthly archive of application logs without processing new events",
+								],
+								correctIndex: 0,
+								explanation:
+									"Stream-first processing is suited to workloads that continuously process incoming events.",
+							},
+						],
+					},
+				},
+
+				// Week 11 — Cloud AI and Machine Learning
+
+				{
+					q: "What is the primary purpose of Retrieval-Augmented Generation (RAG)?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What does Retrieval-Augmented Generation combine?",
+								options: [
+									"Language models with retrieval systems to provide relevant information",
+									"Relational databases with traditional applications to replace language models",
+									"Foundation model training with hardware virtualization to remove external data",
+									"Machine learning algorithms with network security to prevent information retrieval",
+								],
+								correctIndex: 0,
+								explanation:
+									"RAG combines retrieval systems with language models so relevant information can be used when generating responses.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 2 — What is the purpose of embeddings in a RAG system?",
+								options: [
+									"Representing information as numerical vectors that capture semantic meaning",
+									"Encrypting documents so language models cannot access their contents",
+									"Compressing application code before deploying it to a cloud environment",
+									"Replacing the language model with a traditional relational database",
+								],
+								correctIndex: 0,
+								explanation:
+									"Embeddings represent information as vectors, allowing semantically similar content to be identified.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — What is the role of a vector database in RAG?",
+								options: [
+									"Storing and searching vector embeddings to retrieve relevant information",
+									"Training foundation models using only their original training datasets",
+									"Managing application permissions and controlling access to cloud infrastructure",
+									"Converting natural language responses into executable application code",
+								],
+								correctIndex: 0,
+								explanation:
+									"A vector database stores embeddings and supports similarity searches to retrieve relevant information.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — How does retrieved information help a language model generate a response?",
+								options: [
+									"Relevant retrieved content is provided as context for the model's response",
+									"Retrieved documents automatically replace the language model's existing parameters",
+									"The vector database directly generates the final natural language response",
+									"Retrieved information permanently retrains the foundation model after every request",
+								],
+								correctIndex: 0,
+								explanation:
+									"Retrieved information provides additional context that the language model can use when generating its response.",
+							},
+						],
+					},
+				},
+
+				{
+					q: "What is the purpose of a model registry in an MLOps environment?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 1 — What is the primary purpose of a model registry?",
+								options: [
+									"Centrally storing and managing approved machine learning model versions",
+									"Collecting raw data from external applications before model training",
+									"Automatically generating training datasets from application logs",
+									"Providing network connectivity to cloud-hosted application endpoints",
+								],
+								correctIndex: 0,
+								explanation:
+									"A model registry centrally stores and manages approved model versions.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — Why is model versioning important?",
+								options: [
+									"It allows teams to track model changes and identify which version is being used",
+									"It ensures that every model deployment permanently replaces previous versions",
+									"It eliminates the need to evaluate models before they are deployed",
+									"It automatically improves model accuracy whenever a new version is created",
+								],
+								correctIndex: 0,
+								explanation:
+									"Versioning helps teams track changes and identify the models used in different environments.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 3 — What does experiment tracking record?",
+								options: [
+									"Parameters, metrics, and artifacts so teams can compare and reproduce experiments",
+									"Only the number of users accessing a deployed model endpoint",
+									"Cloud network routes and firewall rules used during model deployment",
+									"Database credentials and storage permissions for application services",
+								],
+								correctIndex: 0,
+								explanation:
+									"Experiment tracking records parameters, metrics, and artifacts to support comparison and reproducibility.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — How does a model registry support the model deployment lifecycle?",
+								options: [
+									"It helps teams manage approved versions as models move toward deployment",
+									"It automatically collects all incoming data and replaces the training process",
+									"It removes the need to monitor models after they become available",
+									"It prevents teams from comparing different model versions or experiments",
+								],
+								correctIndex: 0,
+								explanation:
+									"A registry helps manage model versions and supports the process of approving and deploying models.",
+							},
+						],
+					},
+				},
+
+				// Week 12 — Cloud Governance and FinOps
+
+				{
+					q: "What is the main purpose of combining cloud governance and FinOps?",
+					a: ["Continue to the first part"],
+					c: 0,
+					interaction: {
+						type: "multi-part",
+						parts: [
+							{
+								type: "multiple-choice",
+								prompt: "Part 1 — What is the purpose of cloud governance?",
+								options: [
+									"Establishing policies, controls, and responsibilities for managing cloud resources",
+									"Reducing all cloud spending regardless of the business value provided",
+									"Allowing individual teams to deploy resources without organizational restrictions",
+									"Replacing cloud monitoring with manual reviews of monthly invoices",
+								],
+								correctIndex: 0,
+								explanation:
+									"Cloud governance establishes the policies and controls used to manage cloud environments.",
+							},
+							{
+								type: "multiple-choice",
+								prompt: "Part 2 — What is the primary goal of FinOps?",
+								options: [
+									"Maximizing business value from cloud spending",
+									"Eliminating every cloud expense regardless of its purpose",
+									"Transferring all cloud decisions to finance departments",
+									"Replacing variable cloud pricing with fixed hardware purchases",
+								],
+								correctIndex: 0,
+								explanation:
+									"FinOps focuses on maximizing the business value organizations receive from their cloud spending.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 3 — Which sequence represents the three FinOps lifecycle phases?",
+								options: [
+									"Inform, Optimize, Operate",
+									"Identify, Monitor, Report",
+									"Plan, Deploy, Maintain",
+									"Purchase, Configure, Replace",
+								],
+								correctIndex: 0,
+								explanation:
+									"The three FinOps lifecycle phases are Inform, Optimize, and Operate.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 4 — During which FinOps phase do organizations improve resource efficiency through rightsizing and removing unnecessary resources?",
+								options: ["Inform", "Optimize", "Operate", "Report"],
+								correctIndex: 1,
+								explanation:
+									"The Optimize phase focuses on improving resource efficiency, including rightsizing and removing unnecessary resources.",
+							},
+							{
+								type: "multiple-choice",
+								prompt:
+									"Part 5 — Which activity is associated with the Inform phase?",
+								options: [
+									"Providing spending visibility, allocation, forecasting, benchmarking, and anomaly detection",
+									"Removing unnecessary resources and changing instance sizes to reduce expenditure",
+									"Deploying application updates and maintaining production infrastructure",
+									"Replacing cloud resources with physical servers to eliminate variable costs",
+								],
+								correctIndex: 0,
+								explanation:
+									"Inform provides visibility into spending through allocation, forecasting, benchmarking, and anomaly detection.",
+							},
+						],
+					},
+				},
+			],
 		},
 	},
-
-	SocIndi: {
-		review2: {
-			"CHAPTER 5": [
-				{
-					q: "What does technological diffusion refer to?",
-					a: [
-						"The process through which technologies spread from their original sources to other settings",
-						"The process through which technologies become increasingly complex within their original industries",
-						"The process through which technologies are replaced by newer systems in established markets",
-						"The process through which technologies become restricted to their original countries of development",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is the exchange of foreign technologies important to technological advancement?",
-					a: [
-						"It allows countries to eliminate the need for domestic research and development",
-						"It provides ideas, tools, and materials that can support further technological development",
-						"It allows countries to replace their existing industries with imported manufacturing systems",
-						"It prevents domestic industries from developing competing technological alternatives",
-					],
-					c: 1,
-				},
-				{
-					q: "How did the adoption of Chinese inventions contribute to European technological development?",
-					a: [
-						"It allowed European countries to eliminate their dependence on agricultural production",
-						"It encouraged European countries to abandon existing manufacturing techniques",
-						"It provided technologies that supported navigation, communication, and military development",
-						"It allowed European countries to restrict the movement of technological knowledge",
-					],
-					c: 2,
-				},
-				{
-					q: "What contributed to China's historical reluctance to adopt foreign technologies?",
-					a: [
-						"A shortage of domestic resources made foreign equipment difficult to maintain",
-						"Foreign technologies were generally considered too expensive for Chinese industries",
-						"Domestic industries lacked the organizational structures needed to manufacture imported goods",
-						"A belief in China's own cultural and technological superiority discouraged foreign influences",
-					],
-					c: 3,
-				},
-				{
-					q: "What characterized Japan's approach to technological development following the Meiji Restoration?",
-					a: [
-						"Importing foreign technologies and improving them through domestic industrial experience",
-						"Rejecting foreign machinery and concentrating exclusively on traditional production methods",
-						"Limiting industrial development until domestic inventions replaced foreign manufacturing systems",
-						"Purchasing foreign products without developing the skills needed to manufacture them",
-					],
-					c: 0,
-				},
-				{
-					q: "How did Samuel Slater contribute to early American industrialization?",
-					a: [
-						"He introduced European railway systems and established American transportation networks",
-						"He used knowledge acquired in England to establish a mechanized spinning factory",
-						"He developed the first American electrical generator using imported European machinery",
-						"He introduced automated steel production through the transfer of Japanese manufacturing methods",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can the movement of people contribute significantly to technological diffusion?",
-					a: [
-						"Immigrants generally replace the need for imported machinery and industrial materials",
-						"Workers moving abroad prevent technological knowledge from remaining within one country",
-						"People carry specialized knowledge and practical skills that can support development elsewhere",
-						"The movement of workers allows foreign governments to control domestic industrial production",
-					],
-					c: 2,
-				},
-				{
-					q: "Why is copying an existing technology often more difficult than it initially appears?",
-					a: [
-						"The original technology must always be redesigned to meet international patent requirements",
-						"Imported technologies cannot operate without the original manufacturer's involvement",
-						"Foreign technologies generally require completely different materials in every country",
-						"Successful copying requires complementary knowledge, skills, and supporting technological systems",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the concept of technological leapfrogging describe?",
-					a: [
-						"Skipping certain stages of development by adopting more advanced existing technologies",
-						"Replacing advanced technologies with older systems that require fewer financial resources",
-						"Developing technologies independently without relying on previous technological achievements",
-						"Transferring manufacturing operations abroad before establishing domestic industries",
-					],
-					c: 0,
-				},
-				{
-					q: "What is required for a country to make effective use of imported technologies?",
-					a: [
-						"A complete separation between domestic industries and foreign technical organizations",
-						"A sufficiently developed domestic workforce with the skills to operate and adapt technologies",
-						"An exclusive dependence on foreign engineers to maintain imported production equipment",
-						"A restriction on domestic research to prevent modifications to imported technologies",
-					],
-					c: 1,
-				},
-				{
-					q: "What does technological adaptation involve during the diffusion process?",
-					a: [
-						"Replacing imported technologies with entirely unrelated domestic inventions",
-						"Preserving the original technology without changing its operation or intended purpose",
-						"Modifying technologies to accommodate different conditions, materials, or requirements",
-						"Restricting technological improvements until the original invention becomes outdated",
-					],
-					c: 2,
-				},
-				{
-					q: "How does the historical development of European gunpowder weapons demonstrate technological adaptation?",
-					a: [
-						"Europeans abandoned gunpowder after discovering that its original applications were ineffective",
-						"Europeans adopted Chinese fireworks without making changes to their intended applications",
-						"Europeans developed gunpowder independently without receiving knowledge from other civilizations",
-						"Europeans transformed an imported technology into increasingly powerful military weapons",
-					],
-					c: 3,
-				},
-				{
-					q: "What lesson does the development of Japan's steel industry illustrate?",
-					a: [
-						"Successful technology transfer requires combining imported expertise with domestic capabilities",
-						"Industrial development depends primarily on purchasing foreign equipment without modification",
-						"Imported production techniques are generally more effective than locally developed alternatives",
-						"Foreign technical assistance prevents domestic workers from developing specialized expertise",
-					],
-					c: 0,
-				},
-				{
-					q: "Why did some early Japanese attempts to manufacture steel using foreign expertise fail?",
-					a: [
-						"Japanese manufacturers refused to purchase the machinery required for modern steel production",
-						"Foreign experts did not adequately account for the characteristics of Japanese coal and iron ore",
-						"Japanese workers lacked access to imported technical publications describing steel production",
-						"Domestic industries attempted to manufacture steel without using imported production techniques",
-					],
-					c: 1,
-				},
-				{
-					q: "What is the primary purpose of appropriate technology?",
-					a: [
-						"To introduce the most sophisticated industrial equipment available in developed countries",
-						"To maximize the replacement of human workers through capital-intensive production systems",
-						"To select technologies that suit the economic, social, and environmental conditions of a society",
-						"To standardize manufacturing methods regardless of differences between developing countries",
-					],
-					c: 2,
-				},
-				{
-					q: "Why might advanced labor-saving technologies be unsuitable for poorer countries?",
-					a: [
-						"They generally require workers to possess fewer technical and organizational skills",
-						"They prevent developing countries from participating in international trade agreements",
-						"They eliminate the possibility of improving existing domestic manufacturing industries",
-						"They may require substantial capital while reducing employment opportunities for abundant workers",
-					],
-					c: 3,
-				},
-				{
-					q: "What problem occurred when large tractors were introduced into certain regions of Pakistan?",
-					a: [
-						"Farm laborers were displaced without substantial improvements in agricultural productivity",
-						"Agricultural production increased while the demand for imported machinery declined",
-						"Farm owners were unable to replace traditional farming methods with mechanized equipment",
-						"Rural employment expanded while the availability of agricultural land decreased",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is selecting technology solely to maximize employment potentially problematic?",
-					a: [
-						"Labor-intensive technologies always require more advanced machinery than automated alternatives",
-						"Higher production costs can reduce affordability, sales, and employment elsewhere in the economy",
-						"Employing additional workers necessarily decreases the quality of every manufactured product",
-						"Technologies that employ more workers generally prevent businesses from expanding production",
-					],
-					c: 1,
-				},
-				{
-					q: "How can powerful organizations influence the selection of technologies in developing countries?",
-					a: [
-						"By eliminating the influence of international economic relationships on domestic industries",
-						"By ensuring that domestic communities independently determine all technological investments",
-						"By using their financial and institutional influence to favor particular technological choices",
-						"By preventing multinational corporations from participating in technological development",
-					],
-					c: 2,
-				},
-				{
-					q: "What does the theory of cultural lag describe?",
-					a: [
-						"The tendency for technologies to become less advanced when transferred between countries",
-						"The tendency for traditional industries to disappear before replacement technologies become available",
-						"The tendency for cultural practices to develop independently of economic and technological changes",
-						"The tendency for social values, habits, and institutions to change more slowly than technology",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can cultural lag create difficulties when new technologies become widespread?",
-					a: [
-						"Existing laws, values, and social practices may not adequately address the new circumstances",
-						"Technological innovations immediately eliminate the cultural practices of previous generations",
-						"Social institutions generally develop faster than technologies and prevent their continued adoption",
-						"New technologies prevent societies from maintaining their existing legal and political structures",
-					],
-					c: 0,
-				},
-				{
-					q: "What does cultural convergence refer to in relation to globalization?",
-					a: [
-						"The preservation of completely separate cultural identities through technological isolation",
-						"The increasing similarity of cultural practices and lifestyles across different societies",
-						"The replacement of international communication with locally developed media systems",
-						"The elimination of technological differences between developed and developing economies",
-					],
-					c: 1,
-				},
-				{
-					q: "Why does technological globalization not necessarily produce complete cultural convergence?",
-					a: [
-						"Technological systems cannot transfer information between societies with different traditions",
-						"International trade generally prevents the adoption of foreign cultural practices",
-						"Local traditions, identities, and institutions can resist or modify external influences",
-						"Technological innovations generally become less accessible as international communication expands",
-					],
-					c: 2,
-				},
-				{
-					q: "What is meant by cultural fragmentation in the context of globalization?",
-					a: [
-						"The complete disappearance of local identities through the expansion of international markets",
-						"The replacement of cultural differences with a single internationally accepted system",
-						"The elimination of local traditions through the standardization of consumer technologies",
-						"The persistence or emergence of distinct cultural identities despite increasing global connections",
-					],
-					c: 3,
-				},
-				{
-					q: "How can the patent system encourage technological innovation while also restricting diffusion?",
-					a: [
-						"It rewards inventors with exclusive rights while limiting unauthorized use of their inventions",
-						"It allows every organization to freely reproduce inventions while eliminating ownership claims",
-						"It prevents inventors from disclosing their designs while guaranteeing unrestricted technological access",
-						"It transfers ownership of inventions to governments while preventing private technological development",
-					],
-					c: 0,
-				},
-			],
-			"CHAPTER 12": [
-				{
-					q: "What was the original purpose of ARPANET?",
-					a: [
-						"To provide commercial businesses with a worldwide electronic marketplace",
-						"To facilitate communication between defense and university research laboratories",
-						"To establish a public network for distributing entertainment and digital media",
-						"To connect personal computers through a centralized international communication system",
-					],
-					c: 1,
-				},
-				{
-					q: "Which organization sponsored the development of ARPANET?",
-					a: [
-						"The National Science Foundation's Computer Science Network",
-						"The European Organization for Nuclear Research",
-						"The United States Department of Defense's Advanced Research Projects Agency",
-						"The United States Federal Communications Commission's telecommunications division",
-					],
-					c: 2,
-				},
-				{
-					q: "What was an important advantage of packet switching in computer communications?",
-					a: [
-						"It allowed information to be transmitted only through a permanently established connection",
-						"It required every message to travel through a single centralized communication server",
-						"It prevented communication networks from exchanging information with other systems",
-						"It allowed information to travel through different routes rather than depending on one pathway",
-					],
-					c: 3,
-				},
-				{
-					q: "Why was the development of TCP important to the expansion of computer networks?",
-					a: [
-						"It helped provide efficient methods for routing and transmitting digital information",
-						"It allowed computer networks to operate without exchanging information between systems",
-						"It restricted access to network resources through centralized commercial ownership",
-						"It replaced digital communication with traditional telephone-based transmission methods",
-					],
-					c: 0,
-				},
-				{
-					q: "What was Tim Berners-Lee's major contribution to the development of the Internet?",
-					a: [
-						"He established the original military network used to connect defense laboratories",
-						"He developed the World Wide Web using technologies that allowed linked information to be accessed",
-						"He created the first commercial social networking platform for personal communications",
-						"He introduced the original system for transmitting electronic messages between universities",
-					],
-					c: 1,
-				},
-				{
-					q: "Why was CERN's decision not to patent the underlying technology of the World Wide Web significant?",
-					a: [
-						"It allowed CERN to maintain exclusive control over all websites and network services",
-						"It required commercial organizations to purchase licenses before creating websites",
-						"It removed major restrictions that could have limited participation in the developing web",
-						"It prevented private organizations from developing competing internet communication systems",
-					],
-					c: 2,
-				},
-				{
-					q: "What does e-commerce refer to?",
-					a: [
-						"The use of electronic systems to manufacture products within industrial facilities",
-						"The use of computer networks to monitor employees and coordinate workplace activities",
-						"The use of digital technologies to manage government records and public institutions",
-						"The buying and selling of goods and services through electronic networks",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does successful e-commerce require more than simply having internet access?",
-					a: [
-						"It also depends on payment systems, security measures, inventory handling, and delivery infrastructure",
-						"It requires businesses to replace their existing transportation systems with digital communication networks",
-						"It depends primarily on customers having access to specialized manufacturing and programming equipment",
-						"It requires online retailers to maintain their own independent telecommunications infrastructure",
-					],
-					c: 0,
-				},
-				{
-					q: "What is net neutrality?",
-					a: [
-						"The requirement that internet users purchase access from multiple competing service providers",
-						"The expectation that internet content remains accessible without discriminatory treatment by providers",
-						"The requirement that internet service providers prioritize websites based on their commercial relationships",
-						"The expectation that governments maintain exclusive control over all internet communication systems",
-					],
-					c: 1,
-				},
-				{
-					q: "What could happen if an internet service provider violates the principles of net neutrality?",
-					a: [
-						"Users would automatically receive unrestricted access to every competing internet service",
-						"Websites would become independent of the communication infrastructure used to access them",
-						"The provider could favor selected websites while restricting access to competing services",
-						"Internet users would become responsible for maintaining the physical network infrastructure",
-					],
-					c: 2,
-				},
-				{
-					q: "What does the term walled garden describe in the context of internet access?",
-					a: [
-						"An internet system where users are required to communicate through encrypted private networks",
-						"A network that allows users to access websites without commercial or organizational restrictions",
-						"A communication system that prevents websites from collecting information about their visitors",
-						"A controlled online environment where users primarily access selected services and content",
-					],
-					c: 3,
-				},
-				{
-					q: "What is the network effect?",
-					a: [
-						"The increasing value of a communication network as additional people and organizations join it",
-						"The decreasing value of communication networks as the number of connected users increases",
-						"The tendency for communication systems to become less useful as more services become available",
-						"The ability of individual devices to operate without connecting to other network participants",
-					],
-					c: 0,
-				},
-				{
-					q: "How does positive feedback contribute to the growth of social networking platforms?",
-					a: [
-						"Existing users discourage additional participants by increasing competition within the network",
-						"Additional users increase network value, encouraging even more people to participate",
-						"The expansion of a network reduces the number of connections available to existing users",
-						"Growing networks become increasingly dependent on limiting participation to established members",
-					],
-					c: 1,
-				},
-				{
-					q: "Why did social networking platforms become so valuable as their user populations expanded?",
-					a: [
-						"Their growth allowed them to eliminate the need for internet service providers",
-						"Their larger populations made individual communication networks less dependent on connectivity",
-						"Their increasing membership created opportunities to connect with much larger numbers of people",
-						"Their expansion allowed them to replace existing forms of communication and social interaction",
-					],
-					c: 2,
-				},
-				{
-					q: "What is one important difference between social networking platforms and traditional communication systems?",
-					a: [
-						"Social networking platforms require physical proximity between participants to exchange information",
-						"Traditional communication systems allow unlimited participation without requiring network infrastructure",
-						"Traditional communication systems generally provide more interactive forms of communication than social media",
-						"Digital social networks can connect enormous numbers of users through rapidly expanding online communities",
-					],
-					c: 3,
-				},
-				{
-					q: "What is meant by the Age of Continuous Connection?",
-					a: [
-						"A period in which mobile devices allow people to remain connected and communicate almost constantly",
-						"A period in which communication technologies are restricted to scheduled workplace activities",
-						"A period in which internet connections are primarily available through stationary computer systems",
-						"A period in which digital communication replaces the need for all face-to-face interactions",
-					],
-					c: 0,
-				},
-				{
-					q: "How have smartphones changed the way people interact with internet-based services?",
-					a: [
-						"They have restricted internet activities to communication and basic telephone functions",
-						"They have expanded access to applications, navigation, social networking, and digital services",
-						"They have eliminated the need for software applications and specialized online platforms",
-						"They have transferred most internet activities from mobile devices to stationary computers",
-					],
-					c: 1,
-				},
-				{
-					q: "How have mobile phones contributed to communication in developing countries?",
-					a: [
-						"They have required communities to construct expensive wired telephone infrastructure",
-						"They have replaced local economic activities with internationally managed communication services",
-						"They have provided communication access without requiring extensive traditional telephone networks",
-						"They have eliminated the need for local businesses to exchange information with customers",
-					],
-					c: 2,
-				},
-				{
-					q: "How can mobile phones support economic activities in poorer regions?",
-					a: [
-						"By replacing local markets with centralized international manufacturing organizations",
-						"By preventing workers and farmers from receiving information from external sources",
-						"By restricting financial transactions to traditional banking institutions and physical locations",
-						"By helping farmers obtain market information and allowing users to conduct mobile financial transactions",
-					],
-					c: 3,
-				},
-				{
-					q: "How can social media contribute to the organization of social movements?",
-					a: [
-						"By helping individuals communicate grievances, establish group identities, and coordinate collective actions",
-						"By eliminating the need for shared political interests among members of a social movement",
-						"By transferring responsibility for political organization entirely to commercial technology companies",
-						"By restricting communication between individuals who participate in different social networks",
-					],
-					c: 0,
-				},
-				{
-					q: "What role did social media play during the Arab Spring in Egypt?",
-					a: [
-						"It independently created the political dissatisfaction that caused the existing government to collapse",
-						"It helped protesters share information, organize demonstrations, and communicate their grievances",
-						"It replaced political organizations and traditional opposition movements with online commercial groups",
-						"It prevented government authorities from monitoring the activities of political opponents",
-					],
-					c: 1,
-				},
-				{
-					q: "Why is it inaccurate to describe social media as an independent cause of political revolutions?",
-					a: [
-						"Social media cannot transmit information between people who have different political opinions",
-						"Online communication systems generally prevent individuals from developing shared political interests",
-						"Existing political, economic, and social grievances provide important conditions for collective action",
-						"Political revolutions generally occur before communication technologies become widely available",
-					],
-					c: 2,
-				},
-				{
-					q: "How can authoritarian governments use digital communication technologies?",
-					a: [
-						"By eliminating the ability of citizens to exchange information through private communication networks",
-						"By preventing government agencies from accessing information shared through online platforms",
-						"By guaranteeing that political opponents can communicate without being identified or monitored",
-						"By monitoring dissidents, censoring information, and spreading misleading material about opponents",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the digital divide refer to?",
-					a: [
-						"The inequalities between individuals and communities in access to and effective use of digital technologies",
-						"The differences between organizations that manufacture computers and those that manufacture smartphones",
-						"The separation between traditional communication systems and modern digital entertainment platforms",
-						"The differences between countries that develop software and those that manufacture electronic equipment",
-					],
-					c: 0,
-				},
-				{
-					q: "Why does widespread internet availability not necessarily eliminate social inequality?",
-					a: [
-						"Internet access automatically provides every individual with identical economic opportunities",
-						"Differences in income, geography, and digital skills continue to influence access and effective usage",
-						"Digital technologies prevent disadvantaged communities from participating in educational activities",
-						"Internet infrastructure generally distributes information equally regardless of social circumstances",
-					],
-					c: 1,
-				},
-			],
-			"CHAPTER 13": [
-				{
-					q: "How did industrialization change the organization of production?",
-					a: [
-						"It replaced large-scale production with smaller workshops operated by independent craftsmen",
-						"It introduced large factories where machinery and coordinated labor supported mass production",
-						"It eliminated the need for specialized workers by returning production to household environments",
-						"It transferred manufacturing activities from centralized factories to independent agricultural communities",
-					],
-					c: 1,
-				},
-				{
-					q: "Why was the introduction of new energy sources important to industrial production?",
-					a: [
-						"It allowed manufacturers to eliminate the need for mechanical equipment and specialized workers",
-						"It reduced the amount of production that could be completed within a working day",
-						"It allowed industrial machinery to increase production while reducing certain physical labor requirements",
-						"It encouraged businesses to replace large manufacturing facilities with smaller production workshops",
-					],
-					c: 2,
-				},
-				{
-					q: "What role did water turbines play in the development of industrial production?",
-					a: [
-						"They provided more powerful sources of mechanical energy than traditional water wheels",
-						"They replaced the need for industrial machinery by generating electricity for individual households",
-						"They allowed factories to operate independently of rivers and other sources of moving water",
-						"They introduced the first systems for automatically controlling the speed of manufacturing equipment",
-					],
-					c: 0,
-				},
-				{
-					q: "What improvement did James Watt introduce to the steam engine?",
-					a: [
-						"He developed the first automated system for assembling identical industrial components",
-						"He introduced a mechanism that converted electrical energy directly into mechanical power",
-						"He developed a water turbine that eliminated the need for steam-powered machinery",
-						"He improved steam engine efficiency through the introduction of a separate condenser",
-					],
-					c: 3,
-				},
-				{
-					q: "Why were machine tools important to the development of industrial manufacturing?",
-					a: [
-						"They allowed individual craftsmen to manufacture products without relying on mechanical assistance",
-						"They made it possible to produce large quantities of identical components more efficiently",
-						"They eliminated the need for standardized measurements in industrial manufacturing operations",
-						"They allowed factories to replace specialized production equipment with general-purpose hand tools",
-					],
-					c: 1,
-				},
-				{
-					q: "How did the factory system change the relationship between workers and employers?",
-					a: [
-						"Workers became increasingly independent producers who controlled their own manufacturing equipment",
-						"Workers gained ownership of the machinery and facilities used in industrial production",
-						"Workers increasingly became employees who depended on businesses for their tools and workplaces",
-						"Workers returned to household production while employers became responsible for distributing finished goods",
-					],
-					c: 2,
-				},
-				{
-					q: "Why did industrial factories require new methods of organizational management?",
-					a: [
-						"Large numbers of employees needed to be coordinated through schedules, rules, and managerial supervision",
-						"Independent craftsmen needed greater flexibility to determine their own production schedules",
-						"Industrial workers required fewer organizational structures because machinery controlled every activity",
-						"Manufacturing businesses needed to eliminate communication between different production departments",
-					],
-					c: 0,
-				},
-				{
-					q: "Why did industrial machinery contribute to more strictly scheduled working hours?",
-					a: [
-						"Machinery required workers to complete their tasks independently of production schedules",
-						"Industrial machines could only operate during daylight hours because of their energy requirements",
-						"Factory owners generally preferred production schedules based on traditional agricultural working patterns",
-						"Expensive machinery needed to operate regularly so that businesses could use their investments efficiently",
-					],
-					c: 3,
-				},
-				{
-					q: "How did the development of railroads influence the measurement of time?",
-					a: [
-						"It encouraged communities to maintain separate local times based on their geographic positions",
-						"It increased the importance of standardized schedules and contributed to the establishment of standard time zones",
-						"It eliminated the need for accurate clocks because railway operations became increasingly automated",
-						"It allowed industrial workers to determine their working hours independently of transportation schedules",
-					],
-					c: 1,
-				},
-				{
-					q: "What is meant by machine-paced labor?",
-					a: [
-						"A production arrangement where workers determine their own schedules and production speeds",
-						"A working arrangement where employees alternate between manual tasks and independent production activities",
-						"A production arrangement where machinery determines the speed and timing of workers' activities",
-						"A working arrangement where employees operate machinery without following standardized production procedures",
-					],
-					c: 2,
-				},
-				{
-					q: "Why did many industrial occupations require relatively few specialized skills from individual workers?",
-					a: [
-						"Machines increasingly embodied technical skills that previously had to be performed by individual workers",
-						"Industrial businesses generally stopped introducing specialized machinery into their production facilities",
-						"Workers became responsible for designing and manufacturing every component of their products",
-						"Factory production relied increasingly on employees performing complete manufacturing processes independently",
-					],
-					c: 0,
-				},
-				{
-					q: "How did the factory system affect worker autonomy?",
-					a: [
-						"It increased worker independence by allowing employees to control production machinery",
-						"It encouraged workers to determine their own production schedules and task assignments",
-						"It transferred responsibility for workplace organization from managers to individual craftsmen",
-						"It often reduced independence by placing workers under strict supervision and machine-controlled schedules",
-					],
-					c: 3,
-				},
-				{
-					q: "Why did some employers prefer centralized factory production over the domestic putting-out system?",
-					a: [
-						"It allowed workers to avoid standardized production schedules and managerial supervision",
-						"It provided greater opportunities to supervise workers and control production quality and timing",
-						"It eliminated the need for businesses to supply raw materials and production equipment",
-						"It allowed employees to retain greater control over the distribution of finished products",
-					],
-					c: 1,
-				},
-				{
-					q: "Why were industrial technologies sometimes developed to satisfy management interests rather than simply improve productivity?",
-					a: [
-						"Employers wanted workers to become more independent and less dependent on centralized organizations",
-						"Managers wanted to transfer all responsibility for production decisions to skilled employees",
-						"Machinery offered a way to regulate worker behavior and production without relying exclusively on supervision",
-						"Factory owners wanted to eliminate standardized procedures and return to traditional craft production",
-					],
-					c: 2,
-				},
-				{
-					q: "What is the division of labor in industrial production?",
-					a: [
-						"Breaking production into specialized tasks performed by different workers",
-						"Assigning complete manufacturing processes to individual employees with different responsibilities",
-						"Separating industrial production from the organizations responsible for distributing finished goods",
-						"Dividing factory operations between independent businesses that manufacture identical products",
-					],
-					c: 0,
-				},
-				{
-					q: "Why can the division of labor benefit industrial management?",
-					a: [
-						"It allows skilled workers to control every stage of production without managerial involvement",
-						"It eliminates the need for coordinating specialized manufacturing operations",
-						"It increases the amount of training required before workers can perform basic production tasks",
-						"It allows businesses to assign simpler tasks to less expensive workers and maintain managerial control",
-					],
-					c: 3,
-				},
-				{
-					q: "What is the assembly line?",
-					a: [
-						"A production system where workers manufacture complete products independently at individual workstations",
-						"A production system where products move through stations as workers perform specialized, repetitive operations",
-						"A production system where machinery performs all manufacturing activities without human involvement",
-						"A production system where employees rotate between unrelated manufacturing departments throughout the day",
-					],
-					c: 1,
-				},
-				{
-					q: "How did Henry Ford's introduction of the moving assembly line affect automobile production?",
-					a: [
-						"It increased manufacturing costs by requiring highly skilled craftsmen to assemble complete vehicles",
-						"It reduced production capacity by introducing additional stages of inspection between manufacturing tasks",
-						"It reduced manufacturing time and costs by dividing automobile assembly into specialized operations",
-						"It eliminated the need for standardized automobile components by encouraging individual customization",
-					],
-					c: 2,
-				},
-				{
-					q: "What is scientific management?",
-					a: [
-						"An approach that uses systematic planning and measurement to organize and control workers' activities",
-						"An approach that allows employees to determine production methods through individual experience",
-						"An approach that eliminates managerial involvement by allowing machinery to organize industrial production",
-						"An approach that encourages workers to develop independent production schedules and specialized techniques",
-					],
-					c: 0,
-				},
-				{
-					q: "What was Frederick Taylor's primary objective in developing scientific management?",
-					a: [
-						"To increase worker independence by allowing employees to control their production procedures",
-						"To eliminate the distinction between managers responsible for planning and workers performing tasks",
-						"To encourage employees to develop their own methods for organizing industrial production",
-						"To improve efficiency by having management determine the precise methods and timing of work",
-					],
-					c: 3,
-				},
-				{
-					q: "What did Taylor mean by removing brain work from the shop floor?",
-					a: [
-						"Workers should receive additional technical training to independently redesign production equipment",
-						"Planning and decision-making should be centralized in management rather than left to individual workers",
-						"Workers should be responsible for developing production instructions without managerial supervision",
-						"Manufacturing operations should be organized so that employees no longer need specialized machinery",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can completely deskilling industrial workers be harmful to businesses?",
-					a: [
-						"It increases the number of employees needed to perform standardized manufacturing operations",
-						"It prevents businesses from introducing new technologies into existing production facilities",
-						"It removes valuable practical knowledge that workers need to identify and resolve production problems",
-						"It requires managers to transfer all manufacturing responsibilities to external engineering organizations",
-					],
-					c: 2,
-				},
-				{
-					q: "Why might modern manufacturing require greater worker flexibility than traditional mass production?",
-					a: [
-						"Customized products and changing production requirements often demand specialized knowledge and problem-solving",
-						"Standardized manufacturing has become impossible because industrial machinery cannot produce identical products",
-						"Modern manufacturing generally relies on workers performing fewer specialized tasks under stricter supervision",
-						"Industrial businesses have eliminated the need for technical knowledge through increasingly simple machinery",
-					],
-					c: 0,
-				},
-				{
-					q: "How can workplace technologies affect white-collar employees?",
-					a: [
-						"They generally eliminate the need for managers to monitor employees' work activities",
-						"They prevent office workers from accessing information previously restricted to senior management",
-						"They ensure that technological improvements produce identical working conditions for all employees",
-						"They can expand access to information while also increasing workplace monitoring and supervision",
-					],
-					c: 3,
-				},
-				{
-					q: "What is telework?",
-					a: [
-						"A working arrangement where employees perform their duties exclusively within centralized industrial facilities",
-						"A working arrangement where employees use communication technologies to perform work away from conventional workplaces",
-						"A working arrangement where independent contractors manufacture products using employer-provided factory equipment",
-						"A working arrangement where employees rotate between different physical departments within an organization",
-					],
-					c: 1,
-				},
-			],
-			"CHAPTER 16": [
-				{
-					q: "What was the original purpose of ARPANET?",
-					a: [
-						"To provide commercial businesses with a worldwide electronic marketplace",
-						"To facilitate communication between defense and university research laboratories",
-						"To establish a public network for distributing entertainment and digital media",
-						"To connect personal computers through a centralized international communication system",
-					],
-					c: 1,
-				},
-				{
-					q: "Which organization sponsored the development of ARPANET?",
-					a: [
-						"The National Science Foundation's Computer Science Network",
-						"The European Organization for Nuclear Research",
-						"The United States Department of Defense's Advanced Research Projects Agency",
-						"The United States Federal Communications Commission's telecommunications division",
-					],
-					c: 2,
-				},
-				{
-					q: "What was an important advantage of packet switching in computer communications?",
-					a: [
-						"It allowed information to be transmitted only through a permanently established connection",
-						"It required every message to travel through a single centralized communication server",
-						"It prevented communication networks from exchanging information with other systems",
-						"It allowed information to travel through different routes rather than depending on one pathway",
-					],
-					c: 3,
-				},
-				{
-					q: "Why was the development of TCP important to the expansion of computer networks?",
-					a: [
-						"It helped provide efficient methods for routing and transmitting digital information",
-						"It allowed computer networks to operate without exchanging information between systems",
-						"It restricted access to network resources through centralized commercial ownership",
-						"It replaced digital communication with traditional telephone-based transmission methods",
-					],
-					c: 0,
-				},
-				{
-					q: "What was Tim Berners-Lee's major contribution to the development of the Internet?",
-					a: [
-						"He established the original military network used to connect defense laboratories",
-						"He developed the World Wide Web using technologies that allowed linked information to be accessed",
-						"He created the first commercial social networking platform for personal communications",
-						"He introduced the original system for transmitting electronic messages between universities",
-					],
-					c: 1,
-				},
-				{
-					q: "Why was CERN's decision not to patent the underlying technology of the World Wide Web significant?",
-					a: [
-						"It allowed CERN to maintain exclusive control over all websites and network services",
-						"It required commercial organizations to purchase licenses before creating websites",
-						"It removed major restrictions that could have limited participation in the developing web",
-						"It prevented private organizations from developing competing internet communication systems",
-					],
-					c: 2,
-				},
-				{
-					q: "What does e-commerce refer to?",
-					a: [
-						"The use of electronic systems to manufacture products within industrial facilities",
-						"The use of computer networks to monitor employees and coordinate workplace activities",
-						"The use of digital technologies to manage government records and public institutions",
-						"The buying and selling of goods and services through electronic networks",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does successful e-commerce require more than simply having internet access?",
-					a: [
-						"It also depends on payment systems, security measures, inventory handling, and delivery infrastructure",
-						"It requires businesses to replace their existing transportation systems with digital communication networks",
-						"It depends primarily on customers having access to specialized manufacturing and programming equipment",
-						"It requires online retailers to maintain their own independent telecommunications infrastructure",
-					],
-					c: 0,
-				},
-				{
-					q: "What is net neutrality?",
-					a: [
-						"The requirement that internet users purchase access from multiple competing service providers",
-						"The expectation that internet content remains accessible without discriminatory treatment by providers",
-						"The requirement that internet service providers prioritize websites based on their commercial relationships",
-						"The expectation that governments maintain exclusive control over all internet communication systems",
-					],
-					c: 1,
-				},
-				{
-					q: "What could happen if an internet service provider violates the principles of net neutrality?",
-					a: [
-						"Users would automatically receive unrestricted access to every competing internet service",
-						"Websites would become independent of the communication infrastructure used to access them",
-						"The provider could favor selected websites while restricting access to competing services",
-						"Internet users would become responsible for maintaining the physical network infrastructure",
-					],
-					c: 2,
-				},
-				{
-					q: "What does the term walled garden describe in the context of internet access?",
-					a: [
-						"An internet system where users are required to communicate through encrypted private networks",
-						"A network that allows users to access websites without commercial or organizational restrictions",
-						"A communication system that prevents websites from collecting information about their visitors",
-						"A controlled online environment where users primarily access selected services and content",
-					],
-					c: 3,
-				},
-				{
-					q: "What is the network effect?",
-					a: [
-						"The increasing value of a communication network as additional people and organizations join it",
-						"The decreasing value of communication networks as the number of connected users increases",
-						"The tendency for communication systems to become less useful as more services become available",
-						"The ability of individual devices to operate without connecting to other network participants",
-					],
-					c: 0,
-				},
-				{
-					q: "How does positive feedback contribute to the growth of social networking platforms?",
-					a: [
-						"Existing users discourage additional participants by increasing competition within the network",
-						"Additional users increase network value, encouraging even more people to participate",
-						"The expansion of a network reduces the number of connections available to existing users",
-						"Growing networks become increasingly dependent on limiting participation to established members",
-					],
-					c: 1,
-				},
-				{
-					q: "Why did social networking platforms become so valuable as their user populations expanded?",
-					a: [
-						"Their growth allowed them to eliminate the need for internet service providers",
-						"Their larger populations made individual communication networks less dependent on connectivity",
-						"Their increasing membership created opportunities to connect with much larger numbers of people",
-						"Their expansion allowed them to replace existing forms of communication and social interaction",
-					],
-					c: 2,
-				},
-				{
-					q: "What is one important difference between social networking platforms and traditional communication systems?",
-					a: [
-						"Social networking platforms require physical proximity between participants to exchange information",
-						"Traditional communication systems allow unlimited participation without requiring network infrastructure",
-						"Traditional communication systems generally provide more interactive forms of communication than social media",
-						"Digital social networks can connect enormous numbers of users through rapidly expanding online communities",
-					],
-					c: 3,
-				},
-				{
-					q: "What is meant by the Age of Continuous Connection?",
-					a: [
-						"A period in which mobile devices allow people to remain connected and communicate almost constantly",
-						"A period in which communication technologies are restricted to scheduled workplace activities",
-						"A period in which internet connections are primarily available through stationary computer systems",
-						"A period in which digital communication replaces the need for all face-to-face interactions",
-					],
-					c: 0,
-				},
-				{
-					q: "How have smartphones changed the way people interact with internet-based services?",
-					a: [
-						"They have restricted internet activities to communication and basic telephone functions",
-						"They have expanded access to applications, navigation, social networking, and digital services",
-						"They have eliminated the need for software applications and specialized online platforms",
-						"They have transferred most internet activities from mobile devices to stationary computers",
-					],
-					c: 1,
-				},
-				{
-					q: "How have mobile phones contributed to communication in developing countries?",
-					a: [
-						"They have required communities to construct expensive wired telephone infrastructure",
-						"They have replaced local economic activities with internationally managed communication services",
-						"They have provided communication access without requiring extensive traditional telephone networks",
-						"They have eliminated the need for local businesses to exchange information with customers",
-					],
-					c: 2,
-				},
-				{
-					q: "How can mobile phones support economic activities in poorer regions?",
-					a: [
-						"By replacing local markets with centralized international manufacturing organizations",
-						"By preventing workers and farmers from receiving information from external sources",
-						"By restricting financial transactions to traditional banking institutions and physical locations",
-						"By helping farmers obtain market information and allowing users to conduct mobile financial transactions",
-					],
-					c: 3,
-				},
-				{
-					q: "How can social media contribute to the organization of social movements?",
-					a: [
-						"By helping individuals communicate grievances, establish group identities, and coordinate collective actions",
-						"By eliminating the need for shared political interests among members of a social movement",
-						"By transferring responsibility for political organization entirely to commercial technology companies",
-						"By restricting communication between individuals who participate in different social networks",
-					],
-					c: 0,
-				},
-				{
-					q: "What role did social media play during the Arab Spring in Egypt?",
-					a: [
-						"It independently created the political dissatisfaction that caused the existing government to collapse",
-						"It helped protesters share information, organize demonstrations, and communicate their grievances",
-						"It replaced political organizations and traditional opposition movements with online commercial groups",
-						"It prevented government authorities from monitoring the activities of political opponents",
-					],
-					c: 1,
-				},
-				{
-					q: "Why is it inaccurate to describe social media as an independent cause of political revolutions?",
-					a: [
-						"Social media cannot transmit information between people who have different political opinions",
-						"Online communication systems generally prevent individuals from developing shared political interests",
-						"Existing political, economic, and social grievances provide important conditions for collective action",
-						"Political revolutions generally occur before communication technologies become widely available",
-					],
-					c: 2,
-				},
-				{
-					q: "How can authoritarian governments use digital communication technologies?",
-					a: [
-						"By eliminating the ability of citizens to exchange information through private communication networks",
-						"By preventing government agencies from accessing information shared through online platforms",
-						"By guaranteeing that political opponents can communicate without being identified or monitored",
-						"By monitoring dissidents, censoring information, and spreading misleading material about opponents",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the digital divide refer to?",
-					a: [
-						"The inequalities between individuals and communities in access to and effective use of digital technologies",
-						"The differences between organizations that manufacture computers and those that manufacture smartphones",
-						"The separation between traditional communication systems and modern digital entertainment platforms",
-						"The differences between countries that develop software and those that manufacture electronic equipment",
-					],
-					c: 0,
-				},
-				{
-					q: "Why does widespread internet availability not necessarily eliminate social inequality?",
-					a: [
-						"Internet access automatically provides every individual with identical economic opportunities",
-						"Differences in income, geography, and digital skills continue to influence access and effective usage",
-						"Digital technologies prevent disadvantaged communities from participating in educational activities",
-						"Internet infrastructure generally distributes information equally regardless of social circumstances",
-					],
-					c: 1,
-				},
-			],
-			"Indigenous Peoples and Empowerment via Technology": [
-				{
-					q: "Why do the authors define the digital divide primarily in terms of differences in opportunity rather than focusing only on technical factors such as internet speed, reliability, and access?",
-					a: [
-						"Because technical improvements automatically eliminate differences in education, healthcare, and employment between communities",
-						"Because the central issue is whether people can use technology to access meaningful opportunities and services, not simply whether a connection exists",
-						"Because internet infrastructure is less important than the number of computers owned by individual households",
-						"Because differences in internet access are mainly caused by individual decisions rather than social and economic conditions",
-					],
-					c: 1,
-				},
-				{
-					q: "According to the 2016–2017 CRTC information discussed by the authors, how did internet access differ between metropolitan residential users and people in remote Indigenous communities, and what major barrier persisted even where infrastructure improved?",
-					a: [
-						"Metropolitan users generally had access to faster terrestrial broadband, while remote communities often relied on slower satellite connections; the high cost of service remained a major barrier",
-						"Metropolitan users mainly relied on satellite connections, while remote communities received faster fibre service; the main remaining barrier was a lack of personal computers",
-						"Both groups generally had comparable connection speeds, but remote communities experienced higher costs because fewer households subscribed to internet services",
-						"Remote communities had more reliable broadband than metropolitan areas, but differences in access continued because urban residents received more government funding",
-					],
-					c: 0,
-				},
-				{
-					q: "Why do the authors argue that the Western model of providing public computer and internet access may not adequately support remote Indigenous communities, and what alternative do they describe?",
-					a: [
-						"The Western model emphasizes individual ownership, while Indigenous communities prefer technology to remain exclusively within government institutions and schools",
-						"The Western model relies on expensive private subscriptions, while the alternative is to replace internet access with traditional forms of communication",
-						"The Western model often separates learning from family and community life, while alternatives such as virtual Marae and community gathering spaces integrate technology with Indigenous knowledge-sharing and social structures",
-						"The Western model prioritizes cultural education over technical skills, while the alternative focuses on providing computers without involving community members",
-					],
-					c: 2,
-				},
-				{
-					q: "Which combination of factors do the authors identify as contributing to lower educational attainment among Indigenous students in Quebec and other Canadian communities?",
-					a: [
-						"Insufficient school funding and resources, the distance from post-secondary institutions, and the cultural and personal difficulties associated with leaving one's community to pursue education",
-						"Limited student interest in higher education, excessive access to online learning, and the concentration of schools within large metropolitan communities",
-						"A lack of employment opportunities for graduates, differences in school admission standards, and the widespread replacement of teachers with digital technology",
-						"The high cost of university textbooks, an oversupply of local post-secondary institutions, and a shortage of internet access in major Canadian cities",
-					],
-					c: 0,
-				},
-				{
-					q: "Why do the authors argue that educational programs for Indigenous students should incorporate decolonizing methodologies, self-determination, and recognition of Indigenous cultures and worldviews?",
-					a: [
-						"These approaches allow educational institutions to replace existing academic standards with technology-based instruction designed outside Indigenous communities",
-						"These approaches reduce the need for local leadership by allowing outside educators to determine which cultural traditions should be included in lessons",
-						"These approaches ensure that Indigenous students receive the same education as non-Indigenous students by removing cultural and linguistic differences from the classroom",
-						"These approaches help students feel that their identities, languages, and experiences are valued, strengthening their sense of belonging and supporting educational success",
-					],
-					c: 3,
-				},
-				{
-					q: "How can digital technologies help strengthen the use of Indigenous languages in formal education settings?",
-					a: [
-						"By replacing Indigenous language instruction with standardized online translation tools that allow students to complete lessons primarily in English or French",
-						"By providing language-learning applications, syllabic keyboards, and digital writing tools that allow students to use Indigenous languages in classrooms and online communication",
-						"By limiting Indigenous language resources to cultural websites outside the curriculum so that students can study them independently",
-						"By using automated language software to replace Indigenous language speakers and reduce the need for bilingual teachers",
-					],
-					c: 1,
-				},
-				{
-					q: "Which combination best describes how reliable, affordable internet access could improve healthcare delivery in remote Indigenous communities, according to the article?",
-					a: [
-						"It could replace local healthcare workers, eliminate the need for hospitals, and allow patients to receive all medical treatment through automated online systems",
-						"It could increase the number of patients transported to urban hospitals, centralize addiction services, and reduce the need for communication between families and healthcare providers",
-						"It could support telehealth consultations with specialists, remote monitoring and prenatal care, online addiction and mental-health support, and communication between patients and their families",
-						"It could focus healthcare resources on general medical information, reduce the use of local health centres, and transfer responsibility for treatment to online community groups",
-					],
-					c: 2,
-				},
-				{
-					q: "What is the central argument of the article regarding the relationship between digital technology and equality for Indigenous peoples?",
-					a: [
-						"Expanding internet infrastructure is sufficient to eliminate inequality because access to the same technology automatically provides communities with equal opportunities",
-						"Digital technology should be introduced using standardized Western educational and healthcare systems so that remote communities can adopt the same practices as urban populations",
-						"The main priority should be increasing individual ownership of computers, since cultural traditions and community leadership have little influence on how technology is used",
-						"Improving access is important, but technology must also reflect Indigenous cultures, values, and self-determination and be adapted to the specific educational and healthcare needs of each community",
-					],
-					c: 3,
-				},
-			],
-			"Resource Extraction and Aboriginal Communities in Northern Canada": [
-				{
-					q: "Why is the industrialization of resource extraction an important issue for Indigenous peoples in northern Canada, and what types of activities can it generate?",
-					a: [
-						"It creates opportunities for tourism and cultural education, primarily involving the construction of schools, community centres, and transportation services",
-						"It provides employment opportunities but can threaten traditional lifestyles and the environment through exploration, mining, oil and gas development, pipelines, road construction, and hydroelectric projects",
-						"It increases access to traditional hunting grounds while mainly generating activities related to fishing, wildlife conservation, and the restoration of natural habitats",
-						"It encourages communities to replace traditional economies with manufacturing industries, including factories, commercial agriculture, and large-scale food production",
-					],
-					c: 1,
-				},
-				{
-					q: "How are traditional Indigenous knowledge and Geographical Information Systems (GIS) being incorporated into resource extraction and environmental management?",
-					a: [
-						"GIS allows companies to replace oral histories with standardized environmental measurements, focusing primarily on mineral deposits and industrial transportation routes",
-						"Traditional knowledge is collected after resource extraction is completed, allowing communities to identify environmental damage and determine which areas should be abandoned",
-						"Elders' knowledge is recorded and mapped through GIS, documenting traditional place names, sacred sites, hunting routes, wildlife migration patterns, food-gathering areas, and culturally important locations to guide environmental planning",
-						"GIS is primarily used to identify locations for future industrial development, while traditional knowledge is kept separate from environmental reviews to protect cultural information",
-					],
-					c: 2,
-				},
-				{
-					q: "What is meant by the northern dual economy, and how can participation in a wage economy both benefit and undermine the health and wellness of northern Indigenous communities?",
-					a: [
-						"It describes the combination of traditional harvesting and participation in the cash economy; wages help purchase hunting equipment and supplies, but wage employment can reduce sharing, weaken local economic ties, and limit time spent harvesting traditional foods",
-						"It describes the separation of traditional harvesting from industrial employment; wages provide financial independence, while traditional activities mainly create difficulties because they prevent workers from purchasing modern equipment",
-						"It refers to the replacement of traditional food gathering with government assistance; this provides stable income but reduces community wellness because traditional harvesting becomes financially unnecessary",
-						"It describes the movement of workers between northern and southern communities; this increases access to employment and healthcare but creates economic problems because traditional foods become more expensive to transport",
-					],
-					c: 0,
-				},
-				{
-					q: "According to the article, what measures are generally required by Canadian governments during the closure and reclamation of major resource extraction projects?",
-					a: [
-						"Companies must transfer ownership of the project to local Indigenous governments, preserve existing industrial buildings, and provide permanent employment for affected community members",
-						"Companies must compensate nearby communities for lost employment, remove contaminated wildlife, and replace traditional harvesting areas with newly developed recreational land",
-						"Companies must monitor wildlife populations and provide financial assistance for future resource projects, while leaving roads and industrial facilities in place for community use",
-						"Companies must prepare closure and reclamation plans before projects begin, remove buildings and infrastructure, monitor water quality, restore topsoil, landscape the site, and replant vegetation; financial deposits may also be required",
-					],
-					c: 3,
-				},
-				{
-					q: "What is country food, why has access to it declined in some northern Indigenous communities, and what health consequences can result?",
-					a: [
-						"Country food refers to imported foods sold in northern grocery stores; access has declined because of transportation costs, resulting mainly in reduced access to processed foods and packaged products",
-						"Country food refers to traditionally harvested foods such as caribou, moose, fish, and other wildlife; industrial development can damage habitats and disrupt harvesting, contributing to greater reliance on market foods and increased risks of obesity, diabetes, and heart disease",
-						"Country food refers to food produced through commercial farming in northern communities; access has declined because industrial companies have purchased agricultural land, resulting mainly in vitamin deficiencies",
-						"Country food refers to government-supplied food distributed to remote communities; access has declined because of changing employment patterns, resulting primarily in increased dependence on locally harvested vegetables",
-					],
-					c: 1,
-				},
-				{
-					q: "What does cultural continuity mean in the context of northern Indigenous communities, and which effects of industrialized resource extraction can threaten it?",
-					a: [
-						"It refers to maintaining permanent employment and economic growth across generations; its main threats are unstable commodity prices, limited industrial training, and competition between mining companies",
-						"It refers to preserving access to modern services and infrastructure; its main threats are insufficient transportation networks, limited housing construction, and a lack of industrial investment",
-						"It refers to maintaining cultural traditions, knowledge, relationships, and ways of life across generations; resource projects can threaten it through environmental damage, reduced access to traditional foods, weakened community relationships, and the disruption caused by outside workers",
-						"It refers to maintaining Indigenous ownership of resource extraction companies; its main threats are government regulations, restrictions on industrial expansion, and disagreements over international trade",
-					],
-					c: 2,
-				},
-			],
-		},
-		review: {
-			"CHAPTER 1": [
-				{
-					q: "What are the main components of technology in the textbook's definition?",
-					a: [
-						"Science, politics, law, and education",
-						"Tools, techniques, knowledge, and organization",
-						"Energy, materials, trade, and transportation",
-						"Machines, factories, money, and markets",
-					],
-					c: 1,
-				},
-				{
-					q: "How does the textbook broadly define technology?",
-					a: [
-						"A collection of machines used for industrial production",
-						"A human-created system using knowledge and organization",
-						"Physical objects developed without social influences",
-						"Scientific knowledge converted directly into useful products",
-					],
-					c: 1,
-				},
-				{
-					q: "Why is organization included in the definition of technology?",
-					a: [
-						"Organizations provide the scientific theories behind every invention",
-						"Organizational structures are simply another type of machine",
-						"Technological systems require coordinated human and material resources",
-						"Technology cannot exist unless governments operate it",
-					],
-					c: 2,
-				},
-				{
-					q: "What does the goose-quill pen example illustrate?",
-					a: [
-						"Organic materials cannot be considered technological resources",
-						"Writing technologies have remained essentially unchanged",
-						"Industrial products always require more skill than older tools",
-						"Handicraft technology can require substantial skill from its user",
-					],
-					c: 3,
-				},
-				{
-					q: "How did the steel-nib pen differ from the goose quill?",
-					a: [
-						"It depended primarily on organic materials and manual production",
-						"It was mass-produced through more complex industrial processes",
-						"It required substantially more skill and personal adaptation",
-						"It was individually shaped by users from locally gathered materials",
-					],
-					c: 1,
-				},
-				{
-					q: "What does the ballpoint pen illustrate in Mumford's analysis?",
-					a: [
-						"Industrial manufacturing eliminates specialization in production",
-						"Technological development has returned writing to organic materials",
-						"Industrial technology can place sophisticated production behind simple use",
-						"Modern products generally require more craftsmanship from users",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can technological systems be fragile?",
-					a: [
-						"Technological systems depend entirely on one physical machine",
-						"Disruptions in one area can affect connected organizational and technical components",
-						"Technological components normally operate independently of supply chains",
-						"Modern systems cannot be supported by organizational structures",
-					],
-					c: 1,
-				},
-				{
-					q: "What does the 'law of the hammer' illustrate?",
-					a: [
-						"Available technologies can influence which problems people perceive and address",
-						"Every technology is invented only after a specific social need appears",
-						"Technological systems are developed without regard to existing problems",
-						"Tools become less influential when societies become technologically advanced",
-					],
-					c: 0,
-				},
-				{
-					q: "How can technology create new perceived needs?",
-					a: [
-						"New inventions cannot change what people consider useful or necessary",
-						"Technological needs must always exist before an invention is developed",
-						"A new technology can encourage people to treat something as a problem requiring intervention",
-						"Medical technologies are always developed without any practical purpose",
-					],
-					c: 2,
-				},
-				{
-					q: "What does it mean for technological change to be cumulative?",
-					a: [
-						"Each new technology must be developed independently of earlier systems",
-						"Earlier advances provide knowledge and resources for later developments",
-						"Technologies become advanced only when older systems are abandoned",
-						"Technological progress requires replacing all existing knowledge",
-					],
-					c: 1,
-				},
-				{
-					q: "Why is technological change described as dynamic?",
-					a: [
-						"Dynamic change refers mainly to increases in technology prices",
-						"Existing technologies can continually be modified and improved",
-						"Technological systems improve only when governments mandate changes",
-						"Technologies normally remain unchanged once they become successful",
-					],
-					c: 1,
-				},
-				{
-					q: "What is a reverse salient?",
-					a: [
-						"A technology that becomes obsolete immediately after invention",
-						"A system designed specifically to reverse technological development",
-						"A social group that refuses to use a completed technology",
-						"A component or subsystem that holds back progress in the larger system",
-					],
-					c: 3,
-				},
-				{
-					q: "What held back nineteenth-century electrification in the example?",
-					a: [
-						"A lack of electrical generators prevented electricity production",
-						"Consumers rejected electric lighting because it was too inexpensive",
-						"The absence of scientific knowledge prevented electrical experiments",
-						"Problems with long-distance transmission limited further development",
-					],
-					c: 3,
-				},
-				{
-					q: "What does presentism mean when evaluating older technologies?",
-					a: [
-						"Studying only technologies developed during the present era",
-						"Treating technological history as independent of social conditions",
-						"Assuming future technologies will always outperform current systems",
-						"Judging past technologies using assumptions based on the present",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can presentism distort judgments about older technologies?",
-					a: [
-						"It prevents comparisons between technologies from different periods",
-						"It guarantees that historical technologies are evaluated objectively",
-						"It can overlook the circumstances and purposes surrounding their original use",
-						"It focuses too heavily on the social conditions of earlier societies",
-					],
-					c: 2,
-				},
-				{
-					q: "How does the textbook distinguish technological advance from progress?",
-					a: [
-						"Progress refers only to technologies that are no longer widely used",
-						"Technological advance and social progress always have identical meanings",
-						"Technological advance is defined mainly by political approval",
-						"Technical improvement does not automatically mean social improvement",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does the textbook question the simple image of progress?",
-					a: [
-						"Technologies can improve performance while creating costs or disruptions",
-						"Technological progress can be measured without considering consequences",
-						"Technological change occurs only when societies reject existing systems",
-						"Technological development has produced no measurable improvements in history",
-					],
-					c: 0,
-				},
-				{
-					q: "What is technological determinism primarily concerned with?",
-					a: [
-						"The claim that society completely controls every technological decision",
-						"The belief that technology has no effects outside laboratories",
-						"The idea that technology can strongly influence social change",
-						"The argument that technology requires government approval",
-					],
-					c: 2,
-				},
-				{
-					q: "Why does the textbook avoid treating technology as completely autonomous?",
-					a: [
-						"Technology develops only through natural processes outside human control",
-						"Technological systems are created and shaped through human and social processes",
-						"Technological systems have no relationship with organizational decisions",
-						"Technology determines every social outcome regardless of human choices",
-					],
-					c: 1,
-				},
-				{
-					q: "What role can rational thought play in technological development?",
-					a: [
-						"It prevents designers from considering practical circumstances",
-						"It removes creativity and imagination from technological work",
-						"It requires every invention to begin with an established theory",
-						"It supports testing, problem solving, measurement, and systematic reasoning",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can technological change involve social disruption?",
-					a: [
-						"Social disruption occurs only when a technology fails completely",
-						"Technological change affects objects but never social arrangements",
-						"Technological systems normally operate without changing how people work",
-						"New systems may require changes in skills, organizations, habits, and institutions",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the textbook suggest about technologies and existing needs?",
-					a: [
-						"Existing needs always determine the exact form of new technologies",
-						"Some technologies respond to needs, while others can create new perceived needs",
-						"Every technology is invented only after users formally request it",
-						"Technologies never influence what people consider useful or necessary",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can technology not substitute for effective governance?",
-					a: [
-						"Technical methods cannot by themselves resolve political and social questions",
-						"Governance problems are primarily engineering problems with technical solutions",
-						"Technological systems can automatically establish fair political institutions",
-						"Technological expertise eliminates the need for public participation",
-					],
-					c: 0,
-				},
-				{
-					q: "What broader lesson does the textbook draw from technological systems?",
-					a: [
-						"Technical choices connect with organizational, social, economic, and political conditions",
-						"Technological development is mainly about producing better physical objects",
-						"Social institutions have little relevance once technology begins operating",
-						"Technical components can always be studied independently of their surroundings",
-					],
-					c: 0,
-				},
-				{
-					q: "What does the textbook emphasize about the development of technological systems?",
-					a: [
-						"They may require many social, psychological, economic, and political adjustments",
-						"They depend only on technical improvements rather than social changes",
-						"They develop smoothly whenever engineers have enough scientific knowledge",
-						"They normally emerge fully formed with every component working immediately",
-					],
-					c: 0,
-				},
-			],
-			"CHAPTER 2": [
-				{
-					q: "Why can technological change create both winners and losers?",
-					a: [
-						"Technologies affect only people who directly purchase them",
-						"Technological change normally provides identical benefits to every group",
-						"Benefits and costs can be distributed differently among social groups",
-						"Technological change has no meaningful economic consequences",
-					],
-					c: 2,
-				},
-				{
-					q: "What concern is central to 'Whose Technology?'",
-					a: [
-						"Which scientist first discovered the principles behind modern technology",
-						"Which country has produced the greatest number of inventions",
-						"Which machines can operate without human workers",
-						"Who controls technological choices and who receives their benefits",
-					],
-					c: 3,
-				},
-				{
-					q: "Who were the Luddites?",
-					a: [
-						"Scientists who organized early research laboratories in England",
-						"English workers who resisted aspects of industrial technological change",
-						"Farmers who introduced mechanical harvesting throughout Europe",
-						"Government officials who promoted industrial automation",
-					],
-					c: 1,
-				},
-				{
-					q: "What was an important concern behind Luddite resistance?",
-					a: [
-						"Industrial machines were considered too unreliable for factory production",
-						"Workers believed all forms of scientific knowledge were dangerous",
-						"Machinery could threaten established work arrangements and livelihoods",
-						"The movement primarily opposed the development of electrical power",
-					],
-					c: 2,
-				},
-				{
-					q: "Why should the Luddites not simply be portrayed as enemies of technology?",
-					a: [
-						"Their resistance reflected economic and social concerns about how technology was used",
-						"Their movement had no connection to changes in employment or production",
-						"The Luddites supported machinery whenever it reduced production costs",
-						"The Luddites were inventors who designed the machines they opposed",
-					],
-					c: 0,
-				},
-				{
-					q: "What broader issue does the Luddite example illustrate?",
-					a: [
-						"Technological adoption always benefits workers before business owners",
-						"Technological choices affect machines but cannot influence workers",
-						"Technological resistance occurs only when people misunderstand science",
-						"Technological choices can redistribute economic power and opportunities",
-					],
-					c: 3,
-				},
-				{
-					q: "What does neo-Luddism generally refer to?",
-					a: [
-						"A historical movement that supported factory automation",
-						"A government program designed to accelerate innovation",
-						"Modern criticism of technologies viewed as harmful or socially disruptive",
-						"A scientific theory explaining industrial productivity",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can technological advance undermine established businesses?",
-					a: [
-						"Technological advances normally protect established businesses from competition",
-						"Businesses are affected only when governments prohibit older technologies",
-						"New technologies cannot alter consumer expectations or purchasing habits",
-						"New methods can change how goods and services are produced or distributed",
-					],
-					c: 3,
-				},
-				{
-					q: "What Internet-related disruption does the chapter discuss?",
-					a: [
-						"Internet commerce can threaten conventional brick-and-mortar retailers",
-						"Digital commerce primarily affected government agencies rather than firms",
-						"The Internet had little effect on businesses serving local customers",
-						"Online commerce mainly increased demand for traditional physical stores",
-					],
-					c: 0,
-				},
-				{
-					q: "What is a technological 'fix'?",
-					a: [
-						"Using a technological solution to address a problem that may have social causes",
-						"Using technology only when no political decisions are involved",
-						"Replacing every older technology with a newer version regardless of need",
-						"Designing machines specifically to prevent organizations from changing",
-					],
-					c: 0,
-				},
-				{
-					q: "Why can technological fixes be limited?",
-					a: [
-						"Technical solutions always create larger problems than the original issue",
-						"Technological fixes work only without public involvement",
-						"Technological solutions are incapable of changing physical conditions",
-						"A technical solution may not address the social conditions creating the problem",
-					],
-					c: 3,
-				},
-				{
-					q: "What can technological change do to productivity?",
-					a: [
-						"Higher productivity always guarantees higher income for every worker",
-						"It can increase output while changing employment and economic relationships",
-						"Productivity improvements have no effect on economic benefits",
-						"Technological productivity is unrelated to business organization",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can technological effects differ between groups?",
-					a: [
-						"All groups interact with technology in identical economic circumstances",
-						"Technological systems distribute benefits equally when productivity rises",
-						"Technology affects groups only according to geographic location",
-						"Groups have different resources, positions, skills, and exposure to change",
-					],
-					c: 3,
-				},
-				{
-					q: "What does 'who wins and who loses' mean for technology?",
-					a: [
-						"Every technology produces fixed winners and losers before anyone uses it",
-						"Technological development prevents conflicts between economic interests",
-						"Choosing one technological path can advantage some interests over others",
-						"Technological decisions matter only when governments choose winners",
-					],
-					c: 2,
-				},
-				{
-					q: "Why should affected parties participate in technological choices?",
-					a: [
-						"Public participation guarantees that every technology will succeed",
-						"Participation is needed because experts cannot evaluate technology",
-						"Only affected parties possess the scientific knowledge needed to invent technology",
-						"Those choices can have significant consequences for different groups",
-					],
-					c: 3,
-				},
-				{
-					q: "What is a limitation of using technology to solve social problems?",
-					a: [
-						"Technical improvements cannot replace effective political and social institutions",
-						"Political institutions become unnecessary when technology becomes sophisticated",
-						"Technology can solve social problems whenever political choices are avoided",
-						"Social problems disappear automatically when technical efficiency improves",
-					],
-					c: 0,
-				},
-				{
-					q: "What does the chapter suggest about technology and justice?",
-					a: [
-						"Technological innovation removes the need to consider competing interests",
-						"Technical progress does not automatically produce a just distribution of benefits",
-						"Justice can be measured entirely through technological performance",
-						"Technological progress guarantees equal outcomes across social groups",
-					],
-					c: 1,
-				},
-				{
-					q: "What is a technocrat in the chapter's discussion?",
-					a: [
-						"A scientist whose work is limited to purely theoretical questions",
-						"A worker who operates machinery without making policy decisions",
-						"An entrepreneur who refuses to use scientific expertise",
-						"A political decision-maker strongly associated with technical expertise",
-					],
-					c: 3,
-				},
-				{
-					q: "Why might calling a political leader a technocrat carry implications?",
-					a: [
-						"It indicates that the leader works for a technology company",
-						"It guarantees that the leader supports every technological change",
-						"It means the leader has no interest in science or technology",
-						"It can suggest that technical expertise is emphasized in political decisions",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the chapter suggest about technology and political choice?",
-					a: [
-						"Technological decisions are purely technical and outside politics",
-						"Political choices become unnecessary whenever experts are available",
-						"Technical decisions can involve values and competing interests beyond engineering",
-						"Technology can determine the correct political outcome without debate",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can a successful technology still create social problems?",
-					a: [
-						"Its benefits may be accompanied by costs, disruptions, or unequal effects",
-						"Technical success guarantees that every group benefits equally",
-						"Successful technologies cannot affect employment or markets",
-						"Social problems arise only when a technology fails to operate",
-					],
-					c: 0,
-				},
-				{
-					q: "What does the chapter emphasize about technological limitations?",
-					a: [
-						"Technology is powerful within its realm but cannot address every social problem",
-						"Technical expertise has little value outside research laboratories",
-						"Technological methods can replace political institutions when implemented properly",
-						"Technology is generally ineffective at solving practical problems",
-					],
-					c: 0,
-				},
-				{
-					q: "How should technology be evaluated according to the chapter?",
-					a: [
-						"Evaluate technologies only by whether they increase production",
-						"Focus on invention while ignoring adoption and use",
-						"Judge technologies mainly by how advanced their physical components appear",
-						"Consider technical achievements and the social distribution of their effects",
-					],
-					c: 3,
-				},
-				{
-					q: "Why connect technological choices with participation?",
-					a: [
-						"Participation is needed because technologies cannot be evaluated technically",
-						"Public participation ensures that no technology will cause disruption",
-						"Participation matters only while a technology is being invented",
-						"Those choices can determine which groups gain influence, benefits, or opportunities",
-					],
-					c: 3,
-				},
-				{
-					q: "What broad lesson does the chapter draw from technological change?",
-					a: [
-						"Technological development can improve some conditions while disrupting others",
-						"Technological change consistently produces equal gains for society",
-						"Technological progress automatically resolves conflicts over resources",
-						"Technological development is mainly a technical process without social effects",
-					],
-					c: 0,
-				},
-			],
-			"CHAPTER 4": [
-				{
-					q: "What misconception about science and technology does Chapter 4 challenge?",
-					a: [
-						"Technology is not simply scientific knowledge applied directly to practical problems",
-						"Technology developed only after modern scientific institutions appeared",
-						"Science and technology have completely unrelated goals and methods",
-						"Scientific discoveries always become technologies immediately",
-					],
-					c: 0,
-				},
-				{
-					q: "How does the chapter distinguish the typical aims of science and technology?",
-					a: [
-						"Science seeks knowledge, while technology uses knowledge to accomplish purposes",
-						"Science and technology have identical goals but different equipment",
-						"Science creates practical devices, while technology studies nature for its own sake",
-						"Technology seeks knowledge alone, while science focuses mainly on manufacturing",
-					],
-					c: 0,
-				},
-				{
-					q: "What did Project Hindsight investigate?",
-					a: [
-						"The contribution of scientific research to developing major weapons systems",
-						"The role of universities in patenting genetic information",
-						"The development of commercial radio and television",
-						"The effects of industrial technology on factory workers",
-					],
-					c: 0,
-				},
-				{
-					q: "How many events in Project Hindsight's sample resulted from basic scientific research?",
-					a: [
-						"Nearly all of the 710 events studied resulted from basic research",
-						"About half of the 710 events studied resulted from basic research",
-						"None of the 710 events involved scientific knowledge",
-						"Two of the 710 events studied were attributed to basic research",
-					],
-					c: 3,
-				},
-				{
-					q: "What percentage of Project Hindsight's events came from basic research?",
-					a: [
-						"About 6.7 percent of the events examined",
-						"About 92 percent of the events examined",
-						"About 0.3 percent of the events examined",
-						"About 2 percent of the events examined",
-					],
-					c: 2,
-				},
-				{
-					q: "What did Project Hindsight suggest about science and technology?",
-					a: [
-						"Basic research had no relationship to military technology",
-						"Technology generally developed without scientific concepts",
-						"Most technologies were created directly from newly completed research",
-						"Many technologies relied on established knowledge rather than recent basic research",
-					],
-					c: 3,
-				},
-				{
-					q: "What limitation of Project Hindsight does the chapter identify?",
-					a: [
-						"The researchers focused entirely on commercial technologies",
-						"The study measured science without considering technological applications",
-						"Its method did not fully capture the long-term influence of earlier science",
-						"The study examined too many technological systems from different industries",
-					],
-					c: 2,
-				},
-				{
-					q: "What median delay did Hindsight find between research and application?",
-					a: [
-						"About one hundred years separated research completion and application",
-						"About nine years separated research completion and technological application",
-						"About nine months separated research completion and technological application",
-						"About thirty years separated research completion and application",
-					],
-					c: 1,
-				},
-				{
-					q: "What systems were examined by Project Hindsight Revisited?",
-					a: [
-						"Penicillin, open-heart surgery, cloning, and gene therapy",
-						"The Apache, Abrams, Stinger, and Javelin military systems",
-						"The radio, television, Internet, and printing press",
-						"The steam engine, spinning jenny, telegraph, and automobile",
-					],
-					c: 1,
-				},
-				{
-					q: "What did the later Hindsight study note about relevant research?",
-					a: [
-						"The systems depended entirely on research for specific designs",
-						"The projects had no connection to earlier research",
-						"Nearly all relevant research was performed after each project launched",
-						"Much of it had been completed before the military projects began",
-					],
-					c: 3,
-				},
-				{
-					q: "What did the TRACES study add to the discussion?",
-					a: [
-						"It showed that science never influences technological development",
-						"It demonstrated that technology always develops before science",
-						"It found examples of innovations connected to earlier scientific research",
-						"It examined only military weapons and found no scientific connections",
-					],
-					c: 2,
-				},
-				{
-					q: "Why is the science-technology relationship not linear?",
-					a: [
-						"Technology develops only after every scientific problem is solved",
-						"Science can influence technology, while technology can also contribute to science",
-						"Scientific discoveries always occur after technological applications",
-						"Science and technology follow paths that never intersect",
-					],
-					c: 1,
-				},
-				{
-					q: "How can technology contribute to scientific discovery?",
-					a: [
-						"Scientific discovery occurs only after technology reaches perfection",
-						"Technology prevents scientists from testing ideas independently",
-						"New instruments and techniques can make previously inaccessible observations possible",
-						"Technological devices replace the need for scientific theories",
-					],
-					c: 2,
-				},
-				{
-					q: "What does John Ambrose Fleming illustrate?",
-					a: [
-						"A scientifically trained engineer can translate scientific knowledge into technology",
-						"Technological invention always requires a commercial company",
-						"A pure scientist can develop practical technology without engineering knowledge",
-						"Scientific and engineering work must remain completely separate",
-					],
-					c: 0,
-				},
-				{
-					q: "What did Fleming's background help him do?",
-					a: [
-						"Prevent electrical research from industrial influence",
-						"Develop technologies without scientific knowledge or training",
-						"Connect scientific understanding with practical electrical technology",
-						"Replace electrical engineering with theoretical scientific research",
-					],
-					c: 2,
-				},
-				{
-					q: "What do science and technology have in common?",
-					a: [
-						"Both operate independently from social institutions",
-						"Both pursue exactly the same goals and methods",
-						"Both depend mainly on replacing previous knowledge",
-						"Both build cumulatively on knowledge produced by earlier work",
-					],
-					c: 3,
-				},
-				{
-					q: "What does 'standing on the shoulders of giants' illustrate?",
-					a: [
-						"New achievements depend on knowledge produced by earlier work",
-						"Scientific progress occurs independently of earlier achievements",
-						"Technological development advances by abandoning established techniques",
-						"Scientific discovery requires rejecting all previous theories",
-					],
-					c: 0,
-				},
-				{
-					q: "What shared intellectual approach do science and technology often use?",
-					a: [
-						"Avoidance of measurement when evaluating claims",
-						"Observation, testing, experimentation, and systematic measurement",
-						"Dependence on authority rather than evidence",
-						"Reliance on tradition without testing explanations",
-					],
-					c: 1,
-				},
-				{
-					q: "What example from Pirsig illustrates scientific and technological reasoning?",
-					a: [
-						"A scientist builds a motorcycle from theoretical equations",
-						"A mechanic repairs a motorcycle by following tradition without testing",
-						"An engineer avoids experiments because problems can be solved intuitively",
-						"A mechanic tests hypotheses systematically while diagnosing a motorcycle problem",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does the chapter caution against calling science completely rational?",
-					a: [
-						"Scientific work depends entirely on political decisions",
-						"Scientific theories and interpretations still involve creativity and human judgment",
-						"Scientific research never uses observation or logical reasoning",
-						"Scientific theories cannot be evaluated through testing",
-					],
-					c: 1,
-				},
-				{
-					q: "What role does mathematics play in science and technology?",
-					a: [
-						"It is mainly relevant to historical technologies",
-						"It replaces experiments and observations in both fields",
-						"It is used only by scientists and not by engineers",
-						"It serves as an important language and analytical tool for both fields",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can translating scientific knowledge into technology be difficult?",
-					a: [
-						"Technological applications require no decisions beyond discovery",
-						"Practical applications require different purposes, constraints, and forms of knowledge",
-						"Technology can use science only after every theory is finished",
-						"Scientific knowledge automatically determines every useful device",
-					],
-					c: 1,
-				},
-				{
-					q: "What does social construction of science mean in the chapter?",
-					a: [
-						"Science has no methods for evaluating explanations",
-						"Scientific findings are simply invented without evidence",
-						"Scientific knowledge exists independently of institutions",
-						"Scientific activity can be influenced by social, political, organizational, and economic conditions",
-					],
-					c: 3,
-				},
-				{
-					q: "What is the chapter's overall conclusion about science and technology?",
-					a: [
-						"Science develops independently while technology follows a separate path",
-						"They are distinct enterprises that often intersect and influence one another",
-						"Science and technology have identical purposes despite different terminology",
-						"Technology is simply science applied immediately to practical problems",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can science and technology benefit from close contact?",
-					a: [
-						"Each can provide knowledge, tools, or methods that support the other's development",
-						"They must become identical enterprises to make progress",
-						"Technology can progress only when science controls every technical decision",
-						"Scientific research becomes unnecessary once technology develops",
-					],
-					c: 0,
-				},
-			],
-			"CHAPTER 10": [
-				{
-					q: "What did Thomas Hunt Morgan's research help establish about genes?",
-					a: [
-						"Chromosomes were identified as the location of key agents of heredity",
-						"DNA was shown to be unrelated to inherited characteristics",
-						"Genetic traits were found to develop independently of cells",
-						"Genes were shown to exist only outside chromosomes",
-					],
-					c: 0,
-				},
-				{
-					q: "What discovery in the 1940s clarified the molecular basis of genes?",
-					a: [
-						"DNA was identified as a key constituent of genes",
-						"Genes were shown to consist mainly of environmental experiences",
-						"Proteins were shown to be unrelated to cell reproduction",
-						"Chromosomes were shown to contain no hereditary information",
-					],
-					c: 0,
-				},
-				{
-					q: "What did Watson and Crick determine in 1953?",
-					a: [
-						"The first practical use of PCR machines",
-						"The complete sequence of every human gene",
-						"The first successful transfer of genes between organisms",
-						"The molecular structure of DNA as a double helix",
-					],
-					c: 3,
-				},
-				{
-					q: "Why was the 1953 DNA discovery important?",
-					a: [
-						"It provided a foundation for expanding knowledge of genetic function",
-						"It immediately allowed scientists to edit every human gene safely",
-						"It eliminated the need for further genetic research",
-						"It proved all traits could be predicted from one chromosome",
-					],
-					c: 0,
-				},
-				{
-					q: "What advance occurred in the 1970s?",
-					a: [
-						"Researchers learned to separate and isolate portions of DNA",
-						"Researchers developed the first commercial GM crops",
-						"Researchers cloned the first adult human being",
-						"Researchers completed the full human genome sequence",
-					],
-					c: 0,
-				},
-				{
-					q: "What did isolating portions of DNA make possible?",
-					a: [
-						"Preventing DNA from reproducing inside living cells",
-						"Transferring genetic material from one organism to another",
-						"Replacing chromosomes with manufactured proteins",
-						"Determining every environmental cause of inherited traits",
-					],
-					c: 1,
-				},
-				{
-					q: "What did polymerase chain reaction machines allow?",
-					a: [
-						"Researchers could obtain and analyze large amounts of DNA",
-						"Researchers could replace DNA sequencing with visual inspection",
-						"Researchers could create complete organisms from nonliving material",
-						"Researchers could eliminate mutations from populations",
-					],
-					c: 0,
-				},
-				{
-					q: "What did automated sequencing and mapping machines contribute?",
-					a: [
-						"They helped make large-scale genome sequencing increasingly feasible",
-						"They replaced computers in genetic information analysis",
-						"They made genetic mapping unnecessary for heredity research",
-						"They prevented researchers from identifying gene sequences",
-					],
-					c: 0,
-				},
-				{
-					q: "What was the Human Genome Project?",
-					a: [
-						"A private program designed only to patent human genes",
-						"An international effort to determine and map the human genetic sequence",
-						"A medical program focused only on genetic disease treatment",
-						"A farming project designed to create modified crops",
-					],
-					c: 1,
-				},
-				{
-					q: "Which organizations coordinated the Human Genome Project?",
-					a: [
-						"The FDA and Department of Agriculture",
-						"The National Science Foundation and Department of Defense alone",
-						"The World Health Organization and United Nations",
-						"The U.S. Department of Energy and National Institutes of Health",
-					],
-					c: 3,
-				},
-				{
-					q: "What was Celera Genomics' role in the Human Genome era?",
-					a: [
-						"It was a private company that also worked to decode the human genome",
-						"It was a university laboratory opposing genome sequencing",
-						"It was a government agency regulating genetic patents",
-						"It was a medical organization specializing in counseling",
-					],
-					c: 0,
-				},
-				{
-					q: "What happened in early 2001 regarding the human genome?",
-					a: [
-						"The Human Genome Project ended before publishing sequence information",
-						"Celera became the sole organization responsible for sequencing",
-						"The Human Genome Project and Celera separately published rough drafts",
-						"The complete human genome was edited to remove diseases",
-					],
-					c: 2,
-				},
-				{
-					q: "Why did gene sequencing create patenting controversies?",
-					a: [
-						"It raised questions about ownership and intellectual property over biological information",
-						"Scientists agreed biological discoveries could never have value",
-						"Gene sequencing made intellectual property law unnecessary",
-						"Gene patents automatically prevented genetic research",
-					],
-					c: 0,
-				},
-				{
-					q: "What is the 'genetic fix'?",
-					a: [
-						"A farming method replacing crops with synthetic plants",
-						"Using computers to repair genetic databases",
-						"A diagnostic method avoiding genetic information",
-						"The expectation that genetic intervention can correct particular biological problems",
-					],
-					c: 3,
-				},
-				{
-					q: "What does genetic screening allow?",
-					a: [
-						"Removal of all harmful genes from an individual's cells",
-						"Identification of genetic characteristics or risks associated with conditions",
-						"Replacement of medical diagnosis with genetic information alone",
-						"Guaranteed prediction of every person's future health outcome",
-					],
-					c: 1,
-				},
-				{
-					q: "What is genetic mapping used for?",
-					a: [
-						"Preventing comparisons among genetic differences",
-						"Replacing DNA with artificial chromosomes in every cell",
-						"Determining social characteristics without biological information",
-						"Locating and identifying patterns or sequences within genetic information",
-					],
-					c: 3,
-				},
-				{
-					q: "What concern is associated with genetic information privacy?",
-					a: [
-						"Genetic testing makes discrimination impossible",
-						"Genetic information has no relationship to personal privacy",
-						"Genetic information can always be interpreted without uncertainty",
-						"Genetic information could affect how people are treated by institutions",
-					],
-					c: 3,
-				},
-				{
-					q: "What is GINA?",
-					a: [
-						"A biotechnology company specializing in modified crops",
-						"A U.S. law addressing discrimination based on genetic information",
-						"A research program that completed the Human Genome Project",
-						"A genetic screening technique for inherited mutations",
-					],
-					c: 1,
-				},
-				{
-					q: "What major issue surrounds genetically modified crops?",
-					a: [
-						"They have no agricultural benefits or practical applications",
-						"Their benefits, risks, limitations, and agricultural effects are debated",
-						"They are identical to conventionally bred crops in every respect",
-						"They eliminate every environmental and economic farming problem",
-					],
-					c: 1,
-				},
-				{
-					q: "What does the chapter discuss about GM crops?",
-					a: [
-						"Genetic technologies can alter traits while raising questions about risks and control",
-						"GM crops are used only for medical research",
-						"Agricultural biotechnology removes the need for farmers",
-						"Genetic modification has no effect on crop characteristics",
-					],
-					c: 0,
-				},
-				{
-					q: "What is cloning in genetic technologies?",
-					a: [
-						"Sequencing DNA without reproducing biological material",
-						"Using genetic screening to compare unrelated people",
-						"Changing every gene to create a completely unrelated individual",
-						"Producing a genetically similar organism or biological material from a source",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does cloning raise ethical questions?",
-					a: [
-						"Cloning automatically produces identical adults and experiences",
-						"It raises issues involving identity, reproduction, safety, and acceptable uses",
-						"Cloning has no biological effects and creates no ethical questions",
-						"Ethical concerns arise only because cloning lacks scientific research",
-					],
-					c: 1,
-				},
-				{
-					q: "What does pluripotency mean in stem-cell research?",
-					a: [
-						"The inability of cells to develop into specialized structures",
-						"The capacity of cells to develop into multiple specialized cell types",
-						"The ability of cells to survive without genetic information",
-						"The ability of a cell to produce only one specialized tissue",
-					],
-					c: 1,
-				},
-				{
-					q: "What is a potential benefit of stem-cell technologies?",
-					a: [
-						"They make genetic screening unnecessary for medicine",
-						"They may contribute to future therapies using specialized cells or tissues",
-						"They guarantee cures for every inherited disease",
-						"They eliminate ethical questions around genetic technology",
-					],
-					c: 1,
-				},
-				{
-					q: "Why does Chapter 10 discuss eugenics?",
-					a: [
-						"Eugenics was unrelated to heredity or reproductive control",
-						"Historical efforts to control reproduction raise concerns about genetic intervention",
-						"Eugenics demonstrated that genetic technologies are always successful",
-						"Historical eugenics programs focused only on agricultural crops",
-					],
-					c: 1,
-				},
-			],
-			"Tharakan Article": [
-				{
-					q: "What does indigenous knowledge (IK) refer to in Tharakan’s discussion?",
-					a: [
-						"Knowledge created only by governments",
-						"Knowledge limited to modern industry",
-						"Knowledge unique to a given culture",
-						"Knowledge produced only by universities",
-					],
-					c: 2,
-				},
-				{
-					q: "What distinguishes the modern scientific knowledge system (MSKS) from IKS?",
-					a: [
-						"MSKS is rooted in formal academic research",
-						"MSKS is restricted to agricultural communities",
-						"MSKS is passed mainly through oral traditions",
-						"MSKS develops only through local trial and error",
-					],
-					c: 0,
-				},
-				{
-					q: "Which examples does Tharakan identify as indigenous knowledge systems that have survived?",
-					a: [
-						"Ayurveda, universities, and industrial science",
-						"Ayurveda, Unani, and acupuncture",
-						"Panchayathi Raj, MSKS, and PCR",
-						"Vrikshaturveda, MSKS, and patents",
-					],
-					c: 1,
-				},
-				{
-					q: "At the community level, what role can IKS play?",
-					a: [
-						"It replaces every form of formal government",
-						"It focuses only on preserving historical records",
-						"It helps communities make decisions about local issues",
-						"It prevents communities from adopting outside ideas",
-					],
-					c: 2,
-				},
-				{
-					q: "What difficulty does Tharakan identify when defining who is indigenous?",
-					a: [
-						"Social and cultural contexts can make identification difficult",
-						"Governments use exactly the same definition everywhere",
-						"Indigenous knowledge has no connection to geography",
-						"Indigenous groups always reject their own traditions",
-					],
-					c: 0,
-				},
-				{
-					q: "Which term is presented as closely related to indigenous knowledge?",
-					a: [
-						"Industrial knowledge",
-						"Traditional knowledge",
-						"Corporate knowledge",
-						"Automated knowledge",
-					],
-					c: 1,
-				},
-				{
-					q: "What is a major characteristic of an indigenous knowledge system?",
-					a: [
-						"It must be formally published before being used",
-						"It is separated from everyday community activities",
-						"It is locally based and grounded in culture and geography",
-						"It depends entirely on advanced laboratory equipment",
-					],
-					c: 2,
-				},
-				{
-					q: "How is much indigenous knowledge traditionally transmitted?",
-					a: [
-						"Through oral tradition, mimicry, and practical application",
-						"Through universities, exams, and professional licensing",
-						"Through patents, journals, and laboratory reports",
-						"Through international agencies and formal certification",
-					],
-					c: 0,
-				},
-				{
-					q: "How does IKS commonly develop according to Tharakan?",
-					a: [
-						"Through theoretical research conducted in universities",
-						"Through international standards imposed on communities",
-						"Through commercial testing by large corporations",
-						"Through daily engagement and trial and error",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does Tharakan reject the idea that indigenous knowledge is static?",
-					a: [
-						"IKS can only change when governments approve it",
-						"IKS is replaced whenever modern science becomes available",
-						"IKS changes in response to environmental and social stressors",
-						"IKS must remain unchanged to preserve cultural identity",
-					],
-					c: 2,
-				},
-				{
-					q: "What is generally expected regarding intellectual property within IKS?",
-					a: [
-						"Knowledge is always privately owned by individual inventors",
-						"Knowledge must be patented before community use",
-						"Knowledge is normally sold to outside organizations",
-						"Knowledge is commonly shared for community benefit",
-					],
-					c: 3,
-				},
-				{
-					q: "How can indigenous knowledge be distributed within a community?",
-					a: [
-						"It is restricted to government officials and researchers",
-						"It can vary by age, seniority, gender, or subgroup",
-						"It is always equally distributed among every resident",
-						"It is automatically available only to international organizations",
-					],
-					c: 1,
-				},
-				{
-					q: "Who may be recognized as an expert and knowledge bearer in an IKS community?",
-					a: [
-						"Only a government employee with formal certification",
-						"Only a person who has registered a patent",
-						"Only a scientist with a university research position",
-						"A respected person with experience or recognized authority",
-					],
-					c: 3,
-				},
-				{
-					q: "What does Tharakan identify as an example of local-level IKS decision-making?",
-					a: [
-						"The international patent registration system",
-						"The panchayathi raj form of local government",
-						"The modern university research system",
-						"The global industrial manufacturing system",
-					],
-					c: 1,
-				},
-				{
-					q: "Why are IKS important for community capacity building?",
-					a: [
-						"They can support technologies that address community challenges",
-						"They prevent communities from using modern technologies",
-						"They focus exclusively on producing commercial exports",
-						"They eliminate the need for community participation",
-					],
-					c: 0,
-				},
-				{
-					q: "What is an important philosophy behind appropriate technology (AT)?",
-					a: [
-						"Replacing local resources with imported equipment",
-						"Maximizing production regardless of local conditions",
-						"Empowering communities while addressing basic needs",
-						"Concentrating technology ownership outside the community",
-					],
-					c: 2,
-				},
-				{
-					q: "Which characteristic is commonly associated with appropriate technologies in the paper?",
-					a: [
-						"Operating only at large industrial scales",
-						"Depending entirely on imported machinery",
-						"Requiring very large amounts of capital",
-						"Using local materials and resources",
-					],
-					c: 3,
-				},
-				{
-					q: "What community role is emphasized throughout the development of appropriate technology?",
-					a: [
-						"The community should be included throughout the development process",
-						"The community should participate only after evaluation is finished",
-						"The community should only receive the completed technology",
-						"The community should be excluded from technical decisions",
-					],
-					c: 0,
-				},
-				{
-					q: "At what stage should local community inclusion in AT development begin?",
-					a: [
-						"After the technology has been commercially marketed",
-						"At the technology conceptualization stage",
-						"Only after outside experts complete all testing",
-						"Only after the technology has been implemented",
-					],
-					c: 1,
-				},
-				{
-					q: "What qualities should an appropriate technology have regarding changing circumstances?",
-					a: [
-						"It should require specialized imported materials",
-						"It should remain fixed after its initial design",
-						"It should be adaptable and flexible",
-						"It should avoid modification by local users",
-					],
-					c: 2,
-				},
-				{
-					q: "What environmental principle does Tharakan associate with appropriate technology?",
-					a: [
-						"It should eliminate adverse environmental impacts",
-						"It should depend on increasingly scarce resources",
-						"It should avoid considering environmental consequences",
-						"It should prioritize production over environmental effects",
-					],
-					c: 0,
-				},
-				{
-					q: "Which basic needs are identified as targets for appropriate technologies?",
-					a: [
-						"Clean water, safe food, healthcare, and education",
-						"Military equipment, exports, and financial services",
-						"Large factories, highways, and commercial buildings",
-						"Luxury products, entertainment, and tourism",
-					],
-					c: 0,
-				},
-				{
-					q: "How can IKS contribute to the development of appropriate technology?",
-					a: [
-						"It can provide only historical information with no practical value",
-						"It can replace every scientific method used in technology development",
-						"It can prevent communities from adapting existing technologies",
-						"It can provide locally developed knowledge for addressing community needs",
-					],
-					c: 3,
-				},
-				{
-					q: "What does Tharakan suggest should happen after community needs are identified?",
-					a: [
-						"Relevant IKS practices should be identified through community engagement",
-						"Outside technologies should automatically be selected",
-						"Only international development agencies should determine the solution",
-						"All local practices should immediately be discarded",
-					],
-					c: 0,
-				},
-				{
-					q: "What is one sustainability benefit of drawing from IKS for AT development?",
-					a: [
-						"It prevents communities from developing new approaches",
-						"It can strengthen practices suited to local conditions",
-						"It guarantees that every traditional practice is environmentally harmless",
-						"It removes the need to evaluate technologies scientifically",
-					],
-					c: 1,
-				},
-				{
-					q: "What plant is highlighted as an example of indigenous knowledge used in health and agriculture?",
-					a: ["Wheat", "Bamboo", "Neem", "Corn"],
-					c: 2,
-				},
-				{
-					q: "For which areas has turmeric been used in indigenous practices according to the paper?",
-					a: [
-						"Only construction, transportation, and mining",
-						"Only water treatment, housing, and electricity",
-						"Only communication, education, and finance",
-						"Agriculture, animal husbandry, and health",
-					],
-					c: 3,
-				},
-				{
-					q: "What is vrikshaturveda described as?",
-					a: [
-						"A laboratory method for sequencing agricultural genomes",
-						"An older IKS focused on organic and natural agricultural practices",
-						"A modern industrial system for producing synthetic fertilizers",
-						"A government program for patenting agricultural inventions",
-					],
-					c: 1,
-				},
-				{
-					q: "What traditional inputs are discussed in relation to vrikshaturveda?",
-					a: [
-						"Cow dung and biomass waste",
-						"Metal alloys and processed plastics",
-						"Imported fertilizers and industrial solvents",
-						"Synthetic pesticides and petroleum products",
-					],
-					c: 0,
-				},
-				{
-					q: "Which ingredients are described as being used in a traditional plant spray discussed by Tharakan?",
-					a: [
-						"Turmeric, rice, wheat, and bamboo",
-						"Water, sand, charcoal, and limestone",
-						"Neem oil, salt, sugar, and vinegar",
-						"Cow urine, yogurt, milk, and ghee",
-					],
-					c: 3,
-				},
-				{
-					q: "Why is indigenous water knowledge important to appropriate technology?",
-					a: [
-						"It requires replacing traditional systems with centralized infrastructure",
-						"It prevents communities from responding to seasonal rainfall patterns",
-						"It includes local approaches to sourcing, conserving, storing, and treating water",
-						"It focuses only on transporting water between major cities",
-					],
-					c: 2,
-				},
-				{
-					q: "Which traditional water tank systems are mentioned as examples from India?",
-					a: [
-						"Ayurveda, Unani, and acupuncture",
-						"Ghee, biomass, and vrikshaturveda",
-						"Ery, kere, and cheruva",
-						"Panchayathi, neem, and turmeric",
-					],
-					c: 2,
-				},
-				{
-					q: "Why does Tharakan discuss scientific study of practices such as turmeric use?",
-					a: [
-						"To prevent traditional knowledge from being shared locally",
-						"To prove that all traditional practices are automatically effective",
-						"To replace all indigenous practitioners with laboratory scientists",
-						"To understand the mechanisms behind potential health effects",
-					],
-					c: 3,
-				},
-				{
-					q: "Why has the Chinese government supported institutes studying traditional medical practices?",
-					a: [
-						"To restrict acupuncture to private commercial organizations",
-						"To provide systematic and scientific study of those practices",
-						"To eliminate traditional medicine from Chinese healthcare",
-						"To prevent biomedical researchers from studying indigenous practices",
-					],
-					c: 1,
-				},
-				{
-					q: "What issue does Tharakan identify as important for protecting IKS-based technologies?",
-					a: [
-						"International advertising and product branding",
-						"University rankings and research funding",
-						"Intellectual property and protection of knowledge bearers",
-						"Transportation costs and industrial automation",
-					],
-					c: 2,
-				},
-				{
-					q: "What does Tharakan suggest regarding indigenous knowledge and patents?",
-					a: [
-						"IK should be researched and given due credit when relevant",
-						"Only outside researchers should receive credit for indigenous discoveries",
-						"IK should never be considered in intellectual property decisions",
-						"Traditional knowledge should automatically become private property",
-					],
-					c: 0,
-				},
-				{
-					q: "What government-supported effort in India is mentioned for documenting indigenous knowledge?",
-					a: [
-						"The National Industrial Agriculture Program",
-						"The Global Indigenous Technology Registry",
-						"The National Mission for Manuscripts",
-						"The International Technology Patent Authority",
-					],
-					c: 2,
-				},
-				{
-					q: "What kinds of activities should institutions support for indigenous knowledge management?",
-					a: [
-						"Access, documentation, sharing, and digital dissemination",
-						"Secrecy, privatization, export restrictions, and commercialization",
-						"Industrial production, patenting, advertising, and licensing",
-						"Centralization, replacement, automation, and standardization",
-					],
-					c: 0,
-				},
-				{
-					q: "How does the holistic approach of IKS differ from a disciplinary approach?",
-					a: [
-						"IKS considers problems systemically rather than separating them into isolated parts",
-						"IKS studies only one scientific discipline at a time",
-						"IKS avoids considering relationships between environmental factors",
-						"IKS focuses exclusively on theoretical explanations of problems",
-					],
-					c: 0,
-				},
-				{
-					q: "What problem can occur when development institutions fail to reflect the needs of stakeholders equitably?",
-					a: [
-						"Technologies and resource-management practices can fail",
-						"All stakeholders receive identical benefits from the project",
-						"Traditional knowledge automatically becomes more widely accepted",
-						"Community participation becomes unnecessary for development",
-					],
-					c: 0,
-				},
-				{
-					q: "Why could focusing only on farmers create problems in water management?",
-					a: [
-						"Industrial users would always receive too much water by law",
-						"Water demand would disappear once agricultural needs were met",
-						"Other major water users, such as commerce and industry, may be ignored",
-						"Farmers would automatically control every community water source",
-					],
-					c: 2,
-				},
-				{
-					q: "What question does Tharakan recommend asking before developing an appropriate technology?",
-					a: [
-						"Can the local community be removed from the process?",
-						"Has the problem been tackled before?",
-						"Can the technology be patented immediately?",
-						"Can outside experts make every decision without consultation?",
-					],
-					c: 1,
-				},
-				{
-					q: "What equity-related questions should be considered in AT development?",
-					a: [
-						"Which technology requires the most imported equipment?",
-						"Which outside company can maximize its profits?",
-						"Who benefits and who bears the costs or burdens?",
-						"Which community members can be excluded from decisions?",
-					],
-					c: 2,
-				},
-				{
-					q: "What does Tharakan argue about outside-community experts?",
-					a: [
-						"They should automatically replace local knowledge holders",
-						"Their involvement should be considered rather than assumed to be necessary",
-						"They should be excluded from every technology project",
-						"They should always control the development process",
-					],
-					c: 1,
-				},
-				{
-					q: "How does Tharakan characterize the traditional development model criticized in the conclusion?",
-					a: [
-						"It often follows a top-down approach centered on modern scientific knowledge",
-						"It is primarily based on grassroots community decision-making",
-						"It is designed mainly around small-scale community technologies",
-						"It always begins with indigenous knowledge and local institutions",
-					],
-					c: 0,
-				},
-				{
-					q: "What basic problem does Tharakan say remains in many developing communities?",
-					a: [
-						"Basic needs such as clean water and healthcare remain unmet",
-						"Appropriate technologies are already available to every household",
-						"Traditional knowledge has completely disappeared from rural areas",
-						"All communities have equal access to advanced technologies",
-					],
-					c: 0,
-				},
-				{
-					q: "What historical figure is connected to the early rationale of the appropriate technology movement?",
-					a: [
-						"Thomas Edison",
-						"Mahatma Gandhi",
-						"Alexander Graham Bell",
-						"Isaac Newton",
-					],
-					c: 1,
-				},
-				{
-					q: "Which publication is associated in the paper with the articulation of appropriate technology in the 1970s?",
-					a: [
-						"Wiener’s Cybernetics",
-						"Darwin’s On the Origin of Species",
-						"Schumacher’s Small Is Beautiful",
-						"Smith’s The Wealth of Nations",
-					],
-					c: 2,
-				},
-				{
-					q: "What does the paper propose about IKS and MSKS?",
-					a: [
-						"They can be integrated while recognizing their complementary strengths",
-						"MSKS should always replace IKS in development projects",
-						"IKS should replace all formal scientific research",
-						"They are completely incompatible and must remain separate",
-					],
-					c: 0,
-				},
-				{
-					q: "How can MSKS contribute to IKS according to the conclusion?",
-					a: [
-						"MSKS can help validate indigenous knowledge through rigorous study",
-						"MSKS should eliminate community participation in technology development",
-						"MSKS should prevent indigenous practices from being documented",
-						"MSKS should treat all indigenous practices as scientifically invalid",
-					],
-					c: 0,
-				},
-			],
-			"Young Article": [
-				{
-					q: "What is the main focus of Young’s article?",
-					a: [
-						"How digital mapping replaces traditional geographic research",
-						"How social media increases economic growth in northern cities",
-						"How digital technologies reshape knowledge politics in Indigenous communities",
-						"How urban governments regulate broadband infrastructure",
-					],
-					c: 2,
-				},
-				{
-					q: "Which community is the central case study?",
-					a: [
-						"A rural community in the American Midwest",
-						"An Indigenous community in northern Australia",
-						"A First Nations community in southern Ontario",
-						"An Inuit community in the Canadian Arctic",
-					],
-					c: 3,
-				},
-				{
-					q: "What does “knowledge politics” refer to?",
-					a: [
-						"Processes that shape which forms of knowledge receive visibility and authority",
-						"Government policies determining who may attend universities",
-						"Technical standards organizing computer networks",
-						"Political debates about the cost of digital devices",
-					],
-					c: 0,
-				},
-				{
-					q: "What is Inuit Qaujimaningit (IQ)?",
-					a: [
-						"The Inuit knowledge system discussed in the article",
-						"A Canadian government telecommunications program",
-						"A system for measuring Arctic Internet access",
-						"A digital mapping platform used in Nunavut",
-					],
-					c: 0,
-				},
-				{
-					q: "What can digital engagement do to local Indigenous knowledge systems?",
-					a: [
-						"It always strengthens traditional knowledge by making it more accessible",
-						"It completely eliminates the need for experiential learning",
-						"It can erode practices needed to transmit and reproduce local knowledge",
-						"It affects only economic activity and not cultural practices",
-					],
-					c: 2,
-				},
-				{
-					q: "Where does most previous critical ICT research focus?",
-					a: [
-						"Urban geographies in the Global North",
-						"Rural communities throughout the Global South",
-						"Traditional knowledge systems in developing countries",
-						"Remote Indigenous communities in the Arctic",
-					],
-					c: 0,
-				},
-				{
-					q: "What assumption about digital participation does Young criticize?",
-					a: [
-						"That digital participation is automatically beneficial in instrumental ways",
-						"That digital technologies can only be used for entertainment",
-						"That Indigenous communities generally reject digital technologies",
-						"That Internet access has no economic or political benefits",
-					],
-					c: 0,
-				},
-				{
-					q: "What benefits are often assumed to result from digital participation?",
-					a: [
-						"Reduced access to services and fewer economic opportunities",
-						"Less communication with people outside the community",
-						"Economic advances and access to better services and governance",
-						"Greater dependence on local oral traditions and hunting",
-					],
-					c: 2,
-				},
-				{
-					q: "What is less investigated than digital access questions?",
-					a: [
-						"The knowledge politics that shape and constrain digital engagement",
-						"The number of digital devices owned by government agencies",
-						"The economic value of computer hardware manufacturers",
-						"The technical speed of Internet connections in urban centers",
-					],
-					c: 0,
-				},
-				{
-					q: "What does Young call for in ICT for development research?",
-					a: [
-						"Greater attention to local context and postcolonial perspectives",
-						"A stronger focus on urban Global North communities",
-						"Less attention to Indigenous experiences of technology",
-						"Greater reliance on universal technical standards",
-					],
-					c: 0,
-				},
-				{
-					q: "How does Young describe IQ as a knowledge system?",
-					a: [
-						"It focuses exclusively on empirical observations of weather",
-						"It is seamless, without strict divisions between spiritual, empirical, and sociocultural knowledge",
-						"It consists primarily of written information stored in digital archives",
-						"It is divided into separate scientific, spiritual, and economic departments",
-					],
-					c: 1,
-				},
-				{
-					q: "How is the Arctic environment viewed within IQ?",
-					a: [
-						"As only a collection of physical resources",
-						"As unrelated to social and spiritual life",
-						"As something understood primarily through digital representations",
-						"As a moral agent that can be angered by disrespect",
-					],
-					c: 3,
-				},
-				{
-					q: "Why are rituals of respect important?",
-					a: [
-						"They are required by Canadian environmental regulations",
-						"They allow digital technologies to function more effectively outdoors",
-						"They help ensure material activities such as hunting respect spiritual relationships",
-						"They are mainly used to record information for government agencies",
-					],
-					c: 2,
-				},
-				{
-					q: "Why is Arctic environmental knowledge described as a matter of survival?",
-					a: [
-						"Modern technologies cannot operate anywhere in the Arctic",
-						"Inuit communities have historically had no social systems",
-						"The Arctic is one of the least hospitable environments in the world",
-						"The Arctic contains no resources that can support human life",
-					],
-					c: 2,
-				},
-				{
-					q: "How is learning within IQ characterized?",
-					a: [
-						"As dependent on formal examinations and written certification",
-						"As experiential, relational, and deeply contextual",
-						"As primarily classroom-based and text-centered",
-						"As separated from physical activities and social relationships",
-					],
-					c: 1,
-				},
-				{
-					q: "Where must knowledge be produced according to IQ’s experiential learning model?",
-					a: [
-						"Through embodied practices out on the land",
-						"Through written reports produced by outside researchers",
-						"Only inside schools and community offices",
-						"Primarily through online courses and social media",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is experiential learning important to IQ?",
-					a: [
-						"It prevents people from learning practical skills from elders",
-						"It separates knowledge from material action and the environment",
-						"It allows abstract representations to replace direct experience",
-						"It helps people interpret and adapt to changing and inhospitable conditions",
-					],
-					c: 3,
-				},
-				{
-					q: "How does IQ differ from knowledge simply held and recited?",
-					a: [
-						"It is primarily stored in books rather than practiced in daily life",
-						"It involves skills that must be constantly practiced and adapted",
-						"It is preserved by avoiding changes in environmental conditions",
-						"It depends mainly on memorizing information without applying it",
-					],
-					c: 1,
-				},
-				{
-					q: "What role does the natural world play in IQ?",
-					a: [
-						"It is mainly a backdrop for classroom education",
-						"It is important only for recreational activities",
-						"It is a key site for knowledge transmission and learning",
-						"It is avoided because knowledge is learned indoors",
-					],
-					c: 2,
-				},
-				{
-					q: "Which two Inuktitut terms distinguish forms of learning?",
-					a: [
-						"Isuma and Igloolik",
-						"Qaujimaningit and Nunavut",
-						"Inuktitut and Qiniq",
-						"Pilimmaksaq- and ilinniaq-",
-					],
-					c: 3,
-				},
-				{
-					q: "What does pilimmaksaq- describe?",
-					a: [
-						"Learning through formal written examinations",
-						"Learning through receiving classroom instruction",
-						"Learning by reading digital materials",
-						"Learning by doing through experiential practice",
-					],
-					c: 3,
-				},
-				{
-					q: "What does ilinniaq- describe?",
-					a: [
-						"Learning by receiving teaching in a classroom-based model",
-						"Learning through social media interaction",
-						"Learning through direct work on the land",
-						"Learning through family hunting activities",
-					],
-					c: 0,
-				},
-				{
-					q: "What role do family members and elders play?",
-					a: [
-						"They mainly teach through online video platforms",
-						"They transmit knowledge orally, particularly through stories",
-						"They primarily provide formal classroom instruction",
-						"They focus on teaching digital technology skills",
-					],
-					c: 1,
-				},
-				{
-					q: "What happened to outdoor activity among many children in Igloolik?",
-					a: [
-						"Children increasingly spent free time building traditional boats outdoors",
-						"Children spent substantially more time visiting elders outside the community",
-						"Many children were observed spending more time indoors using digital devices",
-						"Children stopped using the Internet and returned to traditional activities",
-					],
-					c: 2,
-				},
-				{
-					q: "Why does staying indoors matter for IQ transmission?",
-					a: [
-						"It reduces participation in embodied and collective practices that teach knowledge",
-						"It allows children to experience the land through digital representations",
-						"It increases opportunities for children to learn traditional skills directly",
-						"It strengthens relationships between youth and elders through online communication",
-					],
-					c: 0,
-				},
-				{
-					q: "Which activities did participants describe as declining?",
-					a: [
-						"Attending schools and participating in classroom activities",
-						"Watching movies and communicating through digital services",
-						"Using computers, smartphones, and online games",
-						"Playing with wagons, homemade boats, and street sports",
-					],
-					c: 3,
-				},
-				{
-					q: "Why are wooden boats and team activities important examples?",
-					a: [
-						"They are embodied activities that teach practical survival skills",
-						"They demonstrate why digital technologies should replace traditional practices",
-						"They allow children to avoid interacting with elders",
-						"They are recreational activities without a connection to IQ",
-					],
-					c: 0,
-				},
-				{
-					q: "What effect did participants associate with Internet use on Inuktitut?",
-					a: [
-						"They believed it made Inuktitut the dominant language of the Web",
-						"They believed it could contribute to reduced use of Inuktitut",
-						"They found that Internet use had no relationship to language use",
-						"They reported that Internet use eliminated English from digital spaces",
-					],
-					c: 1,
-				},
-				{
-					q: "How did Internet use affect some family and social relationships?",
-					a: [
-						"It eliminated disagreements within families and communities",
-						"Participants reported reduced in-person interaction and more individualized behavior",
-						"It made people more likely to spend time together outdoors",
-						"It consistently increased visits between families and elders",
-					],
-					c: 1,
-				},
-				{
-					q: "Why are elders particularly vulnerable to being left out of digital spaces?",
-					a: [
-						"Some have limited infrastructure access or difficulty navigating the English-dominated Web",
-						"Elders are prohibited from using social media by community rules",
-						"Elders generally refuse to communicate with younger generations",
-						"Elders have no role in Inuit knowledge transmission",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is reduced interaction between youth and elders significant?",
-					a: [
-						"Youth depend on elders mainly for learning computer programming",
-						"Elders play a central role in transmitting IQ",
-						"Elders are the only people who use digital communication in Igloolik",
-						"Elders are primarily responsible for maintaining Internet infrastructure",
-					],
-					c: 1,
-				},
-				{
-					q: "What earlier colonial changes reduced youth-elder interaction?",
-					a: [
-						"The creation of community social visits and traditional storytelling",
-						"The development of Inuit hunting camps and traditional education",
-						"The increased use of Inuktitut and land-based experiential learning",
-						"Resettlement into larger communities and Western-style education and jobs",
-					],
-					c: 3,
-				},
-				{
-					q: "How does digital engagement relate to those earlier colonial changes?",
-					a: [
-						"It can reinforce and amplify them by further reducing youth-elder interaction",
-						"It prevents Western-style education from affecting Inuit communities",
-						"It has no relationship to previous changes in family and community structure",
-						"It completely reverses their effects by restoring traditional knowledge transmission",
-					],
-					c: 0,
-				},
-				{
-					q: "What online behavior did some participants criticize?",
-					a: [
-						"Outdoor activities organized through digital groups",
-						"Judgmental, critical, gossiping, and antagonistic behavior",
-						"Digital preservation of Inuit language and culture",
-						"Collaborative storytelling and respectful knowledge sharing",
-					],
-					c: 1,
-				},
-				{
-					q: "How did some participants describe social media’s effect on community norms?",
-					a: [
-						"It prevented people from criticizing or teasing one another",
-						"It consistently strengthened traditional community norms in every situation",
-						"It made online relationships identical to face-to-face relationships",
-						"It could allow people to escape community norms and say things they would not say in person",
-					],
-					c: 3,
-				},
-				{
-					q: "What limitation does Young identify about quantitative evidence?",
-					a: [
-						"There were no historical records concerning Inuit communities",
-						"There were no quantitative longitudinal studies documenting time spent with technology versus socializing or being outside",
-						"There were no observations of people using computers or television",
-						"There were no interviews with community members about digital technologies",
-					],
-					c: 1,
-				},
-				{
-					q: "What two aspects of IQ does digital engagement undermine?",
-					a: [
-						"Government services and Internet infrastructure",
-						"Economic development and digital entrepreneurship",
-						"Written communication and formal classroom education",
-						"Embodied socialization and experiential learning out on the land",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can digital representations be a poor substitute for IQ?",
-					a: [
-						"Digital media cannot contain any information about Inuit culture",
-						"Digital representations always provide inaccurate information about the Arctic",
-						"IQ cannot be fully represented digitally and depends heavily on embodied experience",
-						"Inuit communities do not use digital technologies under any circumstances",
-					],
-					c: 2,
-				},
-				{
-					q: "What can happen when technology accompanies Inuit out on the land?",
-					a: [
-						"It eliminates the need for knowledge passed down by elders",
-						"It always strengthens direct experiential learning and traditional practices",
-						"It prevents people from using digital information while hunting",
-						"It can replace experiential learning with more instrumental modes of thinking",
-					],
-					c: 3,
-				},
-				{
-					q: "How can digital engagement relate to Western governance and classroom education?",
-					a: [
-						"It can reinforce forms that marginalize the role of IQ within Inuit communities",
-						"It completely removes Western influences from Inuit knowledge systems",
-						"It prevents governance structures from affecting Indigenous knowledge",
-						"It makes classroom education identical to experiential learning",
-					],
-					c: 0,
-				},
-				{
-					q: "What is the broader meaning of “epistemic violence” in the article?",
-					a: [
-						"Physical violence caused directly by digital devices",
-						"The destruction of computer networks through political conflict",
-						"Violence between individuals caused only by online arguments",
-						"Processes that undermine or marginalize local ways of knowing",
-					],
-					c: 3,
-				},
-				{
-					q: "Does Young present digital technology as entirely harmful?",
-					a: [
-						"Yes; he argues that all Internet use should be eliminated",
-						"No; he emphasizes that digital engagement can be both empowering and marginalizing",
-						"No; he argues that digital technologies have only positive effects",
-						"Yes; he argues that digital technology provides no useful benefits",
-					],
-					c: 1,
-				},
-				{
-					q: "What positive uses of digital technology did participants identify?",
-					a: [
-						"Digital friendships, entertainment, online bill payment, and cultural projects",
-						"Replacing all land-based learning with online education",
-						"Eliminating traditional foods and cultural practices",
-						"Reducing communication among Inuit communities",
-					],
-					c: 0,
-				},
-				{
-					q: "How did Zacharias Kunuk describe a positive use of digital technology?",
-					a: [
-						"Using social media to replace land-based hunting knowledge",
-						"Using digital audio and video to support storage of Inuit culture and knowledge",
-						"Using technology to eliminate the need for Inuit cultural practices",
-						"Using digital platforms to prevent youth from learning Inuktitut",
-					],
-					c: 1,
-				},
-				{
-					q: "How could mobile games and Inuktitut content support youth?",
-					a: [
-						"They could help youth remain more connected to their culture",
-						"They could make land-based learning unnecessary",
-						"They could encourage youth to abandon the Inuit language",
-						"They could replace all interactions with elders and families",
-					],
-					c: 0,
-				},
-				{
-					q: "What is the Nunavut Hunting Stories of the Day Facebook group intended to do?",
-					a: [
-						"Provide online entertainment unrelated to Inuit hunting practices",
-						"Restrict knowledge sharing to government officials",
-						"Share hunting stories and knowledge and encourage youth to go out on the land",
-						"Replace hunting with virtual games and simulations",
-					],
-					c: 2,
-				},
-				{
-					q: "How can the hunting stories group contribute to IQ?",
-					a: [
-						"It can move all hunting knowledge into English-language digital spaces",
-						"It can prevent knowledge from being shared between communities",
-						"It can facilitate knowledge exchanges and help rejuvenate lost local hunting knowledge",
-						"It can eliminate the need for youth to learn directly on the land",
-					],
-					c: 2,
-				},
-				{
-					q: "What does Young suggest about improved Arctic connectivity?",
-					a: [
-						"It will have no effect on cultural and knowledge practices",
-						"It will always strengthen IQ without creating any risks",
-						"It will necessarily eliminate traditional Inuit knowledge",
-						"It may support IQ in some ways while marginalizing it in others",
-					],
-					c: 3,
-				},
-				{
-					q: "What broader research agenda does Young call for?",
-					a: [
-						"More research focused exclusively on urban communities in the Global North",
-						"Less research into the social effects of ICTs",
-						"More critical research on digital knowledge politics in Indigenous, rural, and Global South communities",
-						"Research limited to measuring Internet infrastructure and access",
-					],
-					c: 2,
-				},
-				{
-					q: "What central tension does the article identify about digital engagement?",
-					a: [
-						"Digital technology separates communities completely from global networks",
-						"Digital technology always empowers communities while eliminating traditional practices",
-						"Digital technology can simultaneously empower communities and marginalize local knowledge",
-						"Digital technology always marginalizes communities and provides no benefits",
-					],
-					c: 2,
-				},
-				{
-					q: "What is the main lesson for ICT4D practitioners?",
-					a: [
-						"They should assume connectivity benefits every community in the same way",
-						"They should anticipate unintended consequences and consider local knowledge politics",
-						"They should avoid examining technology’s interaction with local cultural practices",
-						"They should focus only on increasing access to digital infrastructure",
-					],
-					c: 1,
-				},
-			],
-			"Chapter 1 and 4 Review": [
-				{
-					q: "Which description best matches Volti’s definition of technology?",
-					a: [
-						"A social institution created primarily to distribute goods and services equally",
-						"A scientific method focused on discovering universal laws through controlled experiments",
-						"A system based on knowledge, physical objects, and organization for specific goals",
-						"A collection of machines designed mainly for entertainment and personal convenience",
-					],
-					c: 2,
-				},
-				{
-					q: "Which set correctly identifies the principal components of technology in Volti’s definition?",
-					a: [
-						"Machines, mathematics, experiments, and scientific theories",
-						"Objects, inventions, industries, and government institutions",
-						"Science, politics, economics, and cultural values",
-						"Artifacts, knowledge, technique, and organization",
-					],
-					c: 3,
-				},
-				{
-					q: "What is one limitation of Volti’s definition of technology?",
-					a: [
-						"It assumes technologies are created to meet existing needs, although some seek applications",
-						"It assumes technology is always controlled by governments rather than individual inventors",
-						"It excludes physical artifacts and focuses entirely on knowledge and social relationships",
-						"It argues that technological development always produces practical solutions to urgent problems",
-					],
-					c: 0,
-				},
-				{
-					q: "What do the Greek roots of the word technology indicate about its original meaning?",
-					a: [
-						"Tekne referred to the art or skill of doing, while logos referred to informed knowledge",
-						"Tekne referred to scientific progress, while logos referred to physical machines and tools",
-						"Tekne referred to written laws, while logos referred to practical engineering techniques",
-						"Tekne referred to social organization, while logos referred to economic production and trade",
-					],
-					c: 0,
-				},
-				{
-					q: "Why has technology been important to the survival of Homo sapiens?",
-					a: [
-						"Technology allows humans to avoid all environmental challenges through scientific prediction",
-						"Technology makes humans naturally stronger, faster, and more physically capable than other species",
-						"Technology compensates for physical limitations through imagination, creativity, and tool use",
-						"Technology eliminates the need for social cooperation by allowing individuals to solve problems alone",
-					],
-					c: 2,
-				},
-				{
-					q: "What does McLuhan’s statement about shaping technologies and being shaped by them emphasize?",
-					a: [
-						"Technology and social organization have a reciprocal relationship that influences human behaviour",
-						"Social organization determines every technological development without technologies affecting society",
-						"Technology only changes physical environments and has little influence on social behaviour",
-						"Technology develops independently of society and eventually controls all social organization",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is social organization considered an essential component of technology?",
-					a: [
-						"Technologies require social relationships to create, maintain, operate, and support them",
-						"Social organization replaces artifacts by providing the physical objects needed for technological systems",
-						"Social organization provides the scientific theories required to make every technology function",
-						"Social organization ensures that every technological invention is used for practical human needs",
-					],
-					c: 0,
-				},
-				{
-					q: "Which statement best explains why technology is often associated with social progress?",
-					a: [
-						"Technology always improves social justice and guarantees a more equal distribution of goods",
-						"Technology automatically produces moral improvement whenever new inventions are introduced",
-						"Technological development is dynamic and cumulative, involving continuous improvement of existing technologies",
-						"Technological change is measured more easily than every other form of human cultural development",
-					],
-					c: 2,
-				},
-				{
-					q: "Why does the text argue that technological progress does not necessarily equal overall social progress?",
-					a: [
-						"A society can be technologically advanced while remaining deficient in social justice and other areas",
-						"Technological development usually prevents societies from developing strong artistic and social relationships",
-						"Technological progress is impossible unless a society first achieves complete political and economic equality",
-						"A society cannot be considered technologically advanced unless all citizens have identical resources",
-					],
-					c: 0,
-				},
-				{
-					q: "What does the concept of technology as a metaphor demonstrate?",
-					a: [
-						"Technological principles can influence how people understand and organize areas of social life",
-						"Technological development is mainly a linguistic process rather than a material or organizational one",
-						"Technological metaphors are limited to machines and cannot be applied to social institutions",
-						"Technologies are primarily symbols that have no practical influence on human behaviour",
-					],
-					c: 0,
-				},
-				{
-					q: "What does rationality mean in the context of technological development?",
-					a: [
-						"Problems can only be solved when scientists discover a single universally accepted explanation",
-						"Problems can be studied systematically and solutions can be pursued through objective reasoning",
-						"Technological decisions should prioritize moral values even when objective analysis is unavailable",
-						"Problems should be solved according to tradition without questioning established assumptions",
-					],
-					c: 1,
-				},
-				{
-					q: "Why does the text caution against assuming that rationality always produces moral superiority?",
-					a: [
-						"Rational thought prevents technological development by making people reject practical solutions",
-						"Rationality requires subjective interpretation, which prevents people from making systematic technological decisions",
-						"Rational approaches are useful only for simple problems and cannot be applied to large social issues",
-						"Extreme rational thought can contribute to tragic moral transgressions such as those associated with Nazi Germany",
-					],
-					c: 3,
-				},
-				{
-					q: "What does technological determinism emphasize when explaining social change?",
-					a: [
-						"Social and cultural factors are given priority, with human agency controlling technological development",
-						"Economic and political institutions are considered more important than technological factors in every situation",
-						"Technological factors are given priority, with technology viewed as having a life of its own",
-						"Technological development is viewed as a deliberate process controlled entirely by individual users",
-					],
-					c: 2,
-				},
-				{
-					q: "What does social constructivism emphasize when explaining technological change?",
-					a: [
-						"Technologies are viewed as systems that develop without influence from political or economic conditions",
-						"Technological development is treated as an independent force that operates outside social influence",
-						"Socio-cultural factors and human agency are given priority in shaping technological development",
-						"Scientific discoveries are considered the only major factors responsible for technological development",
-					],
-					c: 2,
-				},
-				{
-					q: "Why are technological determinism and social constructivism both limited as complete explanations?",
-					a: [
-						"Human agency controls technology completely, so technological factors have no influence on social change",
-						"Technology affects society, but social, economic, political, and cultural factors also influence its development",
-						"Technology is completely independent of society, making social explanations unnecessary in technological studies",
-						"Technology develops only from scientific discoveries, making both perspectives incomplete for that reason",
-					],
-					c: 1,
-				},
-				{
-					q: "How does technological alienation arise in a modern technological society?",
-					a: [
-						"People may rely on technologies they do not understand, leaving them feeling powerless or alienated",
-						"People experience alienation because technologies eliminate all opportunities for social organization",
-						"People become alienated because modern technologies are unavailable to most members of society",
-						"People become technologically alienated only when they reject all forms of scientific knowledge",
-					],
-					c: 0,
-				},
-				{
-					q: "How does the history of high-speed aircraft illustrate technological change?",
-					a: [
-						"Aircraft technology developed from a single scientific discovery that immediately produced modern aircraft",
-						"Aircraft development occurred independently of social needs and did not involve earlier technological advances",
-						"Aircraft technology advanced mainly because engineers followed one fixed solution rather than exploring alternatives",
-						"Aircraft development involved cumulative changes as existing technologies were improved and new problems addressed",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can a technology such as an automobile be understood as more than a physical artifact?",
-					a: [
-						"Its technological importance comes only from the materials used to manufacture the vehicle",
-						"Its use depends on social relationships and organizational structures that support transportation",
-						"Its existence eliminates the need for roads, maintenance systems, or other forms of organization",
-						"Its operation depends entirely on scientific knowledge and does not involve social relationships",
-					],
-					c: 1,
-				},
-				{
-					q: "What does the history of the pen demonstrate about technological change?",
-					a: [
-						"Technological change occurs only when a completely new object replaces every earlier version of a technology",
-						"Technological change is unrelated to production methods because only the final artifact matters",
-						"Technologies can shift from organic forms toward industrial production as techniques and materials change",
-						"Industrial technologies develop without connections to earlier forms, materials, or techniques",
-					],
-					c: 2,
-				},
-				{
-					q: "Which statement best captures why a technology may appear progressive according to the text?",
-					a: [
-						"Its progress is guaranteed whenever the technology increases production regardless of social consequences",
-						"Its progress is determined only by whether the technology is newer than the technology before it",
-						"Its progress can be measured objectively without considering cultural standards or social conditions",
-						"Its progress depends on the cultural beliefs and values used to judge what counts as improvement",
-					],
-					c: 3,
-				},
-				{
-					q: "What does technical feedback refer to in the text?",
-					a: [
-						"A process in which scientific theories are translated directly into machines without further adjustment",
-						"A process in which a technology receives social criticism before being accepted by the public",
-						"A method of replacing technological systems whenever users report dissatisfaction with their performance",
-						"A process in which information about a system’s performance is used to regulate or adjust that system",
-					],
-					c: 3,
-				},
-				{
-					q: "How has the feedback principle entered the social realm?",
-					a: [
-						"Ideas about regulating systems have been incorporated into areas such as stock markets and policy analysis",
-						"Feedback entered society primarily by replacing scientific research with political decision-making",
-						"Feedback has been limited to mechanical engines and has not influenced social organization",
-						"Social feedback refers only to personal opinions and has no connection to technological principles",
-					],
-					c: 0,
-				},
-				{
-					q: "How does rationality relate to Weber’s idea of disenchantment?",
-					a: [
-						"Rationality rejects systematic explanation and encourages greater reliance on traditional supernatural explanations",
-						"Rational approaches emphasize systematic explanation and contribute to a world increasingly understood through rational processes",
-						"Disenchantment refers to the rejection of technology because rationality prevents technological development",
-						"Rationality and disenchantment describe unrelated processes that have no connection to modern technological society",
-					],
-					c: 1,
-				},
-				{
-					q: "What does the ancient history of Greece and Rome demonstrate about science and technology?",
-					a: [
-						"Greek and Roman technological achievements always depended directly on complete scientific understanding",
-						"Rome developed mainly through scientific advances while Greece relied almost entirely on practical engineering",
-						"Science and technology could develop with limited connection, with Greece stronger in science and Rome stronger in technology",
-						"Science and technology were already fully integrated in the ancient world through common institutions",
-					],
-					c: 2,
-				},
-				{
-					q: "What did Project Hindsight conclude about pure science and technological development?",
-					a: [
-						"Pure science had very little to do with the development of the major weapon systems studied",
-						"Pure science had no relationship to technological development because technology never uses scientific knowledge",
-						"Pure science directly produced nearly all of the major weapon systems examined by the project",
-						"Pure science was found to be more important than engineering and practical knowledge in every case",
-					],
-					c: 0,
-				},
-				{
-					q: "What did TRACES conclude about the relationship between scientific research and technological innovation?",
-					a: [
-						"Technological innovations were shown to develop only before scientific research could explain them",
-						"Scientific research was found to prevent technological development whenever engineers pursued practical solutions",
-						"Scientific research was found to have little or no influence on any technological innovation examined",
-						"Some innovations, including oral contraceptives and VCRs, were direct results of scientific research",
-					],
-					c: 3,
-				},
-				{
-					q: "How do science and technology differ in their basic purposes according to the text?",
-					a: [
-						"Science pursues knowledge for its own sake, while technology is generally a means to an end",
-						"Science focuses on social organization, while technology focuses exclusively on discovering explanations for natural phenomena",
-						"Science and technology have identical purposes because both are primarily concerned with producing physical artifacts",
-						"Science focuses only on practical results, while technology pursues knowledge without concern for applications",
-					],
-					c: 0,
-				},
-				{
-					q: "What question is typically associated with scientists, compared with technicians?",
-					a: [
-						"Scientists ask whether something will work, while technicians ask whether an explanation is scientifically true",
-						"Scientists ask whether something is true, while technicians ask whether something will work",
-						"Scientists ask whether technology is useful, while technicians ask whether society will accept a scientific theory",
-						"Scientists ask whether something is profitable, while technicians ask whether something is morally acceptable",
-					],
-					c: 1,
-				},
-				{
-					q: "Why could iron production continue before scientists understood the principles involved?",
-					a: [
-						"Iron production was possible only because ancient societies had already developed modern scientific theories of heat",
-						"Technology can remain useful even when the scientific explanation for how it works is not yet understood",
-						"Scientists had already discovered the relevant principles but chose not to communicate them to technicians",
-						"Technological processes always require complete scientific explanations before they can be used successfully",
-					],
-					c: 1,
-				},
-				{
-					q: "How can technology facilitate scientific discovery?",
-					a: [
-						"Technological achievements can produce new knowledge and provide instruments that allow scientists to investigate phenomena",
-						"Technology facilitates discovery only when scientists directly control the design and production of every instrument",
-						"Technology mainly prevents scientific discovery by replacing experiments with practical engineering solutions",
-						"Technological development contributes to science only after all relevant scientific theories have already been established",
-					],
-					c: 0,
-				},
-				{
-					q: "How did the steam injector contribute to scientific thinking about heat?",
-					a: [
-						"Its primary contribution was to prove that technology and science were completely separate forms of human activity",
-						"Its development contributed to scientific knowledge and helped stimulate the development of a theory of heat",
-						"It prevented further scientific study of heat by providing a practical solution without generating new knowledge",
-						"It demonstrated that scientific theories always have to come before technological inventions can be developed",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can technology sometimes reach a plateau because of science?",
-					a: [
-						"Technology reaches a plateau whenever scientists successfully explain a process that engineers have already mastered",
-						"Technology always stops developing when scientists disagree about the moral value of a particular invention",
-						"Technological plateaus occur because scientific research prevents engineers from considering more than one possible solution",
-						"Technological development may become limited when available scientific knowledge cannot explain or overcome a problem",
-					],
-					c: 3,
-				},
-				{
-					q: "How does technology help legitimize scientific research?",
-					a: [
-						"Technology provides devices and instruments for scientific inquiry and can demonstrate practical value from research",
-						"Technology supports science mainly by eliminating the need for theoretical explanations of natural phenomena",
-						"Technology legitimizes science only when scientific discoveries immediately produce commercially successful consumer products",
-						"Technology replaces scientific research by allowing engineers to discover all necessary knowledge through practical work",
-					],
-					c: 0,
-				},
-				{
-					q: "How is scientific knowledge commonly translated into technology?",
-					a: [
-						"Scientific knowledge becomes technology only when governments formally approve the scientific theory involved",
-						"A great deal of scientific knowledge is translated through the education and work of engineers",
-						"Scientific knowledge is translated mainly through social organizations rather than through engineers and technical practice",
-						"Scientific knowledge is translated directly into technology without requiring engineering education or practical development",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can science sometimes stifle technological development according to the text?",
-					a: [
-						"Scientific research eliminates technological experimentation because engineers must always accept the first scientific explanation",
-						"Science always rejects practical applications, preventing engineers from using scientific knowledge in technological development",
-						"Science stifles technology mainly because scientists refuse to use instruments developed through technological innovation",
-						"Science may prefer a single answer, while technological development often proceeds from the idea that several solutions are possible",
-					],
-					c: 3,
-				},
-				{
-					q: "Which characteristic is shared by both science and technology?",
-					a: [
-						"Both are independent of social influences and develop through fixed methods that prevent unexpected outcomes",
-						"Both gather knowledge, develop cumulatively, use rational thought, and benefit from serendipity",
-						"Both require complete scientific understanding before development can proceed and both avoid cumulative change",
-						"Both focus exclusively on practical results and reject values, interpretation, and unexpected discoveries",
-					],
-					c: 1,
-				},
-				{
-					q: "Why is the relationship between science and technology described as non-linear?",
-					a: [
-						"Scientific and technological development occur separately, meaning neither can influence the other in a meaningful way",
-						"Science always produces technological applications directly, although some applications may take longer to become commercial",
-						"Technology always develops first and science simply explains the principles after technological problems have been solved",
-						"Scientific research can lead to technology, technology can stimulate science, and developments do not always follow one direction",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the story of Johannes Kepler and the beer or wine kegs illustrate?",
-					a: [
-						"Scientists and technicians always approach the same problem using identical methods and identical standards of success",
-						"Scientific discovery depends entirely on technological invention, while technological development does not require measurement or observation",
-						"Scientific questions and technological problems can have different goals, even when both involve careful observation and measurement",
-						"Technological work is mainly theoretical, while scientific work is primarily concerned with finding practical applications",
-					],
-					c: 2,
-				},
-				{
-					q: "Why might the early laser be considered an invention looking for an application?",
-					a: [
-						"The laser illustrates how technologies always create immediate social benefits once their scientific principles are understood",
-						"The laser was created only after scientists identified one urgent practical problem that required a specific technological solution",
-						"The laser demonstrates that all inventions are designed to satisfy existing needs before any technical development begins",
-						"The technology existed before a clear practical use had been established, illustrating technology in search of a problem",
-					],
-					c: 3,
-				},
-				{
-					q: "How did aerodynamics research in the 1930s affect aircraft development?",
-					a: [
-						"Research created an impetus for major changes in aircraft power plants as existing approaches became inadequate",
-						"Research demonstrated that aircraft power plants could remain unchanged because aerodynamic improvements solved every technical problem",
-						"Research showed that aircraft development depended only on scientific theory rather than practical engineering and technological experimentation",
-						"Aerodynamics research mainly reduced the need for technological development by proving that existing aircraft designs were sufficient",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is techno-science an appropriate term under some conditions?",
-					a: [
-						"Science and technology become completely independent, making it easier to identify which activities belong exclusively to each field",
-						"Techno-science describes situations where technology replaces scientific inquiry and eliminates the need for scientific knowledge",
-						"Techno-science refers only to scientific research that produces physical artifacts without involving engineering or technological practices",
-						"Science and technology become so closely integrated that the distinction between scientific inquiry and technological development becomes blurred",
-					],
-					c: 3,
-				},
-				{
-					q: "Why might excessive emphasis on science and mathematics be problematic in engineering education?",
-					a: [
-						"It ensures that engineers become unable to understand scientific principles and therefore cannot apply any technical knowledge",
-						"It may impede technological advance by giving insufficient attention to the multiple practical solutions possible in technology",
-						"It guarantees that engineers focus too heavily on social relationships rather than developing practical technological solutions",
-						"It prevents engineers from using rational thought because mathematical approaches are considered incompatible with technological development",
-					],
-					c: 1,
-				},
-				{
-					q: "Who was John Ambrose Fleming in relation to early radio technology?",
-					a: [
-						"He was involved in advancing early radio technology through his work with technological developments in the field",
-						"He was a Roman engineer whose aqueduct designs became the foundation for modern radio communication systems",
-						"He was a Greek scientist whose research established the first complete scientific theory of radio technology",
-						"He was an engineer who rejected scientific research and argued that radio could develop without technological experimentation",
-					],
-					c: 0,
-				},
-				{
-					q: "What does the history of science and technology suggest about the idea that technology is simply applied science?",
-					a: [
-						"Science and technology have historically been identical activities, with differences appearing only in modern industrial societies",
-						"Technology has often developed without complete scientific understanding, while technology has also stimulated scientific knowledge",
-						"Technology is always a direct application of scientific theories, although practical development may occur at different speeds",
-						"Technology depends entirely on prior scientific discovery, while scientific development is never influenced by technological achievements",
-					],
-					c: 1,
-				},
-			],
-			"Chapter 2 and 10 Review": [
-				{
-					q: "What does Volti mean when he describes technology as a subversive force?",
-					a: [
-						"Technology primarily creates political institutions without significantly changing economic relationships",
-						"Technology is considered subversive only when governments deliberately restrict its development",
-						"Technology usually preserves existing social arrangements while producing only minor economic benefits",
-						"Technology can deliver benefits while disrupting existing economic and social arrangements",
-					],
-					c: 3,
-				},
-				{
-					q: "Which sequence best illustrates older technologies being displaced by newer technologies?",
-					a: [
-						"Telegraph, Pony Express, telephone",
-						"Pony Express, telegraph, telephone",
-						"Pony Express, telephone, telegraph",
-						"Telephone, Pony Express, telegraph",
-					],
-					c: 1,
-				},
-				{
-					q: "How did smartphones contribute to the disruption caused by Uber and other ride-sharing services?",
-					a: [
-						"Smartphones allowed ride-sharing companies to avoid the need for contractors and employment arrangements",
-						"Smartphones replaced transportation companies by directly providing vehicles to every passenger",
-						"Smartphone technology helped make ride-sharing services rapidly accessible and widely usable",
-						"Smartphones eliminated conflicts between ride-sharing companies and established transportation businesses",
-					],
-					c: 2,
-				},
-				{
-					q: "What social disruption was associated with the rise of Uber?",
-					a: [
-						"It created conflict with established transportation companies and contributed to precarious contractor employment",
-						"It caused transportation companies to become government agencies with standardized employment benefits",
-						"It reduced the use of smartphones while increasing employment security for traditional transportation workers",
-						"It eliminated competition between transportation companies and created more secure employment for drivers",
-					],
-					c: 0,
-				},
-				{
-					q: "How did Caliente, Nevada, exemplify “death by dieselization”?",
-					a: [
-						"Its economy depended on diesel-electric locomotives, which were replaced by steam locomotives and caused rapid growth",
-						"Its economy depended on steam locomotives, and the introduction of diesel-electric locomotives caused the town to decline",
-						"Its economy depended on automobiles, and the Interstate highway system caused the town to become a major city",
-						"Its economy depended on telecommunications, and telephone technology caused its transportation industry to disappear",
-					],
-					c: 1,
-				},
-				{
-					q: "Who were the Luddites and what motivated their actions?",
-					a: [
-						"Workers who feared unemployment and smashed machines associated with the loss of skilled employment",
-						"Factory owners who destroyed machines because technological change prevented them from increasing production",
-						"Engineers who protested against technology because scientific knowledge was replacing traditional manufacturing methods",
-						"Government officials who opposed new machinery because they believed technology was inherently irrational",
-					],
-					c: 0,
-				},
-				{
-					q: "Why did the Luddites specifically target machinery?",
-					a: [
-						"Machinery had caused food prices to fall so sharply that workers could no longer earn enough money to survive",
-						"Machinery prevented employers from producing enough goods and therefore reduced the need for skilled workers",
-						"Machinery was considered inherently dangerous by workers who opposed all forms of technological development",
-						"Machinery became a target of frustration because wider frames allowed cheaper, less-skilled labour to replace workers",
-					],
-					c: 3,
-				},
-				{
-					q: "Why did Luddite outbreaks eventually cease by the middle of the nineteenth century?",
-					a: [
-						"Governments required all workers to accept technological change without organizing or protesting against employers",
-						"Factory owners completely abandoned machines and returned to older forms of skilled labour",
-						"Workers became convinced that technological change would never affect their employment or working conditions",
-						"Worker protests eventually took more peaceful forms, including the formation of unions",
-					],
-					c: 3,
-				},
-				{
-					q: "Why does technology not succeed or fail solely on its intrinsic merit?",
-					a: [
-						"Technologies succeed only when scientists have completely explained their underlying scientific principles",
-						"Technological success depends primarily on whether individual users understand how the technology works",
-						"Social, political, and economic factors influence whether particular technologies succeed or fail",
-						"Technologies fail whenever they are expensive because governments and corporations refuse to support costly systems",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can powerful groups have a major influence over technological development?",
-					a: [
-						"Powerful groups influence technology only by preventing scientists from conducting research into new technological systems",
-						"Expensive technologies are often controlled or sponsored by corporations and governments with particular interests",
-						"Corporations and governments have little influence because technological success depends entirely on intrinsic technical merit",
-						"Expensive technologies are usually controlled by individual consumers who determine their development independently",
-					],
-					c: 1,
-				},
-				{
-					q: "What is meant by a technological fix?",
-					a: [
-						"The replacement of an old technology with a newer one that performs the same technical function",
-						"The use of scientific research to identify a single correct solution to every social problem",
-						"The application of a technical solution to a problem that is fundamentally non-technical",
-						"The development of a technological system that prevents new social problems from emerging",
-					],
-					c: 2,
-				},
-				{
-					q: "Why are technological fixes limited when applied to social problems?",
-					a: [
-						"They may address symptoms while leaving the underlying social factors and causes unchanged",
-						"They are ineffective because social problems are always caused by a lack of technological development",
-						"They solve underlying causes too quickly, creating new technological systems before society can adapt",
-						"They usually fail because technological systems cannot operate in closed environments or controlled conditions",
-					],
-					c: 0,
-				},
-				{
-					q: "Why are social problems different from technological problems?",
-					a: [
-						"Social problems have multiple and complex causes, while technological problems are usually clearer and less ambiguous",
-						"Social problems are usually solved through technical procedures, while technological problems depend mainly on cultural beliefs",
-						"Social problems can be solved through closed systems, while technological problems require political negotiations and social conflict",
-						"Social problems usually have one clear technical cause, while technological problems involve many conflicting social causes",
-					],
-					c: 0,
-				},
-				{
-					q: "What is a closed system in the context of technological fixes?",
-					a: [
-						"A technological system that is controlled entirely by governments and cannot be used by private organizations",
-						"A system where all technological developments are prevented because the possible consequences cannot be predicted",
-						"A situation where technological solutions can operate within controlled boundaries, unlike complex social problems",
-						"A social system in which political conflicts are removed before technology is introduced to solve a problem",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can technological fixes create “residue” problems?",
-					a: [
-						"Technological solutions always eliminate the original problem but require expensive machines to maintain the solution",
-						"Technological fixes fail because they cannot produce measurable results when applied to non-technical problems",
-						"Solving one part of a problem technically may leave other social factors unresolved or create additional problems",
-						"Technological systems operate only in closed environments and therefore cannot affect social relationships outside them",
-					],
-					c: 2,
-				},
-				{
-					q: "What is technocracy?",
-					a: [
-						"A political system in which workers collectively control technological development through unions and local organizations",
-						"A system in which corporations are prevented from influencing technological development or public policy",
-						"An approach that attempts to manage social problems through technical expertise and technological solutions",
-						"A form of government that rejects technical expertise and relies primarily on traditional political decision-making",
-					],
-					c: 2,
-				},
-				{
-					q: "Why can technocracy appear appealing in theory?",
-					a: [
-						"Technical government eliminates all disagreements because social problems can always be reduced to simple technological questions",
-						"Technical expertise suggests that complex problems can be managed through rational procedures and specialized knowledge",
-						"Technocracy allows political decisions to be avoided because technology automatically determines the best possible outcome",
-						"Technocracy guarantees that every social decision will benefit all groups equally without involving power or conflict",
-					],
-					c: 1,
-				},
-				{
-					q: "Why does technocracy fail to work as completely as its advocates might expect?",
-					a: [
-						"Social problems are always too simple for technical expertise, so political decision-making becomes unnecessary",
-						"Technical procedures are incapable of producing efficient results because technology cannot be used to solve any social problem",
-						"Technocracy fails because scientific management gives workers too much autonomy over workplace decisions",
-						"Social decisions involve power, conflict, and distribution of rewards that cannot simply be replaced by technical procedures",
-					],
-					c: 3,
-				},
-				{
-					q: "What was the basic approach of Frederick W. Taylor’s Scientific Management?",
-					a: [
-						"Managers avoided measuring work processes because workers were considered the best judges of production efficiency",
-						"Workers were given complete control over production methods so they could develop their own techniques and procedures",
-						"Scientific Management focused primarily on improving social relationships rather than measuring repetitive workplace tasks",
-						"Time and motion studies were used to determine how many motions workers should use to complete jobs",
-					],
-					c: 3,
-				},
-				{
-					q: "Who was expected to benefit from Scientific Management?",
-					a: [
-						"Workers gained complete autonomy while managers lost responsibility for setting production procedures and standards",
-						"Workers could avoid wasted time and earn more through piecework, while managers gained higher yields",
-						"Workers and managers benefited equally because Scientific Management eliminated the need for managerial authority",
-						"Managers received higher wages while workers were protected from all forms of workplace measurement and supervision",
-					],
-					c: 1,
-				},
-				{
-					q: "Why did workers oppose Scientific Management?",
-					a: [
-						"They opposed higher production because it prevented factories from introducing any new technological machinery",
-						"They resented losing the limited autonomy they had over how their work was performed",
-						"They rejected piecework because it guaranteed higher earnings and gave workers greater control over production decisions",
-						"They opposed time and motion studies because managers refused to use any procedures to measure workplace efficiency",
-					],
-					c: 1,
-				},
-				{
-					q: "Why did managers also have concerns about Scientific Management?",
-					a: [
-						"They were concerned that workers would no longer receive piecework payments and would instead receive higher fixed wages",
-						"They feared that their own decisions would become governed by scientific procedures and strict rules",
-						"They believed scientific procedures would give workers complete control over production and eliminate management positions",
-						"They opposed Scientific Management because it reduced workplace efficiency and prevented managers from increasing yields",
-					],
-					c: 1,
-				},
-				{
-					q: "Why was Scientific Management limited to certain workplaces?",
-					a: [
-						"It was effective only when workers had complete autonomy over production decisions and workplace procedures",
-						"It worked mainly in workplaces characterized by repetitive labour processes",
-						"It depended on workplaces where managers avoided measuring the number of motions required for individual jobs",
-						"It worked primarily in workplaces where employees performed highly creative and unpredictable tasks",
-					],
-					c: 1,
-				},
-				{
-					q: "What is the basic fallacy of Scientific Management identified in the text?",
-					a: [
-						"It assumes that social problems can never be influenced by technical procedures or organizational decisions",
-						"It assumes technological development is completely independent of political and economic factors affecting workplaces",
-						"It assumes workers should make every workplace decision without any involvement from managers or technical experts",
-						"It assumes administration and precise procedures can replace politics involving power, conflict, and social rewards",
-					],
-					c: 3,
-				},
-				{
-					q: "What is meant by the “genetic fix”?",
-					a: [
-						"Using genetic testing only to identify individuals who are likely to develop inherited physical characteristics",
-						"Using gene screening and manipulation to diagnose, cure, or prevent physiological and psychological disorders",
-						"Using DNA evidence to identify individuals in criminal investigations while protecting their genetic information",
-						"Using genetic technology primarily to increase agricultural production and reduce the cost of food cultivation",
-					],
-					c: 1,
-				},
-				{
-					q: "What is DNA according to the description of the human genome?",
-					a: [
-						"A collection of chromosomes that contains only the genetic information associated with inherited diseases",
-						"Long chains of genetic material containing instructions for building proteins and forming the basis of life",
-						"A scientific instrument used to identify genetic abnormalities during prenatal and postnatal screening",
-						"A technological process used to separate and isolate genetic material for medical treatment",
-					],
-					c: 1,
-				},
-				{
-					q: "How did technological development contribute to the evolution of genetic science?",
-					a: [
-						"Genetic science advanced primarily through agricultural technologies rather than instruments used to observe and analyze genetic material",
-						"Genetic science developed independently of technological tools because researchers could study genes without specialized equipment",
-						"Technological advances slowed genetic research by making the study of DNA more dependent on theoretical scientific explanations",
-						"Tools such as electron microscopes, automatic sequencers, mapping machines, and computers facilitated genetic research",
-					],
-					c: 3,
-				},
-				{
-					q: "What was a major goal of the Human Genome Project?",
-					a: [
-						"To identify and sequence the human genome through an international scientific effort",
-						"To establish a worldwide patent system that would give researchers exclusive ownership of human genes",
-						"To develop a centralized DNA database containing genetic information from every individual in participating countries",
-						"To create genetically modified humans by directly changing the genes associated with inherited disorders",
-					],
-					c: 0,
-				},
-				{
-					q: "Why are patents on living organisms controversial?",
-					a: [
-						"Patents prevent any commercial development of genetic technologies and therefore eliminate incentives for research",
-						"Patents are controversial because genetic technologies cannot be used for medical or agricultural applications once patented",
-						"Patents give governments permanent ownership of all genetic technologies rather than granting rights for a specified period",
-						"Patents grant exclusive rights and can create monopolies over genetic ideas, organisms, or processes",
-					],
-					c: 3,
-				},
-				{
-					q: "What is one argument in favour of patents in genetic technology?",
-					a: [
-						"Patents ensure that genetic discoveries remain unavailable to commercial organizations and private researchers",
-						"Patents can provide incentives for research and innovation through commercialization and licensing fees",
-						"Patents guarantee that genetic technologies will be distributed equally regardless of research and development costs",
-						"Patents prevent genetic research from producing new commercial enterprises by restricting licensing opportunities",
-					],
-					c: 1,
-				},
-				{
-					q: "What is a major benefit associated with genetically modified crops?",
-					a: [
-						"GM crops eliminate the need for pesticides, herbicides, irrigation, and other agricultural inputs in every environment",
-						"GM crops always produce greater yields than conventional seeds and completely eliminate agricultural costs",
-						"Some GM crops can have improved nutritional value, drought resistance, or lower cultivation costs",
-						"GM crops guarantee that low-income countries can produce food without purchasing seeds or using agricultural technologies",
-					],
-					c: 2,
-				},
-				{
-					q: "Why are genetically modified crops controversial?",
-					a: [
-						"Concerns include health effects, environmental impacts, cross-pollination, biodiversity loss, and long-term consequences",
-						"The main concern is that GM crops cannot be produced quickly enough to affect food production or agricultural practices",
-						"GM crops are controversial primarily because conventional selective breeding has always produced identical risks and outcomes",
-						"The controversy exists because GM crops are incapable of improving nutritional value or resistance to drought and pests",
-					],
-					c: 0,
-				},
-				{
-					q: "Why might GM crops not completely solve food security problems in low-income countries?",
-					a: [
-						"Food insecurity can involve inequality, war, unfair trade practices, and the high cost of GM seeds",
-						"Food security problems are unrelated to social and political factors because agricultural technology determines food distribution by itself",
-						"Food insecurity is caused only by insufficient crop yields, so GM crops are always an appropriate technical solution",
-						"GM crops cannot be cultivated in low-income countries because bio-engineering requires industrialized farming systems everywhere",
-					],
-					c: 0,
-				},
-				{
-					q: "How do genetically modified crops illustrate limitations of technological fixes?",
-					a: [
-						"A technological crop solution automatically eliminates inequality, war, and unfair trade practices affecting food security",
-						"GM crops demonstrate that social problems can always be solved once a sufficiently advanced biological technology is developed",
-						"GM crops solve food security problems only when governments prevent farmers from using conventional seeds and agricultural methods",
-						"A technical agricultural solution may not address broader social and political causes of problems such as malnutrition",
-					],
-					c: 3,
-				},
-				{
-					q: "Why can adult genetic screening be controversial when it has no curative intent?",
-					a: [
-						"Genetic screening is controversial because adults cannot provide informed consent for medical genetic testing",
-						"Adult screening is controversial because genetic information cannot be used for any form of patient care or medical decision-making",
-						"Genetic information could potentially be used by organizations such as insurers in ways that raise privacy and fairness concerns",
-						"Genetic screening is controversial only because it prevents doctors from identifying inherited disorders before symptoms appear",
-					],
-					c: 2,
-				},
-				{
-					q: "What individual-rights concerns are associated with DNA testing in criminal investigations?",
-					a: [
-						"DNA testing raises concerns mainly because criminal investigations cannot use scientific evidence to identify individuals accurately",
-						"Centralized DNA databases and mandatory collection can raise privacy and unreasonable search and seizure concerns",
-						"DNA testing eliminates civil-liberty concerns because genetic evidence can only be collected with voluntary participation",
-						"Centralized DNA databases are considered uncontroversial because genetic information has no relationship to individual privacy",
-					],
-					c: 1,
-				},
-				{
-					q: "Why can prenatal genetic screening raise ethical concerns?",
-					a: [
-						"It may identify potential abnormalities and contribute to the devaluation of individuals with genetic defects",
-						"It guarantees that all genetic disorders can be cured before birth, eliminating the need for further medical treatment",
-						"It prevents parents from learning about potential genetic abnormalities because screening cannot provide useful information before birth",
-						"It is controversial mainly because prenatal screening cannot detect any potential genetic abnormalities in developing fetuses",
-					],
-					c: 0,
-				},
-				{
-					q: "What is a clone, and which first mammal is identified as having been successfully cloned?",
-					a: [
-						"A genetically modified organism; a human was successfully cloned before Dolly the sheep in the early 1990s",
-						"A genetically identical embryo; a cow was successfully cloned in Scotland before researchers cloned Dolly",
-						"A genetically screened individual; frogs were the first mammals successfully cloned during the 1950s",
-						"A genetic duplicate; Dolly the sheep was successfully cloned in Scotland in 1996",
-					],
-					c: 3,
-				},
-				{
-					q: "Why is human cloning controversial according to the text?",
-					a: [
-						"It is controversial because cloning has never been demonstrated successfully in any higher organism",
-						"It raises concerns primarily because cloning would eliminate all genetic differences between humans within a single generation",
-						"It raises questions about genetic diversity, corporate control, cloning for reproduction, and possible new eugenics",
-						"It is controversial only because cloned organisms cannot survive outside laboratory conditions or reproduce naturally",
-					],
-					c: 2,
-				},
-				{
-					q: "What are stem cells, and what important property do embryonic stem cells have?",
-					a: [
-						"They are mature cells that can only reproduce their original tissue type and cannot develop into other cell types",
-						"They are DNA fragments that can be inserted into embryos to prevent all inherited disorders from developing",
-						"They are genetically modified cells used exclusively for treating leukemia and cannot have other medical applications",
-						"They are early cells with pluripotency, meaning they can develop into many different cell types in the body",
-					],
-					c: 3,
-				},
-				{
-					q: "Why has the extraction of embryonic stem cells been controversial?",
-					a: [
-						"It is controversial because stem cells cannot develop into different cell types or contribute to medical treatment",
-						"It is controversial because researchers have never demonstrated any potential medical applications for embryonic stem cells",
-						"It raises concerns mainly because stem cells can only be obtained from adults who have already developed genetic disorders",
-						"It involves embryos and raises the ethical question of when life begins",
-					],
-					c: 3,
-				},
-				{
-					q: "What was the primary objective of the eugenics movement?",
-					a: [
-						"To use genetic screening primarily for agricultural purposes and the development of improved food crops",
-						"To attempt to perfect humanity by reinforcing desirable traits and suppressing undesirable ones",
-						"To prevent genetic research by arguing that inherited characteristics should never be studied or scientifically manipulated",
-						"To improve human health by ensuring that all genetic traits were preserved equally across generations",
-					],
-					c: 1,
-				},
-				{
-					q: "How can modern genetic intervention relate to eugenics?",
-					a: [
-						"Genetic technologies could be used to select or reinforce preferred human traits, raising concerns about a renewed eugenics",
-						"Genetic technologies eliminate all concerns about eugenics because modern research focuses only on treating existing diseases",
-						"Genetic intervention prevents eugenics by ensuring that all genetic traits are treated as equally desirable and undesirable",
-						"Genetic intervention is unrelated to eugenics because modern genetic technologies cannot influence inherited characteristics",
-					],
-					c: 0,
-				},
-				{
-					q: "Why is it incorrect to treat genetic defects as the sole source of many health problems?",
-					a: [
-						"Genetic defects are the only cause of health problems, although technological interventions cannot yet correct them completely",
-						"Genetic defects are never involved in disease because environmental conditions completely determine health outcomes",
-						"All diseases are genetically caused, but genetic screening cannot identify the genes responsible for most health conditions",
-						"Environmental factors can affect genetic conditions, not all diseases are genetically caused, and some problem genes remain unidentified",
-					],
-					c: 3,
-				},
-				{
-					q: "What does the phrase “volitional evolution” raise according to the text?",
-					a: [
-						"It raises the question of whether deliberately directing human evolution is essentially another form of eugenics",
-						"It describes the natural process through which environmental factors automatically determine which human genes survive",
-						"It means that genetic disorders can always be eliminated through voluntary medical screening and treatment",
-						"It refers to the use of agricultural biotechnology to increase the genetic diversity of crops and livestock",
-					],
-					c: 0,
-				},
-			],
-		},
-		textbook: [
-			// =========================
-			// CHAPTER 1: THE NATURE OF TECHNOLOGY
-			// =========================
-
-			{
-				q: "What does the textbook identify as the ultimate basis of technology?",
-				a: [
-					"Knowledge in the social context when applied to technology",
-					"Hardware in the social context when applied to technology",
-					"Energy in the social context when applied to technology",
-					"Money in the social context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "Which two elements are identified as the first components of technology?",
-				a: [
-					"Tools and techniques within technological systems when applied to technology",
-					"Science and politics within technological systems when applied to technology",
-					"Machines and factories within technological systems when applied to technology",
-					"Energy and information within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is organization included in the textbook's definition of technology?",
-				a: [
-					"Technology requires coordinated human and material inputs",
-					"Organization is another word for a machine",
-					"Only governments can create technology in the social context",
-					"Organizations replace tools and techniques in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does 'presentism' mean when thinking about technology?",
-				a: [
-					"Using contemporary technology as the benchmark for judging technologies of the past",
-					"Believing all technology is harmful in the social context",
-					"Predicting future technological change in technological development",
-					"Treating technology as purely scientific in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What distinction does the textbook make between technological advance and progress?",
-				a: [
-					"Technological advance does not necessarily make things better for everyone",
-					"They are exactly the same concept in this broader context",
-					"Progress refers only to older technologies in this broader context",
-					"Technological advance always produces social improvement in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is technological determinism primarily concerned with?",
-				a: [
-					"The idea that technology can strongly shape social change",
-					"The idea that society never affects technology",
-					"The rejection of technological change in the social context",
-					"The use of technology only in factories",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 2: WINNERS AND LOSERS
-			// =========================
-
-			{
-				q: "Why can technological change produce both winners and losers?",
-				a: [
-					"Its effects can benefit some groups while disadvantaging others",
-					"All technologies distribute benefits equally in the social context",
-					"Technology affects only consumers in technological development",
-					"Technological change has no economic effects in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Who were the Luddites?",
-				a: [
-					"English workers who opposed aspects of industrial technological change",
-					"Scientists who promoted computers in technological development",
-					"Engineers who designed steam engines in the social context",
-					"Farmers who introduced irrigation in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What was a major concern behind Luddite resistance?",
-				a: [
-					"New machinery threatened established work and livelihoods",
-					"Machines were too expensive for governments in this broader context",
-					"Science was replacing religion in technological development",
-					"Factories could not produce enough goods in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does neo-Luddism generally involve?",
-				a: [
-					"Contemporary criticism or resistance to technologies seen as socially harmful",
-					"A movement to increase factory automation in this broader context",
-					"A method for developing software in the social context",
-					"A theory that all technology is ancient",
-				],
-				c: 0,
-			},
-			{
-				q: "What question is raised by the chapter's discussion of 'Whose Technology?'?",
-				a: [
-					"Who controls technology and who benefits from it",
-					"Who invented the first computer in the social context",
-					"Who owns all scientific knowledge in the social context",
-					"Who operates every machine in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What limitation of technology does the chapter emphasize?",
-				a: [
-					"Technology cannot by itself determine the social outcomes of its use",
-					"Technology can solve every social problem in this broader context",
-					"Technology always creates equal benefits in the social context",
-					"Technology eliminates political choices in technological development",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 3: SOURCES OF TECHNOLOGICAL CHANGE
-			// =========================
-
-			{
-				q: "How does the textbook characterize technological change?",
-				a: [
-					"As a social process involving many actors and conditions",
-					"As an entirely individual process in the social context",
-					"As a process controlled only by scientists",
-					"As an automatic result of economic growth",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the 'D' in R&D stand for?",
-				a: [
-					"Development in the social context when applied to technology",
-					"Diffusion in the social context when applied to technology",
-					"Demand in the social context when applied to technology",
-					"Design in the social context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a reverse salient in technological development?",
-				a: [
-					"A bottleneck or lagging component that holds back a larger system",
-					"The most advanced part of a system",
-					"A failed market survey in technological development",
-					"A type of patent in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is meant by the 'technology push' model?",
-				a: [
-					"New technological possibilities help drive innovation and adoption",
-					"Consumers always create inventions first in the social context",
-					"Governments prohibit new products in technological development",
-					"Demand is irrelevant to innovation in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is meant by the 'market pull' model?",
-				a: [
-					"Demand for products or services helps stimulate technological innovation",
-					"Technology develops without users in technological development",
-					"Markets prevent technological change in technological development",
-					"Only military organizations drive innovation in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can market timing matter for a new technology?",
-				a: [
-					"A technology may arrive before users or markets are ready to adopt it",
-					"All technologies are immediately profitable in the social context",
-					"Markets never influence adoption in technological development",
-					"Timing matters only for military weapons in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 4: SCIENTIFIC KNOWLEDGE AND TECHNOLOGICAL ADVANCE
-			// =========================
-
-			{
-				q: "How does the textbook distinguish science from technology?",
-				a: [
-					"Science seeks knowledge about the natural world, while technology applies knowledge to practical purposes",
-					"Science and technology are identical in the social context",
-					"Technology studies only nature while science builds machines",
-					"Science is always newer than technology in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What historical relationship between science and technology does the chapter emphasize?",
-				a: [
-					"They were often separated institutionally and developed somewhat independently",
-					"They have always been one profession in this broader context",
-					"Technology did not exist before modern science",
-					"Science always directly preceded every technology in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "How can technology facilitate scientific discovery?",
-				a: [
-					"New instruments and techniques can make previously inaccessible observations possible",
-					"Technology prevents scientists from collecting data in this broader context",
-					"Technology replaces scientific theories in technological development",
-					"Technology makes experimentation unnecessary in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How can successful technology help legitimate science?",
-				a: [
-					"Practical technological achievements can demonstrate the usefulness of scientific knowledge",
-					"Technology proves every scientific claim in the social context",
-					"Technology eliminates scientific uncertainty in technological development",
-					"Technology makes science independent of evidence in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does translating science into technology involve?",
-				a: [
-					"Turning scientific knowledge into workable techniques, devices, or processes",
-					"Replacing experiments with opinions in technological development",
-					"Converting all science into mathematics in the social context",
-					"Removing social considerations from design in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What do science and technology have in common?",
-				a: [
-					"Both depend on systematic knowledge, skills, and organized practices",
-					"Neither requires specialized knowledge in technological development",
-					"Both are entirely independent of society in this broader context",
-					"Both have identical goals in every situation",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 5: CULTURAL DIFFUSION AND NON-DIFFUSION
-			// =========================
-
-			{
-				q: "What does technological diffusion refer to?",
-				a: [
-					"The spread of a technology from one setting or society to another",
-					"The destruction of obsolete technology in the social context",
-					"The invention of a new machine in this broader context",
-					"The patenting of every technology in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why are 'clever copyists' important to technological change?",
-				a: [
-					"People and societies can learn from and adapt technologies developed elsewhere",
-					"Copying prevents all innovation in technological development",
-					"Only inventors can use technology in the social context",
-					"Copying is always illegal in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the difference between adaptation and adoption?",
-				a: [
-					"Adoption involves accepting a technology, while adaptation involves modifying it to fit circumstances",
-					"They are identical terms in technological development",
-					"Adaptation means rejecting technology in technological development",
-					"Adoption always requires invention in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the example of learning to make steel in old Japan illustrate?",
-				a: [
-					"Technology can be learned, adapted, and developed within a different cultural setting",
-					"Japan rejected all foreign technologies in the social context",
-					"Steelmaking requires no social learning in the social context",
-					"Technology cannot cross cultural boundaries in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is 'appropriate technology' concerned with?",
-				a: [
-					"Technologies suited to the social, economic, and environmental conditions of their users",
-					"Using the most expensive technology available in this broader context",
-					"Using only technologies invented locally in the social context",
-					"Replacing all traditional practices in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How can patents affect technological diffusion?",
-				a: [
-					"They can provide incentives for invention while also restricting access to protected technologies",
-					"They always make technologies freely available in this broader context",
-					"They eliminate ownership claims in technological development",
-					"They prevent all technological innovation in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 6: SOCIAL CONSTRUCTION AND DIFFUSION
-			// =========================
-
-			{
-				q: "What does the social construction of technology emphasize?",
-				a: [
-					"Social groups and their interests help shape what technologies become",
-					"Technology develops independently of society in the social context",
-					"Only engineers determine technological meaning in the social context",
-					"Consumers never influence design in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What does it mean for a technology to 'work' in a social-construction perspective?",
-				a: [
-					"Its technical performance and its acceptance and use within a social setting both matter",
-					"It must operate without users in the social context",
-					"It must be profitable immediately in the social context",
-					"It must be approved by a government",
-				],
-				c: 0,
-			},
-			{
-				q: "How do consumers and organizations affect technological diffusion?",
-				a: [
-					"Their choices, resources, practices, and expectations influence adoption",
-					"They have no influence once a technology is invented",
-					"Only governments decide adoption in technological development",
-					"Consumers can adopt technology without changing anything",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the 'NIH Syndrome' discussed in the chapter?",
-				a: [
-					"Resistance to ideas because they were not developed within one's own organization",
-					"A medical condition caused by technology in this broader context",
-					"A method for measuring innovation in the social context",
-					"A patenting strategy within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What does inclusion mean in the context of technological development?",
-				a: [
-					"Different groups can be included or excluded through design choices and practices",
-					"All technologies automatically include everyone in the social context",
-					"Inclusion concerns only software licensing in the social context",
-					"Inclusion means eliminating all user choices in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is path dependency?",
-				a: [
-					"Prior choices can shape and constrain the options available later",
-					"Future choices completely erase past decisions in this broader context",
-					"Technology develops without historical influence in the social context",
-					"Only government decisions create technological paths in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 7: TECHNOLOGY, ENERGY, AND THE ENVIRONMENT
-			// =========================
-
-			{
-				q: "What major environmental problem is strongly associated with fossil-fuel use?",
-				a: [
-					"Air pollution and climate change in the social context",
-					"Reduced biodiversity from all technologies in the social context",
-					"The disappearance of all renewable energy in this broader context",
-					"Universal soil fertility within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the textbook discuss transitioning away from fossil fuels?",
-				a: [
-					"Fossil-fuel use creates environmental costs that motivate alternatives",
-					"Fossil fuels cannot produce energy in the social context",
-					"Renewable energy does not exist in the social context",
-					"Fossil fuels are used only in transportation",
-				],
-				c: 0,
-			},
-			{
-				q: "Which is an alternative to fossil fuels discussed in the chapter?",
-				a: [
-					"Renewable energy sources within technological systems when applied to technology",
-					"Coal gasification only within technological systems when applied to technology",
-					"Lead batteries as a fuel in the social context",
-					"Manual labor in this broader context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What does 'doing more with less' refer to in environmental technology?",
-				a: [
-					"Improving efficiency so that fewer resources are used for a given output",
-					"Producing less while using more resources in this broader context",
-					"Eliminating all technological systems in technological development",
-					"Increasing fuel consumption within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can government policies affect environmental outcomes?",
-				a: [
-					"Policies can shape incentives, regulations, and the adoption of technologies",
-					"Governments have no effect on markets in this broader context",
-					"Environmental technologies are independent of policy in this broader context",
-					"Only consumers can affect energy use in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the chapter ask whether technology is the problem or the solution?",
-				a: [
-					"Technology can contribute to environmental problems while also possible ways to address them",
-					"Technology is always either harmful or beneficial",
-					"Technology has no environmental effects in the social context",
-					"Environmental problems are unrelated to technology in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 8: TOOLS FOR ENVIRONMENTAL ASSESSMENT
-			// =========================
-
-			{
-				q: "What is the purpose of environmental assessment tools?",
-				a: [
-					"To evaluate and compare the environmental impacts of technologies and products",
-					"To calculate only financial profits in the social context",
-					"To determine whether a product is patented",
-					"To measure consumer popularity in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the chapter consider matters of scale?",
-				a: [
-					"Environmental effects can look different depending on the scale of analysis",
-					"Scale has no effect on environmental assessment",
-					"Only local effects matter in technological development",
-					"Only global effects matter in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the phone-in-your-pocket case study illustrate?",
-				a: [
-					"A common device can depend on complex materials, production, use, and disposal systems",
-					"Phones have no environmental impacts in the social context",
-					"Phones are produced entirely by one company",
-					"Digital products require no physical resources in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a commodity chain?",
-				a: [
-					"The connected sequence through goods and materials are produced, moved, and used",
-					"A list of retail prices in the social context",
-					"A single factory's production schedule in the social context",
-					"A patent database within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What is an externality?",
-				a: [
-					"A cost or benefit of an activity that is not fully reflected in the direct transaction",
-					"A cost paid entirely by the producer",
-					"A government subsidy within technological systems when applied to technology",
-					"A product's retail price in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can some technological impacts be difficult to measure?",
-				a: [
-					"Some effects are indirect, dispersed, delayed, or difficult to assign monetary values",
-					"All impacts are immediately measurable in the social context",
-					"Only financial impacts exist in technological development",
-					"Environmental effects occur only during manufacturing in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 9: MEDICAL TECHNOLOGIES
-			// =========================
-
-			{
-				q: "Why can new medical technologies involve trade-offs?",
-				a: [
-					"They can provide benefits while also creating costs, risks, ethical questions, or unequal access",
-					"Medical technologies have only positive effects in this broader context",
-					"Medical technologies never involve uncertainty in the social context",
-					"Trade-offs occur only with old medicine in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a central concern of medical ethics?",
-				a: [
-					"How medical technologies should be used in ways consistent with ethical principles",
-					"How to maximize machine speed in the social context",
-					"How to eliminate all medical choices in this broader context",
-					"How to patent every treatment in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the chapter ask 'When Does Life End?'",
-				a: [
-					"Medical technologies can complicate definitions and decisions concerning death",
-					"Technology makes death impossible in technological development",
-					"Only hospitals can define life in the social context",
-					"The question concerns computer shutdowns in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What are 'halfway technologies'?",
-				a: [
-					"Technologies that partially address a problem without fully resolving its underlying causes",
-					"Technologies that are used for half a year",
-					"Technologies that require no medical knowledge in this broader context",
-					"Technologies used only in developing countries in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What kind of issue can arise when deciding whether to adopt an expensive medical technology?",
-				a: [
-					"The balance between medical benefits, costs, risks, and access",
-					"Whether technology should replace doctors entirely in this broader context",
-					"Whether all patients should receive identical treatment",
-					"Whether medical research should stop in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can medical technology create ethical dilemmas even when it works technically?",
-				a: [
-					"Technical success does not by itself determine whether its use is ethically acceptable",
-					"Ethics applies only when technology fails in this broader context",
-					"Medical devices cannot affect ethical decisions in this broader context",
-					"Technical performance and ethics are identical in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 10: GENETIC TECHNOLOGIES
-			// =========================
-
-			{
-				q: "What is the 'genetic fix' idea?",
-				a: [
-					"The expectation that genetic interventions can correct or prevent particular problems",
-					"The use of computers to repair DNA files",
-					"A method of patenting machines in the social context",
-					"A farming technique unrelated to genes in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why has patenting genes been controversial?",
-				a: [
-					"It raises questions about ownership and the boundaries of intellectual property over biological information",
-					"Biological genes cannot be investigated with scientific methods in any social setting",
-					"Patent rules have no influence on the costs or direction of scientific research",
-					"Every gene is a manufactured product created through technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How can genetic technologies be used in agriculture?",
-				a: [
-					"They can be used to alter organisms or traits in crops and livestock",
-					"They can only diagnose human diseases in this broader context",
-					"They eliminate the need for farming in this broader context",
-					"They affect only farm machinery in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is genetic screening used for?",
-				a: [
-					"Identifying genetic characteristics or risks in individuals or populations",
-					"Creating computer networks within technological systems when applied to technology",
-					"Measuring crop prices within technological systems when applied to technology",
-					"Replacing all medical diagnoses in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What ethical questions surround cloning?",
-				a: [
-					"Questions about safety, identity, reproduction, and the purposes for cloning might be used",
-					"Whether computers can be copied in the social context",
-					"Whether plants need sunlight in technological development",
-					"Whether patents should expire in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why are genetic interventions described as having perils?",
-				a: [
-					"Changing genetic makeup can have unintended consequences and ethical implications",
-					"Genes never interact with other biological systems",
-					"Genetic interventions are always harmless in the social context",
-					"Only economic risks are involved in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 11: WORK IN NONINDUSTRIAL SOCIETIES
-			// =========================
-
-			{
-				q: "What does the chapter's discussion of early tools emphasize?",
-				a: [
-					"Tools greatly expanded human capabilities and changed patterns of work",
-					"Early humans had no technologies in the social context",
-					"Tools were used only for warfare in this broader context",
-					"Technology began with factories in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the !Kung example challenge?",
-				a: [
-					"The assumption that people in nonindustrial societies necessarily spend all their time working",
-					"The idea that agriculture requires labor in this broader context",
-					"The importance of tools in technological development",
-					"The existence of leisure in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How did agriculture transform work?",
-				a: [
-					"It created more settled production systems and changed patterns of labor and time",
-					"It eliminated work within technological systems when applied to technology",
-					"It made tools unnecessary in technological development",
-					"It made all societies nomadic in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one irony of agricultural 'progress' discussed by the chapter?",
-				a: [
-					"Greater productive capacity could be accompanied by harder or less flexible work",
-					"Agriculture always reduced population in technological development",
-					"Farming eliminated social organization in technological development",
-					"Agriculture made all work recreational in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What role did guilds play in craft production?",
-				a: [
-					"They organized and regulated artisans and aspects of craft work",
-					"They replaced all farmers in technological development",
-					"They operated only military forces in the social context",
-					"They eliminated specialized skills in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How did clocks affect working patterns?",
-				a: [
-					"They helped coordinate and regulate work according to standardized measures of time",
-					"They made time irrelevant in technological development",
-					"They eliminated schedules within technological systems when applied to technology",
-					"They were used only for religious ceremonies",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 12: TECHNOLOGY AND JOBS
-			// =========================
-
-			{
-				q: "Why has technological unemployment been a recurring concern?",
-				a: [
-					"New technologies can replace or reduce demand for some kinds of labor",
-					"Technology never changes jobs in technological development",
-					"Automation affects only consumers in technological development",
-					"Employment cannot change with technology in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one argument for optimism about technology and employment?",
-				a: [
-					"Technological change can create new jobs and industries as well as eliminate some jobs",
-					"Every worker keeps the same job forever",
-					"Technology always creates more jobs than it removes",
-					"Employment is unrelated to technology in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "How can technological change create jobs indirectly?",
-				a: [
-					"New technologies can generate demand for complementary products, services, and workers",
-					"Only the inventor receives employment in the social context",
-					"New technologies eliminate all supporting industries in this broader context",
-					"Indirect effects occur only in agriculture in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the chapter argue that robots are not necessarily ready to take over all work?",
-				a: [
-					"Many tasks remain difficult to automate because they require flexibility, judgment, or complex interaction",
-					"Robots cannot perform any physical tasks in this broader context",
-					"Robots are banned everywhere in technological development",
-					"Automation has already ended in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How can technology affect income inequality?",
-				a: [
-					"It can change the rewards to different skills and alter the distribution of income",
-					"Technology has identical effects on every worker",
-					"Technology affects only prices in technological development",
-					"Income inequality is unrelated to technology in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "How can globalization interact with technological change and jobs?",
-				a: [
-					"Technology can make it easier to coordinate production across locations and contribute to changes in employment",
-					"Globalization prevents technological change in technological development",
-					"Technology stops international production in technological development",
-					"Jobs cannot move between countries in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 13: TECHNOLOGICAL CHANGE AND LIFE ON THE JOB
-			// =========================
-
-			{
-				q: "What did industrial production change about work?",
-				a: [
-					"It increasingly organized work around machinery, factories, and specialized processes",
-					"It eliminated machines within technological systems when applied to technology",
-					"It returned most workers to subsistence farming",
-					"It removed all division of labor in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is machine-paced labor?",
-				a: [
-					"Work in the pace is substantially determined by the operation of machinery",
-					"Work performed only by machine operators in this broader context",
-					"Work with no schedules in technological development",
-					"Work controlled entirely by workers in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "How can industrial technology affect worker autonomy?",
-				a: [
-					"Highly structured machinery and production systems can constrain how workers perform tasks",
-					"Machines always increase autonomy in technological development",
-					"Technology has no effect on work organization",
-					"Autonomy depends only on wages in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the division of labor?",
-				a: [
-					"Breaking production into specialized tasks performed by different workers",
-					"Giving one worker every task in the social context",
-					"Eliminating specialization in this broader context when applied to technology",
-					"Replacing workers with managers in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What was scientific management intended to do?",
-				a: [
-					"Analyze and organize work to improve efficiency and control of production",
-					"Eliminate measurement from factories in technological development",
-					"Increase worker discretion in every task in this broader context",
-					"Replace machines with craft labor in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Which newer forms of work are discussed in the chapter?",
-				a: [
-					"Telework and the gig economy in the social context",
-					"Only agricultural labor within technological systems when applied to technology",
-					"Only guild craftsmanship within technological systems when applied to technology",
-					"Only military service within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 14: PRINTING, LITERACY, AND MEDIA
-			// =========================
-
-			{
-				q: "Why was the printing revolution significant?",
-				a: [
-					"It greatly expanded the ability to reproduce and circulate written information",
-					"It ended literacy within technological systems when applied to technology",
-					"It eliminated books within technological systems when applied to technology",
-					"It affected only governments in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How did printing contribute to the expansion of knowledge?",
-				a: [
-					"It made written materials easier to reproduce and distribute widely",
-					"It prevented scientific communication in technological development",
-					"It reduced the number of available texts",
-					"It restricted books to monasteries in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "How were printing and the rise of Protestantism connected?",
-				a: [
-					"Printed materials helped circulate religious texts and ideas",
-					"Printing prevented religious debate in technological development",
-					"Protestantism banned printed Bibles in technological development",
-					"The two developments were unrelated in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "How did literacy and printing reinforce each other?",
-				a: [
-					"More printed material encouraged literacy, while literate populations created demand for printed material",
-					"Literacy reduced demand for books in the social context",
-					"Printing made reading unnecessary in technological development",
-					"Only governments could become literate in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What change is associated with digitizing the news?",
-				a: [
-					"News can be distributed electronically and updated rapidly through digital media",
-					"News must remain in print in the social context",
-					"Newspapers became impossible to access in the social context",
-					"Digital news cannot be reproduced in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What issue does 'reading digitally' raise?",
-				a: [
-					"Digital reading can change how people encounter, navigate, and process written material",
-					"Digital text cannot contain information in the social context",
-					"Reading behavior is unaffected by media in this broader context",
-					"Digital reading eliminates literacy in technological development",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 15: ELECTRONIC MEDIA
-			// =========================
-
-			{
-				q: "What was the telegraph's major communication significance?",
-				a: [
-					"It allowed messages to travel rapidly over long distances using electrical signals",
-					"It transmitted television images in technological development",
-					"It required no coded signals in the social context",
-					"It replaced all printed books in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Who is commonly associated with the practical development of radio, though not its sole inventor?",
-				a: [
-					"Guglielmo Marconi in this broader context when applied to technology",
-					"Johannes Gutenberg in this broader context when applied to technology",
-					"Tim Berners-Lee in this broader context when applied to technology",
-					"James Watt in this broader context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What helped make radio a commercial medium in the United States?",
-				a: [
-					"Broadcasting developed alongside advertising, private ownership, and commercial financing",
-					"Radio was funded only by monasteries in this broader context",
-					"Radio could not transmit news in the social context",
-					"Commercial broadcasting was impossible in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why did governments become involved in broadcasting?",
-				a: [
-					"Radio and television used scarce frequencies and had important public effects",
-					"Broadcasting had no public significance in the social context",
-					"Governments invented every program in technological development",
-					"Television could not reach audiences in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What concern has surrounded violence on television?",
-				a: [
-					"Researchers and policymakers have debated possible effects of exposure to televised violence",
-					"Television violence has never been studied in this broader context",
-					"Violence appears only in news broadcasts in this broader context",
-					"Television cannot influence viewers in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How has television affected politics?",
-				a: [
-					"It has changed how political information, candidates, and events are presented to mass audiences",
-					"It eliminated political communication in technological development",
-					"It made campaigns impossible in technological development",
-					"It affects only entertainment in technological development",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 16: THE INTERNET AGE
-			// =========================
-
-			{
-				q: "What was ARPANET?",
-				a: [
-					"An early computer network developed with support from the U.S. Department of Defense",
-					"A commercial television network in technological development",
-					"A social media company in technological development",
-					"A satellite television system in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What important networking principle was used by ARPANET?",
-				a: [
-					"Breaking information into packets that could be transmitted through a network",
-					"Sending every message as a physical letter",
-					"Using only one permanent communication path in this broader context",
-					"Encoding every message as a television signal",
-				],
-				c: 0,
-			},
-			{
-				q: "Who developed the World Wide Web while working at CERN?",
-				a: [
-					"Tim Berners-Lee in this broader context when applied to technology",
-					"Guglielmo Marconi in this broader context when applied to technology",
-					"Johannes Gutenberg in this broader context when applied to technology",
-					"Charles Perrow in this broader context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a network effect?",
-				a: [
-					"A service can become more valuable as more people use it",
-					"A network becomes less useful when more people join",
-					"A network can work only with one user",
-					"A network effect concerns only electricity in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is the digital divide?",
-				a: [
-					"Differences in access to and effective use of digital technologies",
-					"A division between computer programs in the social context",
-					"The separation of the internet from phones",
-					"A method of encrypting data in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is intellectual property an issue in the Internet age?",
-				a: [
-					"Digital information can be copied and distributed easily, raising questions about ownership and control",
-					"Digital information cannot be copied in the social context",
-					"Copyright applies only to physical machines in this broader context",
-					"The internet eliminates ownership in technological development",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 17: ISSUES IN ICTs
-			// =========================
-
-			{
-				q: "What issue has been debated regarding video games and gaming?",
-				a: [
-					"Their possible effects on behavior, health, social interaction, and learning",
-					"Whether games can use electricity in the social context",
-					"Whether games existed before computers in the social context",
-					"Whether games can be sold in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one potential educational or career-related benefit discussed for esports?",
-				a: [
-					"It can involve engagement with STEM and related skills",
-					"It eliminates the need for education in this broader context",
-					"It prevents teamwork within technological systems when applied to technology",
-					"It requires no technology in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What are cryptocurrencies?",
-				a: [
-					"Digital forms of value that use cryptographic technologies and decentralized systems in many implementations",
-					"Printed government banknotes within technological systems when applied to technology",
-					"Analog radio signals within technological systems when applied to technology",
-					"Medical technologies in this broader context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What concern is associated with social media harms?",
-				a: [
-					"Social media can contribute to problems such as harassment, misinformation, or other negative effects",
-					"Social media has no social consequences in this broader context",
-					"Social media cannot affect communication in the social context",
-					"Only governments use social media in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is disinformation?",
-				a: [
-					"False or misleading information that is deliberately spread",
-					"Any information that is difficult to understand",
-					"Accidental spelling errors within technological systems when applied to technology",
-					"A form of hardware in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What can algorithms contribute to online information environments?",
-				a: [
-					"They can shape what users see, including through recommendations, targeting, and personalization",
-					"They only repair computer hardware in the social context",
-					"They prevent all bias in technological development",
-					"They operate without using information in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 18: WEAPONS AND THEIR CONSEQUENCES
-			// =========================
-
-			{
-				q: "How did military technology influence ancient warfare?",
-				a: [
-					"Weapons and military organization shaped tactics, political power, and the outcomes of conflicts",
-					"Ancient warfare was independent of technology in this broader context",
-					"Weapons were used only for hunting in this broader context",
-					"Military technology began with firearms in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What was a major military advantage of the medieval horse?",
-				a: [
-					"Mounted warfare supported the power of heavily equipped cavalry",
-					"Horses eliminated the need for weapons in this broader context",
-					"Horses made castles unnecessary immediately in the social context",
-					"Mounted warfare was used only for transport",
-				],
-				c: 0,
-			},
-			{
-				q: "What did the longbow demonstrate about military technology?",
-				a: [
-					"A relatively accessible weapon could challenge established military arrangements and defenses",
-					"Longbows were useful only for hunting in this broader context",
-					"Longbows ended all warfare in technological development",
-					"Longbows were firearms within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What was the gunpowder revolution?",
-				a: [
-					"A major transformation in warfare associated with the adoption of gunpowder weapons",
-					"The invention of the printing press in this broader context",
-					"The replacement of all ships by aircraft",
-					"The elimination of artillery in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How did gunpowder weapons contribute to changes in political organization?",
-				a: [
-					"They helped alter military power and contributed to the development of centralized states",
-					"They made governments unnecessary in technological development",
-					"They eliminated taxation within technological systems when applied to technology",
-					"They reduced the importance of armies in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the chapter's discussion of battleships illustrate?",
-				a: [
-					"Naval technology can shape military strategy, organizational culture, and international power",
-					"Ships have no political significance in the social context",
-					"Battleships were used only for commerce in this broader context",
-					"Naval technology never changes warfare in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 19: THE ERA OF SMART WEAPONS
-			// =========================
-
-			{
-				q: "What is a cruise missile?",
-				a: [
-					"A guided missile designed to travel toward a target using navigation and propulsion systems",
-					"A conventional artillery shell without guidance in this broader context",
-					"A surveillance camera within technological systems when applied to technology",
-					"A type of tank in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What are smart bombs or precision-guided munitions designed to do?",
-				a: [
-					"Improve the ability to direct a weapon toward a selected target",
-					"Increase the randomness of bombing in the social context",
-					"Eliminate the need for aircraft in the social context",
-					"Operate only as defensive shields in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is high-tech surveillance used for?",
-				a: [
-					"Detecting, monitoring, and collecting information about people, places, or activities",
-					"Producing food in this broader context when applied to technology",
-					"Printing newspapers in this broader context when applied to technology",
-					"Manufacturing textiles in this broader context when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one military use of drones?",
-				a: [
-					"They can conduct surveillance or carry out strikes without placing a pilot in the aircraft",
-					"They can only transport civilians in the social context",
-					"They are used only for weather forecasting",
-					"They cannot be remotely controlled in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one cost of increasing technological sophistication in weapons?",
-				a: [
-					"Greater complexity can bring financial, technical, organizational, and maintenance burdens",
-					"Sophistication always makes weapons cheaper in the social context",
-					"Complexity eliminates training needs in technological development",
-					"Advanced systems require no infrastructure in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is asymmetrical warfare?",
-				a: [
-					"Conflict in opposing sides have substantially different capabilities or strategies",
-					"War fought only with equal armies in this broader context",
-					"A conflict without technology in technological development",
-					"A form of naval communication in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 20: HOW NEW WEAPONS EMERGE
-			// =========================
-
-			{
-				q: "What does 'action and reaction' mean in military technological development?",
-				a: [
-					"One side's innovations can stimulate responses and countermeasures by opponents",
-					"Military technology develops without opponents in the social context",
-					"Weapons never influence strategy in technological development",
-					"Only civilian technology creates military change in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can social structure influence military technology?",
-				a: [
-					"Organizations, institutions, doctrines, and interests affect technologies are developed and adopted",
-					"Military technology is chosen only by physics",
-					"Organizations cannot affect weapons in technological development",
-					"Doctrine has no relation to equipment in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the chapter's discussion of the air weapon illustrate?",
-				a: [
-					"Organizational interests can shape how new military technologies are understood and used",
-					"Aircraft were accepted immediately everywhere in the social context",
-					"Air power has no organizational implications in this broader context",
-					"Air weapons developed independently of military institutions",
-				],
-				c: 0,
-			},
-			{
-				q: "How can social revolution enlarge the scale of warfare?",
-				a: [
-					"Political and social transformations can mobilize more people and resources for war",
-					"Revolutions always reduce military capacity in the social context",
-					"Social change cannot affect armies in the social context",
-					"War becomes impossible after revolutions in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does industrial technology provide for warfare?",
-				a: [
-					"Large-scale production and infrastructure for weapons, transport, and military logistics",
-					"Only individual hand tools in technological development",
-					"No additional production capacity in technological development",
-					"Only communication services within technological systems when applied to technology",
-				],
-				c: 0,
-			},
-			{
-				q: "Why is controlling military technologies difficult?",
-				a: [
-					"Military technologies can spread, be difficult to regulate, and involve competing security interests",
-					"All governments agree on every weapon in this broader context",
-					"Weapons cannot cross borders in technological development",
-					"Military technologies are always publicly controlled in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 21: ACCIDENTS, DISASTERS, AND NEGATIVE CONSEQUENCES
-			// =========================
-
-			{
-				q: "What is a 'simple' technological failure?",
-				a: [
-					"A failure that may arise from a relatively straightforward breakdown or error",
-					"A failure that requires no consequences in this broader context",
-					"A failure caused only by natural disasters",
-					"A failure that cannot be investigated in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What are 'normal accidents' in Charles Perrow's framework?",
-				a: [
-					"Accidents that can arise from complex interactions and tightly coupled systems",
-					"Accidents that occur only because workers are careless",
-					"Accidents that are always predictable in the social context",
-					"Accidents caused only by weather in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What does tight coupling mean in complex technological systems?",
-				a: [
-					"Parts or processes are closely connected so changes can propagate rapidly",
-					"Components are completely independent in technological development",
-					"Systems have no feedback in technological development",
-					"All components are manually operated in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can responsibility be difficult to assign after a technological disaster?",
-				a: [
-					"Multiple decisions, organizations, and system conditions may contribute to the outcome",
-					"Only one person is always responsible in this broader context",
-					"Technology cannot involve organizations in technological development",
-					"Victims never need to be considered in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is a chronic disaster?",
-				a: [
-					"A harmful condition that persists over time rather than occurring as one isolated event",
-					"A harmful event that begins and ends within exactly one twenty-four-hour period",
-					"A natural hazard whose effects cannot be influenced by human decisions or actions",
-					"A system failure that causes no harm to people or communities over time",
-				],
-				c: 0,
-			},
-			{
-				q: "What does the chapter's discussion of infrastructure emphasize?",
-				a: [
-					"Technological systems depend on interconnected physical and organizational systems whose failures can have cascading effects",
-					"Technological development is independent of the physical and organizational infrastructure around it",
-					"Failures in infrastructure are always contained and cannot affect connected systems",
-					"Infrastructure consists only of buildings, excluding networks and organized services",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 22: ORGANIZATIONS AND TECHNOLOGICAL CHANGE
-			// =========================
-
-			{
-				q: "How can technology be a cause of organizational structure?",
-				a: [
-					"The characteristics of a technology can influence how organizations divide work and coordinate activities",
-					"Technology has no effect on organizations in this broader context",
-					"Organizations always predate every technology in the social context",
-					"Only laws determine structure in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How can organizational structure be a consequence of technology?",
-				a: [
-					"Organizations may change their structures in response to new technologies",
-					"Organizations never adapt within technological systems when applied to technology",
-					"Technology cannot change communication in technological development",
-					"Structure is unrelated to equipment in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can organizational size affect technological innovation?",
-				a: [
-					"Size can influence resources, specialization, communication, and the ability to support innovation",
-					"Size has no relationship to innovation in this broader context",
-					"Only small organizations innovate in technological development",
-					"Only governments can innovate in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "How have new information technologies affected organizations?",
-				a: [
-					"They can change communication, coordination, information processing, and work practices",
-					"They eliminate all organizational hierarchies in the social context",
-					"They affect only hardware manufacturers in the social context",
-					"They make information less important in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What are interorganizational relations?",
-				a: [
-					"Relationships among organizations that can influence technological development and adoption",
-					"Relationships only within one department in the social context",
-					"Personal relationships unrelated to technology in the social context",
-					"Government ownership of all firms in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What role can entrepreneurs play in organizations and technological change?",
-				a: [
-					"They can identify opportunities, mobilize resources, and help introduce new technologies",
-					"They only operate existing machines in the social context",
-					"They cannot affect organizational change in the social context",
-					"They work exclusively for governments in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 23: PROFESSIONS, EXPERTISE, AND ETHICS
-			// =========================
-
-			{
-				q: "Why are experts important in shaping technology?",
-				a: [
-					"They possess specialized knowledge that can influence technical choices and policy decisions",
-					"Experts have no role in technology in this broader context",
-					"Experts only operate machines in technological development",
-					"Expertise is unrelated to decision-making in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "What role do engineers play in the control of technology?",
-				a: [
-					"Engineering decisions can shape how technologies are designed, implemented, and constrained",
-					"Engineers only perform administrative work in the social context",
-					"Engineers cannot influence safety in technological development",
-					"Engineering has no ethical dimension in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the chapter discuss institutional norms in science?",
-				a: [
-					"Scientific institutions establish expectations about conduct, evidence, and professional behavior",
-					"Science operates without norms in technological development",
-					"Norms replace evidence within technological systems when applied to technology",
-					"Scientific ethics applies only to engineers in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is an ethical problem with focusing only on technological means?",
-				a: [
-					"A technically effective means can still serve ethically troubling ends",
-					"Technical means are always morally neutral in every context",
-					"Ends never matter within technological systems when applied to technology",
-					"Ethics applies only to unsuccessful technologies in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "Why can expert disagreement matter in public policy?",
-				a: [
-					"Different experts may interpret evidence, uncertainty, and appropriate action differently",
-					"Experts always agree on every issue in this broader context",
-					"Disagreement means evidence is irrelevant in the social context",
-					"Experts cannot affect policy in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What tension can arise between expertise and democratic decision-making?",
-				a: [
-					"Technical expertise can inform decisions while democratic institutions must also address public values and choices",
-					"Experts should always replace democratic institutions in this broader context",
-					"Democracy makes expertise unnecessary in technological development",
-					"Technical issues never involve public values in this broader context",
-				],
-				c: 0,
-			},
-			// =========================
-			// CHAPTER 24: GOVERNING TECHNOLOGY
-			// =========================
-
-			{
-				q: "How can governments shape technological change?",
-				a: [
-					"Through laws, regulation, funding, procurement, standards, and other policies",
-					"Governments can influence technology only through patents",
-					"Governments have no technological role in the social context",
-					"Governments only respond after technologies disappear in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What constitutional power in the United States concerns intellectual property?",
-				a: [
-					"Congress can promote science and useful arts by securing limited exclusive rights to authors and inventors",
-					"Congress can prevent inventions from being developed or used throughout society",
-					"The Constitution prohibits patents and other protections for technological inventions",
-					"The judiciary, rather than Congress, has exclusive control over every invention",
-				],
-				c: 0,
-			},
-			{
-				q: "What was the Bayh-Dole Act of 1980 important for?",
-				a: [
-					"It changed how federally funded research inventions could be managed and commercialized",
-					"It abolished all patents in technological development",
-					"It ended university research in technological development",
-					"It prohibited technology transfer in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the government fund science and technology research?",
-				a: [
-					"Public funding can support research whose benefits may not be captured by private markets alone",
-					"Government research has no public purpose in this broader context",
-					"Only private firms can perform research in this broader context",
-					"Government funding always produces immediate profits in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What is one reason governments establish institutions to guide technology?",
-				a: [
-					"Technologies can have broad social consequences requiring regulation, oversight, or public coordination",
-					"Technology never affects the public in the social context",
-					"Institutions prevent all innovation in technological development",
-					"Only scientists need institutions in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "What is meant by democratic control of technology?",
-				a: [
-					"Public institutions and citizens have a role in shaping decisions about technological development and use",
-					"Only engineers should make all technological decisions",
-					"Technology is outside politics in technological development",
-					"Democratic control means banning technology in the social context",
-				],
-				c: 0,
-			},
-			// =========================
-			// TEXTBOOK OVERVIEW
-			// =========================
-
-			{
-				q: "What central relationship does the textbook examine throughout its chapters?",
-				a: [
-					"Technology shapes society while social, economic, cultural, and political forces shape technology",
-					"Technology develops independently of society in the social context",
-					"Society is unaffected by technology in the social context",
-					"Only economics determines technology in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Which broad issue connects technological change to globalization?",
-				a: [
-					"Technologies can facilitate worldwide connections while societies and cultures respond differently",
-					"Globalization prevents technology from spreading in the social context",
-					"Technology has no role in globalization in this broader context",
-					"Globalization affects only agriculture in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the textbook discuss inequality in relation to technology?",
-				a: [
-					"Technological change can alter employment, skills, wealth, and access to opportunities",
-					"Technology always reduces inequality in technological development",
-					"Inequality is unrelated to technological change in this broader context",
-					"Technology affects only environmental conditions in the social context",
-				],
-				c: 0,
-			},
-			{
-				q: "Which pair of topics reflects the book's concern with the health of Earth and its inhabitants?",
-				a: [
-					"Environmental technologies and medical/genetic technologies in this broader context",
-					"Printing and guilds only in technological development",
-					"Military weapons and clocks only in the social context",
-					"Television and newspapers only in technological development",
-				],
-				c: 0,
-			},
-			{
-				q: "Why does the textbook include both technological benefits and technological disruptions?",
-				a: [
-					"Technological change can create opportunities while also producing risks, costs, and unintended consequences",
-					"Technology has only negative consequences in the social context",
-					"Technology has only positive consequences in the social context",
-					"Benefits and disruptions cannot occur together in this broader context",
-				],
-				c: 0,
-			},
-			{
-				q: "What broad question does the final part of the textbook address?",
-				a: [
-					"How organizations, experts, professions, and governments shape and control technology",
-					"How to eliminate all technology in the social context",
-					"How to return every society to preindustrial life",
-					"How to make technology independent of politics",
-				],
-				c: 0,
-			},
-		],
-	},
-
-
-
 };
 
 window.questionCodes = {
@@ -24995,16 +23557,16 @@ window.questionCodes = {
 
 window.quizThemes = {
 	Default: {
-		pageBg: "#6f7d86",
-		visualBg: "#348ac0",
-		courseText: "#0e426c",
-		questionText: "#0e426c",
-		panelBg: "#6f7d86",
-		panelBorder: "#91a4bf",
-		buttonBg: "#b9bec0",
-		buttonAccent: "#7a1731",
-		success: "#39c85a",
-		danger: "#d94b4b",
+		pageBg: "#000000",
+		visualBg: "#000000",
+		courseText: "#000000",
+		questionText: "#000000",
+		panelBg: "#000000",
+		panelBorder: "#000000",
+		buttonBg: "#000000",
+		buttonAccent: "#000000",
+		success: "#000000",
+		danger: "#000000",
 	},
 	CompArch: {
 		pageBg: "#7f1818",

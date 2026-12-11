@@ -907,6 +907,9 @@ const miniQuizMode =
 	params.get("miniQuiz") === "true" || customQuestionSequence.length > 0;
 const partyModeRequested =
 	params.get("partyMode") === "true" || networkPartyActive;
+const hasMultiPartQuestions = bank.some((question) =>
+	window.QuizHubMultiPart.isQuestion(question),
+);
 const supportsQuestionPresentation =
 	!partyModeRequested &&
 	(window.quizHubNetHubQuiz?.allowShortAnswer === true ||
@@ -914,6 +917,7 @@ const supportsQuestionPresentation =
 			requestedQuiz === "test1") ||
 		(["DataSci", "CompGFX"].includes(category) &&
 			["test1", "lautest"].includes(requestedQuiz)));
+const supportsMultiPartScoring = !partyModeRequested && hasMultiPartQuestions;
 let partyPlayers = [];
 const partyPlayerLeaveTimers = new Map();
 let partyConfigError = "";
@@ -1466,6 +1470,7 @@ const shortAnswerBuilder = document.getElementById("shortAnswerBuilder");
 const shortAnswerInput = document.getElementById("shortAnswerInput");
 const shortAnswerSubmit = document.getElementById("shortAnswerSubmit");
 const shortAnswerStatus = document.getElementById("shortAnswerStatus");
+const multiPartBuilder = document.getElementById("multiPartBuilder");
 const shortAnswerModelStatus = document.getElementById(
 	"shortAnswerModelStatus",
 );
@@ -1484,6 +1489,7 @@ const hostDisplayPlayerScore = document.getElementById(
 const partyScoreDisplay = document.getElementById("partyScoreDisplay");
 const partyScoreToggle = document.getElementById("partyScoreToggle");
 const partySettingsSummary = document.getElementById("partySettingsSummary");
+const partyTurn = document.getElementById("partyTurn");
 const partyPlayerLeftDialog = document.getElementById("partyPlayerLeftDialog");
 const partyPlayerLeftMessage = document.getElementById(
 	"partyPlayerLeftMessage",
@@ -1813,11 +1819,15 @@ let timeLimitMinutes = null;
 let perQuestionTimeMinutes = initialQuestionTimeLimit;
 let selectedQuestionCount = totalAvailable;
 let questionSequence = [];
+let questionPartSequence = [];
 let sequencePosition = 0;
 let activeQuestionPresentation = "multiple-choice";
 let currentQuestionPresentation = "multiple-choice";
 let currentShortAnswerQuestion = null;
 let shortAnswerModelLoadPromise = null;
+let multiPartAnswers = [];
+let multiPartIndex = 0;
+let multiPartAdvanceTimer = null;
 let current = null;
 let currentQuestionIndex = null;
 let cheatAlwaysRightAnswer = false;
@@ -2111,23 +2121,37 @@ function avoidRepeatedLautestCorrectAnswerPosition(answerOrder, correctIndex) {
 
 function buildQuestionSequence() {
 	const originalSequence = bank.map((_, index) => index);
+	let selectedSequence;
 
 	if (!forceStaticQuestionOrder && orderMode === "random") {
-		questionSequence = shuffle(originalSequence);
+		selectedSequence = shuffle(originalSequence);
 		if (
 			originalSequence.length > 1 &&
-			questionSequence.every(
+			selectedSequence.every(
 				(value, index) => value === originalSequence[index],
 			)
 		) {
-			questionSequence = buildQuestionSequence();
+			buildQuestionSequence();
 			return;
 		}
 	} else {
-		questionSequence = originalSequence;
+		selectedSequence = originalSequence;
 	}
 
-	questionSequence = questionSequence.slice(0, selectedQuestionCount);
+	selectedSequence = selectedSequence.slice(0, selectedQuestionCount);
+	if (partyModeRequested) {
+		const expanded = window.QuizHubPartyQuestion.expandMultiPartSequence(
+			selectedSequence,
+			bank,
+		);
+		questionSequence = expanded.questionSequence;
+		questionPartSequence = expanded.questionPartSequence;
+		selectedQuestionCount = questionSequence.length;
+		countInput.value = String(selectedQuestionCount);
+	} else {
+		questionSequence = selectedSequence;
+		questionPartSequence = new Array(questionSequence.length).fill(null);
+	}
 	sequencePosition = 0;
 }
 
@@ -2231,7 +2255,7 @@ function updateMeta() {
 	if (scoreDisplay) {
 		const maximumScore = getMaximumPossibleScore();
 		scoreDisplay.textContent =
-			supportsQuestionPresentation && quizStarted
+			(supportsQuestionPresentation || supportsMultiPartScoring) && quizStarted
 				? `Score: ${score} / ${maximumScore}`
 				: `Score: ${score}`;
 	}
@@ -2281,12 +2305,25 @@ function getQuestionPresentation(position = sequencePosition) {
 }
 
 function getMaximumPossibleScore() {
-	if (!supportsQuestionPresentation || !questionSequence.length) {
+	if (
+		(!supportsQuestionPresentation && !supportsMultiPartScoring) ||
+		!questionSequence.length
+	) {
 		return selectedQuestionCount;
 	}
 	return questionSequence.reduce(
-		(maximum, _questionIndex, position) =>
-			maximum + (getQuestionPresentation(position) === "short-answer" ? 3 : 1),
+		(maximum, questionIndex, position) => {
+			if (window.QuizHubMultiPart.isQuestion(bank[questionIndex])) {
+				return maximum + window.QuizHubMultiPart.getMaximumPoints(bank[questionIndex]);
+			}
+			return (
+				maximum +
+				(supportsQuestionPresentation &&
+				getQuestionPresentation(position) === "short-answer"
+					? 3
+					: 1)
+			);
+		},
 		0,
 	);
 }
@@ -2670,10 +2707,29 @@ function createPartyAvatar(player, className) {
 	return avatar;
 }
 
+function showPartyTurn(player, rolling = false) {
+	if (!partyTurn) return;
+	partyTurn.replaceChildren();
+	partyTurn.hidden = !player;
+	partyTurn.classList.toggle("rolling", rolling);
+	if (!player) return;
+
+	const avatar = createPartyAvatar(player, "party-turn-avatar");
+	avatar.setAttribute("aria-hidden", "true");
+	const label = document.createElement("span");
+	label.textContent = rolling ? "Choosing player…" : `${player.name}'s turn`;
+	partyTurn.append(avatar, label);
+}
+
 function setPartyAnswerAvailability(available) {
 	answersEl.querySelectorAll(".answer").forEach((button) => {
 		button.disabled = !available;
 	});
+	multiPartBuilder
+		.querySelectorAll("button, textarea")
+		.forEach((control) => {
+			control.disabled = !available;
+		});
 	skipButton.disabled = !available;
 }
 
@@ -2873,6 +2929,9 @@ function renderCompetitionControls() {
 		bounty: 0,
 	};
 	const canUsePowerup = !answered && !competitionPowerupPending;
+	const writtenResponseRound =
+		current?.interaction?.type === "party-multi-part" &&
+		current.interaction.part.type === "written";
 	const captchaActive =
 		(competitionRoomSnapshot?.captchaPlayerIds?.length || 0) > 0;
 	competitionPowerupCatalog
@@ -2885,6 +2944,8 @@ function renderCompetitionControls() {
 				(powerup === "icey" && targets.length === 0) ||
 				(powerup === "split" &&
 					(competitionRemovedAnswers.length > 0 || answerCount !== 4)) ||
+				(writtenResponseRound &&
+					["copycat", "scramble", "split", "switch"].includes(powerup)) ||
 				(powerup === "shield" && ownPlayer?.competitionShield === true) ||
 				(powerup === "scramble" && scrambleActive) ||
 				(powerup === "ghost" && targets.length === 0) ||
@@ -3480,6 +3541,20 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 	partyStartPending = false;
 	beginButton.disabled = !partyHost;
 	questionSequence = config.questionSequence.slice();
+	questionPartSequence = Array.isArray(config.questionPartSequence)
+		? config.questionPartSequence.slice()
+		: new Array(questionSequence.length).fill(null);
+	if (
+		questionPartSequence.length !== questionSequence.length ||
+		questionPartSequence.some(
+			(partIndex) =>
+				partIndex !== null &&
+				(!Number.isInteger(partIndex) || partIndex < 0),
+		)
+	) {
+		setupError.textContent = "The host sent an invalid multi-part question sequence.";
+		return;
+	}
 	selectedQuestionCount = questionSequence.length;
 	countInput.value = String(selectedQuestionCount);
 	orderMode =
@@ -3569,6 +3644,11 @@ function startNetworkQuiz(config, roomSnapshot = null) {
 			answersEl.querySelectorAll(".answer").forEach((button) => {
 				button.disabled = true;
 			});
+			multiPartBuilder
+				.querySelectorAll("button, textarea")
+				.forEach((control) => {
+					control.disabled = true;
+				});
 			skipButton.disabled = true;
 			feedback.textContent =
 				"Your answer is locked in. Waiting for the other players…";
@@ -3596,6 +3676,8 @@ function displayNetworkQuestion(message) {
 		message.questionNumber < 0 ||
 		message.questionNumber >= questionSequence.length ||
 		questionSequence[message.questionNumber] !== message.questionIndex ||
+		(message.partIndex ?? null) !==
+			(questionPartSequence[message.questionNumber] ?? null) ||
 		!bank[message.questionIndex]
 	) {
 		setupError.textContent =
@@ -3626,8 +3708,13 @@ function displayNetworkQuestion(message) {
 	currentQuestionIndex = message.questionIndex;
 	partyChoices = [];
 	try {
+		const partyRoundQuestion =
+			window.QuizHubPartyQuestion.getPartyRoundQuestion(
+				bank[currentQuestionIndex],
+				questionPartSequence[message.questionNumber] ?? null,
+			);
 		current = window.QuizHubPartyQuestion.getNetworkQuestion(
-			bank[currentQuestionIndex],
+			partyRoundQuestion,
 			bank,
 			currentQuestionIndex,
 			partyRoomCode,
@@ -3664,6 +3751,11 @@ function displayNetworkQuestion(message) {
 		answersEl.querySelectorAll(".answer").forEach((button) => {
 			button.disabled = true;
 		});
+		multiPartBuilder
+			.querySelectorAll("button, textarea")
+			.forEach((control) => {
+				control.disabled = true;
+			});
 		skipButton.disabled = true;
 		nextButton.disabled = true;
 	} else {
@@ -3671,15 +3763,24 @@ function displayNetworkQuestion(message) {
 	}
 }
 
-function lockNetworkAnswerUi(selectedIndex) {
+function lockNetworkAnswerUi(selectedIndex, writtenResponse = null) {
 	answered = true;
 	stopQuestionTimer();
 	if (selectedIndex !== null) {
 		const ownChoice = partyChoices.find(
 			(choice) => choice.playerId === partyPlayerId,
 		);
-		if (ownChoice) ownChoice.selectedIndex = selectedIndex;
-		else partyChoices.push({ playerId: partyPlayerId, selectedIndex });
+		if (ownChoice) {
+			ownChoice.selectedIndex = selectedIndex;
+			if (typeof writtenResponse === "string")
+				ownChoice.writtenResponse = writtenResponse;
+		} else {
+			partyChoices.push({
+				playerId: partyPlayerId,
+				selectedIndex,
+				...(typeof writtenResponse === "string" ? { writtenResponse } : {}),
+			});
+		}
 		const selectedButton = answersEl.querySelector(
 			`.answer[data-original-index="${selectedIndex}"]`,
 		);
@@ -3694,6 +3795,11 @@ function lockNetworkAnswerUi(selectedIndex) {
 			button.classList.add("party-answer-locked");
 		}
 	});
+	multiPartBuilder
+		.querySelectorAll("button, textarea")
+		.forEach((control) => {
+			control.disabled = true;
+		});
 	skipButton.disabled = true;
 	nextButton.disabled = true;
 	feedback.textContent = "Answer locked in. Waiting for the other players…";
@@ -3701,16 +3807,19 @@ function lockNetworkAnswerUi(selectedIndex) {
 	renderCompetitionControls();
 }
 
-function submitNetworkAnswer(selectedIndex) {
+function submitNetworkAnswer(selectedIndex, writtenResponse = null) {
 	if (!quizStarted || quizEnded || answered) return;
 	networkAnswerPending = true;
-	lockNetworkAnswerUi(selectedIndex);
+	lockNetworkAnswerUi(selectedIndex, writtenResponse);
 	partyConnection
 		.send({
 			type: "answer",
 			code: partyRoomCode,
 			questionNumber: questionNumber - 1,
 			answerIndex: selectedIndex,
+			...(typeof writtenResponse === "string"
+				? { writtenResponse }
+				: {}),
 		})
 		.catch((error) => {
 			networkAnswerPending = false;
@@ -3718,6 +3827,11 @@ function submitNetworkAnswer(selectedIndex) {
 			answersEl.querySelectorAll(".answer").forEach((button) => {
 				button.disabled = button.hidden;
 			});
+			multiPartBuilder
+				.querySelectorAll("button, textarea")
+				.forEach((control) => {
+					control.disabled = false;
+				});
 			renderCompetitionControls();
 			setupError.textContent = `Could not submit answer: ${error.message}`;
 		});
@@ -3738,6 +3852,11 @@ function skipNetworkQuestion() {
 	answersEl.querySelectorAll(".answer").forEach((button) => {
 		button.disabled = true;
 	});
+	multiPartBuilder
+		.querySelectorAll("button, textarea")
+		.forEach((control) => {
+			control.disabled = true;
+		});
 	skipButton.disabled = true;
 	nextButton.disabled = true;
 	feedback.textContent = "Skipping this question for everyone…";
@@ -3755,6 +3874,11 @@ function skipNetworkQuestion() {
 			answersEl.querySelectorAll(".answer").forEach((button) => {
 				button.disabled = false;
 			});
+			multiPartBuilder
+				.querySelectorAll("button, textarea")
+				.forEach((control) => {
+					control.disabled = false;
+				});
 			skipButton.disabled = false;
 			feedback.textContent = "";
 			feedback.className = "feedback";
@@ -3773,6 +3897,12 @@ function revealNetworkQuestion(message) {
 	partyChoices = message.answers.map((entry) => ({
 		playerId: entry.playerId,
 		selectedIndex: entry.selectedIndex,
+		...(typeof entry.writtenResponse === "string"
+			? { writtenResponse: entry.writtenResponse }
+			: {}),
+		...(Number.isFinite(entry.pointsEarned)
+			? { pointsEarned: entry.pointsEarned }
+			: {}),
 	}));
 	message.answers.forEach((entry) => {
 		const player = partyPlayers.find(
@@ -3815,15 +3945,27 @@ function revealNetworkQuestion(message) {
 		}
 		updatePartyAnswerMarker(button);
 	});
+	multiPartBuilder
+		.querySelectorAll("button, textarea")
+		.forEach((control) => {
+			control.disabled = true;
+		});
 	const ownAnswer = message.answers.find(
 		(entry) => entry.playerId === partyPlayerId,
 	);
 	const ownPlayer = partyPlayers.find((player) => player.id === partyPlayerId);
 	if (ownAnswer && ownAnswer.selectedIndex !== null) {
 		if (ownAnswer.correct) playCorrectAnswerFeedback();
+		else if (ownAnswer.pointsEarned > 0) playSound("correct");
 		else playSound("incorrect");
 	}
-	const correctAnswer = current.a[message.correctIndex];
+	const currentPart = getPartyRoundPart();
+	const correctAnswer = currentPart
+		? getPartyRoundCorrectAnswer()
+		: current.a[message.correctIndex];
+	const historyQuestion = currentPart
+		? getPartyHistoryQuestion()
+		: current.q;
 	const correctCount = message.answers.filter((entry) => entry.correct).length;
 	updatePartyComboStreaks(
 		message.answers
@@ -3834,19 +3976,20 @@ function revealNetworkQuestion(message) {
 			.map((entry) => entry.playerId),
 	);
 	history.push({
-		question: current.q,
+		question: historyQuestion,
 		questionIndex: currentQuestionIndex,
 		selected:
 			!ownAnswer || ownAnswer.selectedIndex === null
 				? ""
-				: current.a[ownAnswer.selectedIndex],
+				: ownAnswer.writtenResponse ??
+					current.a[ownAnswer.selectedIndex],
 		correctAnswer,
 		correct: ownAnswer?.correct === true,
 		skipped: ownAnswer?.selectedIndex === null,
 		timedOut: false,
 	});
 	partyHistory.push({
-		question: current.q,
+		question: historyQuestion,
 		correctAnswer,
 		selections: message.answers.map((entry) => {
 			const player = partyPlayers.find(
@@ -3856,8 +3999,12 @@ function revealNetworkQuestion(message) {
 				playerId: entry.playerId,
 				playerName: player?.name || "",
 				selected:
-					entry.selectedIndex === null ? "" : current.a[entry.selectedIndex],
+					entry.writtenResponse ??
+					(entry.selectedIndex === null
+						? ""
+						: current.a[entry.selectedIndex]),
 				correct: entry.correct === true,
+				pointsEarned: entry.pointsEarned || 0,
 			};
 		}),
 		timedOut: false,
@@ -3878,7 +4025,7 @@ function revealNetworkQuestion(message) {
 				: "";
 	const answeringPlayerCount = message.answers.length;
 	feedback.textContent = `${correctCount} of ${answeringPlayerCount} players answered correctly. Correct answer: ${formatPowerText(correctAnswer)}.${pointsMessage}`;
-	feedback.className = `motivation visible ${ownAnswer?.correct ? "right" : "wrong"}`;
+	feedback.className = `motivation visible ${ownAnswer?.correct || ownPoints > 0 ? "right" : "wrong"}`;
 	competitionDecisionLocked = true;
 	renderCompetitionControls();
 	nextButton.disabled = !canControlPartyQuiz;
@@ -3957,6 +4104,26 @@ function assignNextPartyPlayer() {
 	}, 75);
 }
 
+function getPartyRoundPart() {
+	return current?.interaction?.type === "party-multi-part"
+		? current.interaction.part
+		: null;
+}
+
+function getPartyHistoryQuestion() {
+	const part = getPartyRoundPart();
+	if (!part) return current.q;
+	return `${current.q} — Part ${current.interaction.partIndex + 1} of ${current.interaction.totalParts}: ${part.prompt}`;
+}
+
+function getPartyRoundCorrectAnswer() {
+	const part = getPartyRoundPart();
+	if (!part) return current.a[current.c];
+	return part.type === "multiple-choice"
+		? part.options[part.correctIndex]
+		: part.answer;
+}
+
 function finishPartyQuestion(timedOut = false) {
 	if (!partyModeActive || answered || quizEnded) return;
 	if (partyTurnTimer !== null) {
@@ -3972,33 +4139,52 @@ function finishPartyQuestion(timedOut = false) {
 	partyCurrentPlayer = null;
 	stopQuestionTimer();
 	answered = true;
+	multiPartBuilder
+		.querySelectorAll("button, textarea")
+		.forEach((control) => {
+			control.disabled = true;
+		});
 	let correctThisQuestion = 0;
+	let pointsThisQuestion = 0;
 	partyChoices.forEach((choice) => {
 		if (choice.selectedIndex === current.c) {
-			const player = partyPlayers.find((entry) => entry.id === choice.playerId);
-			if (player) {
-				player.score++;
-				correctThisQuestion++;
-			}
+			correctThisQuestion++;
 		}
+		const player = partyPlayers.find((entry) => entry.id === choice.playerId);
+		const pointsEarned =
+			Number.isFinite(choice.pointsEarned)
+				? choice.pointsEarned
+				: choice.selectedIndex === current.c
+					? 1
+					: 0;
+		if (player) player.score += pointsEarned;
+		pointsThisQuestion += pointsEarned;
 	});
-	if (correctThisQuestion > 0) score += correctThisQuestion;
+	score += pointsThisQuestion;
 	updatePartyComboStreaks(
 		partyChoices
 			.filter((choice) => choice.selectedIndex === current.c)
 			.map((choice) => choice.playerId),
 	);
 	partyHistory.push({
-		question: current.q,
-		correctAnswer: current.a[current.c],
+		question: getPartyHistoryQuestion(),
+		correctAnswer: getPartyRoundCorrectAnswer(),
 		selections: partyChoices.map((choice) => {
 			const player = partyPlayers.find((entry) => entry.id === choice.playerId);
 			return {
 				playerId: choice.playerId,
 				playerName: player ? player.name : "",
 				selected:
-					choice.selectedIndex === null ? "" : current.a[choice.selectedIndex],
+					choice.writtenResponse ??
+					(choice.selectedIndex === null
+						? ""
+						: current.a[choice.selectedIndex]),
 				correct: choice.selectedIndex === current.c,
+				pointsEarned: Number.isFinite(choice.pointsEarned)
+					? choice.pointsEarned
+					: choice.selectedIndex === current.c
+						? 1
+						: 0,
 			};
 		}),
 		timedOut,
@@ -4017,7 +4203,7 @@ function finishPartyQuestion(timedOut = false) {
 		}
 		updatePartyAnswerMarker(button);
 	});
-	feedback.textContent = `${correctThisQuestion} player${correctThisQuestion === 1 ? "" : "s"} got it right. Correct answer: ${formatPowerText(current.a[current.c])}`;
+	feedback.textContent = `${correctThisQuestion} player${correctThisQuestion === 1 ? "" : "s"} got it right. Correct answer: ${formatPowerText(getPartyRoundCorrectAnswer())}`;
 	feedback.className = "motivation visible";
 	nextButton.disabled = false;
 	skipButton.disabled = true;
@@ -4025,7 +4211,7 @@ function finishPartyQuestion(timedOut = false) {
 	updateMeta();
 }
 
-function recordPartySelection(selectedIndex) {
+function recordPartySelection(selectedIndex, writtenResponse = null, pointsEarned = null) {
 	if (
 		!quizStarted ||
 		quizEnded ||
@@ -4035,7 +4221,12 @@ function recordPartySelection(selectedIndex) {
 	)
 		return;
 	const player = partyCurrentPlayer;
-	partyChoices.push({ playerId: player.id, selectedIndex });
+	partyChoices.push({
+		playerId: player.id,
+		selectedIndex,
+		...(typeof writtenResponse === "string" ? { writtenResponse } : {}),
+		...(Number.isFinite(pointsEarned) ? { pointsEarned } : {}),
+	});
 	partyTurns = partyTurns.filter((id) => id !== player.id);
 	if (selectedIndex !== null) {
 		const button = answersEl.querySelector(
@@ -5342,6 +5533,300 @@ function fitCompGFXQuestionTitle() {
 	questionTitle.style.fontSize = `${bestFit}px`;
 }
 
+function isMultiPartQuestion(question = current) {
+	return (
+		window.QuizHubMultiPart.isQuestion(question) &&
+		!partyModeActive &&
+		!networkPartyActive
+	);
+}
+
+function isPartyMultiPartQuestion(question = current) {
+	return question?.interaction?.type === "party-multi-part" && partyModeActive;
+}
+
+function renderPartyMultiPartPart() {
+	const { part, partIndex, totalParts } = current.interaction;
+	const wrapper = document.createElement("article");
+	wrapper.className = "multi-part-step";
+
+	const progress = document.createElement("p");
+	progress.className = "multi-part-progress";
+	progress.textContent = `PART ${partIndex + 1} OF ${totalParts}`;
+	const prompt = document.createElement("h2");
+	prompt.className = "multi-part-prompt";
+	prompt.textContent = part.prompt;
+	wrapper.append(progress, prompt);
+
+	const submitAnswer = (selectedIndex, response = null, pointsEarned = null) => {
+		if (networkPartyActive) {
+			submitNetworkAnswer(selectedIndex, response);
+		} else {
+			recordPartySelection(selectedIndex, response, pointsEarned);
+		}
+	};
+
+	if (part.type === "multiple-choice") {
+		const options = document.createElement("div");
+		options.className = "multi-part-options";
+		part.options.forEach((option, index) => {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.className = "multi-part-option";
+			button.textContent = option;
+			button.addEventListener("click", () => submitAnswer(index));
+			options.appendChild(button);
+		});
+		wrapper.appendChild(options);
+	} else {
+		const input = document.createElement("textarea");
+		input.className = "multi-part-written-input";
+		input.rows = 3;
+		input.autocomplete = "off";
+		input.setAttribute("aria-label", part.prompt);
+		input.placeholder = "Write your response…";
+		const status = document.createElement("p");
+		status.className = "multi-part-status";
+		status.setAttribute("aria-live", "polite");
+		const submit = document.createElement("button");
+		submit.type = "button";
+		submit.className = "control multi-part-submit";
+		submit.textContent = "SUBMIT RESPONSE";
+		submit.addEventListener("click", () => {
+			const response = input.value.trim();
+			if (!response) {
+				status.textContent = "Write a response before continuing.";
+				status.classList.add("is-incorrect");
+				input.focus();
+				return;
+			}
+			const result = window.QuizHubMultiPart.gradePart(part, response);
+			submitAnswer(
+				result.correct ? 0 : 1,
+				response,
+				result.points,
+			);
+		});
+		input.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+				event.preventDefault();
+				submit.click();
+			}
+		});
+		wrapper.append(input, submit, status);
+	}
+
+	multiPartBuilder.replaceChildren(wrapper);
+	if (part.type === "written") {
+		wrapper.querySelector("textarea")?.focus();
+	} else {
+		wrapper.querySelector("button")?.focus();
+	}
+}
+
+function renderMultiPartPart() {
+	const parts = current.interaction.parts;
+	const part = parts[multiPartIndex];
+	const wrapper = document.createElement("article");
+	wrapper.className = "multi-part-step";
+
+	const progress = document.createElement("p");
+	progress.className = "multi-part-progress";
+	progress.textContent = `PART ${multiPartIndex + 1} OF ${parts.length}`;
+
+	const prompt = document.createElement("h2");
+	prompt.className = "multi-part-prompt";
+	prompt.textContent = part.prompt;
+	wrapper.append(progress, prompt);
+
+	const status = document.createElement("p");
+	status.className = "multi-part-status";
+	status.setAttribute("aria-live", "polite");
+
+	const recordResponse = (response, displayResponse) => {
+		if (answered || multiPartAdvanceTimer !== null) return;
+		const result = window.QuizHubMultiPart.gradePart(part, response);
+		multiPartAnswers[multiPartIndex] = {
+			response: displayResponse,
+			points: result.points,
+			maxPoints: result.maxPoints,
+			correct: result.correct,
+		};
+		status.textContent = result.correct
+			? "Correct. Moving to the next part…"
+			: `Not quite. ${part.type === "multiple-choice" ? part.options[part.correctIndex] : part.answer}`;
+		if (!result.correct && part.explanation) {
+			status.textContent += ` ${part.explanation}`;
+		}
+		status.classList.toggle("is-correct", result.correct);
+		status.classList.toggle("is-incorrect", !result.correct);
+		wrapper.querySelectorAll("button, textarea").forEach((control) => {
+			control.disabled = true;
+		});
+		wrapper.appendChild(status);
+		multiPartAdvanceTimer = window.setTimeout(() => {
+			multiPartAdvanceTimer = null;
+			if (multiPartIndex + 1 === parts.length) {
+				finishMultiPartQuestion();
+				return;
+			}
+			const reduceMotion =
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const showNextPart = () => {
+				if (answered || quizEnded) return;
+				multiPartIndex++;
+				renderMultiPartPart();
+			};
+			if (reduceMotion || typeof wrapper.animate !== "function") {
+				showNextPart();
+				return;
+			}
+			const animation = wrapper.animate(
+				[
+					{ opacity: 1, transform: "translateY(0)" },
+					{ opacity: 0, transform: "translateY(-10px)" },
+				],
+				{ duration: 180, easing: "ease-in", fill: "forwards" },
+			);
+			animation.onfinish = showNextPart;
+		}, 650);
+	};
+
+	if (part.type === "multiple-choice") {
+		const options = document.createElement("div");
+		options.className = "multi-part-options";
+		part.options.forEach((option, index) => {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.className = "multi-part-option";
+			button.textContent = option;
+			button.addEventListener("click", () => recordResponse(index, option));
+			options.appendChild(button);
+		});
+		wrapper.appendChild(options);
+	} else {
+		const input = document.createElement("textarea");
+		input.className = "multi-part-written-input";
+		input.rows = 3;
+		input.autocomplete = "off";
+		input.setAttribute("aria-label", part.prompt);
+		input.placeholder = "Write your response…";
+		const submit = document.createElement("button");
+		submit.type = "button";
+		submit.className = "control multi-part-submit";
+		submit.textContent = "CHECK RESPONSE";
+		submit.addEventListener("click", () => {
+			const response = input.value.trim();
+			if (!response) {
+				status.textContent = "Write a response before continuing.";
+				status.classList.add("is-incorrect");
+				wrapper.appendChild(status);
+				input.focus();
+				return;
+			}
+			recordResponse(response, response);
+		});
+		input.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+				event.preventDefault();
+				submit.click();
+			}
+		});
+		wrapper.append(input, submit);
+	}
+
+	multiPartBuilder.replaceChildren(wrapper);
+	if (part.type === "written") {
+		wrapper.querySelector("textarea")?.focus();
+	} else {
+		wrapper.querySelector("button")?.focus();
+	}
+}
+
+function finishMultiPartQuestion({ skipped = false, timedOut = false } = {}) {
+	if (answered || !isMultiPartQuestion()) return;
+	if (multiPartAdvanceTimer !== null) {
+		window.clearTimeout(multiPartAdvanceTimer);
+		multiPartAdvanceTimer = null;
+	}
+	stopQuestionTimer();
+	answered = true;
+
+	const parts = current.interaction.parts;
+	const maximumPoints = window.QuizHubMultiPart.getMaximumPoints(current);
+	const points = multiPartAnswers.reduce(
+		(total, response) => total + (response?.points || 0),
+		0,
+	);
+	const correct = multiPartAnswers.length === parts.length &&
+		multiPartAnswers.every((response) => response?.correct);
+	if (correct) {
+		combo++;
+		longestCombo = Math.max(longestCombo, combo);
+		if (combo > 1) showComboPopup();
+		playCorrectAnswerFeedback();
+	} else {
+		resetComboAfterIncorrectAnswer();
+		if (!skipped && !timedOut) {
+			playSound(points > 0 ? "correct" : "incorrect");
+		}
+	}
+	score += points;
+
+	history.push({
+		question: current.q,
+		questionIndex: currentQuestionIndex,
+		selected: parts
+			.map((part, index) => `${part.prompt}\n${multiPartAnswers[index]?.response || ""}`)
+			.join("\n\n"),
+		correctAnswer: parts
+			.map((part) =>
+				`${part.prompt}\n${part.type === "multiple-choice" ? part.options[part.correctIndex] : part.answer}`,
+			)
+			.join("\n\n"),
+		correct,
+		skipped,
+		timedOut,
+		questionPresentation: "multi-part",
+		points,
+		maxPoints: maximumPoints,
+	});
+
+	multiPartBuilder.replaceChildren();
+	const summary = document.createElement("p");
+	summary.className = "multi-part-summary";
+	summary.textContent = `${points} of ${maximumPoints} points`;
+	const review = document.createElement("ol");
+	review.className = "multi-part-review";
+	parts.forEach((part, index) => {
+		const response = multiPartAnswers[index];
+		const item = document.createElement("li");
+		const prompt = document.createElement("strong");
+		prompt.textContent = part.prompt;
+		const answer = document.createElement("p");
+		answer.textContent = `Answer: ${part.type === "multiple-choice" ? part.options[part.correctIndex] : part.answer}`;
+		const partScore = document.createElement("span");
+		partScore.textContent = `${response?.points || 0}/${response?.maxPoints || window.QuizHubMultiPart.getPartMaximumPoints(part)} points`;
+		item.append(prompt, answer, partScore);
+		review.appendChild(item);
+	});
+	multiPartBuilder.append(summary, review);
+	feedback.textContent = skipped
+		? `Skipped — ${points}/${maximumPoints} points earned. Review the answers above.`
+		: timedOut
+			? `Time expired — ${points}/${maximumPoints} points earned. Review the answers above.`
+			: `${points}/${maximumPoints} points earned across ${parts.length} parts.`;
+	feedback.className = `motivation visible ${correct ? "right" : "wrong"}`;
+	nextButton.disabled = false;
+	skipButton.disabled = true;
+	skipButton.classList.remove("skip-show");
+	skipButton.classList.add("skip-hidden", "animate-hide");
+	skipButton.style.setProperty("opacity", "0", "important");
+	skipButton.style.setProperty("visibility", "hidden", "important");
+	skipButton.style.setProperty("pointer-events", "none", "important");
+	updateMeta();
+}
+
 function showQuestionTitle() {
 	if (!questionTitle || !current) return;
 	const questionText =
@@ -5841,11 +6326,15 @@ function renderQuestion(
 	const useNumericAnswerBuilder = isNumericAnswerQuestion();
 	const useMultiSelectAnswerBuilder = isMultiSelectAnswerQuestion();
 	const usePiskelPracticeBuilder = isPiskelPracticeQuestion();
+	const useMultiPartAnswerBuilder = isMultiPartQuestion();
+	const usePartyMultiPartAnswerBuilder = isPartyMultiPartQuestion();
 	shortAnswerBuilder.hidden = !useShortAnswer;
 	shortAnswerInput.value = "";
 	shortAnswerInput.disabled = false;
 	shortAnswerSubmit.disabled = false;
 	shortAnswerStatus.textContent = "";
+	multiPartBuilder.hidden =
+		!useMultiPartAnswerBuilder && !usePartyMultiPartAnswerBuilder;
 	openglBuilder.hidden = !useOpenGLBuilder;
 	tableAnswerBuilder.hidden = !useMeshTableBuilder;
 	statisticsSetBuilder.hidden = !useStatisticsSetBuilder;
@@ -5859,13 +6348,23 @@ function renderQuestion(
 		useStatisticsSetBuilder ||
 		useNumericAnswerBuilder ||
 		useMultiSelectAnswerBuilder ||
-		usePiskelPracticeBuilder;
+		usePiskelPracticeBuilder ||
+		useMultiPartAnswerBuilder ||
+		usePartyMultiPartAnswerBuilder;
 	if (useOpenGLBuilder) resetOpenGLBuilder();
 	if (useMeshTableBuilder) resetMeshTableBuilder();
 	if (useStatisticsSetBuilder) resetStatisticsSetBuilder();
 	if (useNumericAnswerBuilder) resetNumericAnswerBuilder();
 	if (useMultiSelectAnswerBuilder) resetMultiSelectAnswerBuilder();
 	if (usePiskelPracticeBuilder) resetPiskelPracticeBuilder();
+	if (useMultiPartAnswerBuilder) {
+		multiPartAnswers = [];
+		multiPartIndex = 0;
+		if (multiPartAdvanceTimer !== null) {
+			window.clearTimeout(multiPartAdvanceTimer);
+			multiPartAdvanceTimer = null;
+		}
+	}
 	answersEl.innerHTML = "";
 	const answerLabels = [
 		"A",
@@ -5961,7 +6460,11 @@ function renderQuestion(
 	}
 
 	const firstAnswer = answersEl.querySelector(".answer");
-	if (useOpenGLBuilder) {
+	if (usePartyMultiPartAnswerBuilder) {
+		renderPartyMultiPartPart();
+	} else if (useMultiPartAnswerBuilder) {
+		renderMultiPartPart();
+	} else if (useOpenGLBuilder) {
 		openglBuilder.querySelector("[data-transform-add]:not(:disabled)")?.focus();
 	} else if (useMeshTableBuilder) {
 		tableAnswerScroll.querySelector("input")?.focus();
@@ -6076,14 +6579,20 @@ function loadQuestion() {
 
 	currentQuestionIndex = questionIndex;
 	try {
+		const partyRoundQuestion = partyModeRequested
+			? window.QuizHubPartyQuestion.getPartyRoundQuestion(
+					bank[questionIndex],
+					questionPartSequence[sequencePosition] ?? null,
+				)
+			: bank[questionIndex];
 		current = networkPartyActive
 			? window.QuizHubPartyQuestion.getNetworkQuestion(
-					bank[questionIndex],
+					partyRoundQuestion,
 					bank,
 					questionIndex,
 					partyRoomCode,
 				)
-			: bank[questionIndex];
+			: partyRoundQuestion;
 	} catch (error) {
 		setupError.textContent = error.message;
 		return;
@@ -6111,6 +6620,15 @@ function loadQuestion() {
 				questionIndex: currentQuestionIndex,
 				answerOrder,
 				correctIndex: current.c,
+				...(current.interaction?.type === "party-multi-part"
+					? {
+							partIndex: current.interaction.partIndex,
+							partType: current.interaction.part.type,
+							...(current.interaction.part.type === "written"
+								? { writtenPart: current.interaction.part }
+								: {}),
+						}
+					: {}),
 			})
 			.catch((error) => {
 				setupError.textContent = `Could not send question to the room: ${error.message}`;
@@ -6172,7 +6690,7 @@ function finishQuiz(reason = "complete") {
 		category,
 		quizType: requestedQuiz || "reviewQuiz",
 		score,
-		...(supportsQuestionPresentation
+		...(supportsQuestionPresentation || supportsMultiPartScoring
 			? { maxScore: getMaximumPossibleScore() }
 			: {}),
 		longestCombo,
@@ -6233,6 +6751,13 @@ function revealQuestion(
 	shortAnswerResult = null,
 ) {
 	if (answered || quizEnded) return;
+	if (isMultiPartQuestion()) {
+		finishMultiPartQuestion({
+			skipped: resultType === "skip",
+			timedOut: resultType === "timeout",
+		});
+		return;
+	}
 	if (isOpenGLBuilderQuestion()) {
 		finishOpenGLResponse(resultType, false);
 		return;
@@ -6463,6 +6988,10 @@ function skip() {
 		recordPartySelection(null);
 		return;
 	}
+	if (isMultiPartQuestion()) {
+		finishMultiPartQuestion({ skipped: true });
+		return;
+	}
 	revealQuestion("skip");
 }
 
@@ -6522,6 +7051,11 @@ function handleNetworkGameOver(message) {
 		answersEl.querySelectorAll(".answer").forEach((button) => {
 			button.disabled = true;
 		});
+		multiPartBuilder
+			.querySelectorAll("button, textarea")
+			.forEach((control) => {
+				control.disabled = true;
+			});
 		nextButton.disabled = true;
 		skipButton.disabled = true;
 		quitButton.disabled = true;
@@ -6636,7 +7170,6 @@ function validateSetup() {
 			"There are no questions available in the selected sections.";
 		return false;
 	}
-
 	const requested = Number.parseInt(countInput.value, 10);
 	if (!Number.isFinite(requested) || requested < 1) {
 		setupError.textContent = "Choose at least 1 question.";
@@ -6713,6 +7246,7 @@ function beginQuiz() {
 		}
 		selectedQuestionCount = validIndexes.length;
 		questionSequence = validIndexes.slice();
+		questionPartSequence = new Array(questionSequence.length).fill(null);
 		sequencePosition = 0;
 	} else if (!validateSetup()) {
 		return;
@@ -6761,6 +7295,7 @@ function beginQuiz() {
 				code: partyRoomCode,
 				config: {
 					questionSequence,
+					questionPartSequence,
 					orderMode,
 					timeLimitMinutes,
 					perQuestionTimeMinutes,
@@ -7220,6 +7755,11 @@ if (networkPartyActive) {
 			button.disabled = true;
 			updatePartyAnswerMarker(button);
 		});
+		multiPartBuilder
+			.querySelectorAll("button, textarea")
+			.forEach((control) => {
+				control.disabled = true;
+			});
 		skipButton.disabled = true;
 		nextButton.disabled = true;
 		feedback.textContent =
@@ -7309,6 +7849,11 @@ if (networkPartyActive) {
 			answersEl.querySelectorAll(".answer").forEach((button) => {
 				button.disabled = button.hidden;
 			});
+			multiPartBuilder
+				.querySelectorAll("button, textarea")
+				.forEach((control) => {
+					control.disabled = false;
+				});
 			skipButton.disabled = !hostDisplayAnswerer;
 			feedback.textContent = message.message;
 			feedback.className = "motivation visible wrong";
@@ -7457,6 +8002,11 @@ if (networkPartyActive) {
 			answersEl.querySelectorAll(".answer").forEach((button) => {
 				button.disabled = true;
 			});
+			multiPartBuilder
+				.querySelectorAll("button, textarea")
+				.forEach((control) => {
+					control.disabled = true;
+				});
 			nextButton.disabled = true;
 			skipButton.disabled = true;
 		}

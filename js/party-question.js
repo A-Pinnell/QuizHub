@@ -20,6 +20,9 @@
 	}
 
 	function getNetworkQuestion(question, bank, questionIndex, partyRoomCode) {
+		if (question.interaction?.type === "party-multi-part") {
+			return question;
+		}
 		const answerEntries = question.a
 			.map((answer, index) => ({ answer, index }))
 			.filter((entry) => entry.answer !== "BLANK");
@@ -70,6 +73,49 @@
 			...question,
 			a: [...answers, ...candidates.slice(0, 4 - answers.length)],
 			c: correctPosition,
+		};
+	}
+
+	function expandMultiPartSequence(questionSequence, bank) {
+		const expanded = { questionSequence: [], questionPartSequence: [] };
+		questionSequence.forEach((questionIndex) => {
+			const parts = bank[questionIndex]?.interaction?.type === "multi-part"
+				? bank[questionIndex].interaction.parts
+				: null;
+			if (!Array.isArray(parts) || parts.length === 0) {
+				expanded.questionSequence.push(questionIndex);
+				expanded.questionPartSequence.push(null);
+				return;
+			}
+			parts.forEach((part, partIndex) => {
+				expanded.questionSequence.push(questionIndex);
+				expanded.questionPartSequence.push(partIndex);
+			});
+		});
+		return expanded;
+	}
+
+	function getPartyRoundQuestion(question, partIndex) {
+		if (partIndex === null || partIndex === undefined) return question;
+		const parts = question.interaction?.parts;
+		const part = Array.isArray(parts) ? parts[partIndex] : null;
+		if (!part) {
+			throw new Error("Could not locate the selected multi-part question part.");
+		}
+		const written = part.type === "written";
+		if (!written && part.type !== "multiple-choice") {
+			throw new Error("This multi-part question uses an unsupported answer type.");
+		}
+		return {
+			...question,
+			a: written ? ["Correct response", "Try again"] : [...part.options],
+			c: written ? 0 : part.correctIndex,
+			interaction: {
+				type: "party-multi-part",
+				part,
+				partIndex,
+				totalParts: parts.length,
+			},
 		};
 	}
 
@@ -141,6 +187,8 @@
 
 	return {
 		getNetworkQuestion,
+		expandMultiPartSequence,
+		getPartyRoundQuestion,
 		isValidAnswerOrder,
 		getAnswerButtonText,
 		getPlayerStanding,

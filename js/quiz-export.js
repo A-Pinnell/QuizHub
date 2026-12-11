@@ -96,6 +96,20 @@
 
 	function answerForQuestion(question) {
 		const interaction = question?.interaction;
+		if (
+			interaction?.type === "multi-part" &&
+			Array.isArray(interaction.parts)
+		) {
+			return interaction.parts
+				.map((part, index) => {
+					const answer =
+						part.type === "multiple-choice"
+							? part.options[part.correctIndex]
+							: part.answer;
+					return `Part ${index + 1}: ${answer}`;
+				})
+				.join(" | ");
+		}
 		if (Array.isArray(interaction?.correctTable)) {
 			const prefix = interaction.rowPrefix || "Row ";
 			return interaction.correctTable
@@ -194,14 +208,34 @@
 			const imageSize = image
 				? { width: image.width * imageScale, height: image.height * imageScale }
 				: null;
+			const multiPart = question.interaction?.type === "multi-part";
+			const multiPartLines = multiPart
+				? question.interaction.parts.flatMap((part, partIndex) => {
+						const lines = [`Part ${partIndex + 1}: ${part.prompt}`];
+						if (part.type === "multiple-choice") {
+							lines.push(
+								...part.options.map(
+									(option, optionIndex) =>
+										`  ${String.fromCharCode(65 + optionIndex)}. ${option}`,
+								),
+							);
+						} else {
+							lines.push("  Written response: ______________________________");
+						}
+						return lines.flatMap((line) => wrapText(line, 82));
+					})
+				: [];
 			const questionLines = wrapText(question.q, imageSize ? 48 : 89);
-			const optionLines = (question.a || []).flatMap((answer, optionIndex) =>
-				wrapText(`${String.fromCharCode(65 + optionIndex)}. ${answer}`, 82),
-			);
+			const optionLines = multiPart
+				? []
+				: (question.a || []).flatMap((answer, optionIndex) =>
+						wrapText(`${String.fromCharCode(65 + optionIndex)}. ${answer}`, 82),
+					);
 			const totalHeight =
 				Math.max(questionLines.length * 13, imageSize?.height || 0) +
-				(question.a || []).length * 3 +
-				optionLines.length * 12 +
+				(multiPart
+					? multiPartLines.length * 12 + question.interaction.parts.length * 3
+					: (question.a || []).length * 3 + optionLines.length * 12) +
 				(imageSize ? 18 : 15);
 			ensureQuestionSpace(totalHeight);
 			addText(page, margin, y, `${index + 1}.`, 10, "F2", "0.12 0.34 0.38");
@@ -224,19 +258,26 @@
 			}
 			y = Math.max(questionEnd, questionTop + (imageSize?.height || 0));
 			y += 3;
-			(question.a || []).forEach((answer, optionIndex) => {
-				y = textBlock(
-					`${String.fromCharCode(65 + optionIndex)}. ${answer}`,
-					margin + 32,
-					y,
-					82,
-					9,
-					"F1",
-					"0.19 0.22 0.24",
-					12,
-				);
-				y += 3;
-			});
+			if (multiPart) {
+				multiPartLines.forEach((line) => {
+					addText(page, margin + 32, y, line, 9, "F1", "0.19 0.22 0.24");
+					y += 12;
+				});
+			} else {
+				(question.a || []).forEach((answer, optionIndex) => {
+					y = textBlock(
+						`${String.fromCharCode(65 + optionIndex)}. ${answer}`,
+						margin + 32,
+						y,
+						82,
+						9,
+						"F1",
+						"0.19 0.22 0.24",
+						12,
+					);
+					y += 3;
+				});
+			}
 			y += 9;
 			if (y > lineBottom) addRule(page, margin + 24, y - 3, pageWidth - margin, "0.88 0.89 0.9");
 		}
@@ -453,7 +494,7 @@
 		let archivedBankPromise;
 		let activeTab = "quizhub";
 		let netHubLoaded = false;
-		const archivedCourseIds = new Set(["CompGFX", "DataSci", "SoftEngi"]);
+		const archivedCourseIds = new Set(["CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
 
 		function loadQuestionBank() {
 			if (windowObject.questionBank) return Promise.resolve(windowObject.questionBank);

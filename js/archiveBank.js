@@ -13801,7 +13801,7186 @@ window.archiveBank = {
 				i: "./assets/quizimages/lau-gfxfinalpractice/image14.png",
 			},
 		],
-	}
+	},
+	SocIndi: {
+		review2: {
+			"CHAPTER 5": [
+				{
+					q: "What does technological diffusion refer to?",
+					a: [
+						"The process through which technologies spread from their original sources to other settings",
+						"The process through which technologies become increasingly complex within their original industries",
+						"The process through which technologies are replaced by newer systems in established markets",
+						"The process through which technologies become restricted to their original countries of development",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is the exchange of foreign technologies important to technological advancement?",
+					a: [
+						"It allows countries to eliminate the need for domestic research and development",
+						"It provides ideas, tools, and materials that can support further technological development",
+						"It allows countries to replace their existing industries with imported manufacturing systems",
+						"It prevents domestic industries from developing competing technological alternatives",
+					],
+					c: 1,
+				},
+				{
+					q: "How did the adoption of Chinese inventions contribute to European technological development?",
+					a: [
+						"It allowed European countries to eliminate their dependence on agricultural production",
+						"It encouraged European countries to abandon existing manufacturing techniques",
+						"It provided technologies that supported navigation, communication, and military development",
+						"It allowed European countries to restrict the movement of technological knowledge",
+					],
+					c: 2,
+				},
+				{
+					q: "What contributed to China's historical reluctance to adopt foreign technologies?",
+					a: [
+						"A shortage of domestic resources made foreign equipment difficult to maintain",
+						"Foreign technologies were generally considered too expensive for Chinese industries",
+						"Domestic industries lacked the organizational structures needed to manufacture imported goods",
+						"A belief in China's own cultural and technological superiority discouraged foreign influences",
+					],
+					c: 3,
+				},
+				{
+					q: "What characterized Japan's approach to technological development following the Meiji Restoration?",
+					a: [
+						"Importing foreign technologies and improving them through domestic industrial experience",
+						"Rejecting foreign machinery and concentrating exclusively on traditional production methods",
+						"Limiting industrial development until domestic inventions replaced foreign manufacturing systems",
+						"Purchasing foreign products without developing the skills needed to manufacture them",
+					],
+					c: 0,
+				},
+				{
+					q: "How did Samuel Slater contribute to early American industrialization?",
+					a: [
+						"He introduced European railway systems and established American transportation networks",
+						"He used knowledge acquired in England to establish a mechanized spinning factory",
+						"He developed the first American electrical generator using imported European machinery",
+						"He introduced automated steel production through the transfer of Japanese manufacturing methods",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can the movement of people contribute significantly to technological diffusion?",
+					a: [
+						"Immigrants generally replace the need for imported machinery and industrial materials",
+						"Workers moving abroad prevent technological knowledge from remaining within one country",
+						"People carry specialized knowledge and practical skills that can support development elsewhere",
+						"The movement of workers allows foreign governments to control domestic industrial production",
+					],
+					c: 2,
+				},
+				{
+					q: "Why is copying an existing technology often more difficult than it initially appears?",
+					a: [
+						"The original technology must always be redesigned to meet international patent requirements",
+						"Imported technologies cannot operate without the original manufacturer's involvement",
+						"Foreign technologies generally require completely different materials in every country",
+						"Successful copying requires complementary knowledge, skills, and supporting technological systems",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the concept of technological leapfrogging describe?",
+					a: [
+						"Skipping certain stages of development by adopting more advanced existing technologies",
+						"Replacing advanced technologies with older systems that require fewer financial resources",
+						"Developing technologies independently without relying on previous technological achievements",
+						"Transferring manufacturing operations abroad before establishing domestic industries",
+					],
+					c: 0,
+				},
+				{
+					q: "What is required for a country to make effective use of imported technologies?",
+					a: [
+						"A complete separation between domestic industries and foreign technical organizations",
+						"A sufficiently developed domestic workforce with the skills to operate and adapt technologies",
+						"An exclusive dependence on foreign engineers to maintain imported production equipment",
+						"A restriction on domestic research to prevent modifications to imported technologies",
+					],
+					c: 1,
+				},
+				{
+					q: "What does technological adaptation involve during the diffusion process?",
+					a: [
+						"Replacing imported technologies with entirely unrelated domestic inventions",
+						"Preserving the original technology without changing its operation or intended purpose",
+						"Modifying technologies to accommodate different conditions, materials, or requirements",
+						"Restricting technological improvements until the original invention becomes outdated",
+					],
+					c: 2,
+				},
+				{
+					q: "How does the historical development of European gunpowder weapons demonstrate technological adaptation?",
+					a: [
+						"Europeans abandoned gunpowder after discovering that its original applications were ineffective",
+						"Europeans adopted Chinese fireworks without making changes to their intended applications",
+						"Europeans developed gunpowder independently without receiving knowledge from other civilizations",
+						"Europeans transformed an imported technology into increasingly powerful military weapons",
+					],
+					c: 3,
+				},
+				{
+					q: "What lesson does the development of Japan's steel industry illustrate?",
+					a: [
+						"Successful technology transfer requires combining imported expertise with domestic capabilities",
+						"Industrial development depends primarily on purchasing foreign equipment without modification",
+						"Imported production techniques are generally more effective than locally developed alternatives",
+						"Foreign technical assistance prevents domestic workers from developing specialized expertise",
+					],
+					c: 0,
+				},
+				{
+					q: "Why did some early Japanese attempts to manufacture steel using foreign expertise fail?",
+					a: [
+						"Japanese manufacturers refused to purchase the machinery required for modern steel production",
+						"Foreign experts did not adequately account for the characteristics of Japanese coal and iron ore",
+						"Japanese workers lacked access to imported technical publications describing steel production",
+						"Domestic industries attempted to manufacture steel without using imported production techniques",
+					],
+					c: 1,
+				},
+				{
+					q: "What is the primary purpose of appropriate technology?",
+					a: [
+						"To introduce the most sophisticated industrial equipment available in developed countries",
+						"To maximize the replacement of human workers through capital-intensive production systems",
+						"To select technologies that suit the economic, social, and environmental conditions of a society",
+						"To standardize manufacturing methods regardless of differences between developing countries",
+					],
+					c: 2,
+				},
+				{
+					q: "Why might advanced labor-saving technologies be unsuitable for poorer countries?",
+					a: [
+						"They generally require workers to possess fewer technical and organizational skills",
+						"They prevent developing countries from participating in international trade agreements",
+						"They eliminate the possibility of improving existing domestic manufacturing industries",
+						"They may require substantial capital while reducing employment opportunities for abundant workers",
+					],
+					c: 3,
+				},
+				{
+					q: "What problem occurred when large tractors were introduced into certain regions of Pakistan?",
+					a: [
+						"Farm laborers were displaced without substantial improvements in agricultural productivity",
+						"Agricultural production increased while the demand for imported machinery declined",
+						"Farm owners were unable to replace traditional farming methods with mechanized equipment",
+						"Rural employment expanded while the availability of agricultural land decreased",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is selecting technology solely to maximize employment potentially problematic?",
+					a: [
+						"Labor-intensive technologies always require more advanced machinery than automated alternatives",
+						"Higher production costs can reduce affordability, sales, and employment elsewhere in the economy",
+						"Employing additional workers necessarily decreases the quality of every manufactured product",
+						"Technologies that employ more workers generally prevent businesses from expanding production",
+					],
+					c: 1,
+				},
+				{
+					q: "How can powerful organizations influence the selection of technologies in developing countries?",
+					a: [
+						"By eliminating the influence of international economic relationships on domestic industries",
+						"By ensuring that domestic communities independently determine all technological investments",
+						"By using their financial and institutional influence to favor particular technological choices",
+						"By preventing multinational corporations from participating in technological development",
+					],
+					c: 2,
+				},
+				{
+					q: "What does the theory of cultural lag describe?",
+					a: [
+						"The tendency for technologies to become less advanced when transferred between countries",
+						"The tendency for traditional industries to disappear before replacement technologies become available",
+						"The tendency for cultural practices to develop independently of economic and technological changes",
+						"The tendency for social values, habits, and institutions to change more slowly than technology",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can cultural lag create difficulties when new technologies become widespread?",
+					a: [
+						"Existing laws, values, and social practices may not adequately address the new circumstances",
+						"Technological innovations immediately eliminate the cultural practices of previous generations",
+						"Social institutions generally develop faster than technologies and prevent their continued adoption",
+						"New technologies prevent societies from maintaining their existing legal and political structures",
+					],
+					c: 0,
+				},
+				{
+					q: "What does cultural convergence refer to in relation to globalization?",
+					a: [
+						"The preservation of completely separate cultural identities through technological isolation",
+						"The increasing similarity of cultural practices and lifestyles across different societies",
+						"The replacement of international communication with locally developed media systems",
+						"The elimination of technological differences between developed and developing economies",
+					],
+					c: 1,
+				},
+				{
+					q: "Why does technological globalization not necessarily produce complete cultural convergence?",
+					a: [
+						"Technological systems cannot transfer information between societies with different traditions",
+						"International trade generally prevents the adoption of foreign cultural practices",
+						"Local traditions, identities, and institutions can resist or modify external influences",
+						"Technological innovations generally become less accessible as international communication expands",
+					],
+					c: 2,
+				},
+				{
+					q: "What is meant by cultural fragmentation in the context of globalization?",
+					a: [
+						"The complete disappearance of local identities through the expansion of international markets",
+						"The replacement of cultural differences with a single internationally accepted system",
+						"The elimination of local traditions through the standardization of consumer technologies",
+						"The persistence or emergence of distinct cultural identities despite increasing global connections",
+					],
+					c: 3,
+				},
+				{
+					q: "How can the patent system encourage technological innovation while also restricting diffusion?",
+					a: [
+						"It rewards inventors with exclusive rights while limiting unauthorized use of their inventions",
+						"It allows every organization to freely reproduce inventions while eliminating ownership claims",
+						"It prevents inventors from disclosing their designs while guaranteeing unrestricted technological access",
+						"It transfers ownership of inventions to governments while preventing private technological development",
+					],
+					c: 0,
+				},
+			],
+			"CHAPTER 12": [
+				{
+					q: "What was the original purpose of ARPANET?",
+					a: [
+						"To provide commercial businesses with a worldwide electronic marketplace",
+						"To facilitate communication between defense and university research laboratories",
+						"To establish a public network for distributing entertainment and digital media",
+						"To connect personal computers through a centralized international communication system",
+					],
+					c: 1,
+				},
+				{
+					q: "Which organization sponsored the development of ARPANET?",
+					a: [
+						"The National Science Foundation's Computer Science Network",
+						"The European Organization for Nuclear Research",
+						"The United States Department of Defense's Advanced Research Projects Agency",
+						"The United States Federal Communications Commission's telecommunications division",
+					],
+					c: 2,
+				},
+				{
+					q: "What was an important advantage of packet switching in computer communications?",
+					a: [
+						"It allowed information to be transmitted only through a permanently established connection",
+						"It required every message to travel through a single centralized communication server",
+						"It prevented communication networks from exchanging information with other systems",
+						"It allowed information to travel through different routes rather than depending on one pathway",
+					],
+					c: 3,
+				},
+				{
+					q: "Why was the development of TCP important to the expansion of computer networks?",
+					a: [
+						"It helped provide efficient methods for routing and transmitting digital information",
+						"It allowed computer networks to operate without exchanging information between systems",
+						"It restricted access to network resources through centralized commercial ownership",
+						"It replaced digital communication with traditional telephone-based transmission methods",
+					],
+					c: 0,
+				},
+				{
+					q: "What was Tim Berners-Lee's major contribution to the development of the Internet?",
+					a: [
+						"He established the original military network used to connect defense laboratories",
+						"He developed the World Wide Web using technologies that allowed linked information to be accessed",
+						"He created the first commercial social networking platform for personal communications",
+						"He introduced the original system for transmitting electronic messages between universities",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was CERN's decision not to patent the underlying technology of the World Wide Web significant?",
+					a: [
+						"It allowed CERN to maintain exclusive control over all websites and network services",
+						"It required commercial organizations to purchase licenses before creating websites",
+						"It removed major restrictions that could have limited participation in the developing web",
+						"It prevented private organizations from developing competing internet communication systems",
+					],
+					c: 2,
+				},
+				{
+					q: "What does e-commerce refer to?",
+					a: [
+						"The use of electronic systems to manufacture products within industrial facilities",
+						"The use of computer networks to monitor employees and coordinate workplace activities",
+						"The use of digital technologies to manage government records and public institutions",
+						"The buying and selling of goods and services through electronic networks",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does successful e-commerce require more than simply having internet access?",
+					a: [
+						"It also depends on payment systems, security measures, inventory handling, and delivery infrastructure",
+						"It requires businesses to replace their existing transportation systems with digital communication networks",
+						"It depends primarily on customers having access to specialized manufacturing and programming equipment",
+						"It requires online retailers to maintain their own independent telecommunications infrastructure",
+					],
+					c: 0,
+				},
+				{
+					q: "What is net neutrality?",
+					a: [
+						"The requirement that internet users purchase access from multiple competing service providers",
+						"The expectation that internet content remains accessible without discriminatory treatment by providers",
+						"The requirement that internet service providers prioritize websites based on their commercial relationships",
+						"The expectation that governments maintain exclusive control over all internet communication systems",
+					],
+					c: 1,
+				},
+				{
+					q: "What could happen if an internet service provider violates the principles of net neutrality?",
+					a: [
+						"Users would automatically receive unrestricted access to every competing internet service",
+						"Websites would become independent of the communication infrastructure used to access them",
+						"The provider could favor selected websites while restricting access to competing services",
+						"Internet users would become responsible for maintaining the physical network infrastructure",
+					],
+					c: 2,
+				},
+				{
+					q: "What does the term walled garden describe in the context of internet access?",
+					a: [
+						"An internet system where users are required to communicate through encrypted private networks",
+						"A network that allows users to access websites without commercial or organizational restrictions",
+						"A communication system that prevents websites from collecting information about their visitors",
+						"A controlled online environment where users primarily access selected services and content",
+					],
+					c: 3,
+				},
+				{
+					q: "What is the network effect?",
+					a: [
+						"The increasing value of a communication network as additional people and organizations join it",
+						"The decreasing value of communication networks as the number of connected users increases",
+						"The tendency for communication systems to become less useful as more services become available",
+						"The ability of individual devices to operate without connecting to other network participants",
+					],
+					c: 0,
+				},
+				{
+					q: "How does positive feedback contribute to the growth of social networking platforms?",
+					a: [
+						"Existing users discourage additional participants by increasing competition within the network",
+						"Additional users increase network value, encouraging even more people to participate",
+						"The expansion of a network reduces the number of connections available to existing users",
+						"Growing networks become increasingly dependent on limiting participation to established members",
+					],
+					c: 1,
+				},
+				{
+					q: "Why did social networking platforms become so valuable as their user populations expanded?",
+					a: [
+						"Their growth allowed them to eliminate the need for internet service providers",
+						"Their larger populations made individual communication networks less dependent on connectivity",
+						"Their increasing membership created opportunities to connect with much larger numbers of people",
+						"Their expansion allowed them to replace existing forms of communication and social interaction",
+					],
+					c: 2,
+				},
+				{
+					q: "What is one important difference between social networking platforms and traditional communication systems?",
+					a: [
+						"Social networking platforms require physical proximity between participants to exchange information",
+						"Traditional communication systems allow unlimited participation without requiring network infrastructure",
+						"Traditional communication systems generally provide more interactive forms of communication than social media",
+						"Digital social networks can connect enormous numbers of users through rapidly expanding online communities",
+					],
+					c: 3,
+				},
+				{
+					q: "What is meant by the Age of Continuous Connection?",
+					a: [
+						"A period in which mobile devices allow people to remain connected and communicate almost constantly",
+						"A period in which communication technologies are restricted to scheduled workplace activities",
+						"A period in which internet connections are primarily available through stationary computer systems",
+						"A period in which digital communication replaces the need for all face-to-face interactions",
+					],
+					c: 0,
+				},
+				{
+					q: "How have smartphones changed the way people interact with internet-based services?",
+					a: [
+						"They have restricted internet activities to communication and basic telephone functions",
+						"They have expanded access to applications, navigation, social networking, and digital services",
+						"They have eliminated the need for software applications and specialized online platforms",
+						"They have transferred most internet activities from mobile devices to stationary computers",
+					],
+					c: 1,
+				},
+				{
+					q: "How have mobile phones contributed to communication in developing countries?",
+					a: [
+						"They have required communities to construct expensive wired telephone infrastructure",
+						"They have replaced local economic activities with internationally managed communication services",
+						"They have provided communication access without requiring extensive traditional telephone networks",
+						"They have eliminated the need for local businesses to exchange information with customers",
+					],
+					c: 2,
+				},
+				{
+					q: "How can mobile phones support economic activities in poorer regions?",
+					a: [
+						"By replacing local markets with centralized international manufacturing organizations",
+						"By preventing workers and farmers from receiving information from external sources",
+						"By restricting financial transactions to traditional banking institutions and physical locations",
+						"By helping farmers obtain market information and allowing users to conduct mobile financial transactions",
+					],
+					c: 3,
+				},
+				{
+					q: "How can social media contribute to the organization of social movements?",
+					a: [
+						"By helping individuals communicate grievances, establish group identities, and coordinate collective actions",
+						"By eliminating the need for shared political interests among members of a social movement",
+						"By transferring responsibility for political organization entirely to commercial technology companies",
+						"By restricting communication between individuals who participate in different social networks",
+					],
+					c: 0,
+				},
+				{
+					q: "What role did social media play during the Arab Spring in Egypt?",
+					a: [
+						"It independently created the political dissatisfaction that caused the existing government to collapse",
+						"It helped protesters share information, organize demonstrations, and communicate their grievances",
+						"It replaced political organizations and traditional opposition movements with online commercial groups",
+						"It prevented government authorities from monitoring the activities of political opponents",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is it inaccurate to describe social media as an independent cause of political revolutions?",
+					a: [
+						"Social media cannot transmit information between people who have different political opinions",
+						"Online communication systems generally prevent individuals from developing shared political interests",
+						"Existing political, economic, and social grievances provide important conditions for collective action",
+						"Political revolutions generally occur before communication technologies become widely available",
+					],
+					c: 2,
+				},
+				{
+					q: "How can authoritarian governments use digital communication technologies?",
+					a: [
+						"By eliminating the ability of citizens to exchange information through private communication networks",
+						"By preventing government agencies from accessing information shared through online platforms",
+						"By guaranteeing that political opponents can communicate without being identified or monitored",
+						"By monitoring dissidents, censoring information, and spreading misleading material about opponents",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the digital divide refer to?",
+					a: [
+						"The inequalities between individuals and communities in access to and effective use of digital technologies",
+						"The differences between organizations that manufacture computers and those that manufacture smartphones",
+						"The separation between traditional communication systems and modern digital entertainment platforms",
+						"The differences between countries that develop software and those that manufacture electronic equipment",
+					],
+					c: 0,
+				},
+				{
+					q: "Why does widespread internet availability not necessarily eliminate social inequality?",
+					a: [
+						"Internet access automatically provides every individual with identical economic opportunities",
+						"Differences in income, geography, and digital skills continue to influence access and effective usage",
+						"Digital technologies prevent disadvantaged communities from participating in educational activities",
+						"Internet infrastructure generally distributes information equally regardless of social circumstances",
+					],
+					c: 1,
+				},
+			],
+			"CHAPTER 13": [
+				{
+					q: "How did industrialization change the organization of production?",
+					a: [
+						"It replaced large-scale production with smaller workshops operated by independent craftsmen",
+						"It introduced large factories where machinery and coordinated labor supported mass production",
+						"It eliminated the need for specialized workers by returning production to household environments",
+						"It transferred manufacturing activities from centralized factories to independent agricultural communities",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was the introduction of new energy sources important to industrial production?",
+					a: [
+						"It allowed manufacturers to eliminate the need for mechanical equipment and specialized workers",
+						"It reduced the amount of production that could be completed within a working day",
+						"It allowed industrial machinery to increase production while reducing certain physical labor requirements",
+						"It encouraged businesses to replace large manufacturing facilities with smaller production workshops",
+					],
+					c: 2,
+				},
+				{
+					q: "What role did water turbines play in the development of industrial production?",
+					a: [
+						"They provided more powerful sources of mechanical energy than traditional water wheels",
+						"They replaced the need for industrial machinery by generating electricity for individual households",
+						"They allowed factories to operate independently of rivers and other sources of moving water",
+						"They introduced the first systems for automatically controlling the speed of manufacturing equipment",
+					],
+					c: 0,
+				},
+				{
+					q: "What improvement did James Watt introduce to the steam engine?",
+					a: [
+						"He developed the first automated system for assembling identical industrial components",
+						"He introduced a mechanism that converted electrical energy directly into mechanical power",
+						"He developed a water turbine that eliminated the need for steam-powered machinery",
+						"He improved steam engine efficiency through the introduction of a separate condenser",
+					],
+					c: 3,
+				},
+				{
+					q: "Why were machine tools important to the development of industrial manufacturing?",
+					a: [
+						"They allowed individual craftsmen to manufacture products without relying on mechanical assistance",
+						"They made it possible to produce large quantities of identical components more efficiently",
+						"They eliminated the need for standardized measurements in industrial manufacturing operations",
+						"They allowed factories to replace specialized production equipment with general-purpose hand tools",
+					],
+					c: 1,
+				},
+				{
+					q: "How did the factory system change the relationship between workers and employers?",
+					a: [
+						"Workers became increasingly independent producers who controlled their own manufacturing equipment",
+						"Workers gained ownership of the machinery and facilities used in industrial production",
+						"Workers increasingly became employees who depended on businesses for their tools and workplaces",
+						"Workers returned to household production while employers became responsible for distributing finished goods",
+					],
+					c: 2,
+				},
+				{
+					q: "Why did industrial factories require new methods of organizational management?",
+					a: [
+						"Large numbers of employees needed to be coordinated through schedules, rules, and managerial supervision",
+						"Independent craftsmen needed greater flexibility to determine their own production schedules",
+						"Industrial workers required fewer organizational structures because machinery controlled every activity",
+						"Manufacturing businesses needed to eliminate communication between different production departments",
+					],
+					c: 0,
+				},
+				{
+					q: "Why did industrial machinery contribute to more strictly scheduled working hours?",
+					a: [
+						"Machinery required workers to complete their tasks independently of production schedules",
+						"Industrial machines could only operate during daylight hours because of their energy requirements",
+						"Factory owners generally preferred production schedules based on traditional agricultural working patterns",
+						"Expensive machinery needed to operate regularly so that businesses could use their investments efficiently",
+					],
+					c: 3,
+				},
+				{
+					q: "How did the development of railroads influence the measurement of time?",
+					a: [
+						"It encouraged communities to maintain separate local times based on their geographic positions",
+						"It increased the importance of standardized schedules and contributed to the establishment of standard time zones",
+						"It eliminated the need for accurate clocks because railway operations became increasingly automated",
+						"It allowed industrial workers to determine their working hours independently of transportation schedules",
+					],
+					c: 1,
+				},
+				{
+					q: "What is meant by machine-paced labor?",
+					a: [
+						"A production arrangement where workers determine their own schedules and production speeds",
+						"A working arrangement where employees alternate between manual tasks and independent production activities",
+						"A production arrangement where machinery determines the speed and timing of workers' activities",
+						"A working arrangement where employees operate machinery without following standardized production procedures",
+					],
+					c: 2,
+				},
+				{
+					q: "Why did many industrial occupations require relatively few specialized skills from individual workers?",
+					a: [
+						"Machines increasingly embodied technical skills that previously had to be performed by individual workers",
+						"Industrial businesses generally stopped introducing specialized machinery into their production facilities",
+						"Workers became responsible for designing and manufacturing every component of their products",
+						"Factory production relied increasingly on employees performing complete manufacturing processes independently",
+					],
+					c: 0,
+				},
+				{
+					q: "How did the factory system affect worker autonomy?",
+					a: [
+						"It increased worker independence by allowing employees to control production machinery",
+						"It encouraged workers to determine their own production schedules and task assignments",
+						"It transferred responsibility for workplace organization from managers to individual craftsmen",
+						"It often reduced independence by placing workers under strict supervision and machine-controlled schedules",
+					],
+					c: 3,
+				},
+				{
+					q: "Why did some employers prefer centralized factory production over the domestic putting-out system?",
+					a: [
+						"It allowed workers to avoid standardized production schedules and managerial supervision",
+						"It provided greater opportunities to supervise workers and control production quality and timing",
+						"It eliminated the need for businesses to supply raw materials and production equipment",
+						"It allowed employees to retain greater control over the distribution of finished products",
+					],
+					c: 1,
+				},
+				{
+					q: "Why were industrial technologies sometimes developed to satisfy management interests rather than simply improve productivity?",
+					a: [
+						"Employers wanted workers to become more independent and less dependent on centralized organizations",
+						"Managers wanted to transfer all responsibility for production decisions to skilled employees",
+						"Machinery offered a way to regulate worker behavior and production without relying exclusively on supervision",
+						"Factory owners wanted to eliminate standardized procedures and return to traditional craft production",
+					],
+					c: 2,
+				},
+				{
+					q: "What is the division of labor in industrial production?",
+					a: [
+						"Breaking production into specialized tasks performed by different workers",
+						"Assigning complete manufacturing processes to individual employees with different responsibilities",
+						"Separating industrial production from the organizations responsible for distributing finished goods",
+						"Dividing factory operations between independent businesses that manufacture identical products",
+					],
+					c: 0,
+				},
+				{
+					q: "Why can the division of labor benefit industrial management?",
+					a: [
+						"It allows skilled workers to control every stage of production without managerial involvement",
+						"It eliminates the need for coordinating specialized manufacturing operations",
+						"It increases the amount of training required before workers can perform basic production tasks",
+						"It allows businesses to assign simpler tasks to less expensive workers and maintain managerial control",
+					],
+					c: 3,
+				},
+				{
+					q: "What is the assembly line?",
+					a: [
+						"A production system where workers manufacture complete products independently at individual workstations",
+						"A production system where products move through stations as workers perform specialized, repetitive operations",
+						"A production system where machinery performs all manufacturing activities without human involvement",
+						"A production system where employees rotate between unrelated manufacturing departments throughout the day",
+					],
+					c: 1,
+				},
+				{
+					q: "How did Henry Ford's introduction of the moving assembly line affect automobile production?",
+					a: [
+						"It increased manufacturing costs by requiring highly skilled craftsmen to assemble complete vehicles",
+						"It reduced production capacity by introducing additional stages of inspection between manufacturing tasks",
+						"It reduced manufacturing time and costs by dividing automobile assembly into specialized operations",
+						"It eliminated the need for standardized automobile components by encouraging individual customization",
+					],
+					c: 2,
+				},
+				{
+					q: "What is scientific management?",
+					a: [
+						"An approach that uses systematic planning and measurement to organize and control workers' activities",
+						"An approach that allows employees to determine production methods through individual experience",
+						"An approach that eliminates managerial involvement by allowing machinery to organize industrial production",
+						"An approach that encourages workers to develop independent production schedules and specialized techniques",
+					],
+					c: 0,
+				},
+				{
+					q: "What was Frederick Taylor's primary objective in developing scientific management?",
+					a: [
+						"To increase worker independence by allowing employees to control their production procedures",
+						"To eliminate the distinction between managers responsible for planning and workers performing tasks",
+						"To encourage employees to develop their own methods for organizing industrial production",
+						"To improve efficiency by having management determine the precise methods and timing of work",
+					],
+					c: 3,
+				},
+				{
+					q: "What did Taylor mean by removing brain work from the shop floor?",
+					a: [
+						"Workers should receive additional technical training to independently redesign production equipment",
+						"Planning and decision-making should be centralized in management rather than left to individual workers",
+						"Workers should be responsible for developing production instructions without managerial supervision",
+						"Manufacturing operations should be organized so that employees no longer need specialized machinery",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can completely deskilling industrial workers be harmful to businesses?",
+					a: [
+						"It increases the number of employees needed to perform standardized manufacturing operations",
+						"It prevents businesses from introducing new technologies into existing production facilities",
+						"It removes valuable practical knowledge that workers need to identify and resolve production problems",
+						"It requires managers to transfer all manufacturing responsibilities to external engineering organizations",
+					],
+					c: 2,
+				},
+				{
+					q: "Why might modern manufacturing require greater worker flexibility than traditional mass production?",
+					a: [
+						"Customized products and changing production requirements often demand specialized knowledge and problem-solving",
+						"Standardized manufacturing has become impossible because industrial machinery cannot produce identical products",
+						"Modern manufacturing generally relies on workers performing fewer specialized tasks under stricter supervision",
+						"Industrial businesses have eliminated the need for technical knowledge through increasingly simple machinery",
+					],
+					c: 0,
+				},
+				{
+					q: "How can workplace technologies affect white-collar employees?",
+					a: [
+						"They generally eliminate the need for managers to monitor employees' work activities",
+						"They prevent office workers from accessing information previously restricted to senior management",
+						"They ensure that technological improvements produce identical working conditions for all employees",
+						"They can expand access to information while also increasing workplace monitoring and supervision",
+					],
+					c: 3,
+				},
+				{
+					q: "What is telework?",
+					a: [
+						"A working arrangement where employees perform their duties exclusively within centralized industrial facilities",
+						"A working arrangement where employees use communication technologies to perform work away from conventional workplaces",
+						"A working arrangement where independent contractors manufacture products using employer-provided factory equipment",
+						"A working arrangement where employees rotate between different physical departments within an organization",
+					],
+					c: 1,
+				},
+			],
+			"CHAPTER 16": [
+				{
+					q: "What was the original purpose of ARPANET?",
+					a: [
+						"To provide commercial businesses with a worldwide electronic marketplace",
+						"To facilitate communication between defense and university research laboratories",
+						"To establish a public network for distributing entertainment and digital media",
+						"To connect personal computers through a centralized international communication system",
+					],
+					c: 1,
+				},
+				{
+					q: "Which organization sponsored the development of ARPANET?",
+					a: [
+						"The National Science Foundation's Computer Science Network",
+						"The European Organization for Nuclear Research",
+						"The United States Department of Defense's Advanced Research Projects Agency",
+						"The United States Federal Communications Commission's telecommunications division",
+					],
+					c: 2,
+				},
+				{
+					q: "What was an important advantage of packet switching in computer communications?",
+					a: [
+						"It allowed information to be transmitted only through a permanently established connection",
+						"It required every message to travel through a single centralized communication server",
+						"It prevented communication networks from exchanging information with other systems",
+						"It allowed information to travel through different routes rather than depending on one pathway",
+					],
+					c: 3,
+				},
+				{
+					q: "Why was the development of TCP important to the expansion of computer networks?",
+					a: [
+						"It helped provide efficient methods for routing and transmitting digital information",
+						"It allowed computer networks to operate without exchanging information between systems",
+						"It restricted access to network resources through centralized commercial ownership",
+						"It replaced digital communication with traditional telephone-based transmission methods",
+					],
+					c: 0,
+				},
+				{
+					q: "What was Tim Berners-Lee's major contribution to the development of the Internet?",
+					a: [
+						"He established the original military network used to connect defense laboratories",
+						"He developed the World Wide Web using technologies that allowed linked information to be accessed",
+						"He created the first commercial social networking platform for personal communications",
+						"He introduced the original system for transmitting electronic messages between universities",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was CERN's decision not to patent the underlying technology of the World Wide Web significant?",
+					a: [
+						"It allowed CERN to maintain exclusive control over all websites and network services",
+						"It required commercial organizations to purchase licenses before creating websites",
+						"It removed major restrictions that could have limited participation in the developing web",
+						"It prevented private organizations from developing competing internet communication systems",
+					],
+					c: 2,
+				},
+				{
+					q: "What does e-commerce refer to?",
+					a: [
+						"The use of electronic systems to manufacture products within industrial facilities",
+						"The use of computer networks to monitor employees and coordinate workplace activities",
+						"The use of digital technologies to manage government records and public institutions",
+						"The buying and selling of goods and services through electronic networks",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does successful e-commerce require more than simply having internet access?",
+					a: [
+						"It also depends on payment systems, security measures, inventory handling, and delivery infrastructure",
+						"It requires businesses to replace their existing transportation systems with digital communication networks",
+						"It depends primarily on customers having access to specialized manufacturing and programming equipment",
+						"It requires online retailers to maintain their own independent telecommunications infrastructure",
+					],
+					c: 0,
+				},
+				{
+					q: "What is net neutrality?",
+					a: [
+						"The requirement that internet users purchase access from multiple competing service providers",
+						"The expectation that internet content remains accessible without discriminatory treatment by providers",
+						"The requirement that internet service providers prioritize websites based on their commercial relationships",
+						"The expectation that governments maintain exclusive control over all internet communication systems",
+					],
+					c: 1,
+				},
+				{
+					q: "What could happen if an internet service provider violates the principles of net neutrality?",
+					a: [
+						"Users would automatically receive unrestricted access to every competing internet service",
+						"Websites would become independent of the communication infrastructure used to access them",
+						"The provider could favor selected websites while restricting access to competing services",
+						"Internet users would become responsible for maintaining the physical network infrastructure",
+					],
+					c: 2,
+				},
+				{
+					q: "What does the term walled garden describe in the context of internet access?",
+					a: [
+						"An internet system where users are required to communicate through encrypted private networks",
+						"A network that allows users to access websites without commercial or organizational restrictions",
+						"A communication system that prevents websites from collecting information about their visitors",
+						"A controlled online environment where users primarily access selected services and content",
+					],
+					c: 3,
+				},
+				{
+					q: "What is the network effect?",
+					a: [
+						"The increasing value of a communication network as additional people and organizations join it",
+						"The decreasing value of communication networks as the number of connected users increases",
+						"The tendency for communication systems to become less useful as more services become available",
+						"The ability of individual devices to operate without connecting to other network participants",
+					],
+					c: 0,
+				},
+				{
+					q: "How does positive feedback contribute to the growth of social networking platforms?",
+					a: [
+						"Existing users discourage additional participants by increasing competition within the network",
+						"Additional users increase network value, encouraging even more people to participate",
+						"The expansion of a network reduces the number of connections available to existing users",
+						"Growing networks become increasingly dependent on limiting participation to established members",
+					],
+					c: 1,
+				},
+				{
+					q: "Why did social networking platforms become so valuable as their user populations expanded?",
+					a: [
+						"Their growth allowed them to eliminate the need for internet service providers",
+						"Their larger populations made individual communication networks less dependent on connectivity",
+						"Their increasing membership created opportunities to connect with much larger numbers of people",
+						"Their expansion allowed them to replace existing forms of communication and social interaction",
+					],
+					c: 2,
+				},
+				{
+					q: "What is one important difference between social networking platforms and traditional communication systems?",
+					a: [
+						"Social networking platforms require physical proximity between participants to exchange information",
+						"Traditional communication systems allow unlimited participation without requiring network infrastructure",
+						"Traditional communication systems generally provide more interactive forms of communication than social media",
+						"Digital social networks can connect enormous numbers of users through rapidly expanding online communities",
+					],
+					c: 3,
+				},
+				{
+					q: "What is meant by the Age of Continuous Connection?",
+					a: [
+						"A period in which mobile devices allow people to remain connected and communicate almost constantly",
+						"A period in which communication technologies are restricted to scheduled workplace activities",
+						"A period in which internet connections are primarily available through stationary computer systems",
+						"A period in which digital communication replaces the need for all face-to-face interactions",
+					],
+					c: 0,
+				},
+				{
+					q: "How have smartphones changed the way people interact with internet-based services?",
+					a: [
+						"They have restricted internet activities to communication and basic telephone functions",
+						"They have expanded access to applications, navigation, social networking, and digital services",
+						"They have eliminated the need for software applications and specialized online platforms",
+						"They have transferred most internet activities from mobile devices to stationary computers",
+					],
+					c: 1,
+				},
+				{
+					q: "How have mobile phones contributed to communication in developing countries?",
+					a: [
+						"They have required communities to construct expensive wired telephone infrastructure",
+						"They have replaced local economic activities with internationally managed communication services",
+						"They have provided communication access without requiring extensive traditional telephone networks",
+						"They have eliminated the need for local businesses to exchange information with customers",
+					],
+					c: 2,
+				},
+				{
+					q: "How can mobile phones support economic activities in poorer regions?",
+					a: [
+						"By replacing local markets with centralized international manufacturing organizations",
+						"By preventing workers and farmers from receiving information from external sources",
+						"By restricting financial transactions to traditional banking institutions and physical locations",
+						"By helping farmers obtain market information and allowing users to conduct mobile financial transactions",
+					],
+					c: 3,
+				},
+				{
+					q: "How can social media contribute to the organization of social movements?",
+					a: [
+						"By helping individuals communicate grievances, establish group identities, and coordinate collective actions",
+						"By eliminating the need for shared political interests among members of a social movement",
+						"By transferring responsibility for political organization entirely to commercial technology companies",
+						"By restricting communication between individuals who participate in different social networks",
+					],
+					c: 0,
+				},
+				{
+					q: "What role did social media play during the Arab Spring in Egypt?",
+					a: [
+						"It independently created the political dissatisfaction that caused the existing government to collapse",
+						"It helped protesters share information, organize demonstrations, and communicate their grievances",
+						"It replaced political organizations and traditional opposition movements with online commercial groups",
+						"It prevented government authorities from monitoring the activities of political opponents",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is it inaccurate to describe social media as an independent cause of political revolutions?",
+					a: [
+						"Social media cannot transmit information between people who have different political opinions",
+						"Online communication systems generally prevent individuals from developing shared political interests",
+						"Existing political, economic, and social grievances provide important conditions for collective action",
+						"Political revolutions generally occur before communication technologies become widely available",
+					],
+					c: 2,
+				},
+				{
+					q: "How can authoritarian governments use digital communication technologies?",
+					a: [
+						"By eliminating the ability of citizens to exchange information through private communication networks",
+						"By preventing government agencies from accessing information shared through online platforms",
+						"By guaranteeing that political opponents can communicate without being identified or monitored",
+						"By monitoring dissidents, censoring information, and spreading misleading material about opponents",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the digital divide refer to?",
+					a: [
+						"The inequalities between individuals and communities in access to and effective use of digital technologies",
+						"The differences between organizations that manufacture computers and those that manufacture smartphones",
+						"The separation between traditional communication systems and modern digital entertainment platforms",
+						"The differences between countries that develop software and those that manufacture electronic equipment",
+					],
+					c: 0,
+				},
+				{
+					q: "Why does widespread internet availability not necessarily eliminate social inequality?",
+					a: [
+						"Internet access automatically provides every individual with identical economic opportunities",
+						"Differences in income, geography, and digital skills continue to influence access and effective usage",
+						"Digital technologies prevent disadvantaged communities from participating in educational activities",
+						"Internet infrastructure generally distributes information equally regardless of social circumstances",
+					],
+					c: 1,
+				},
+			],
+			"Indigenous Peoples and Empowerment via Technology": [
+				{
+					q: "Why do the authors define the digital divide primarily in terms of differences in opportunity rather than focusing only on technical factors such as internet speed, reliability, and access?",
+					a: [
+						"Because technical improvements automatically eliminate differences in education, healthcare, and employment between communities",
+						"Because the central issue is whether people can use technology to access meaningful opportunities and services, not simply whether a connection exists",
+						"Because internet infrastructure is less important than the number of computers owned by individual households",
+						"Because differences in internet access are mainly caused by individual decisions rather than social and economic conditions",
+					],
+					c: 1,
+				},
+				{
+					q: "According to the 2016–2017 CRTC information discussed by the authors, how did internet access differ between metropolitan residential users and people in remote Indigenous communities, and what major barrier persisted even where infrastructure improved?",
+					a: [
+						"Metropolitan users generally had access to faster terrestrial broadband, while remote communities often relied on slower satellite connections; the high cost of service remained a major barrier",
+						"Metropolitan users mainly relied on satellite connections, while remote communities received faster fibre service; the main remaining barrier was a lack of personal computers",
+						"Both groups generally had comparable connection speeds, but remote communities experienced higher costs because fewer households subscribed to internet services",
+						"Remote communities had more reliable broadband than metropolitan areas, but differences in access continued because urban residents received more government funding",
+					],
+					c: 0,
+				},
+				{
+					q: "Why do the authors argue that the Western model of providing public computer and internet access may not adequately support remote Indigenous communities, and what alternative do they describe?",
+					a: [
+						"The Western model emphasizes individual ownership, while Indigenous communities prefer technology to remain exclusively within government institutions and schools",
+						"The Western model relies on expensive private subscriptions, while the alternative is to replace internet access with traditional forms of communication",
+						"The Western model often separates learning from family and community life, while alternatives such as virtual Marae and community gathering spaces integrate technology with Indigenous knowledge-sharing and social structures",
+						"The Western model prioritizes cultural education over technical skills, while the alternative focuses on providing computers without involving community members",
+					],
+					c: 2,
+				},
+				{
+					q: "Which combination of factors do the authors identify as contributing to lower educational attainment among Indigenous students in Quebec and other Canadian communities?",
+					a: [
+						"Insufficient school funding and resources, the distance from post-secondary institutions, and the cultural and personal difficulties associated with leaving one's community to pursue education",
+						"Limited student interest in higher education, excessive access to online learning, and the concentration of schools within large metropolitan communities",
+						"A lack of employment opportunities for graduates, differences in school admission standards, and the widespread replacement of teachers with digital technology",
+						"The high cost of university textbooks, an oversupply of local post-secondary institutions, and a shortage of internet access in major Canadian cities",
+					],
+					c: 0,
+				},
+				{
+					q: "Why do the authors argue that educational programs for Indigenous students should incorporate decolonizing methodologies, self-determination, and recognition of Indigenous cultures and worldviews?",
+					a: [
+						"These approaches allow educational institutions to replace existing academic standards with technology-based instruction designed outside Indigenous communities",
+						"These approaches reduce the need for local leadership by allowing outside educators to determine which cultural traditions should be included in lessons",
+						"These approaches ensure that Indigenous students receive the same education as non-Indigenous students by removing cultural and linguistic differences from the classroom",
+						"These approaches help students feel that their identities, languages, and experiences are valued, strengthening their sense of belonging and supporting educational success",
+					],
+					c: 3,
+				},
+				{
+					q: "How can digital technologies help strengthen the use of Indigenous languages in formal education settings?",
+					a: [
+						"By replacing Indigenous language instruction with standardized online translation tools that allow students to complete lessons primarily in English or French",
+						"By providing language-learning applications, syllabic keyboards, and digital writing tools that allow students to use Indigenous languages in classrooms and online communication",
+						"By limiting Indigenous language resources to cultural websites outside the curriculum so that students can study them independently",
+						"By using automated language software to replace Indigenous language speakers and reduce the need for bilingual teachers",
+					],
+					c: 1,
+				},
+				{
+					q: "Which combination best describes how reliable, affordable internet access could improve healthcare delivery in remote Indigenous communities, according to the article?",
+					a: [
+						"It could replace local healthcare workers, eliminate the need for hospitals, and allow patients to receive all medical treatment through automated online systems",
+						"It could increase the number of patients transported to urban hospitals, centralize addiction services, and reduce the need for communication between families and healthcare providers",
+						"It could support telehealth consultations with specialists, remote monitoring and prenatal care, online addiction and mental-health support, and communication between patients and their families",
+						"It could focus healthcare resources on general medical information, reduce the use of local health centres, and transfer responsibility for treatment to online community groups",
+					],
+					c: 2,
+				},
+				{
+					q: "What is the central argument of the article regarding the relationship between digital technology and equality for Indigenous peoples?",
+					a: [
+						"Expanding internet infrastructure is sufficient to eliminate inequality because access to the same technology automatically provides communities with equal opportunities",
+						"Digital technology should be introduced using standardized Western educational and healthcare systems so that remote communities can adopt the same practices as urban populations",
+						"The main priority should be increasing individual ownership of computers, since cultural traditions and community leadership have little influence on how technology is used",
+						"Improving access is important, but technology must also reflect Indigenous cultures, values, and self-determination and be adapted to the specific educational and healthcare needs of each community",
+					],
+					c: 3,
+				},
+			],
+			"Resource Extraction and Aboriginal Communities in Northern Canada": [
+				{
+					q: "Why is the industrialization of resource extraction an important issue for Indigenous peoples in northern Canada, and what types of activities can it generate?",
+					a: [
+						"It creates opportunities for tourism and cultural education, primarily involving the construction of schools, community centres, and transportation services",
+						"It provides employment opportunities but can threaten traditional lifestyles and the environment through exploration, mining, oil and gas development, pipelines, road construction, and hydroelectric projects",
+						"It increases access to traditional hunting grounds while mainly generating activities related to fishing, wildlife conservation, and the restoration of natural habitats",
+						"It encourages communities to replace traditional economies with manufacturing industries, including factories, commercial agriculture, and large-scale food production",
+					],
+					c: 1,
+				},
+				{
+					q: "How are traditional Indigenous knowledge and Geographical Information Systems (GIS) being incorporated into resource extraction and environmental management?",
+					a: [
+						"GIS allows companies to replace oral histories with standardized environmental measurements, focusing primarily on mineral deposits and industrial transportation routes",
+						"Traditional knowledge is collected after resource extraction is completed, allowing communities to identify environmental damage and determine which areas should be abandoned",
+						"Elders' knowledge is recorded and mapped through GIS, documenting traditional place names, sacred sites, hunting routes, wildlife migration patterns, food-gathering areas, and culturally important locations to guide environmental planning",
+						"GIS is primarily used to identify locations for future industrial development, while traditional knowledge is kept separate from environmental reviews to protect cultural information",
+					],
+					c: 2,
+				},
+				{
+					q: "What is meant by the northern dual economy, and how can participation in a wage economy both benefit and undermine the health and wellness of northern Indigenous communities?",
+					a: [
+						"It describes the combination of traditional harvesting and participation in the cash economy; wages help purchase hunting equipment and supplies, but wage employment can reduce sharing, weaken local economic ties, and limit time spent harvesting traditional foods",
+						"It describes the separation of traditional harvesting from industrial employment; wages provide financial independence, while traditional activities mainly create difficulties because they prevent workers from purchasing modern equipment",
+						"It refers to the replacement of traditional food gathering with government assistance; this provides stable income but reduces community wellness because traditional harvesting becomes financially unnecessary",
+						"It describes the movement of workers between northern and southern communities; this increases access to employment and healthcare but creates economic problems because traditional foods become more expensive to transport",
+					],
+					c: 0,
+				},
+				{
+					q: "According to the article, what measures are generally required by Canadian governments during the closure and reclamation of major resource extraction projects?",
+					a: [
+						"Companies must transfer ownership of the project to local Indigenous governments, preserve existing industrial buildings, and provide permanent employment for affected community members",
+						"Companies must compensate nearby communities for lost employment, remove contaminated wildlife, and replace traditional harvesting areas with newly developed recreational land",
+						"Companies must monitor wildlife populations and provide financial assistance for future resource projects, while leaving roads and industrial facilities in place for community use",
+						"Companies must prepare closure and reclamation plans before projects begin, remove buildings and infrastructure, monitor water quality, restore topsoil, landscape the site, and replant vegetation; financial deposits may also be required",
+					],
+					c: 3,
+				},
+				{
+					q: "What is country food, why has access to it declined in some northern Indigenous communities, and what health consequences can result?",
+					a: [
+						"Country food refers to imported foods sold in northern grocery stores; access has declined because of transportation costs, resulting mainly in reduced access to processed foods and packaged products",
+						"Country food refers to traditionally harvested foods such as caribou, moose, fish, and other wildlife; industrial development can damage habitats and disrupt harvesting, contributing to greater reliance on market foods and increased risks of obesity, diabetes, and heart disease",
+						"Country food refers to food produced through commercial farming in northern communities; access has declined because industrial companies have purchased agricultural land, resulting mainly in vitamin deficiencies",
+						"Country food refers to government-supplied food distributed to remote communities; access has declined because of changing employment patterns, resulting primarily in increased dependence on locally harvested vegetables",
+					],
+					c: 1,
+				},
+				{
+					q: "What does cultural continuity mean in the context of northern Indigenous communities, and which effects of industrialized resource extraction can threaten it?",
+					a: [
+						"It refers to maintaining permanent employment and economic growth across generations; its main threats are unstable commodity prices, limited industrial training, and competition between mining companies",
+						"It refers to preserving access to modern services and infrastructure; its main threats are insufficient transportation networks, limited housing construction, and a lack of industrial investment",
+						"It refers to maintaining cultural traditions, knowledge, relationships, and ways of life across generations; resource projects can threaten it through environmental damage, reduced access to traditional foods, weakened community relationships, and the disruption caused by outside workers",
+						"It refers to maintaining Indigenous ownership of resource extraction companies; its main threats are government regulations, restrictions on industrial expansion, and disagreements over international trade",
+					],
+					c: 2,
+				},
+			],
+		},
+		review: {
+			"CHAPTER 1": [
+				{
+					q: "What are the main components of technology in the textbook's definition?",
+					a: [
+						"Science, politics, law, and education",
+						"Tools, techniques, knowledge, and organization",
+						"Energy, materials, trade, and transportation",
+						"Machines, factories, money, and markets",
+					],
+					c: 1,
+				},
+				{
+					q: "How does the textbook broadly define technology?",
+					a: [
+						"A collection of machines used for industrial production",
+						"A human-created system using knowledge and organization",
+						"Physical objects developed without social influences",
+						"Scientific knowledge converted directly into useful products",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is organization included in the definition of technology?",
+					a: [
+						"Organizations provide the scientific theories behind every invention",
+						"Organizational structures are simply another type of machine",
+						"Technological systems require coordinated human and material resources",
+						"Technology cannot exist unless governments operate it",
+					],
+					c: 2,
+				},
+				{
+					q: "What does the goose-quill pen example illustrate?",
+					a: [
+						"Organic materials cannot be considered technological resources",
+						"Writing technologies have remained essentially unchanged",
+						"Industrial products always require more skill than older tools",
+						"Handicraft technology can require substantial skill from its user",
+					],
+					c: 3,
+				},
+				{
+					q: "How did the steel-nib pen differ from the goose quill?",
+					a: [
+						"It depended primarily on organic materials and manual production",
+						"It was mass-produced through more complex industrial processes",
+						"It required substantially more skill and personal adaptation",
+						"It was individually shaped by users from locally gathered materials",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the ballpoint pen illustrate in Mumford's analysis?",
+					a: [
+						"Industrial manufacturing eliminates specialization in production",
+						"Technological development has returned writing to organic materials",
+						"Industrial technology can place sophisticated production behind simple use",
+						"Modern products generally require more craftsmanship from users",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can technological systems be fragile?",
+					a: [
+						"Technological systems depend entirely on one physical machine",
+						"Disruptions in one area can affect connected organizational and technical components",
+						"Technological components normally operate independently of supply chains",
+						"Modern systems cannot be supported by organizational structures",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the 'law of the hammer' illustrate?",
+					a: [
+						"Available technologies can influence which problems people perceive and address",
+						"Every technology is invented only after a specific social need appears",
+						"Technological systems are developed without regard to existing problems",
+						"Tools become less influential when societies become technologically advanced",
+					],
+					c: 0,
+				},
+				{
+					q: "How can technology create new perceived needs?",
+					a: [
+						"New inventions cannot change what people consider useful or necessary",
+						"Technological needs must always exist before an invention is developed",
+						"A new technology can encourage people to treat something as a problem requiring intervention",
+						"Medical technologies are always developed without any practical purpose",
+					],
+					c: 2,
+				},
+				{
+					q: "What does it mean for technological change to be cumulative?",
+					a: [
+						"Each new technology must be developed independently of earlier systems",
+						"Earlier advances provide knowledge and resources for later developments",
+						"Technologies become advanced only when older systems are abandoned",
+						"Technological progress requires replacing all existing knowledge",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is technological change described as dynamic?",
+					a: [
+						"Dynamic change refers mainly to increases in technology prices",
+						"Existing technologies can continually be modified and improved",
+						"Technological systems improve only when governments mandate changes",
+						"Technologies normally remain unchanged once they become successful",
+					],
+					c: 1,
+				},
+				{
+					q: "What is a reverse salient?",
+					a: [
+						"A technology that becomes obsolete immediately after invention",
+						"A system designed specifically to reverse technological development",
+						"A social group that refuses to use a completed technology",
+						"A component or subsystem that holds back progress in the larger system",
+					],
+					c: 3,
+				},
+				{
+					q: "What held back nineteenth-century electrification in the example?",
+					a: [
+						"A lack of electrical generators prevented electricity production",
+						"Consumers rejected electric lighting because it was too inexpensive",
+						"The absence of scientific knowledge prevented electrical experiments",
+						"Problems with long-distance transmission limited further development",
+					],
+					c: 3,
+				},
+				{
+					q: "What does presentism mean when evaluating older technologies?",
+					a: [
+						"Studying only technologies developed during the present era",
+						"Treating technological history as independent of social conditions",
+						"Assuming future technologies will always outperform current systems",
+						"Judging past technologies using assumptions based on the present",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can presentism distort judgments about older technologies?",
+					a: [
+						"It prevents comparisons between technologies from different periods",
+						"It guarantees that historical technologies are evaluated objectively",
+						"It can overlook the circumstances and purposes surrounding their original use",
+						"It focuses too heavily on the social conditions of earlier societies",
+					],
+					c: 2,
+				},
+				{
+					q: "How does the textbook distinguish technological advance from progress?",
+					a: [
+						"Progress refers only to technologies that are no longer widely used",
+						"Technological advance and social progress always have identical meanings",
+						"Technological advance is defined mainly by political approval",
+						"Technical improvement does not automatically mean social improvement",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does the textbook question the simple image of progress?",
+					a: [
+						"Technologies can improve performance while creating costs or disruptions",
+						"Technological progress can be measured without considering consequences",
+						"Technological change occurs only when societies reject existing systems",
+						"Technological development has produced no measurable improvements in history",
+					],
+					c: 0,
+				},
+				{
+					q: "What is technological determinism primarily concerned with?",
+					a: [
+						"The claim that society completely controls every technological decision",
+						"The belief that technology has no effects outside laboratories",
+						"The idea that technology can strongly influence social change",
+						"The argument that technology requires government approval",
+					],
+					c: 2,
+				},
+				{
+					q: "Why does the textbook avoid treating technology as completely autonomous?",
+					a: [
+						"Technology develops only through natural processes outside human control",
+						"Technological systems are created and shaped through human and social processes",
+						"Technological systems have no relationship with organizational decisions",
+						"Technology determines every social outcome regardless of human choices",
+					],
+					c: 1,
+				},
+				{
+					q: "What role can rational thought play in technological development?",
+					a: [
+						"It prevents designers from considering practical circumstances",
+						"It removes creativity and imagination from technological work",
+						"It requires every invention to begin with an established theory",
+						"It supports testing, problem solving, measurement, and systematic reasoning",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can technological change involve social disruption?",
+					a: [
+						"Social disruption occurs only when a technology fails completely",
+						"Technological change affects objects but never social arrangements",
+						"Technological systems normally operate without changing how people work",
+						"New systems may require changes in skills, organizations, habits, and institutions",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the textbook suggest about technologies and existing needs?",
+					a: [
+						"Existing needs always determine the exact form of new technologies",
+						"Some technologies respond to needs, while others can create new perceived needs",
+						"Every technology is invented only after users formally request it",
+						"Technologies never influence what people consider useful or necessary",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can technology not substitute for effective governance?",
+					a: [
+						"Technical methods cannot by themselves resolve political and social questions",
+						"Governance problems are primarily engineering problems with technical solutions",
+						"Technological systems can automatically establish fair political institutions",
+						"Technological expertise eliminates the need for public participation",
+					],
+					c: 0,
+				},
+				{
+					q: "What broader lesson does the textbook draw from technological systems?",
+					a: [
+						"Technical choices connect with organizational, social, economic, and political conditions",
+						"Technological development is mainly about producing better physical objects",
+						"Social institutions have little relevance once technology begins operating",
+						"Technical components can always be studied independently of their surroundings",
+					],
+					c: 0,
+				},
+				{
+					q: "What does the textbook emphasize about the development of technological systems?",
+					a: [
+						"They may require many social, psychological, economic, and political adjustments",
+						"They depend only on technical improvements rather than social changes",
+						"They develop smoothly whenever engineers have enough scientific knowledge",
+						"They normally emerge fully formed with every component working immediately",
+					],
+					c: 0,
+				},
+			],
+			"CHAPTER 2": [
+				{
+					q: "Why can technological change create both winners and losers?",
+					a: [
+						"Technologies affect only people who directly purchase them",
+						"Technological change normally provides identical benefits to every group",
+						"Benefits and costs can be distributed differently among social groups",
+						"Technological change has no meaningful economic consequences",
+					],
+					c: 2,
+				},
+				{
+					q: "What concern is central to 'Whose Technology?'",
+					a: [
+						"Which scientist first discovered the principles behind modern technology",
+						"Which country has produced the greatest number of inventions",
+						"Which machines can operate without human workers",
+						"Who controls technological choices and who receives their benefits",
+					],
+					c: 3,
+				},
+				{
+					q: "Who were the Luddites?",
+					a: [
+						"Scientists who organized early research laboratories in England",
+						"English workers who resisted aspects of industrial technological change",
+						"Farmers who introduced mechanical harvesting throughout Europe",
+						"Government officials who promoted industrial automation",
+					],
+					c: 1,
+				},
+				{
+					q: "What was an important concern behind Luddite resistance?",
+					a: [
+						"Industrial machines were considered too unreliable for factory production",
+						"Workers believed all forms of scientific knowledge were dangerous",
+						"Machinery could threaten established work arrangements and livelihoods",
+						"The movement primarily opposed the development of electrical power",
+					],
+					c: 2,
+				},
+				{
+					q: "Why should the Luddites not simply be portrayed as enemies of technology?",
+					a: [
+						"Their resistance reflected economic and social concerns about how technology was used",
+						"Their movement had no connection to changes in employment or production",
+						"The Luddites supported machinery whenever it reduced production costs",
+						"The Luddites were inventors who designed the machines they opposed",
+					],
+					c: 0,
+				},
+				{
+					q: "What broader issue does the Luddite example illustrate?",
+					a: [
+						"Technological adoption always benefits workers before business owners",
+						"Technological choices affect machines but cannot influence workers",
+						"Technological resistance occurs only when people misunderstand science",
+						"Technological choices can redistribute economic power and opportunities",
+					],
+					c: 3,
+				},
+				{
+					q: "What does neo-Luddism generally refer to?",
+					a: [
+						"A historical movement that supported factory automation",
+						"A government program designed to accelerate innovation",
+						"Modern criticism of technologies viewed as harmful or socially disruptive",
+						"A scientific theory explaining industrial productivity",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can technological advance undermine established businesses?",
+					a: [
+						"Technological advances normally protect established businesses from competition",
+						"Businesses are affected only when governments prohibit older technologies",
+						"New technologies cannot alter consumer expectations or purchasing habits",
+						"New methods can change how goods and services are produced or distributed",
+					],
+					c: 3,
+				},
+				{
+					q: "What Internet-related disruption does the chapter discuss?",
+					a: [
+						"Internet commerce can threaten conventional brick-and-mortar retailers",
+						"Digital commerce primarily affected government agencies rather than firms",
+						"The Internet had little effect on businesses serving local customers",
+						"Online commerce mainly increased demand for traditional physical stores",
+					],
+					c: 0,
+				},
+				{
+					q: "What is a technological 'fix'?",
+					a: [
+						"Using a technological solution to address a problem that may have social causes",
+						"Using technology only when no political decisions are involved",
+						"Replacing every older technology with a newer version regardless of need",
+						"Designing machines specifically to prevent organizations from changing",
+					],
+					c: 0,
+				},
+				{
+					q: "Why can technological fixes be limited?",
+					a: [
+						"Technical solutions always create larger problems than the original issue",
+						"Technological fixes work only without public involvement",
+						"Technological solutions are incapable of changing physical conditions",
+						"A technical solution may not address the social conditions creating the problem",
+					],
+					c: 3,
+				},
+				{
+					q: "What can technological change do to productivity?",
+					a: [
+						"Higher productivity always guarantees higher income for every worker",
+						"It can increase output while changing employment and economic relationships",
+						"Productivity improvements have no effect on economic benefits",
+						"Technological productivity is unrelated to business organization",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can technological effects differ between groups?",
+					a: [
+						"All groups interact with technology in identical economic circumstances",
+						"Technological systems distribute benefits equally when productivity rises",
+						"Technology affects groups only according to geographic location",
+						"Groups have different resources, positions, skills, and exposure to change",
+					],
+					c: 3,
+				},
+				{
+					q: "What does 'who wins and who loses' mean for technology?",
+					a: [
+						"Every technology produces fixed winners and losers before anyone uses it",
+						"Technological development prevents conflicts between economic interests",
+						"Choosing one technological path can advantage some interests over others",
+						"Technological decisions matter only when governments choose winners",
+					],
+					c: 2,
+				},
+				{
+					q: "Why should affected parties participate in technological choices?",
+					a: [
+						"Public participation guarantees that every technology will succeed",
+						"Participation is needed because experts cannot evaluate technology",
+						"Only affected parties possess the scientific knowledge needed to invent technology",
+						"Those choices can have significant consequences for different groups",
+					],
+					c: 3,
+				},
+				{
+					q: "What is a limitation of using technology to solve social problems?",
+					a: [
+						"Technical improvements cannot replace effective political and social institutions",
+						"Political institutions become unnecessary when technology becomes sophisticated",
+						"Technology can solve social problems whenever political choices are avoided",
+						"Social problems disappear automatically when technical efficiency improves",
+					],
+					c: 0,
+				},
+				{
+					q: "What does the chapter suggest about technology and justice?",
+					a: [
+						"Technological innovation removes the need to consider competing interests",
+						"Technical progress does not automatically produce a just distribution of benefits",
+						"Justice can be measured entirely through technological performance",
+						"Technological progress guarantees equal outcomes across social groups",
+					],
+					c: 1,
+				},
+				{
+					q: "What is a technocrat in the chapter's discussion?",
+					a: [
+						"A scientist whose work is limited to purely theoretical questions",
+						"A worker who operates machinery without making policy decisions",
+						"An entrepreneur who refuses to use scientific expertise",
+						"A political decision-maker strongly associated with technical expertise",
+					],
+					c: 3,
+				},
+				{
+					q: "Why might calling a political leader a technocrat carry implications?",
+					a: [
+						"It indicates that the leader works for a technology company",
+						"It guarantees that the leader supports every technological change",
+						"It means the leader has no interest in science or technology",
+						"It can suggest that technical expertise is emphasized in political decisions",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the chapter suggest about technology and political choice?",
+					a: [
+						"Technological decisions are purely technical and outside politics",
+						"Political choices become unnecessary whenever experts are available",
+						"Technical decisions can involve values and competing interests beyond engineering",
+						"Technology can determine the correct political outcome without debate",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can a successful technology still create social problems?",
+					a: [
+						"Its benefits may be accompanied by costs, disruptions, or unequal effects",
+						"Technical success guarantees that every group benefits equally",
+						"Successful technologies cannot affect employment or markets",
+						"Social problems arise only when a technology fails to operate",
+					],
+					c: 0,
+				},
+				{
+					q: "What does the chapter emphasize about technological limitations?",
+					a: [
+						"Technology is powerful within its realm but cannot address every social problem",
+						"Technical expertise has little value outside research laboratories",
+						"Technological methods can replace political institutions when implemented properly",
+						"Technology is generally ineffective at solving practical problems",
+					],
+					c: 0,
+				},
+				{
+					q: "How should technology be evaluated according to the chapter?",
+					a: [
+						"Evaluate technologies only by whether they increase production",
+						"Focus on invention while ignoring adoption and use",
+						"Judge technologies mainly by how advanced their physical components appear",
+						"Consider technical achievements and the social distribution of their effects",
+					],
+					c: 3,
+				},
+				{
+					q: "Why connect technological choices with participation?",
+					a: [
+						"Participation is needed because technologies cannot be evaluated technically",
+						"Public participation ensures that no technology will cause disruption",
+						"Participation matters only while a technology is being invented",
+						"Those choices can determine which groups gain influence, benefits, or opportunities",
+					],
+					c: 3,
+				},
+				{
+					q: "What broad lesson does the chapter draw from technological change?",
+					a: [
+						"Technological development can improve some conditions while disrupting others",
+						"Technological change consistently produces equal gains for society",
+						"Technological progress automatically resolves conflicts over resources",
+						"Technological development is mainly a technical process without social effects",
+					],
+					c: 0,
+				},
+			],
+			"CHAPTER 4": [
+				{
+					q: "What misconception about science and technology does Chapter 4 challenge?",
+					a: [
+						"Technology is not simply scientific knowledge applied directly to practical problems",
+						"Technology developed only after modern scientific institutions appeared",
+						"Science and technology have completely unrelated goals and methods",
+						"Scientific discoveries always become technologies immediately",
+					],
+					c: 0,
+				},
+				{
+					q: "How does the chapter distinguish the typical aims of science and technology?",
+					a: [
+						"Science seeks knowledge, while technology uses knowledge to accomplish purposes",
+						"Science and technology have identical goals but different equipment",
+						"Science creates practical devices, while technology studies nature for its own sake",
+						"Technology seeks knowledge alone, while science focuses mainly on manufacturing",
+					],
+					c: 0,
+				},
+				{
+					q: "What did Project Hindsight investigate?",
+					a: [
+						"The contribution of scientific research to developing major weapons systems",
+						"The role of universities in patenting genetic information",
+						"The development of commercial radio and television",
+						"The effects of industrial technology on factory workers",
+					],
+					c: 0,
+				},
+				{
+					q: "How many events in Project Hindsight's sample resulted from basic scientific research?",
+					a: [
+						"Nearly all of the 710 events studied resulted from basic research",
+						"About half of the 710 events studied resulted from basic research",
+						"None of the 710 events involved scientific knowledge",
+						"Two of the 710 events studied were attributed to basic research",
+					],
+					c: 3,
+				},
+				{
+					q: "What percentage of Project Hindsight's events came from basic research?",
+					a: [
+						"About 6.7 percent of the events examined",
+						"About 92 percent of the events examined",
+						"About 0.3 percent of the events examined",
+						"About 2 percent of the events examined",
+					],
+					c: 2,
+				},
+				{
+					q: "What did Project Hindsight suggest about science and technology?",
+					a: [
+						"Basic research had no relationship to military technology",
+						"Technology generally developed without scientific concepts",
+						"Most technologies were created directly from newly completed research",
+						"Many technologies relied on established knowledge rather than recent basic research",
+					],
+					c: 3,
+				},
+				{
+					q: "What limitation of Project Hindsight does the chapter identify?",
+					a: [
+						"The researchers focused entirely on commercial technologies",
+						"The study measured science without considering technological applications",
+						"Its method did not fully capture the long-term influence of earlier science",
+						"The study examined too many technological systems from different industries",
+					],
+					c: 2,
+				},
+				{
+					q: "What median delay did Hindsight find between research and application?",
+					a: [
+						"About one hundred years separated research completion and application",
+						"About nine years separated research completion and technological application",
+						"About nine months separated research completion and technological application",
+						"About thirty years separated research completion and application",
+					],
+					c: 1,
+				},
+				{
+					q: "What systems were examined by Project Hindsight Revisited?",
+					a: [
+						"Penicillin, open-heart surgery, cloning, and gene therapy",
+						"The Apache, Abrams, Stinger, and Javelin military systems",
+						"The radio, television, Internet, and printing press",
+						"The steam engine, spinning jenny, telegraph, and automobile",
+					],
+					c: 1,
+				},
+				{
+					q: "What did the later Hindsight study note about relevant research?",
+					a: [
+						"The systems depended entirely on research for specific designs",
+						"The projects had no connection to earlier research",
+						"Nearly all relevant research was performed after each project launched",
+						"Much of it had been completed before the military projects began",
+					],
+					c: 3,
+				},
+				{
+					q: "What did the TRACES study add to the discussion?",
+					a: [
+						"It showed that science never influences technological development",
+						"It demonstrated that technology always develops before science",
+						"It found examples of innovations connected to earlier scientific research",
+						"It examined only military weapons and found no scientific connections",
+					],
+					c: 2,
+				},
+				{
+					q: "Why is the science-technology relationship not linear?",
+					a: [
+						"Technology develops only after every scientific problem is solved",
+						"Science can influence technology, while technology can also contribute to science",
+						"Scientific discoveries always occur after technological applications",
+						"Science and technology follow paths that never intersect",
+					],
+					c: 1,
+				},
+				{
+					q: "How can technology contribute to scientific discovery?",
+					a: [
+						"Scientific discovery occurs only after technology reaches perfection",
+						"Technology prevents scientists from testing ideas independently",
+						"New instruments and techniques can make previously inaccessible observations possible",
+						"Technological devices replace the need for scientific theories",
+					],
+					c: 2,
+				},
+				{
+					q: "What does John Ambrose Fleming illustrate?",
+					a: [
+						"A scientifically trained engineer can translate scientific knowledge into technology",
+						"Technological invention always requires a commercial company",
+						"A pure scientist can develop practical technology without engineering knowledge",
+						"Scientific and engineering work must remain completely separate",
+					],
+					c: 0,
+				},
+				{
+					q: "What did Fleming's background help him do?",
+					a: [
+						"Prevent electrical research from industrial influence",
+						"Develop technologies without scientific knowledge or training",
+						"Connect scientific understanding with practical electrical technology",
+						"Replace electrical engineering with theoretical scientific research",
+					],
+					c: 2,
+				},
+				{
+					q: "What do science and technology have in common?",
+					a: [
+						"Both operate independently from social institutions",
+						"Both pursue exactly the same goals and methods",
+						"Both depend mainly on replacing previous knowledge",
+						"Both build cumulatively on knowledge produced by earlier work",
+					],
+					c: 3,
+				},
+				{
+					q: "What does 'standing on the shoulders of giants' illustrate?",
+					a: [
+						"New achievements depend on knowledge produced by earlier work",
+						"Scientific progress occurs independently of earlier achievements",
+						"Technological development advances by abandoning established techniques",
+						"Scientific discovery requires rejecting all previous theories",
+					],
+					c: 0,
+				},
+				{
+					q: "What shared intellectual approach do science and technology often use?",
+					a: [
+						"Avoidance of measurement when evaluating claims",
+						"Observation, testing, experimentation, and systematic measurement",
+						"Dependence on authority rather than evidence",
+						"Reliance on tradition without testing explanations",
+					],
+					c: 1,
+				},
+				{
+					q: "What example from Pirsig illustrates scientific and technological reasoning?",
+					a: [
+						"A scientist builds a motorcycle from theoretical equations",
+						"A mechanic repairs a motorcycle by following tradition without testing",
+						"An engineer avoids experiments because problems can be solved intuitively",
+						"A mechanic tests hypotheses systematically while diagnosing a motorcycle problem",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does the chapter caution against calling science completely rational?",
+					a: [
+						"Scientific work depends entirely on political decisions",
+						"Scientific theories and interpretations still involve creativity and human judgment",
+						"Scientific research never uses observation or logical reasoning",
+						"Scientific theories cannot be evaluated through testing",
+					],
+					c: 1,
+				},
+				{
+					q: "What role does mathematics play in science and technology?",
+					a: [
+						"It is mainly relevant to historical technologies",
+						"It replaces experiments and observations in both fields",
+						"It is used only by scientists and not by engineers",
+						"It serves as an important language and analytical tool for both fields",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can translating scientific knowledge into technology be difficult?",
+					a: [
+						"Technological applications require no decisions beyond discovery",
+						"Practical applications require different purposes, constraints, and forms of knowledge",
+						"Technology can use science only after every theory is finished",
+						"Scientific knowledge automatically determines every useful device",
+					],
+					c: 1,
+				},
+				{
+					q: "What does social construction of science mean in the chapter?",
+					a: [
+						"Science has no methods for evaluating explanations",
+						"Scientific findings are simply invented without evidence",
+						"Scientific knowledge exists independently of institutions",
+						"Scientific activity can be influenced by social, political, organizational, and economic conditions",
+					],
+					c: 3,
+				},
+				{
+					q: "What is the chapter's overall conclusion about science and technology?",
+					a: [
+						"Science develops independently while technology follows a separate path",
+						"They are distinct enterprises that often intersect and influence one another",
+						"Science and technology have identical purposes despite different terminology",
+						"Technology is simply science applied immediately to practical problems",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can science and technology benefit from close contact?",
+					a: [
+						"Each can provide knowledge, tools, or methods that support the other's development",
+						"They must become identical enterprises to make progress",
+						"Technology can progress only when science controls every technical decision",
+						"Scientific research becomes unnecessary once technology develops",
+					],
+					c: 0,
+				},
+			],
+			"CHAPTER 10": [
+				{
+					q: "What did Thomas Hunt Morgan's research help establish about genes?",
+					a: [
+						"Chromosomes were identified as the location of key agents of heredity",
+						"DNA was shown to be unrelated to inherited characteristics",
+						"Genetic traits were found to develop independently of cells",
+						"Genes were shown to exist only outside chromosomes",
+					],
+					c: 0,
+				},
+				{
+					q: "What discovery in the 1940s clarified the molecular basis of genes?",
+					a: [
+						"DNA was identified as a key constituent of genes",
+						"Genes were shown to consist mainly of environmental experiences",
+						"Proteins were shown to be unrelated to cell reproduction",
+						"Chromosomes were shown to contain no hereditary information",
+					],
+					c: 0,
+				},
+				{
+					q: "What did Watson and Crick determine in 1953?",
+					a: [
+						"The first practical use of PCR machines",
+						"The complete sequence of every human gene",
+						"The first successful transfer of genes between organisms",
+						"The molecular structure of DNA as a double helix",
+					],
+					c: 3,
+				},
+				{
+					q: "Why was the 1953 DNA discovery important?",
+					a: [
+						"It provided a foundation for expanding knowledge of genetic function",
+						"It immediately allowed scientists to edit every human gene safely",
+						"It eliminated the need for further genetic research",
+						"It proved all traits could be predicted from one chromosome",
+					],
+					c: 0,
+				},
+				{
+					q: "What advance occurred in the 1970s?",
+					a: [
+						"Researchers learned to separate and isolate portions of DNA",
+						"Researchers developed the first commercial GM crops",
+						"Researchers cloned the first adult human being",
+						"Researchers completed the full human genome sequence",
+					],
+					c: 0,
+				},
+				{
+					q: "What did isolating portions of DNA make possible?",
+					a: [
+						"Preventing DNA from reproducing inside living cells",
+						"Transferring genetic material from one organism to another",
+						"Replacing chromosomes with manufactured proteins",
+						"Determining every environmental cause of inherited traits",
+					],
+					c: 1,
+				},
+				{
+					q: "What did polymerase chain reaction machines allow?",
+					a: [
+						"Researchers could obtain and analyze large amounts of DNA",
+						"Researchers could replace DNA sequencing with visual inspection",
+						"Researchers could create complete organisms from nonliving material",
+						"Researchers could eliminate mutations from populations",
+					],
+					c: 0,
+				},
+				{
+					q: "What did automated sequencing and mapping machines contribute?",
+					a: [
+						"They helped make large-scale genome sequencing increasingly feasible",
+						"They replaced computers in genetic information analysis",
+						"They made genetic mapping unnecessary for heredity research",
+						"They prevented researchers from identifying gene sequences",
+					],
+					c: 0,
+				},
+				{
+					q: "What was the Human Genome Project?",
+					a: [
+						"A private program designed only to patent human genes",
+						"An international effort to determine and map the human genetic sequence",
+						"A medical program focused only on genetic disease treatment",
+						"A farming project designed to create modified crops",
+					],
+					c: 1,
+				},
+				{
+					q: "Which organizations coordinated the Human Genome Project?",
+					a: [
+						"The FDA and Department of Agriculture",
+						"The National Science Foundation and Department of Defense alone",
+						"The World Health Organization and United Nations",
+						"The U.S. Department of Energy and National Institutes of Health",
+					],
+					c: 3,
+				},
+				{
+					q: "What was Celera Genomics' role in the Human Genome era?",
+					a: [
+						"It was a private company that also worked to decode the human genome",
+						"It was a university laboratory opposing genome sequencing",
+						"It was a government agency regulating genetic patents",
+						"It was a medical organization specializing in counseling",
+					],
+					c: 0,
+				},
+				{
+					q: "What happened in early 2001 regarding the human genome?",
+					a: [
+						"The Human Genome Project ended before publishing sequence information",
+						"Celera became the sole organization responsible for sequencing",
+						"The Human Genome Project and Celera separately published rough drafts",
+						"The complete human genome was edited to remove diseases",
+					],
+					c: 2,
+				},
+				{
+					q: "Why did gene sequencing create patenting controversies?",
+					a: [
+						"It raised questions about ownership and intellectual property over biological information",
+						"Scientists agreed biological discoveries could never have value",
+						"Gene sequencing made intellectual property law unnecessary",
+						"Gene patents automatically prevented genetic research",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the 'genetic fix'?",
+					a: [
+						"A farming method replacing crops with synthetic plants",
+						"Using computers to repair genetic databases",
+						"A diagnostic method avoiding genetic information",
+						"The expectation that genetic intervention can correct particular biological problems",
+					],
+					c: 3,
+				},
+				{
+					q: "What does genetic screening allow?",
+					a: [
+						"Removal of all harmful genes from an individual's cells",
+						"Identification of genetic characteristics or risks associated with conditions",
+						"Replacement of medical diagnosis with genetic information alone",
+						"Guaranteed prediction of every person's future health outcome",
+					],
+					c: 1,
+				},
+				{
+					q: "What is genetic mapping used for?",
+					a: [
+						"Preventing comparisons among genetic differences",
+						"Replacing DNA with artificial chromosomes in every cell",
+						"Determining social characteristics without biological information",
+						"Locating and identifying patterns or sequences within genetic information",
+					],
+					c: 3,
+				},
+				{
+					q: "What concern is associated with genetic information privacy?",
+					a: [
+						"Genetic testing makes discrimination impossible",
+						"Genetic information has no relationship to personal privacy",
+						"Genetic information can always be interpreted without uncertainty",
+						"Genetic information could affect how people are treated by institutions",
+					],
+					c: 3,
+				},
+				{
+					q: "What is GINA?",
+					a: [
+						"A biotechnology company specializing in modified crops",
+						"A U.S. law addressing discrimination based on genetic information",
+						"A research program that completed the Human Genome Project",
+						"A genetic screening technique for inherited mutations",
+					],
+					c: 1,
+				},
+				{
+					q: "What major issue surrounds genetically modified crops?",
+					a: [
+						"They have no agricultural benefits or practical applications",
+						"Their benefits, risks, limitations, and agricultural effects are debated",
+						"They are identical to conventionally bred crops in every respect",
+						"They eliminate every environmental and economic farming problem",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the chapter discuss about GM crops?",
+					a: [
+						"Genetic technologies can alter traits while raising questions about risks and control",
+						"GM crops are used only for medical research",
+						"Agricultural biotechnology removes the need for farmers",
+						"Genetic modification has no effect on crop characteristics",
+					],
+					c: 0,
+				},
+				{
+					q: "What is cloning in genetic technologies?",
+					a: [
+						"Sequencing DNA without reproducing biological material",
+						"Using genetic screening to compare unrelated people",
+						"Changing every gene to create a completely unrelated individual",
+						"Producing a genetically similar organism or biological material from a source",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does cloning raise ethical questions?",
+					a: [
+						"Cloning automatically produces identical adults and experiences",
+						"It raises issues involving identity, reproduction, safety, and acceptable uses",
+						"Cloning has no biological effects and creates no ethical questions",
+						"Ethical concerns arise only because cloning lacks scientific research",
+					],
+					c: 1,
+				},
+				{
+					q: "What does pluripotency mean in stem-cell research?",
+					a: [
+						"The inability of cells to develop into specialized structures",
+						"The capacity of cells to develop into multiple specialized cell types",
+						"The ability of cells to survive without genetic information",
+						"The ability of a cell to produce only one specialized tissue",
+					],
+					c: 1,
+				},
+				{
+					q: "What is a potential benefit of stem-cell technologies?",
+					a: [
+						"They make genetic screening unnecessary for medicine",
+						"They may contribute to future therapies using specialized cells or tissues",
+						"They guarantee cures for every inherited disease",
+						"They eliminate ethical questions around genetic technology",
+					],
+					c: 1,
+				},
+				{
+					q: "Why does Chapter 10 discuss eugenics?",
+					a: [
+						"Eugenics was unrelated to heredity or reproductive control",
+						"Historical efforts to control reproduction raise concerns about genetic intervention",
+						"Eugenics demonstrated that genetic technologies are always successful",
+						"Historical eugenics programs focused only on agricultural crops",
+					],
+					c: 1,
+				},
+			],
+			"Tharakan Article": [
+				{
+					q: "What does indigenous knowledge (IK) refer to in Tharakan’s discussion?",
+					a: [
+						"Knowledge created only by governments",
+						"Knowledge limited to modern industry",
+						"Knowledge unique to a given culture",
+						"Knowledge produced only by universities",
+					],
+					c: 2,
+				},
+				{
+					q: "What distinguishes the modern scientific knowledge system (MSKS) from IKS?",
+					a: [
+						"MSKS is rooted in formal academic research",
+						"MSKS is restricted to agricultural communities",
+						"MSKS is passed mainly through oral traditions",
+						"MSKS develops only through local trial and error",
+					],
+					c: 0,
+				},
+				{
+					q: "Which examples does Tharakan identify as indigenous knowledge systems that have survived?",
+					a: [
+						"Ayurveda, universities, and industrial science",
+						"Ayurveda, Unani, and acupuncture",
+						"Panchayathi Raj, MSKS, and PCR",
+						"Vrikshaturveda, MSKS, and patents",
+					],
+					c: 1,
+				},
+				{
+					q: "At the community level, what role can IKS play?",
+					a: [
+						"It replaces every form of formal government",
+						"It focuses only on preserving historical records",
+						"It helps communities make decisions about local issues",
+						"It prevents communities from adopting outside ideas",
+					],
+					c: 2,
+				},
+				{
+					q: "What difficulty does Tharakan identify when defining who is indigenous?",
+					a: [
+						"Social and cultural contexts can make identification difficult",
+						"Governments use exactly the same definition everywhere",
+						"Indigenous knowledge has no connection to geography",
+						"Indigenous groups always reject their own traditions",
+					],
+					c: 0,
+				},
+				{
+					q: "Which term is presented as closely related to indigenous knowledge?",
+					a: [
+						"Industrial knowledge",
+						"Traditional knowledge",
+						"Corporate knowledge",
+						"Automated knowledge",
+					],
+					c: 1,
+				},
+				{
+					q: "What is a major characteristic of an indigenous knowledge system?",
+					a: [
+						"It must be formally published before being used",
+						"It is separated from everyday community activities",
+						"It is locally based and grounded in culture and geography",
+						"It depends entirely on advanced laboratory equipment",
+					],
+					c: 2,
+				},
+				{
+					q: "How is much indigenous knowledge traditionally transmitted?",
+					a: [
+						"Through oral tradition, mimicry, and practical application",
+						"Through universities, exams, and professional licensing",
+						"Through patents, journals, and laboratory reports",
+						"Through international agencies and formal certification",
+					],
+					c: 0,
+				},
+				{
+					q: "How does IKS commonly develop according to Tharakan?",
+					a: [
+						"Through theoretical research conducted in universities",
+						"Through international standards imposed on communities",
+						"Through commercial testing by large corporations",
+						"Through daily engagement and trial and error",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does Tharakan reject the idea that indigenous knowledge is static?",
+					a: [
+						"IKS can only change when governments approve it",
+						"IKS is replaced whenever modern science becomes available",
+						"IKS changes in response to environmental and social stressors",
+						"IKS must remain unchanged to preserve cultural identity",
+					],
+					c: 2,
+				},
+				{
+					q: "What is generally expected regarding intellectual property within IKS?",
+					a: [
+						"Knowledge is always privately owned by individual inventors",
+						"Knowledge must be patented before community use",
+						"Knowledge is normally sold to outside organizations",
+						"Knowledge is commonly shared for community benefit",
+					],
+					c: 3,
+				},
+				{
+					q: "How can indigenous knowledge be distributed within a community?",
+					a: [
+						"It is restricted to government officials and researchers",
+						"It can vary by age, seniority, gender, or subgroup",
+						"It is always equally distributed among every resident",
+						"It is automatically available only to international organizations",
+					],
+					c: 1,
+				},
+				{
+					q: "Who may be recognized as an expert and knowledge bearer in an IKS community?",
+					a: [
+						"Only a government employee with formal certification",
+						"Only a person who has registered a patent",
+						"Only a scientist with a university research position",
+						"A respected person with experience or recognized authority",
+					],
+					c: 3,
+				},
+				{
+					q: "What does Tharakan identify as an example of local-level IKS decision-making?",
+					a: [
+						"The international patent registration system",
+						"The panchayathi raj form of local government",
+						"The modern university research system",
+						"The global industrial manufacturing system",
+					],
+					c: 1,
+				},
+				{
+					q: "Why are IKS important for community capacity building?",
+					a: [
+						"They can support technologies that address community challenges",
+						"They prevent communities from using modern technologies",
+						"They focus exclusively on producing commercial exports",
+						"They eliminate the need for community participation",
+					],
+					c: 0,
+				},
+				{
+					q: "What is an important philosophy behind appropriate technology (AT)?",
+					a: [
+						"Replacing local resources with imported equipment",
+						"Maximizing production regardless of local conditions",
+						"Empowering communities while addressing basic needs",
+						"Concentrating technology ownership outside the community",
+					],
+					c: 2,
+				},
+				{
+					q: "Which characteristic is commonly associated with appropriate technologies in the paper?",
+					a: [
+						"Operating only at large industrial scales",
+						"Depending entirely on imported machinery",
+						"Requiring very large amounts of capital",
+						"Using local materials and resources",
+					],
+					c: 3,
+				},
+				{
+					q: "What community role is emphasized throughout the development of appropriate technology?",
+					a: [
+						"The community should be included throughout the development process",
+						"The community should participate only after evaluation is finished",
+						"The community should only receive the completed technology",
+						"The community should be excluded from technical decisions",
+					],
+					c: 0,
+				},
+				{
+					q: "At what stage should local community inclusion in AT development begin?",
+					a: [
+						"After the technology has been commercially marketed",
+						"At the technology conceptualization stage",
+						"Only after outside experts complete all testing",
+						"Only after the technology has been implemented",
+					],
+					c: 1,
+				},
+				{
+					q: "What qualities should an appropriate technology have regarding changing circumstances?",
+					a: [
+						"It should require specialized imported materials",
+						"It should remain fixed after its initial design",
+						"It should be adaptable and flexible",
+						"It should avoid modification by local users",
+					],
+					c: 2,
+				},
+				{
+					q: "What environmental principle does Tharakan associate with appropriate technology?",
+					a: [
+						"It should eliminate adverse environmental impacts",
+						"It should depend on increasingly scarce resources",
+						"It should avoid considering environmental consequences",
+						"It should prioritize production over environmental effects",
+					],
+					c: 0,
+				},
+				{
+					q: "Which basic needs are identified as targets for appropriate technologies?",
+					a: [
+						"Clean water, safe food, healthcare, and education",
+						"Military equipment, exports, and financial services",
+						"Large factories, highways, and commercial buildings",
+						"Luxury products, entertainment, and tourism",
+					],
+					c: 0,
+				},
+				{
+					q: "How can IKS contribute to the development of appropriate technology?",
+					a: [
+						"It can provide only historical information with no practical value",
+						"It can replace every scientific method used in technology development",
+						"It can prevent communities from adapting existing technologies",
+						"It can provide locally developed knowledge for addressing community needs",
+					],
+					c: 3,
+				},
+				{
+					q: "What does Tharakan suggest should happen after community needs are identified?",
+					a: [
+						"Relevant IKS practices should be identified through community engagement",
+						"Outside technologies should automatically be selected",
+						"Only international development agencies should determine the solution",
+						"All local practices should immediately be discarded",
+					],
+					c: 0,
+				},
+				{
+					q: "What is one sustainability benefit of drawing from IKS for AT development?",
+					a: [
+						"It prevents communities from developing new approaches",
+						"It can strengthen practices suited to local conditions",
+						"It guarantees that every traditional practice is environmentally harmless",
+						"It removes the need to evaluate technologies scientifically",
+					],
+					c: 1,
+				},
+				{
+					q: "What plant is highlighted as an example of indigenous knowledge used in health and agriculture?",
+					a: ["Wheat", "Bamboo", "Neem", "Corn"],
+					c: 2,
+				},
+				{
+					q: "For which areas has turmeric been used in indigenous practices according to the paper?",
+					a: [
+						"Only construction, transportation, and mining",
+						"Only water treatment, housing, and electricity",
+						"Only communication, education, and finance",
+						"Agriculture, animal husbandry, and health",
+					],
+					c: 3,
+				},
+				{
+					q: "What is vrikshaturveda described as?",
+					a: [
+						"A laboratory method for sequencing agricultural genomes",
+						"An older IKS focused on organic and natural agricultural practices",
+						"A modern industrial system for producing synthetic fertilizers",
+						"A government program for patenting agricultural inventions",
+					],
+					c: 1,
+				},
+				{
+					q: "What traditional inputs are discussed in relation to vrikshaturveda?",
+					a: [
+						"Cow dung and biomass waste",
+						"Metal alloys and processed plastics",
+						"Imported fertilizers and industrial solvents",
+						"Synthetic pesticides and petroleum products",
+					],
+					c: 0,
+				},
+				{
+					q: "Which ingredients are described as being used in a traditional plant spray discussed by Tharakan?",
+					a: [
+						"Turmeric, rice, wheat, and bamboo",
+						"Water, sand, charcoal, and limestone",
+						"Neem oil, salt, sugar, and vinegar",
+						"Cow urine, yogurt, milk, and ghee",
+					],
+					c: 3,
+				},
+				{
+					q: "Why is indigenous water knowledge important to appropriate technology?",
+					a: [
+						"It requires replacing traditional systems with centralized infrastructure",
+						"It prevents communities from responding to seasonal rainfall patterns",
+						"It includes local approaches to sourcing, conserving, storing, and treating water",
+						"It focuses only on transporting water between major cities",
+					],
+					c: 2,
+				},
+				{
+					q: "Which traditional water tank systems are mentioned as examples from India?",
+					a: [
+						"Ayurveda, Unani, and acupuncture",
+						"Ghee, biomass, and vrikshaturveda",
+						"Ery, kere, and cheruva",
+						"Panchayathi, neem, and turmeric",
+					],
+					c: 2,
+				},
+				{
+					q: "Why does Tharakan discuss scientific study of practices such as turmeric use?",
+					a: [
+						"To prevent traditional knowledge from being shared locally",
+						"To prove that all traditional practices are automatically effective",
+						"To replace all indigenous practitioners with laboratory scientists",
+						"To understand the mechanisms behind potential health effects",
+					],
+					c: 3,
+				},
+				{
+					q: "Why has the Chinese government supported institutes studying traditional medical practices?",
+					a: [
+						"To restrict acupuncture to private commercial organizations",
+						"To provide systematic and scientific study of those practices",
+						"To eliminate traditional medicine from Chinese healthcare",
+						"To prevent biomedical researchers from studying indigenous practices",
+					],
+					c: 1,
+				},
+				{
+					q: "What issue does Tharakan identify as important for protecting IKS-based technologies?",
+					a: [
+						"International advertising and product branding",
+						"University rankings and research funding",
+						"Intellectual property and protection of knowledge bearers",
+						"Transportation costs and industrial automation",
+					],
+					c: 2,
+				},
+				{
+					q: "What does Tharakan suggest regarding indigenous knowledge and patents?",
+					a: [
+						"IK should be researched and given due credit when relevant",
+						"Only outside researchers should receive credit for indigenous discoveries",
+						"IK should never be considered in intellectual property decisions",
+						"Traditional knowledge should automatically become private property",
+					],
+					c: 0,
+				},
+				{
+					q: "What government-supported effort in India is mentioned for documenting indigenous knowledge?",
+					a: [
+						"The National Industrial Agriculture Program",
+						"The Global Indigenous Technology Registry",
+						"The National Mission for Manuscripts",
+						"The International Technology Patent Authority",
+					],
+					c: 2,
+				},
+				{
+					q: "What kinds of activities should institutions support for indigenous knowledge management?",
+					a: [
+						"Access, documentation, sharing, and digital dissemination",
+						"Secrecy, privatization, export restrictions, and commercialization",
+						"Industrial production, patenting, advertising, and licensing",
+						"Centralization, replacement, automation, and standardization",
+					],
+					c: 0,
+				},
+				{
+					q: "How does the holistic approach of IKS differ from a disciplinary approach?",
+					a: [
+						"IKS considers problems systemically rather than separating them into isolated parts",
+						"IKS studies only one scientific discipline at a time",
+						"IKS avoids considering relationships between environmental factors",
+						"IKS focuses exclusively on theoretical explanations of problems",
+					],
+					c: 0,
+				},
+				{
+					q: "What problem can occur when development institutions fail to reflect the needs of stakeholders equitably?",
+					a: [
+						"Technologies and resource-management practices can fail",
+						"All stakeholders receive identical benefits from the project",
+						"Traditional knowledge automatically becomes more widely accepted",
+						"Community participation becomes unnecessary for development",
+					],
+					c: 0,
+				},
+				{
+					q: "Why could focusing only on farmers create problems in water management?",
+					a: [
+						"Industrial users would always receive too much water by law",
+						"Water demand would disappear once agricultural needs were met",
+						"Other major water users, such as commerce and industry, may be ignored",
+						"Farmers would automatically control every community water source",
+					],
+					c: 2,
+				},
+				{
+					q: "What question does Tharakan recommend asking before developing an appropriate technology?",
+					a: [
+						"Can the local community be removed from the process?",
+						"Has the problem been tackled before?",
+						"Can the technology be patented immediately?",
+						"Can outside experts make every decision without consultation?",
+					],
+					c: 1,
+				},
+				{
+					q: "What equity-related questions should be considered in AT development?",
+					a: [
+						"Which technology requires the most imported equipment?",
+						"Which outside company can maximize its profits?",
+						"Who benefits and who bears the costs or burdens?",
+						"Which community members can be excluded from decisions?",
+					],
+					c: 2,
+				},
+				{
+					q: "What does Tharakan argue about outside-community experts?",
+					a: [
+						"They should automatically replace local knowledge holders",
+						"Their involvement should be considered rather than assumed to be necessary",
+						"They should be excluded from every technology project",
+						"They should always control the development process",
+					],
+					c: 1,
+				},
+				{
+					q: "How does Tharakan characterize the traditional development model criticized in the conclusion?",
+					a: [
+						"It often follows a top-down approach centered on modern scientific knowledge",
+						"It is primarily based on grassroots community decision-making",
+						"It is designed mainly around small-scale community technologies",
+						"It always begins with indigenous knowledge and local institutions",
+					],
+					c: 0,
+				},
+				{
+					q: "What basic problem does Tharakan say remains in many developing communities?",
+					a: [
+						"Basic needs such as clean water and healthcare remain unmet",
+						"Appropriate technologies are already available to every household",
+						"Traditional knowledge has completely disappeared from rural areas",
+						"All communities have equal access to advanced technologies",
+					],
+					c: 0,
+				},
+				{
+					q: "What historical figure is connected to the early rationale of the appropriate technology movement?",
+					a: [
+						"Thomas Edison",
+						"Mahatma Gandhi",
+						"Alexander Graham Bell",
+						"Isaac Newton",
+					],
+					c: 1,
+				},
+				{
+					q: "Which publication is associated in the paper with the articulation of appropriate technology in the 1970s?",
+					a: [
+						"Wiener’s Cybernetics",
+						"Darwin’s On the Origin of Species",
+						"Schumacher’s Small Is Beautiful",
+						"Smith’s The Wealth of Nations",
+					],
+					c: 2,
+				},
+				{
+					q: "What does the paper propose about IKS and MSKS?",
+					a: [
+						"They can be integrated while recognizing their complementary strengths",
+						"MSKS should always replace IKS in development projects",
+						"IKS should replace all formal scientific research",
+						"They are completely incompatible and must remain separate",
+					],
+					c: 0,
+				},
+				{
+					q: "How can MSKS contribute to IKS according to the conclusion?",
+					a: [
+						"MSKS can help validate indigenous knowledge through rigorous study",
+						"MSKS should eliminate community participation in technology development",
+						"MSKS should prevent indigenous practices from being documented",
+						"MSKS should treat all indigenous practices as scientifically invalid",
+					],
+					c: 0,
+				},
+			],
+			"Young Article": [
+				{
+					q: "What is the main focus of Young’s article?",
+					a: [
+						"How digital mapping replaces traditional geographic research",
+						"How social media increases economic growth in northern cities",
+						"How digital technologies reshape knowledge politics in Indigenous communities",
+						"How urban governments regulate broadband infrastructure",
+					],
+					c: 2,
+				},
+				{
+					q: "Which community is the central case study?",
+					a: [
+						"A rural community in the American Midwest",
+						"An Indigenous community in northern Australia",
+						"A First Nations community in southern Ontario",
+						"An Inuit community in the Canadian Arctic",
+					],
+					c: 3,
+				},
+				{
+					q: "What does “knowledge politics” refer to?",
+					a: [
+						"Processes that shape which forms of knowledge receive visibility and authority",
+						"Government policies determining who may attend universities",
+						"Technical standards organizing computer networks",
+						"Political debates about the cost of digital devices",
+					],
+					c: 0,
+				},
+				{
+					q: "What is Inuit Qaujimaningit (IQ)?",
+					a: [
+						"The Inuit knowledge system discussed in the article",
+						"A Canadian government telecommunications program",
+						"A system for measuring Arctic Internet access",
+						"A digital mapping platform used in Nunavut",
+					],
+					c: 0,
+				},
+				{
+					q: "What can digital engagement do to local Indigenous knowledge systems?",
+					a: [
+						"It always strengthens traditional knowledge by making it more accessible",
+						"It completely eliminates the need for experiential learning",
+						"It can erode practices needed to transmit and reproduce local knowledge",
+						"It affects only economic activity and not cultural practices",
+					],
+					c: 2,
+				},
+				{
+					q: "Where does most previous critical ICT research focus?",
+					a: [
+						"Urban geographies in the Global North",
+						"Rural communities throughout the Global South",
+						"Traditional knowledge systems in developing countries",
+						"Remote Indigenous communities in the Arctic",
+					],
+					c: 0,
+				},
+				{
+					q: "What assumption about digital participation does Young criticize?",
+					a: [
+						"That digital participation is automatically beneficial in instrumental ways",
+						"That digital technologies can only be used for entertainment",
+						"That Indigenous communities generally reject digital technologies",
+						"That Internet access has no economic or political benefits",
+					],
+					c: 0,
+				},
+				{
+					q: "What benefits are often assumed to result from digital participation?",
+					a: [
+						"Reduced access to services and fewer economic opportunities",
+						"Less communication with people outside the community",
+						"Economic advances and access to better services and governance",
+						"Greater dependence on local oral traditions and hunting",
+					],
+					c: 2,
+				},
+				{
+					q: "What is less investigated than digital access questions?",
+					a: [
+						"The knowledge politics that shape and constrain digital engagement",
+						"The number of digital devices owned by government agencies",
+						"The economic value of computer hardware manufacturers",
+						"The technical speed of Internet connections in urban centers",
+					],
+					c: 0,
+				},
+				{
+					q: "What does Young call for in ICT for development research?",
+					a: [
+						"Greater attention to local context and postcolonial perspectives",
+						"A stronger focus on urban Global North communities",
+						"Less attention to Indigenous experiences of technology",
+						"Greater reliance on universal technical standards",
+					],
+					c: 0,
+				},
+				{
+					q: "How does Young describe IQ as a knowledge system?",
+					a: [
+						"It focuses exclusively on empirical observations of weather",
+						"It is seamless, without strict divisions between spiritual, empirical, and sociocultural knowledge",
+						"It consists primarily of written information stored in digital archives",
+						"It is divided into separate scientific, spiritual, and economic departments",
+					],
+					c: 1,
+				},
+				{
+					q: "How is the Arctic environment viewed within IQ?",
+					a: [
+						"As only a collection of physical resources",
+						"As unrelated to social and spiritual life",
+						"As something understood primarily through digital representations",
+						"As a moral agent that can be angered by disrespect",
+					],
+					c: 3,
+				},
+				{
+					q: "Why are rituals of respect important?",
+					a: [
+						"They are required by Canadian environmental regulations",
+						"They allow digital technologies to function more effectively outdoors",
+						"They help ensure material activities such as hunting respect spiritual relationships",
+						"They are mainly used to record information for government agencies",
+					],
+					c: 2,
+				},
+				{
+					q: "Why is Arctic environmental knowledge described as a matter of survival?",
+					a: [
+						"Modern technologies cannot operate anywhere in the Arctic",
+						"Inuit communities have historically had no social systems",
+						"The Arctic is one of the least hospitable environments in the world",
+						"The Arctic contains no resources that can support human life",
+					],
+					c: 2,
+				},
+				{
+					q: "How is learning within IQ characterized?",
+					a: [
+						"As dependent on formal examinations and written certification",
+						"As experiential, relational, and deeply contextual",
+						"As primarily classroom-based and text-centered",
+						"As separated from physical activities and social relationships",
+					],
+					c: 1,
+				},
+				{
+					q: "Where must knowledge be produced according to IQ’s experiential learning model?",
+					a: [
+						"Through embodied practices out on the land",
+						"Through written reports produced by outside researchers",
+						"Only inside schools and community offices",
+						"Primarily through online courses and social media",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is experiential learning important to IQ?",
+					a: [
+						"It prevents people from learning practical skills from elders",
+						"It separates knowledge from material action and the environment",
+						"It allows abstract representations to replace direct experience",
+						"It helps people interpret and adapt to changing and inhospitable conditions",
+					],
+					c: 3,
+				},
+				{
+					q: "How does IQ differ from knowledge simply held and recited?",
+					a: [
+						"It is primarily stored in books rather than practiced in daily life",
+						"It involves skills that must be constantly practiced and adapted",
+						"It is preserved by avoiding changes in environmental conditions",
+						"It depends mainly on memorizing information without applying it",
+					],
+					c: 1,
+				},
+				{
+					q: "What role does the natural world play in IQ?",
+					a: [
+						"It is mainly a backdrop for classroom education",
+						"It is important only for recreational activities",
+						"It is a key site for knowledge transmission and learning",
+						"It is avoided because knowledge is learned indoors",
+					],
+					c: 2,
+				},
+				{
+					q: "Which two Inuktitut terms distinguish forms of learning?",
+					a: [
+						"Isuma and Igloolik",
+						"Qaujimaningit and Nunavut",
+						"Inuktitut and Qiniq",
+						"Pilimmaksaq- and ilinniaq-",
+					],
+					c: 3,
+				},
+				{
+					q: "What does pilimmaksaq- describe?",
+					a: [
+						"Learning through formal written examinations",
+						"Learning through receiving classroom instruction",
+						"Learning by reading digital materials",
+						"Learning by doing through experiential practice",
+					],
+					c: 3,
+				},
+				{
+					q: "What does ilinniaq- describe?",
+					a: [
+						"Learning by receiving teaching in a classroom-based model",
+						"Learning through social media interaction",
+						"Learning through direct work on the land",
+						"Learning through family hunting activities",
+					],
+					c: 0,
+				},
+				{
+					q: "What role do family members and elders play?",
+					a: [
+						"They mainly teach through online video platforms",
+						"They transmit knowledge orally, particularly through stories",
+						"They primarily provide formal classroom instruction",
+						"They focus on teaching digital technology skills",
+					],
+					c: 1,
+				},
+				{
+					q: "What happened to outdoor activity among many children in Igloolik?",
+					a: [
+						"Children increasingly spent free time building traditional boats outdoors",
+						"Children spent substantially more time visiting elders outside the community",
+						"Many children were observed spending more time indoors using digital devices",
+						"Children stopped using the Internet and returned to traditional activities",
+					],
+					c: 2,
+				},
+				{
+					q: "Why does staying indoors matter for IQ transmission?",
+					a: [
+						"It reduces participation in embodied and collective practices that teach knowledge",
+						"It allows children to experience the land through digital representations",
+						"It increases opportunities for children to learn traditional skills directly",
+						"It strengthens relationships between youth and elders through online communication",
+					],
+					c: 0,
+				},
+				{
+					q: "Which activities did participants describe as declining?",
+					a: [
+						"Attending schools and participating in classroom activities",
+						"Watching movies and communicating through digital services",
+						"Using computers, smartphones, and online games",
+						"Playing with wagons, homemade boats, and street sports",
+					],
+					c: 3,
+				},
+				{
+					q: "Why are wooden boats and team activities important examples?",
+					a: [
+						"They are embodied activities that teach practical survival skills",
+						"They demonstrate why digital technologies should replace traditional practices",
+						"They allow children to avoid interacting with elders",
+						"They are recreational activities without a connection to IQ",
+					],
+					c: 0,
+				},
+				{
+					q: "What effect did participants associate with Internet use on Inuktitut?",
+					a: [
+						"They believed it made Inuktitut the dominant language of the Web",
+						"They believed it could contribute to reduced use of Inuktitut",
+						"They found that Internet use had no relationship to language use",
+						"They reported that Internet use eliminated English from digital spaces",
+					],
+					c: 1,
+				},
+				{
+					q: "How did Internet use affect some family and social relationships?",
+					a: [
+						"It eliminated disagreements within families and communities",
+						"Participants reported reduced in-person interaction and more individualized behavior",
+						"It made people more likely to spend time together outdoors",
+						"It consistently increased visits between families and elders",
+					],
+					c: 1,
+				},
+				{
+					q: "Why are elders particularly vulnerable to being left out of digital spaces?",
+					a: [
+						"Some have limited infrastructure access or difficulty navigating the English-dominated Web",
+						"Elders are prohibited from using social media by community rules",
+						"Elders generally refuse to communicate with younger generations",
+						"Elders have no role in Inuit knowledge transmission",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is reduced interaction between youth and elders significant?",
+					a: [
+						"Youth depend on elders mainly for learning computer programming",
+						"Elders play a central role in transmitting IQ",
+						"Elders are the only people who use digital communication in Igloolik",
+						"Elders are primarily responsible for maintaining Internet infrastructure",
+					],
+					c: 1,
+				},
+				{
+					q: "What earlier colonial changes reduced youth-elder interaction?",
+					a: [
+						"The creation of community social visits and traditional storytelling",
+						"The development of Inuit hunting camps and traditional education",
+						"The increased use of Inuktitut and land-based experiential learning",
+						"Resettlement into larger communities and Western-style education and jobs",
+					],
+					c: 3,
+				},
+				{
+					q: "How does digital engagement relate to those earlier colonial changes?",
+					a: [
+						"It can reinforce and amplify them by further reducing youth-elder interaction",
+						"It prevents Western-style education from affecting Inuit communities",
+						"It has no relationship to previous changes in family and community structure",
+						"It completely reverses their effects by restoring traditional knowledge transmission",
+					],
+					c: 0,
+				},
+				{
+					q: "What online behavior did some participants criticize?",
+					a: [
+						"Outdoor activities organized through digital groups",
+						"Judgmental, critical, gossiping, and antagonistic behavior",
+						"Digital preservation of Inuit language and culture",
+						"Collaborative storytelling and respectful knowledge sharing",
+					],
+					c: 1,
+				},
+				{
+					q: "How did some participants describe social media’s effect on community norms?",
+					a: [
+						"It prevented people from criticizing or teasing one another",
+						"It consistently strengthened traditional community norms in every situation",
+						"It made online relationships identical to face-to-face relationships",
+						"It could allow people to escape community norms and say things they would not say in person",
+					],
+					c: 3,
+				},
+				{
+					q: "What limitation does Young identify about quantitative evidence?",
+					a: [
+						"There were no historical records concerning Inuit communities",
+						"There were no quantitative longitudinal studies documenting time spent with technology versus socializing or being outside",
+						"There were no observations of people using computers or television",
+						"There were no interviews with community members about digital technologies",
+					],
+					c: 1,
+				},
+				{
+					q: "What two aspects of IQ does digital engagement undermine?",
+					a: [
+						"Government services and Internet infrastructure",
+						"Economic development and digital entrepreneurship",
+						"Written communication and formal classroom education",
+						"Embodied socialization and experiential learning out on the land",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can digital representations be a poor substitute for IQ?",
+					a: [
+						"Digital media cannot contain any information about Inuit culture",
+						"Digital representations always provide inaccurate information about the Arctic",
+						"IQ cannot be fully represented digitally and depends heavily on embodied experience",
+						"Inuit communities do not use digital technologies under any circumstances",
+					],
+					c: 2,
+				},
+				{
+					q: "What can happen when technology accompanies Inuit out on the land?",
+					a: [
+						"It eliminates the need for knowledge passed down by elders",
+						"It always strengthens direct experiential learning and traditional practices",
+						"It prevents people from using digital information while hunting",
+						"It can replace experiential learning with more instrumental modes of thinking",
+					],
+					c: 3,
+				},
+				{
+					q: "How can digital engagement relate to Western governance and classroom education?",
+					a: [
+						"It can reinforce forms that marginalize the role of IQ within Inuit communities",
+						"It completely removes Western influences from Inuit knowledge systems",
+						"It prevents governance structures from affecting Indigenous knowledge",
+						"It makes classroom education identical to experiential learning",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the broader meaning of “epistemic violence” in the article?",
+					a: [
+						"Physical violence caused directly by digital devices",
+						"The destruction of computer networks through political conflict",
+						"Violence between individuals caused only by online arguments",
+						"Processes that undermine or marginalize local ways of knowing",
+					],
+					c: 3,
+				},
+				{
+					q: "Does Young present digital technology as entirely harmful?",
+					a: [
+						"Yes; he argues that all Internet use should be eliminated",
+						"No; he emphasizes that digital engagement can be both empowering and marginalizing",
+						"No; he argues that digital technologies have only positive effects",
+						"Yes; he argues that digital technology provides no useful benefits",
+					],
+					c: 1,
+				},
+				{
+					q: "What positive uses of digital technology did participants identify?",
+					a: [
+						"Digital friendships, entertainment, online bill payment, and cultural projects",
+						"Replacing all land-based learning with online education",
+						"Eliminating traditional foods and cultural practices",
+						"Reducing communication among Inuit communities",
+					],
+					c: 0,
+				},
+				{
+					q: "How did Zacharias Kunuk describe a positive use of digital technology?",
+					a: [
+						"Using social media to replace land-based hunting knowledge",
+						"Using digital audio and video to support storage of Inuit culture and knowledge",
+						"Using technology to eliminate the need for Inuit cultural practices",
+						"Using digital platforms to prevent youth from learning Inuktitut",
+					],
+					c: 1,
+				},
+				{
+					q: "How could mobile games and Inuktitut content support youth?",
+					a: [
+						"They could help youth remain more connected to their culture",
+						"They could make land-based learning unnecessary",
+						"They could encourage youth to abandon the Inuit language",
+						"They could replace all interactions with elders and families",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the Nunavut Hunting Stories of the Day Facebook group intended to do?",
+					a: [
+						"Provide online entertainment unrelated to Inuit hunting practices",
+						"Restrict knowledge sharing to government officials",
+						"Share hunting stories and knowledge and encourage youth to go out on the land",
+						"Replace hunting with virtual games and simulations",
+					],
+					c: 2,
+				},
+				{
+					q: "How can the hunting stories group contribute to IQ?",
+					a: [
+						"It can move all hunting knowledge into English-language digital spaces",
+						"It can prevent knowledge from being shared between communities",
+						"It can facilitate knowledge exchanges and help rejuvenate lost local hunting knowledge",
+						"It can eliminate the need for youth to learn directly on the land",
+					],
+					c: 2,
+				},
+				{
+					q: "What does Young suggest about improved Arctic connectivity?",
+					a: [
+						"It will have no effect on cultural and knowledge practices",
+						"It will always strengthen IQ without creating any risks",
+						"It will necessarily eliminate traditional Inuit knowledge",
+						"It may support IQ in some ways while marginalizing it in others",
+					],
+					c: 3,
+				},
+				{
+					q: "What broader research agenda does Young call for?",
+					a: [
+						"More research focused exclusively on urban communities in the Global North",
+						"Less research into the social effects of ICTs",
+						"More critical research on digital knowledge politics in Indigenous, rural, and Global South communities",
+						"Research limited to measuring Internet infrastructure and access",
+					],
+					c: 2,
+				},
+				{
+					q: "What central tension does the article identify about digital engagement?",
+					a: [
+						"Digital technology separates communities completely from global networks",
+						"Digital technology always empowers communities while eliminating traditional practices",
+						"Digital technology can simultaneously empower communities and marginalize local knowledge",
+						"Digital technology always marginalizes communities and provides no benefits",
+					],
+					c: 2,
+				},
+				{
+					q: "What is the main lesson for ICT4D practitioners?",
+					a: [
+						"They should assume connectivity benefits every community in the same way",
+						"They should anticipate unintended consequences and consider local knowledge politics",
+						"They should avoid examining technology’s interaction with local cultural practices",
+						"They should focus only on increasing access to digital infrastructure",
+					],
+					c: 1,
+				},
+			],
+			"Chapter 1 and 4 Review": [
+				{
+					q: "Which description best matches Volti’s definition of technology?",
+					a: [
+						"A social institution created primarily to distribute goods and services equally",
+						"A scientific method focused on discovering universal laws through controlled experiments",
+						"A system based on knowledge, physical objects, and organization for specific goals",
+						"A collection of machines designed mainly for entertainment and personal convenience",
+					],
+					c: 2,
+				},
+				{
+					q: "Which set correctly identifies the principal components of technology in Volti’s definition?",
+					a: [
+						"Machines, mathematics, experiments, and scientific theories",
+						"Objects, inventions, industries, and government institutions",
+						"Science, politics, economics, and cultural values",
+						"Artifacts, knowledge, technique, and organization",
+					],
+					c: 3,
+				},
+				{
+					q: "What is one limitation of Volti’s definition of technology?",
+					a: [
+						"It assumes technologies are created to meet existing needs, although some seek applications",
+						"It assumes technology is always controlled by governments rather than individual inventors",
+						"It excludes physical artifacts and focuses entirely on knowledge and social relationships",
+						"It argues that technological development always produces practical solutions to urgent problems",
+					],
+					c: 0,
+				},
+				{
+					q: "What do the Greek roots of the word technology indicate about its original meaning?",
+					a: [
+						"Tekne referred to the art or skill of doing, while logos referred to informed knowledge",
+						"Tekne referred to scientific progress, while logos referred to physical machines and tools",
+						"Tekne referred to written laws, while logos referred to practical engineering techniques",
+						"Tekne referred to social organization, while logos referred to economic production and trade",
+					],
+					c: 0,
+				},
+				{
+					q: "Why has technology been important to the survival of Homo sapiens?",
+					a: [
+						"Technology allows humans to avoid all environmental challenges through scientific prediction",
+						"Technology makes humans naturally stronger, faster, and more physically capable than other species",
+						"Technology compensates for physical limitations through imagination, creativity, and tool use",
+						"Technology eliminates the need for social cooperation by allowing individuals to solve problems alone",
+					],
+					c: 2,
+				},
+				{
+					q: "What does McLuhan’s statement about shaping technologies and being shaped by them emphasize?",
+					a: [
+						"Technology and social organization have a reciprocal relationship that influences human behaviour",
+						"Social organization determines every technological development without technologies affecting society",
+						"Technology only changes physical environments and has little influence on social behaviour",
+						"Technology develops independently of society and eventually controls all social organization",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is social organization considered an essential component of technology?",
+					a: [
+						"Technologies require social relationships to create, maintain, operate, and support them",
+						"Social organization replaces artifacts by providing the physical objects needed for technological systems",
+						"Social organization provides the scientific theories required to make every technology function",
+						"Social organization ensures that every technological invention is used for practical human needs",
+					],
+					c: 0,
+				},
+				{
+					q: "Which statement best explains why technology is often associated with social progress?",
+					a: [
+						"Technology always improves social justice and guarantees a more equal distribution of goods",
+						"Technology automatically produces moral improvement whenever new inventions are introduced",
+						"Technological development is dynamic and cumulative, involving continuous improvement of existing technologies",
+						"Technological change is measured more easily than every other form of human cultural development",
+					],
+					c: 2,
+				},
+				{
+					q: "Why does the text argue that technological progress does not necessarily equal overall social progress?",
+					a: [
+						"A society can be technologically advanced while remaining deficient in social justice and other areas",
+						"Technological development usually prevents societies from developing strong artistic and social relationships",
+						"Technological progress is impossible unless a society first achieves complete political and economic equality",
+						"A society cannot be considered technologically advanced unless all citizens have identical resources",
+					],
+					c: 0,
+				},
+				{
+					q: "What does the concept of technology as a metaphor demonstrate?",
+					a: [
+						"Technological principles can influence how people understand and organize areas of social life",
+						"Technological development is mainly a linguistic process rather than a material or organizational one",
+						"Technological metaphors are limited to machines and cannot be applied to social institutions",
+						"Technologies are primarily symbols that have no practical influence on human behaviour",
+					],
+					c: 0,
+				},
+				{
+					q: "What does rationality mean in the context of technological development?",
+					a: [
+						"Problems can only be solved when scientists discover a single universally accepted explanation",
+						"Problems can be studied systematically and solutions can be pursued through objective reasoning",
+						"Technological decisions should prioritize moral values even when objective analysis is unavailable",
+						"Problems should be solved according to tradition without questioning established assumptions",
+					],
+					c: 1,
+				},
+				{
+					q: "Why does the text caution against assuming that rationality always produces moral superiority?",
+					a: [
+						"Rational thought prevents technological development by making people reject practical solutions",
+						"Rationality requires subjective interpretation, which prevents people from making systematic technological decisions",
+						"Rational approaches are useful only for simple problems and cannot be applied to large social issues",
+						"Extreme rational thought can contribute to tragic moral transgressions such as those associated with Nazi Germany",
+					],
+					c: 3,
+				},
+				{
+					q: "What does technological determinism emphasize when explaining social change?",
+					a: [
+						"Social and cultural factors are given priority, with human agency controlling technological development",
+						"Economic and political institutions are considered more important than technological factors in every situation",
+						"Technological factors are given priority, with technology viewed as having a life of its own",
+						"Technological development is viewed as a deliberate process controlled entirely by individual users",
+					],
+					c: 2,
+				},
+				{
+					q: "What does social constructivism emphasize when explaining technological change?",
+					a: [
+						"Technologies are viewed as systems that develop without influence from political or economic conditions",
+						"Technological development is treated as an independent force that operates outside social influence",
+						"Socio-cultural factors and human agency are given priority in shaping technological development",
+						"Scientific discoveries are considered the only major factors responsible for technological development",
+					],
+					c: 2,
+				},
+				{
+					q: "Why are technological determinism and social constructivism both limited as complete explanations?",
+					a: [
+						"Human agency controls technology completely, so technological factors have no influence on social change",
+						"Technology affects society, but social, economic, political, and cultural factors also influence its development",
+						"Technology is completely independent of society, making social explanations unnecessary in technological studies",
+						"Technology develops only from scientific discoveries, making both perspectives incomplete for that reason",
+					],
+					c: 1,
+				},
+				{
+					q: "How does technological alienation arise in a modern technological society?",
+					a: [
+						"People may rely on technologies they do not understand, leaving them feeling powerless or alienated",
+						"People experience alienation because technologies eliminate all opportunities for social organization",
+						"People become alienated because modern technologies are unavailable to most members of society",
+						"People become technologically alienated only when they reject all forms of scientific knowledge",
+					],
+					c: 0,
+				},
+				{
+					q: "How does the history of high-speed aircraft illustrate technological change?",
+					a: [
+						"Aircraft technology developed from a single scientific discovery that immediately produced modern aircraft",
+						"Aircraft development occurred independently of social needs and did not involve earlier technological advances",
+						"Aircraft technology advanced mainly because engineers followed one fixed solution rather than exploring alternatives",
+						"Aircraft development involved cumulative changes as existing technologies were improved and new problems addressed",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can a technology such as an automobile be understood as more than a physical artifact?",
+					a: [
+						"Its technological importance comes only from the materials used to manufacture the vehicle",
+						"Its use depends on social relationships and organizational structures that support transportation",
+						"Its existence eliminates the need for roads, maintenance systems, or other forms of organization",
+						"Its operation depends entirely on scientific knowledge and does not involve social relationships",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the history of the pen demonstrate about technological change?",
+					a: [
+						"Technological change occurs only when a completely new object replaces every earlier version of a technology",
+						"Technological change is unrelated to production methods because only the final artifact matters",
+						"Technologies can shift from organic forms toward industrial production as techniques and materials change",
+						"Industrial technologies develop without connections to earlier forms, materials, or techniques",
+					],
+					c: 2,
+				},
+				{
+					q: "Which statement best captures why a technology may appear progressive according to the text?",
+					a: [
+						"Its progress is guaranteed whenever the technology increases production regardless of social consequences",
+						"Its progress is determined only by whether the technology is newer than the technology before it",
+						"Its progress can be measured objectively without considering cultural standards or social conditions",
+						"Its progress depends on the cultural beliefs and values used to judge what counts as improvement",
+					],
+					c: 3,
+				},
+				{
+					q: "What does technical feedback refer to in the text?",
+					a: [
+						"A process in which scientific theories are translated directly into machines without further adjustment",
+						"A process in which a technology receives social criticism before being accepted by the public",
+						"A method of replacing technological systems whenever users report dissatisfaction with their performance",
+						"A process in which information about a system’s performance is used to regulate or adjust that system",
+					],
+					c: 3,
+				},
+				{
+					q: "How has the feedback principle entered the social realm?",
+					a: [
+						"Ideas about regulating systems have been incorporated into areas such as stock markets and policy analysis",
+						"Feedback entered society primarily by replacing scientific research with political decision-making",
+						"Feedback has been limited to mechanical engines and has not influenced social organization",
+						"Social feedback refers only to personal opinions and has no connection to technological principles",
+					],
+					c: 0,
+				},
+				{
+					q: "How does rationality relate to Weber’s idea of disenchantment?",
+					a: [
+						"Rationality rejects systematic explanation and encourages greater reliance on traditional supernatural explanations",
+						"Rational approaches emphasize systematic explanation and contribute to a world increasingly understood through rational processes",
+						"Disenchantment refers to the rejection of technology because rationality prevents technological development",
+						"Rationality and disenchantment describe unrelated processes that have no connection to modern technological society",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the ancient history of Greece and Rome demonstrate about science and technology?",
+					a: [
+						"Greek and Roman technological achievements always depended directly on complete scientific understanding",
+						"Rome developed mainly through scientific advances while Greece relied almost entirely on practical engineering",
+						"Science and technology could develop with limited connection, with Greece stronger in science and Rome stronger in technology",
+						"Science and technology were already fully integrated in the ancient world through common institutions",
+					],
+					c: 2,
+				},
+				{
+					q: "What did Project Hindsight conclude about pure science and technological development?",
+					a: [
+						"Pure science had very little to do with the development of the major weapon systems studied",
+						"Pure science had no relationship to technological development because technology never uses scientific knowledge",
+						"Pure science directly produced nearly all of the major weapon systems examined by the project",
+						"Pure science was found to be more important than engineering and practical knowledge in every case",
+					],
+					c: 0,
+				},
+				{
+					q: "What did TRACES conclude about the relationship between scientific research and technological innovation?",
+					a: [
+						"Technological innovations were shown to develop only before scientific research could explain them",
+						"Scientific research was found to prevent technological development whenever engineers pursued practical solutions",
+						"Scientific research was found to have little or no influence on any technological innovation examined",
+						"Some innovations, including oral contraceptives and VCRs, were direct results of scientific research",
+					],
+					c: 3,
+				},
+				{
+					q: "How do science and technology differ in their basic purposes according to the text?",
+					a: [
+						"Science pursues knowledge for its own sake, while technology is generally a means to an end",
+						"Science focuses on social organization, while technology focuses exclusively on discovering explanations for natural phenomena",
+						"Science and technology have identical purposes because both are primarily concerned with producing physical artifacts",
+						"Science focuses only on practical results, while technology pursues knowledge without concern for applications",
+					],
+					c: 0,
+				},
+				{
+					q: "What question is typically associated with scientists, compared with technicians?",
+					a: [
+						"Scientists ask whether something will work, while technicians ask whether an explanation is scientifically true",
+						"Scientists ask whether something is true, while technicians ask whether something will work",
+						"Scientists ask whether technology is useful, while technicians ask whether society will accept a scientific theory",
+						"Scientists ask whether something is profitable, while technicians ask whether something is morally acceptable",
+					],
+					c: 1,
+				},
+				{
+					q: "Why could iron production continue before scientists understood the principles involved?",
+					a: [
+						"Iron production was possible only because ancient societies had already developed modern scientific theories of heat",
+						"Technology can remain useful even when the scientific explanation for how it works is not yet understood",
+						"Scientists had already discovered the relevant principles but chose not to communicate them to technicians",
+						"Technological processes always require complete scientific explanations before they can be used successfully",
+					],
+					c: 1,
+				},
+				{
+					q: "How can technology facilitate scientific discovery?",
+					a: [
+						"Technological achievements can produce new knowledge and provide instruments that allow scientists to investigate phenomena",
+						"Technology facilitates discovery only when scientists directly control the design and production of every instrument",
+						"Technology mainly prevents scientific discovery by replacing experiments with practical engineering solutions",
+						"Technological development contributes to science only after all relevant scientific theories have already been established",
+					],
+					c: 0,
+				},
+				{
+					q: "How did the steam injector contribute to scientific thinking about heat?",
+					a: [
+						"Its primary contribution was to prove that technology and science were completely separate forms of human activity",
+						"Its development contributed to scientific knowledge and helped stimulate the development of a theory of heat",
+						"It prevented further scientific study of heat by providing a practical solution without generating new knowledge",
+						"It demonstrated that scientific theories always have to come before technological inventions can be developed",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can technology sometimes reach a plateau because of science?",
+					a: [
+						"Technology reaches a plateau whenever scientists successfully explain a process that engineers have already mastered",
+						"Technology always stops developing when scientists disagree about the moral value of a particular invention",
+						"Technological plateaus occur because scientific research prevents engineers from considering more than one possible solution",
+						"Technological development may become limited when available scientific knowledge cannot explain or overcome a problem",
+					],
+					c: 3,
+				},
+				{
+					q: "How does technology help legitimize scientific research?",
+					a: [
+						"Technology provides devices and instruments for scientific inquiry and can demonstrate practical value from research",
+						"Technology supports science mainly by eliminating the need for theoretical explanations of natural phenomena",
+						"Technology legitimizes science only when scientific discoveries immediately produce commercially successful consumer products",
+						"Technology replaces scientific research by allowing engineers to discover all necessary knowledge through practical work",
+					],
+					c: 0,
+				},
+				{
+					q: "How is scientific knowledge commonly translated into technology?",
+					a: [
+						"Scientific knowledge becomes technology only when governments formally approve the scientific theory involved",
+						"A great deal of scientific knowledge is translated through the education and work of engineers",
+						"Scientific knowledge is translated mainly through social organizations rather than through engineers and technical practice",
+						"Scientific knowledge is translated directly into technology without requiring engineering education or practical development",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can science sometimes stifle technological development according to the text?",
+					a: [
+						"Scientific research eliminates technological experimentation because engineers must always accept the first scientific explanation",
+						"Science always rejects practical applications, preventing engineers from using scientific knowledge in technological development",
+						"Science stifles technology mainly because scientists refuse to use instruments developed through technological innovation",
+						"Science may prefer a single answer, while technological development often proceeds from the idea that several solutions are possible",
+					],
+					c: 3,
+				},
+				{
+					q: "Which characteristic is shared by both science and technology?",
+					a: [
+						"Both are independent of social influences and develop through fixed methods that prevent unexpected outcomes",
+						"Both gather knowledge, develop cumulatively, use rational thought, and benefit from serendipity",
+						"Both require complete scientific understanding before development can proceed and both avoid cumulative change",
+						"Both focus exclusively on practical results and reject values, interpretation, and unexpected discoveries",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is the relationship between science and technology described as non-linear?",
+					a: [
+						"Scientific and technological development occur separately, meaning neither can influence the other in a meaningful way",
+						"Science always produces technological applications directly, although some applications may take longer to become commercial",
+						"Technology always develops first and science simply explains the principles after technological problems have been solved",
+						"Scientific research can lead to technology, technology can stimulate science, and developments do not always follow one direction",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the story of Johannes Kepler and the beer or wine kegs illustrate?",
+					a: [
+						"Scientists and technicians always approach the same problem using identical methods and identical standards of success",
+						"Scientific discovery depends entirely on technological invention, while technological development does not require measurement or observation",
+						"Scientific questions and technological problems can have different goals, even when both involve careful observation and measurement",
+						"Technological work is mainly theoretical, while scientific work is primarily concerned with finding practical applications",
+					],
+					c: 2,
+				},
+				{
+					q: "Why might the early laser be considered an invention looking for an application?",
+					a: [
+						"The laser illustrates how technologies always create immediate social benefits once their scientific principles are understood",
+						"The laser was created only after scientists identified one urgent practical problem that required a specific technological solution",
+						"The laser demonstrates that all inventions are designed to satisfy existing needs before any technical development begins",
+						"The technology existed before a clear practical use had been established, illustrating technology in search of a problem",
+					],
+					c: 3,
+				},
+				{
+					q: "How did aerodynamics research in the 1930s affect aircraft development?",
+					a: [
+						"Research created an impetus for major changes in aircraft power plants as existing approaches became inadequate",
+						"Research demonstrated that aircraft power plants could remain unchanged because aerodynamic improvements solved every technical problem",
+						"Research showed that aircraft development depended only on scientific theory rather than practical engineering and technological experimentation",
+						"Aerodynamics research mainly reduced the need for technological development by proving that existing aircraft designs were sufficient",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is techno-science an appropriate term under some conditions?",
+					a: [
+						"Science and technology become completely independent, making it easier to identify which activities belong exclusively to each field",
+						"Techno-science describes situations where technology replaces scientific inquiry and eliminates the need for scientific knowledge",
+						"Techno-science refers only to scientific research that produces physical artifacts without involving engineering or technological practices",
+						"Science and technology become so closely integrated that the distinction between scientific inquiry and technological development becomes blurred",
+					],
+					c: 3,
+				},
+				{
+					q: "Why might excessive emphasis on science and mathematics be problematic in engineering education?",
+					a: [
+						"It ensures that engineers become unable to understand scientific principles and therefore cannot apply any technical knowledge",
+						"It may impede technological advance by giving insufficient attention to the multiple practical solutions possible in technology",
+						"It guarantees that engineers focus too heavily on social relationships rather than developing practical technological solutions",
+						"It prevents engineers from using rational thought because mathematical approaches are considered incompatible with technological development",
+					],
+					c: 1,
+				},
+				{
+					q: "Who was John Ambrose Fleming in relation to early radio technology?",
+					a: [
+						"He was involved in advancing early radio technology through his work with technological developments in the field",
+						"He was a Roman engineer whose aqueduct designs became the foundation for modern radio communication systems",
+						"He was a Greek scientist whose research established the first complete scientific theory of radio technology",
+						"He was an engineer who rejected scientific research and argued that radio could develop without technological experimentation",
+					],
+					c: 0,
+				},
+				{
+					q: "What does the history of science and technology suggest about the idea that technology is simply applied science?",
+					a: [
+						"Science and technology have historically been identical activities, with differences appearing only in modern industrial societies",
+						"Technology has often developed without complete scientific understanding, while technology has also stimulated scientific knowledge",
+						"Technology is always a direct application of scientific theories, although practical development may occur at different speeds",
+						"Technology depends entirely on prior scientific discovery, while scientific development is never influenced by technological achievements",
+					],
+					c: 1,
+				},
+			],
+			"Chapter 2 and 10 Review": [
+				{
+					q: "What does Volti mean when he describes technology as a subversive force?",
+					a: [
+						"Technology primarily creates political institutions without significantly changing economic relationships",
+						"Technology is considered subversive only when governments deliberately restrict its development",
+						"Technology usually preserves existing social arrangements while producing only minor economic benefits",
+						"Technology can deliver benefits while disrupting existing economic and social arrangements",
+					],
+					c: 3,
+				},
+				{
+					q: "Which sequence best illustrates older technologies being displaced by newer technologies?",
+					a: [
+						"Telegraph, Pony Express, telephone",
+						"Pony Express, telegraph, telephone",
+						"Pony Express, telephone, telegraph",
+						"Telephone, Pony Express, telegraph",
+					],
+					c: 1,
+				},
+				{
+					q: "How did smartphones contribute to the disruption caused by Uber and other ride-sharing services?",
+					a: [
+						"Smartphones allowed ride-sharing companies to avoid the need for contractors and employment arrangements",
+						"Smartphones replaced transportation companies by directly providing vehicles to every passenger",
+						"Smartphone technology helped make ride-sharing services rapidly accessible and widely usable",
+						"Smartphones eliminated conflicts between ride-sharing companies and established transportation businesses",
+					],
+					c: 2,
+				},
+				{
+					q: "What social disruption was associated with the rise of Uber?",
+					a: [
+						"It created conflict with established transportation companies and contributed to precarious contractor employment",
+						"It caused transportation companies to become government agencies with standardized employment benefits",
+						"It reduced the use of smartphones while increasing employment security for traditional transportation workers",
+						"It eliminated competition between transportation companies and created more secure employment for drivers",
+					],
+					c: 0,
+				},
+				{
+					q: "How did Caliente, Nevada, exemplify “death by dieselization”?",
+					a: [
+						"Its economy depended on diesel-electric locomotives, which were replaced by steam locomotives and caused rapid growth",
+						"Its economy depended on steam locomotives, and the introduction of diesel-electric locomotives caused the town to decline",
+						"Its economy depended on automobiles, and the Interstate highway system caused the town to become a major city",
+						"Its economy depended on telecommunications, and telephone technology caused its transportation industry to disappear",
+					],
+					c: 1,
+				},
+				{
+					q: "Who were the Luddites and what motivated their actions?",
+					a: [
+						"Workers who feared unemployment and smashed machines associated with the loss of skilled employment",
+						"Factory owners who destroyed machines because technological change prevented them from increasing production",
+						"Engineers who protested against technology because scientific knowledge was replacing traditional manufacturing methods",
+						"Government officials who opposed new machinery because they believed technology was inherently irrational",
+					],
+					c: 0,
+				},
+				{
+					q: "Why did the Luddites specifically target machinery?",
+					a: [
+						"Machinery had caused food prices to fall so sharply that workers could no longer earn enough money to survive",
+						"Machinery prevented employers from producing enough goods and therefore reduced the need for skilled workers",
+						"Machinery was considered inherently dangerous by workers who opposed all forms of technological development",
+						"Machinery became a target of frustration because wider frames allowed cheaper, less-skilled labour to replace workers",
+					],
+					c: 3,
+				},
+				{
+					q: "Why did Luddite outbreaks eventually cease by the middle of the nineteenth century?",
+					a: [
+						"Governments required all workers to accept technological change without organizing or protesting against employers",
+						"Factory owners completely abandoned machines and returned to older forms of skilled labour",
+						"Workers became convinced that technological change would never affect their employment or working conditions",
+						"Worker protests eventually took more peaceful forms, including the formation of unions",
+					],
+					c: 3,
+				},
+				{
+					q: "Why does technology not succeed or fail solely on its intrinsic merit?",
+					a: [
+						"Technologies succeed only when scientists have completely explained their underlying scientific principles",
+						"Technological success depends primarily on whether individual users understand how the technology works",
+						"Social, political, and economic factors influence whether particular technologies succeed or fail",
+						"Technologies fail whenever they are expensive because governments and corporations refuse to support costly systems",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can powerful groups have a major influence over technological development?",
+					a: [
+						"Powerful groups influence technology only by preventing scientists from conducting research into new technological systems",
+						"Expensive technologies are often controlled or sponsored by corporations and governments with particular interests",
+						"Corporations and governments have little influence because technological success depends entirely on intrinsic technical merit",
+						"Expensive technologies are usually controlled by individual consumers who determine their development independently",
+					],
+					c: 1,
+				},
+				{
+					q: "What is meant by a technological fix?",
+					a: [
+						"The replacement of an old technology with a newer one that performs the same technical function",
+						"The use of scientific research to identify a single correct solution to every social problem",
+						"The application of a technical solution to a problem that is fundamentally non-technical",
+						"The development of a technological system that prevents new social problems from emerging",
+					],
+					c: 2,
+				},
+				{
+					q: "Why are technological fixes limited when applied to social problems?",
+					a: [
+						"They may address symptoms while leaving the underlying social factors and causes unchanged",
+						"They are ineffective because social problems are always caused by a lack of technological development",
+						"They solve underlying causes too quickly, creating new technological systems before society can adapt",
+						"They usually fail because technological systems cannot operate in closed environments or controlled conditions",
+					],
+					c: 0,
+				},
+				{
+					q: "Why are social problems different from technological problems?",
+					a: [
+						"Social problems have multiple and complex causes, while technological problems are usually clearer and less ambiguous",
+						"Social problems are usually solved through technical procedures, while technological problems depend mainly on cultural beliefs",
+						"Social problems can be solved through closed systems, while technological problems require political negotiations and social conflict",
+						"Social problems usually have one clear technical cause, while technological problems involve many conflicting social causes",
+					],
+					c: 0,
+				},
+				{
+					q: "What is a closed system in the context of technological fixes?",
+					a: [
+						"A technological system that is controlled entirely by governments and cannot be used by private organizations",
+						"A system where all technological developments are prevented because the possible consequences cannot be predicted",
+						"A situation where technological solutions can operate within controlled boundaries, unlike complex social problems",
+						"A social system in which political conflicts are removed before technology is introduced to solve a problem",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can technological fixes create “residue” problems?",
+					a: [
+						"Technological solutions always eliminate the original problem but require expensive machines to maintain the solution",
+						"Technological fixes fail because they cannot produce measurable results when applied to non-technical problems",
+						"Solving one part of a problem technically may leave other social factors unresolved or create additional problems",
+						"Technological systems operate only in closed environments and therefore cannot affect social relationships outside them",
+					],
+					c: 2,
+				},
+				{
+					q: "What is technocracy?",
+					a: [
+						"A political system in which workers collectively control technological development through unions and local organizations",
+						"A system in which corporations are prevented from influencing technological development or public policy",
+						"An approach that attempts to manage social problems through technical expertise and technological solutions",
+						"A form of government that rejects technical expertise and relies primarily on traditional political decision-making",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can technocracy appear appealing in theory?",
+					a: [
+						"Technical government eliminates all disagreements because social problems can always be reduced to simple technological questions",
+						"Technical expertise suggests that complex problems can be managed through rational procedures and specialized knowledge",
+						"Technocracy allows political decisions to be avoided because technology automatically determines the best possible outcome",
+						"Technocracy guarantees that every social decision will benefit all groups equally without involving power or conflict",
+					],
+					c: 1,
+				},
+				{
+					q: "Why does technocracy fail to work as completely as its advocates might expect?",
+					a: [
+						"Social problems are always too simple for technical expertise, so political decision-making becomes unnecessary",
+						"Technical procedures are incapable of producing efficient results because technology cannot be used to solve any social problem",
+						"Technocracy fails because scientific management gives workers too much autonomy over workplace decisions",
+						"Social decisions involve power, conflict, and distribution of rewards that cannot simply be replaced by technical procedures",
+					],
+					c: 3,
+				},
+				{
+					q: "What was the basic approach of Frederick W. Taylor’s Scientific Management?",
+					a: [
+						"Managers avoided measuring work processes because workers were considered the best judges of production efficiency",
+						"Workers were given complete control over production methods so they could develop their own techniques and procedures",
+						"Scientific Management focused primarily on improving social relationships rather than measuring repetitive workplace tasks",
+						"Time and motion studies were used to determine how many motions workers should use to complete jobs",
+					],
+					c: 3,
+				},
+				{
+					q: "Who was expected to benefit from Scientific Management?",
+					a: [
+						"Workers gained complete autonomy while managers lost responsibility for setting production procedures and standards",
+						"Workers could avoid wasted time and earn more through piecework, while managers gained higher yields",
+						"Workers and managers benefited equally because Scientific Management eliminated the need for managerial authority",
+						"Managers received higher wages while workers were protected from all forms of workplace measurement and supervision",
+					],
+					c: 1,
+				},
+				{
+					q: "Why did workers oppose Scientific Management?",
+					a: [
+						"They opposed higher production because it prevented factories from introducing any new technological machinery",
+						"They resented losing the limited autonomy they had over how their work was performed",
+						"They rejected piecework because it guaranteed higher earnings and gave workers greater control over production decisions",
+						"They opposed time and motion studies because managers refused to use any procedures to measure workplace efficiency",
+					],
+					c: 1,
+				},
+				{
+					q: "Why did managers also have concerns about Scientific Management?",
+					a: [
+						"They were concerned that workers would no longer receive piecework payments and would instead receive higher fixed wages",
+						"They feared that their own decisions would become governed by scientific procedures and strict rules",
+						"They believed scientific procedures would give workers complete control over production and eliminate management positions",
+						"They opposed Scientific Management because it reduced workplace efficiency and prevented managers from increasing yields",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was Scientific Management limited to certain workplaces?",
+					a: [
+						"It was effective only when workers had complete autonomy over production decisions and workplace procedures",
+						"It worked mainly in workplaces characterized by repetitive labour processes",
+						"It depended on workplaces where managers avoided measuring the number of motions required for individual jobs",
+						"It worked primarily in workplaces where employees performed highly creative and unpredictable tasks",
+					],
+					c: 1,
+				},
+				{
+					q: "What is the basic fallacy of Scientific Management identified in the text?",
+					a: [
+						"It assumes that social problems can never be influenced by technical procedures or organizational decisions",
+						"It assumes technological development is completely independent of political and economic factors affecting workplaces",
+						"It assumes workers should make every workplace decision without any involvement from managers or technical experts",
+						"It assumes administration and precise procedures can replace politics involving power, conflict, and social rewards",
+					],
+					c: 3,
+				},
+				{
+					q: "What is meant by the “genetic fix”?",
+					a: [
+						"Using genetic testing only to identify individuals who are likely to develop inherited physical characteristics",
+						"Using gene screening and manipulation to diagnose, cure, or prevent physiological and psychological disorders",
+						"Using DNA evidence to identify individuals in criminal investigations while protecting their genetic information",
+						"Using genetic technology primarily to increase agricultural production and reduce the cost of food cultivation",
+					],
+					c: 1,
+				},
+				{
+					q: "What is DNA according to the description of the human genome?",
+					a: [
+						"A collection of chromosomes that contains only the genetic information associated with inherited diseases",
+						"Long chains of genetic material containing instructions for building proteins and forming the basis of life",
+						"A scientific instrument used to identify genetic abnormalities during prenatal and postnatal screening",
+						"A technological process used to separate and isolate genetic material for medical treatment",
+					],
+					c: 1,
+				},
+				{
+					q: "How did technological development contribute to the evolution of genetic science?",
+					a: [
+						"Genetic science advanced primarily through agricultural technologies rather than instruments used to observe and analyze genetic material",
+						"Genetic science developed independently of technological tools because researchers could study genes without specialized equipment",
+						"Technological advances slowed genetic research by making the study of DNA more dependent on theoretical scientific explanations",
+						"Tools such as electron microscopes, automatic sequencers, mapping machines, and computers facilitated genetic research",
+					],
+					c: 3,
+				},
+				{
+					q: "What was a major goal of the Human Genome Project?",
+					a: [
+						"To identify and sequence the human genome through an international scientific effort",
+						"To establish a worldwide patent system that would give researchers exclusive ownership of human genes",
+						"To develop a centralized DNA database containing genetic information from every individual in participating countries",
+						"To create genetically modified humans by directly changing the genes associated with inherited disorders",
+					],
+					c: 0,
+				},
+				{
+					q: "Why are patents on living organisms controversial?",
+					a: [
+						"Patents prevent any commercial development of genetic technologies and therefore eliminate incentives for research",
+						"Patents are controversial because genetic technologies cannot be used for medical or agricultural applications once patented",
+						"Patents give governments permanent ownership of all genetic technologies rather than granting rights for a specified period",
+						"Patents grant exclusive rights and can create monopolies over genetic ideas, organisms, or processes",
+					],
+					c: 3,
+				},
+				{
+					q: "What is one argument in favour of patents in genetic technology?",
+					a: [
+						"Patents ensure that genetic discoveries remain unavailable to commercial organizations and private researchers",
+						"Patents can provide incentives for research and innovation through commercialization and licensing fees",
+						"Patents guarantee that genetic technologies will be distributed equally regardless of research and development costs",
+						"Patents prevent genetic research from producing new commercial enterprises by restricting licensing opportunities",
+					],
+					c: 1,
+				},
+				{
+					q: "What is a major benefit associated with genetically modified crops?",
+					a: [
+						"GM crops eliminate the need for pesticides, herbicides, irrigation, and other agricultural inputs in every environment",
+						"GM crops always produce greater yields than conventional seeds and completely eliminate agricultural costs",
+						"Some GM crops can have improved nutritional value, drought resistance, or lower cultivation costs",
+						"GM crops guarantee that low-income countries can produce food without purchasing seeds or using agricultural technologies",
+					],
+					c: 2,
+				},
+				{
+					q: "Why are genetically modified crops controversial?",
+					a: [
+						"Concerns include health effects, environmental impacts, cross-pollination, biodiversity loss, and long-term consequences",
+						"The main concern is that GM crops cannot be produced quickly enough to affect food production or agricultural practices",
+						"GM crops are controversial primarily because conventional selective breeding has always produced identical risks and outcomes",
+						"The controversy exists because GM crops are incapable of improving nutritional value or resistance to drought and pests",
+					],
+					c: 0,
+				},
+				{
+					q: "Why might GM crops not completely solve food security problems in low-income countries?",
+					a: [
+						"Food insecurity can involve inequality, war, unfair trade practices, and the high cost of GM seeds",
+						"Food security problems are unrelated to social and political factors because agricultural technology determines food distribution by itself",
+						"Food insecurity is caused only by insufficient crop yields, so GM crops are always an appropriate technical solution",
+						"GM crops cannot be cultivated in low-income countries because bio-engineering requires industrialized farming systems everywhere",
+					],
+					c: 0,
+				},
+				{
+					q: "How do genetically modified crops illustrate limitations of technological fixes?",
+					a: [
+						"A technological crop solution automatically eliminates inequality, war, and unfair trade practices affecting food security",
+						"GM crops demonstrate that social problems can always be solved once a sufficiently advanced biological technology is developed",
+						"GM crops solve food security problems only when governments prevent farmers from using conventional seeds and agricultural methods",
+						"A technical agricultural solution may not address broader social and political causes of problems such as malnutrition",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can adult genetic screening be controversial when it has no curative intent?",
+					a: [
+						"Genetic screening is controversial because adults cannot provide informed consent for medical genetic testing",
+						"Adult screening is controversial because genetic information cannot be used for any form of patient care or medical decision-making",
+						"Genetic information could potentially be used by organizations such as insurers in ways that raise privacy and fairness concerns",
+						"Genetic screening is controversial only because it prevents doctors from identifying inherited disorders before symptoms appear",
+					],
+					c: 2,
+				},
+				{
+					q: "What individual-rights concerns are associated with DNA testing in criminal investigations?",
+					a: [
+						"DNA testing raises concerns mainly because criminal investigations cannot use scientific evidence to identify individuals accurately",
+						"Centralized DNA databases and mandatory collection can raise privacy and unreasonable search and seizure concerns",
+						"DNA testing eliminates civil-liberty concerns because genetic evidence can only be collected with voluntary participation",
+						"Centralized DNA databases are considered uncontroversial because genetic information has no relationship to individual privacy",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can prenatal genetic screening raise ethical concerns?",
+					a: [
+						"It may identify potential abnormalities and contribute to the devaluation of individuals with genetic defects",
+						"It guarantees that all genetic disorders can be cured before birth, eliminating the need for further medical treatment",
+						"It prevents parents from learning about potential genetic abnormalities because screening cannot provide useful information before birth",
+						"It is controversial mainly because prenatal screening cannot detect any potential genetic abnormalities in developing fetuses",
+					],
+					c: 0,
+				},
+				{
+					q: "What is a clone, and which first mammal is identified as having been successfully cloned?",
+					a: [
+						"A genetically modified organism; a human was successfully cloned before Dolly the sheep in the early 1990s",
+						"A genetically identical embryo; a cow was successfully cloned in Scotland before researchers cloned Dolly",
+						"A genetically screened individual; frogs were the first mammals successfully cloned during the 1950s",
+						"A genetic duplicate; Dolly the sheep was successfully cloned in Scotland in 1996",
+					],
+					c: 3,
+				},
+				{
+					q: "Why is human cloning controversial according to the text?",
+					a: [
+						"It is controversial because cloning has never been demonstrated successfully in any higher organism",
+						"It raises concerns primarily because cloning would eliminate all genetic differences between humans within a single generation",
+						"It raises questions about genetic diversity, corporate control, cloning for reproduction, and possible new eugenics",
+						"It is controversial only because cloned organisms cannot survive outside laboratory conditions or reproduce naturally",
+					],
+					c: 2,
+				},
+				{
+					q: "What are stem cells, and what important property do embryonic stem cells have?",
+					a: [
+						"They are mature cells that can only reproduce their original tissue type and cannot develop into other cell types",
+						"They are DNA fragments that can be inserted into embryos to prevent all inherited disorders from developing",
+						"They are genetically modified cells used exclusively for treating leukemia and cannot have other medical applications",
+						"They are early cells with pluripotency, meaning they can develop into many different cell types in the body",
+					],
+					c: 3,
+				},
+				{
+					q: "Why has the extraction of embryonic stem cells been controversial?",
+					a: [
+						"It is controversial because stem cells cannot develop into different cell types or contribute to medical treatment",
+						"It is controversial because researchers have never demonstrated any potential medical applications for embryonic stem cells",
+						"It raises concerns mainly because stem cells can only be obtained from adults who have already developed genetic disorders",
+						"It involves embryos and raises the ethical question of when life begins",
+					],
+					c: 3,
+				},
+				{
+					q: "What was the primary objective of the eugenics movement?",
+					a: [
+						"To use genetic screening primarily for agricultural purposes and the development of improved food crops",
+						"To attempt to perfect humanity by reinforcing desirable traits and suppressing undesirable ones",
+						"To prevent genetic research by arguing that inherited characteristics should never be studied or scientifically manipulated",
+						"To improve human health by ensuring that all genetic traits were preserved equally across generations",
+					],
+					c: 1,
+				},
+				{
+					q: "How can modern genetic intervention relate to eugenics?",
+					a: [
+						"Genetic technologies could be used to select or reinforce preferred human traits, raising concerns about a renewed eugenics",
+						"Genetic technologies eliminate all concerns about eugenics because modern research focuses only on treating existing diseases",
+						"Genetic intervention prevents eugenics by ensuring that all genetic traits are treated as equally desirable and undesirable",
+						"Genetic intervention is unrelated to eugenics because modern genetic technologies cannot influence inherited characteristics",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is it incorrect to treat genetic defects as the sole source of many health problems?",
+					a: [
+						"Genetic defects are the only cause of health problems, although technological interventions cannot yet correct them completely",
+						"Genetic defects are never involved in disease because environmental conditions completely determine health outcomes",
+						"All diseases are genetically caused, but genetic screening cannot identify the genes responsible for most health conditions",
+						"Environmental factors can affect genetic conditions, not all diseases are genetically caused, and some problem genes remain unidentified",
+					],
+					c: 3,
+				},
+				{
+					q: "What does the phrase “volitional evolution” raise according to the text?",
+					a: [
+						"It raises the question of whether deliberately directing human evolution is essentially another form of eugenics",
+						"It describes the natural process through which environmental factors automatically determine which human genes survive",
+						"It means that genetic disorders can always be eliminated through voluntary medical screening and treatment",
+						"It refers to the use of agricultural biotechnology to increase the genetic diversity of crops and livestock",
+					],
+					c: 0,
+				},
+			],
+		},
+		textbook: [
+			// =========================
+			// CHAPTER 1: THE NATURE OF TECHNOLOGY
+			// =========================
+
+			{
+				q: "What does the textbook identify as the ultimate basis of technology?",
+				a: [
+					"Knowledge in the social context when applied to technology",
+					"Hardware in the social context when applied to technology",
+					"Energy in the social context when applied to technology",
+					"Money in the social context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "Which two elements are identified as the first components of technology?",
+				a: [
+					"Tools and techniques within technological systems when applied to technology",
+					"Science and politics within technological systems when applied to technology",
+					"Machines and factories within technological systems when applied to technology",
+					"Energy and information within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "Why is organization included in the textbook's definition of technology?",
+				a: [
+					"Technology requires coordinated human and material inputs",
+					"Organization is another word for a machine",
+					"Only governments can create technology in the social context",
+					"Organizations replace tools and techniques in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does 'presentism' mean when thinking about technology?",
+				a: [
+					"Using contemporary technology as the benchmark for judging technologies of the past",
+					"Believing all technology is harmful in the social context",
+					"Predicting future technological change in technological development",
+					"Treating technology as purely scientific in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What distinction does the textbook make between technological advance and progress?",
+				a: [
+					"Technological advance does not necessarily make things better for everyone",
+					"They are exactly the same concept in this broader context",
+					"Progress refers only to older technologies in this broader context",
+					"Technological advance always produces social improvement in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is technological determinism primarily concerned with?",
+				a: [
+					"The idea that technology can strongly shape social change",
+					"The idea that society never affects technology",
+					"The rejection of technological change in the social context",
+					"The use of technology only in factories",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 2: WINNERS AND LOSERS
+			// =========================
+
+			{
+				q: "Why can technological change produce both winners and losers?",
+				a: [
+					"Its effects can benefit some groups while disadvantaging others",
+					"All technologies distribute benefits equally in the social context",
+					"Technology affects only consumers in technological development",
+					"Technological change has no economic effects in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Who were the Luddites?",
+				a: [
+					"English workers who opposed aspects of industrial technological change",
+					"Scientists who promoted computers in technological development",
+					"Engineers who designed steam engines in the social context",
+					"Farmers who introduced irrigation in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What was a major concern behind Luddite resistance?",
+				a: [
+					"New machinery threatened established work and livelihoods",
+					"Machines were too expensive for governments in this broader context",
+					"Science was replacing religion in technological development",
+					"Factories could not produce enough goods in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does neo-Luddism generally involve?",
+				a: [
+					"Contemporary criticism or resistance to technologies seen as socially harmful",
+					"A movement to increase factory automation in this broader context",
+					"A method for developing software in the social context",
+					"A theory that all technology is ancient",
+				],
+				c: 0,
+			},
+			{
+				q: "What question is raised by the chapter's discussion of 'Whose Technology?'?",
+				a: [
+					"Who controls technology and who benefits from it",
+					"Who invented the first computer in the social context",
+					"Who owns all scientific knowledge in the social context",
+					"Who operates every machine in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What limitation of technology does the chapter emphasize?",
+				a: [
+					"Technology cannot by itself determine the social outcomes of its use",
+					"Technology can solve every social problem in this broader context",
+					"Technology always creates equal benefits in the social context",
+					"Technology eliminates political choices in technological development",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 3: SOURCES OF TECHNOLOGICAL CHANGE
+			// =========================
+
+			{
+				q: "How does the textbook characterize technological change?",
+				a: [
+					"As a social process involving many actors and conditions",
+					"As an entirely individual process in the social context",
+					"As a process controlled only by scientists",
+					"As an automatic result of economic growth",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the 'D' in R&D stand for?",
+				a: [
+					"Development in the social context when applied to technology",
+					"Diffusion in the social context when applied to technology",
+					"Demand in the social context when applied to technology",
+					"Design in the social context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What is a reverse salient in technological development?",
+				a: [
+					"A bottleneck or lagging component that holds back a larger system",
+					"The most advanced part of a system",
+					"A failed market survey in technological development",
+					"A type of patent in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What is meant by the 'technology push' model?",
+				a: [
+					"New technological possibilities help drive innovation and adoption",
+					"Consumers always create inventions first in the social context",
+					"Governments prohibit new products in technological development",
+					"Demand is irrelevant to innovation in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is meant by the 'market pull' model?",
+				a: [
+					"Demand for products or services helps stimulate technological innovation",
+					"Technology develops without users in technological development",
+					"Markets prevent technological change in technological development",
+					"Only military organizations drive innovation in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can market timing matter for a new technology?",
+				a: [
+					"A technology may arrive before users or markets are ready to adopt it",
+					"All technologies are immediately profitable in the social context",
+					"Markets never influence adoption in technological development",
+					"Timing matters only for military weapons in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 4: SCIENTIFIC KNOWLEDGE AND TECHNOLOGICAL ADVANCE
+			// =========================
+
+			{
+				q: "How does the textbook distinguish science from technology?",
+				a: [
+					"Science seeks knowledge about the natural world, while technology applies knowledge to practical purposes",
+					"Science and technology are identical in the social context",
+					"Technology studies only nature while science builds machines",
+					"Science is always newer than technology in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What historical relationship between science and technology does the chapter emphasize?",
+				a: [
+					"They were often separated institutionally and developed somewhat independently",
+					"They have always been one profession in this broader context",
+					"Technology did not exist before modern science",
+					"Science always directly preceded every technology in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "How can technology facilitate scientific discovery?",
+				a: [
+					"New instruments and techniques can make previously inaccessible observations possible",
+					"Technology prevents scientists from collecting data in this broader context",
+					"Technology replaces scientific theories in technological development",
+					"Technology makes experimentation unnecessary in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How can successful technology help legitimate science?",
+				a: [
+					"Practical technological achievements can demonstrate the usefulness of scientific knowledge",
+					"Technology proves every scientific claim in the social context",
+					"Technology eliminates scientific uncertainty in technological development",
+					"Technology makes science independent of evidence in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does translating science into technology involve?",
+				a: [
+					"Turning scientific knowledge into workable techniques, devices, or processes",
+					"Replacing experiments with opinions in technological development",
+					"Converting all science into mathematics in the social context",
+					"Removing social considerations from design in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What do science and technology have in common?",
+				a: [
+					"Both depend on systematic knowledge, skills, and organized practices",
+					"Neither requires specialized knowledge in technological development",
+					"Both are entirely independent of society in this broader context",
+					"Both have identical goals in every situation",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 5: CULTURAL DIFFUSION AND NON-DIFFUSION
+			// =========================
+
+			{
+				q: "What does technological diffusion refer to?",
+				a: [
+					"The spread of a technology from one setting or society to another",
+					"The destruction of obsolete technology in the social context",
+					"The invention of a new machine in this broader context",
+					"The patenting of every technology in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why are 'clever copyists' important to technological change?",
+				a: [
+					"People and societies can learn from and adapt technologies developed elsewhere",
+					"Copying prevents all innovation in technological development",
+					"Only inventors can use technology in the social context",
+					"Copying is always illegal in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the difference between adaptation and adoption?",
+				a: [
+					"Adoption involves accepting a technology, while adaptation involves modifying it to fit circumstances",
+					"They are identical terms in technological development",
+					"Adaptation means rejecting technology in technological development",
+					"Adoption always requires invention in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the example of learning to make steel in old Japan illustrate?",
+				a: [
+					"Technology can be learned, adapted, and developed within a different cultural setting",
+					"Japan rejected all foreign technologies in the social context",
+					"Steelmaking requires no social learning in the social context",
+					"Technology cannot cross cultural boundaries in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is 'appropriate technology' concerned with?",
+				a: [
+					"Technologies suited to the social, economic, and environmental conditions of their users",
+					"Using the most expensive technology available in this broader context",
+					"Using only technologies invented locally in the social context",
+					"Replacing all traditional practices in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How can patents affect technological diffusion?",
+				a: [
+					"They can provide incentives for invention while also restricting access to protected technologies",
+					"They always make technologies freely available in this broader context",
+					"They eliminate ownership claims in technological development",
+					"They prevent all technological innovation in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 6: SOCIAL CONSTRUCTION AND DIFFUSION
+			// =========================
+
+			{
+				q: "What does the social construction of technology emphasize?",
+				a: [
+					"Social groups and their interests help shape what technologies become",
+					"Technology develops independently of society in the social context",
+					"Only engineers determine technological meaning in the social context",
+					"Consumers never influence design in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What does it mean for a technology to 'work' in a social-construction perspective?",
+				a: [
+					"Its technical performance and its acceptance and use within a social setting both matter",
+					"It must operate without users in the social context",
+					"It must be profitable immediately in the social context",
+					"It must be approved by a government",
+				],
+				c: 0,
+			},
+			{
+				q: "How do consumers and organizations affect technological diffusion?",
+				a: [
+					"Their choices, resources, practices, and expectations influence adoption",
+					"They have no influence once a technology is invented",
+					"Only governments decide adoption in technological development",
+					"Consumers can adopt technology without changing anything",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the 'NIH Syndrome' discussed in the chapter?",
+				a: [
+					"Resistance to ideas because they were not developed within one's own organization",
+					"A medical condition caused by technology in this broader context",
+					"A method for measuring innovation in the social context",
+					"A patenting strategy within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What does inclusion mean in the context of technological development?",
+				a: [
+					"Different groups can be included or excluded through design choices and practices",
+					"All technologies automatically include everyone in the social context",
+					"Inclusion concerns only software licensing in the social context",
+					"Inclusion means eliminating all user choices in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is path dependency?",
+				a: [
+					"Prior choices can shape and constrain the options available later",
+					"Future choices completely erase past decisions in this broader context",
+					"Technology develops without historical influence in the social context",
+					"Only government decisions create technological paths in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 7: TECHNOLOGY, ENERGY, AND THE ENVIRONMENT
+			// =========================
+
+			{
+				q: "What major environmental problem is strongly associated with fossil-fuel use?",
+				a: [
+					"Air pollution and climate change in the social context",
+					"Reduced biodiversity from all technologies in the social context",
+					"The disappearance of all renewable energy in this broader context",
+					"Universal soil fertility within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the textbook discuss transitioning away from fossil fuels?",
+				a: [
+					"Fossil-fuel use creates environmental costs that motivate alternatives",
+					"Fossil fuels cannot produce energy in the social context",
+					"Renewable energy does not exist in the social context",
+					"Fossil fuels are used only in transportation",
+				],
+				c: 0,
+			},
+			{
+				q: "Which is an alternative to fossil fuels discussed in the chapter?",
+				a: [
+					"Renewable energy sources within technological systems when applied to technology",
+					"Coal gasification only within technological systems when applied to technology",
+					"Lead batteries as a fuel in the social context",
+					"Manual labor in this broader context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What does 'doing more with less' refer to in environmental technology?",
+				a: [
+					"Improving efficiency so that fewer resources are used for a given output",
+					"Producing less while using more resources in this broader context",
+					"Eliminating all technological systems in technological development",
+					"Increasing fuel consumption within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can government policies affect environmental outcomes?",
+				a: [
+					"Policies can shape incentives, regulations, and the adoption of technologies",
+					"Governments have no effect on markets in this broader context",
+					"Environmental technologies are independent of policy in this broader context",
+					"Only consumers can affect energy use in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the chapter ask whether technology is the problem or the solution?",
+				a: [
+					"Technology can contribute to environmental problems while also possible ways to address them",
+					"Technology is always either harmful or beneficial",
+					"Technology has no environmental effects in the social context",
+					"Environmental problems are unrelated to technology in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 8: TOOLS FOR ENVIRONMENTAL ASSESSMENT
+			// =========================
+
+			{
+				q: "What is the purpose of environmental assessment tools?",
+				a: [
+					"To evaluate and compare the environmental impacts of technologies and products",
+					"To calculate only financial profits in the social context",
+					"To determine whether a product is patented",
+					"To measure consumer popularity in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the chapter consider matters of scale?",
+				a: [
+					"Environmental effects can look different depending on the scale of analysis",
+					"Scale has no effect on environmental assessment",
+					"Only local effects matter in technological development",
+					"Only global effects matter in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the phone-in-your-pocket case study illustrate?",
+				a: [
+					"A common device can depend on complex materials, production, use, and disposal systems",
+					"Phones have no environmental impacts in the social context",
+					"Phones are produced entirely by one company",
+					"Digital products require no physical resources in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is a commodity chain?",
+				a: [
+					"The connected sequence through goods and materials are produced, moved, and used",
+					"A list of retail prices in the social context",
+					"A single factory's production schedule in the social context",
+					"A patent database within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What is an externality?",
+				a: [
+					"A cost or benefit of an activity that is not fully reflected in the direct transaction",
+					"A cost paid entirely by the producer",
+					"A government subsidy within technological systems when applied to technology",
+					"A product's retail price in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can some technological impacts be difficult to measure?",
+				a: [
+					"Some effects are indirect, dispersed, delayed, or difficult to assign monetary values",
+					"All impacts are immediately measurable in the social context",
+					"Only financial impacts exist in technological development",
+					"Environmental effects occur only during manufacturing in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 9: MEDICAL TECHNOLOGIES
+			// =========================
+
+			{
+				q: "Why can new medical technologies involve trade-offs?",
+				a: [
+					"They can provide benefits while also creating costs, risks, ethical questions, or unequal access",
+					"Medical technologies have only positive effects in this broader context",
+					"Medical technologies never involve uncertainty in the social context",
+					"Trade-offs occur only with old medicine in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is a central concern of medical ethics?",
+				a: [
+					"How medical technologies should be used in ways consistent with ethical principles",
+					"How to maximize machine speed in the social context",
+					"How to eliminate all medical choices in this broader context",
+					"How to patent every treatment in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the chapter ask 'When Does Life End?'",
+				a: [
+					"Medical technologies can complicate definitions and decisions concerning death",
+					"Technology makes death impossible in technological development",
+					"Only hospitals can define life in the social context",
+					"The question concerns computer shutdowns in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What are 'halfway technologies'?",
+				a: [
+					"Technologies that partially address a problem without fully resolving its underlying causes",
+					"Technologies that are used for half a year",
+					"Technologies that require no medical knowledge in this broader context",
+					"Technologies used only in developing countries in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What kind of issue can arise when deciding whether to adopt an expensive medical technology?",
+				a: [
+					"The balance between medical benefits, costs, risks, and access",
+					"Whether technology should replace doctors entirely in this broader context",
+					"Whether all patients should receive identical treatment",
+					"Whether medical research should stop in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can medical technology create ethical dilemmas even when it works technically?",
+				a: [
+					"Technical success does not by itself determine whether its use is ethically acceptable",
+					"Ethics applies only when technology fails in this broader context",
+					"Medical devices cannot affect ethical decisions in this broader context",
+					"Technical performance and ethics are identical in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 10: GENETIC TECHNOLOGIES
+			// =========================
+
+			{
+				q: "What is the 'genetic fix' idea?",
+				a: [
+					"The expectation that genetic interventions can correct or prevent particular problems",
+					"The use of computers to repair DNA files",
+					"A method of patenting machines in the social context",
+					"A farming technique unrelated to genes in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why has patenting genes been controversial?",
+				a: [
+					"It raises questions about ownership and the boundaries of intellectual property over biological information",
+					"Biological genes cannot be investigated with scientific methods in any social setting",
+					"Patent rules have no influence on the costs or direction of scientific research",
+					"Every gene is a manufactured product created through technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How can genetic technologies be used in agriculture?",
+				a: [
+					"They can be used to alter organisms or traits in crops and livestock",
+					"They can only diagnose human diseases in this broader context",
+					"They eliminate the need for farming in this broader context",
+					"They affect only farm machinery in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is genetic screening used for?",
+				a: [
+					"Identifying genetic characteristics or risks in individuals or populations",
+					"Creating computer networks within technological systems when applied to technology",
+					"Measuring crop prices within technological systems when applied to technology",
+					"Replacing all medical diagnoses in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What ethical questions surround cloning?",
+				a: [
+					"Questions about safety, identity, reproduction, and the purposes for cloning might be used",
+					"Whether computers can be copied in the social context",
+					"Whether plants need sunlight in technological development",
+					"Whether patents should expire in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why are genetic interventions described as having perils?",
+				a: [
+					"Changing genetic makeup can have unintended consequences and ethical implications",
+					"Genes never interact with other biological systems",
+					"Genetic interventions are always harmless in the social context",
+					"Only economic risks are involved in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 11: WORK IN NONINDUSTRIAL SOCIETIES
+			// =========================
+
+			{
+				q: "What does the chapter's discussion of early tools emphasize?",
+				a: [
+					"Tools greatly expanded human capabilities and changed patterns of work",
+					"Early humans had no technologies in the social context",
+					"Tools were used only for warfare in this broader context",
+					"Technology began with factories in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the !Kung example challenge?",
+				a: [
+					"The assumption that people in nonindustrial societies necessarily spend all their time working",
+					"The idea that agriculture requires labor in this broader context",
+					"The importance of tools in technological development",
+					"The existence of leisure in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How did agriculture transform work?",
+				a: [
+					"It created more settled production systems and changed patterns of labor and time",
+					"It eliminated work within technological systems when applied to technology",
+					"It made tools unnecessary in technological development",
+					"It made all societies nomadic in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one irony of agricultural 'progress' discussed by the chapter?",
+				a: [
+					"Greater productive capacity could be accompanied by harder or less flexible work",
+					"Agriculture always reduced population in technological development",
+					"Farming eliminated social organization in technological development",
+					"Agriculture made all work recreational in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What role did guilds play in craft production?",
+				a: [
+					"They organized and regulated artisans and aspects of craft work",
+					"They replaced all farmers in technological development",
+					"They operated only military forces in the social context",
+					"They eliminated specialized skills in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How did clocks affect working patterns?",
+				a: [
+					"They helped coordinate and regulate work according to standardized measures of time",
+					"They made time irrelevant in technological development",
+					"They eliminated schedules within technological systems when applied to technology",
+					"They were used only for religious ceremonies",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 12: TECHNOLOGY AND JOBS
+			// =========================
+
+			{
+				q: "Why has technological unemployment been a recurring concern?",
+				a: [
+					"New technologies can replace or reduce demand for some kinds of labor",
+					"Technology never changes jobs in technological development",
+					"Automation affects only consumers in technological development",
+					"Employment cannot change with technology in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one argument for optimism about technology and employment?",
+				a: [
+					"Technological change can create new jobs and industries as well as eliminate some jobs",
+					"Every worker keeps the same job forever",
+					"Technology always creates more jobs than it removes",
+					"Employment is unrelated to technology in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "How can technological change create jobs indirectly?",
+				a: [
+					"New technologies can generate demand for complementary products, services, and workers",
+					"Only the inventor receives employment in the social context",
+					"New technologies eliminate all supporting industries in this broader context",
+					"Indirect effects occur only in agriculture in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the chapter argue that robots are not necessarily ready to take over all work?",
+				a: [
+					"Many tasks remain difficult to automate because they require flexibility, judgment, or complex interaction",
+					"Robots cannot perform any physical tasks in this broader context",
+					"Robots are banned everywhere in technological development",
+					"Automation has already ended in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How can technology affect income inequality?",
+				a: [
+					"It can change the rewards to different skills and alter the distribution of income",
+					"Technology has identical effects on every worker",
+					"Technology affects only prices in technological development",
+					"Income inequality is unrelated to technology in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "How can globalization interact with technological change and jobs?",
+				a: [
+					"Technology can make it easier to coordinate production across locations and contribute to changes in employment",
+					"Globalization prevents technological change in technological development",
+					"Technology stops international production in technological development",
+					"Jobs cannot move between countries in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 13: TECHNOLOGICAL CHANGE AND LIFE ON THE JOB
+			// =========================
+
+			{
+				q: "What did industrial production change about work?",
+				a: [
+					"It increasingly organized work around machinery, factories, and specialized processes",
+					"It eliminated machines within technological systems when applied to technology",
+					"It returned most workers to subsistence farming",
+					"It removed all division of labor in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is machine-paced labor?",
+				a: [
+					"Work in the pace is substantially determined by the operation of machinery",
+					"Work performed only by machine operators in this broader context",
+					"Work with no schedules in technological development",
+					"Work controlled entirely by workers in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "How can industrial technology affect worker autonomy?",
+				a: [
+					"Highly structured machinery and production systems can constrain how workers perform tasks",
+					"Machines always increase autonomy in technological development",
+					"Technology has no effect on work organization",
+					"Autonomy depends only on wages in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the division of labor?",
+				a: [
+					"Breaking production into specialized tasks performed by different workers",
+					"Giving one worker every task in the social context",
+					"Eliminating specialization in this broader context when applied to technology",
+					"Replacing workers with managers in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What was scientific management intended to do?",
+				a: [
+					"Analyze and organize work to improve efficiency and control of production",
+					"Eliminate measurement from factories in technological development",
+					"Increase worker discretion in every task in this broader context",
+					"Replace machines with craft labor in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Which newer forms of work are discussed in the chapter?",
+				a: [
+					"Telework and the gig economy in the social context",
+					"Only agricultural labor within technological systems when applied to technology",
+					"Only guild craftsmanship within technological systems when applied to technology",
+					"Only military service within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 14: PRINTING, LITERACY, AND MEDIA
+			// =========================
+
+			{
+				q: "Why was the printing revolution significant?",
+				a: [
+					"It greatly expanded the ability to reproduce and circulate written information",
+					"It ended literacy within technological systems when applied to technology",
+					"It eliminated books within technological systems when applied to technology",
+					"It affected only governments in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How did printing contribute to the expansion of knowledge?",
+				a: [
+					"It made written materials easier to reproduce and distribute widely",
+					"It prevented scientific communication in technological development",
+					"It reduced the number of available texts",
+					"It restricted books to monasteries in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "How were printing and the rise of Protestantism connected?",
+				a: [
+					"Printed materials helped circulate religious texts and ideas",
+					"Printing prevented religious debate in technological development",
+					"Protestantism banned printed Bibles in technological development",
+					"The two developments were unrelated in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "How did literacy and printing reinforce each other?",
+				a: [
+					"More printed material encouraged literacy, while literate populations created demand for printed material",
+					"Literacy reduced demand for books in the social context",
+					"Printing made reading unnecessary in technological development",
+					"Only governments could become literate in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What change is associated with digitizing the news?",
+				a: [
+					"News can be distributed electronically and updated rapidly through digital media",
+					"News must remain in print in the social context",
+					"Newspapers became impossible to access in the social context",
+					"Digital news cannot be reproduced in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What issue does 'reading digitally' raise?",
+				a: [
+					"Digital reading can change how people encounter, navigate, and process written material",
+					"Digital text cannot contain information in the social context",
+					"Reading behavior is unaffected by media in this broader context",
+					"Digital reading eliminates literacy in technological development",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 15: ELECTRONIC MEDIA
+			// =========================
+
+			{
+				q: "What was the telegraph's major communication significance?",
+				a: [
+					"It allowed messages to travel rapidly over long distances using electrical signals",
+					"It transmitted television images in technological development",
+					"It required no coded signals in the social context",
+					"It replaced all printed books in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Who is commonly associated with the practical development of radio, though not its sole inventor?",
+				a: [
+					"Guglielmo Marconi in this broader context when applied to technology",
+					"Johannes Gutenberg in this broader context when applied to technology",
+					"Tim Berners-Lee in this broader context when applied to technology",
+					"James Watt in this broader context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What helped make radio a commercial medium in the United States?",
+				a: [
+					"Broadcasting developed alongside advertising, private ownership, and commercial financing",
+					"Radio was funded only by monasteries in this broader context",
+					"Radio could not transmit news in the social context",
+					"Commercial broadcasting was impossible in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why did governments become involved in broadcasting?",
+				a: [
+					"Radio and television used scarce frequencies and had important public effects",
+					"Broadcasting had no public significance in the social context",
+					"Governments invented every program in technological development",
+					"Television could not reach audiences in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What concern has surrounded violence on television?",
+				a: [
+					"Researchers and policymakers have debated possible effects of exposure to televised violence",
+					"Television violence has never been studied in this broader context",
+					"Violence appears only in news broadcasts in this broader context",
+					"Television cannot influence viewers in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How has television affected politics?",
+				a: [
+					"It has changed how political information, candidates, and events are presented to mass audiences",
+					"It eliminated political communication in technological development",
+					"It made campaigns impossible in technological development",
+					"It affects only entertainment in technological development",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 16: THE INTERNET AGE
+			// =========================
+
+			{
+				q: "What was ARPANET?",
+				a: [
+					"An early computer network developed with support from the U.S. Department of Defense",
+					"A commercial television network in technological development",
+					"A social media company in technological development",
+					"A satellite television system in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What important networking principle was used by ARPANET?",
+				a: [
+					"Breaking information into packets that could be transmitted through a network",
+					"Sending every message as a physical letter",
+					"Using only one permanent communication path in this broader context",
+					"Encoding every message as a television signal",
+				],
+				c: 0,
+			},
+			{
+				q: "Who developed the World Wide Web while working at CERN?",
+				a: [
+					"Tim Berners-Lee in this broader context when applied to technology",
+					"Guglielmo Marconi in this broader context when applied to technology",
+					"Johannes Gutenberg in this broader context when applied to technology",
+					"Charles Perrow in this broader context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What is a network effect?",
+				a: [
+					"A service can become more valuable as more people use it",
+					"A network becomes less useful when more people join",
+					"A network can work only with one user",
+					"A network effect concerns only electricity in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is the digital divide?",
+				a: [
+					"Differences in access to and effective use of digital technologies",
+					"A division between computer programs in the social context",
+					"The separation of the internet from phones",
+					"A method of encrypting data in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why is intellectual property an issue in the Internet age?",
+				a: [
+					"Digital information can be copied and distributed easily, raising questions about ownership and control",
+					"Digital information cannot be copied in the social context",
+					"Copyright applies only to physical machines in this broader context",
+					"The internet eliminates ownership in technological development",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 17: ISSUES IN ICTs
+			// =========================
+
+			{
+				q: "What issue has been debated regarding video games and gaming?",
+				a: [
+					"Their possible effects on behavior, health, social interaction, and learning",
+					"Whether games can use electricity in the social context",
+					"Whether games existed before computers in the social context",
+					"Whether games can be sold in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one potential educational or career-related benefit discussed for esports?",
+				a: [
+					"It can involve engagement with STEM and related skills",
+					"It eliminates the need for education in this broader context",
+					"It prevents teamwork within technological systems when applied to technology",
+					"It requires no technology in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What are cryptocurrencies?",
+				a: [
+					"Digital forms of value that use cryptographic technologies and decentralized systems in many implementations",
+					"Printed government banknotes within technological systems when applied to technology",
+					"Analog radio signals within technological systems when applied to technology",
+					"Medical technologies in this broader context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What concern is associated with social media harms?",
+				a: [
+					"Social media can contribute to problems such as harassment, misinformation, or other negative effects",
+					"Social media has no social consequences in this broader context",
+					"Social media cannot affect communication in the social context",
+					"Only governments use social media in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is disinformation?",
+				a: [
+					"False or misleading information that is deliberately spread",
+					"Any information that is difficult to understand",
+					"Accidental spelling errors within technological systems when applied to technology",
+					"A form of hardware in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What can algorithms contribute to online information environments?",
+				a: [
+					"They can shape what users see, including through recommendations, targeting, and personalization",
+					"They only repair computer hardware in the social context",
+					"They prevent all bias in technological development",
+					"They operate without using information in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 18: WEAPONS AND THEIR CONSEQUENCES
+			// =========================
+
+			{
+				q: "How did military technology influence ancient warfare?",
+				a: [
+					"Weapons and military organization shaped tactics, political power, and the outcomes of conflicts",
+					"Ancient warfare was independent of technology in this broader context",
+					"Weapons were used only for hunting in this broader context",
+					"Military technology began with firearms in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What was a major military advantage of the medieval horse?",
+				a: [
+					"Mounted warfare supported the power of heavily equipped cavalry",
+					"Horses eliminated the need for weapons in this broader context",
+					"Horses made castles unnecessary immediately in the social context",
+					"Mounted warfare was used only for transport",
+				],
+				c: 0,
+			},
+			{
+				q: "What did the longbow demonstrate about military technology?",
+				a: [
+					"A relatively accessible weapon could challenge established military arrangements and defenses",
+					"Longbows were useful only for hunting in this broader context",
+					"Longbows ended all warfare in technological development",
+					"Longbows were firearms within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What was the gunpowder revolution?",
+				a: [
+					"A major transformation in warfare associated with the adoption of gunpowder weapons",
+					"The invention of the printing press in this broader context",
+					"The replacement of all ships by aircraft",
+					"The elimination of artillery in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How did gunpowder weapons contribute to changes in political organization?",
+				a: [
+					"They helped alter military power and contributed to the development of centralized states",
+					"They made governments unnecessary in technological development",
+					"They eliminated taxation within technological systems when applied to technology",
+					"They reduced the importance of armies in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the chapter's discussion of battleships illustrate?",
+				a: [
+					"Naval technology can shape military strategy, organizational culture, and international power",
+					"Ships have no political significance in the social context",
+					"Battleships were used only for commerce in this broader context",
+					"Naval technology never changes warfare in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 19: THE ERA OF SMART WEAPONS
+			// =========================
+
+			{
+				q: "What is a cruise missile?",
+				a: [
+					"A guided missile designed to travel toward a target using navigation and propulsion systems",
+					"A conventional artillery shell without guidance in this broader context",
+					"A surveillance camera within technological systems when applied to technology",
+					"A type of tank in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What are smart bombs or precision-guided munitions designed to do?",
+				a: [
+					"Improve the ability to direct a weapon toward a selected target",
+					"Increase the randomness of bombing in the social context",
+					"Eliminate the need for aircraft in the social context",
+					"Operate only as defensive shields in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is high-tech surveillance used for?",
+				a: [
+					"Detecting, monitoring, and collecting information about people, places, or activities",
+					"Producing food in this broader context when applied to technology",
+					"Printing newspapers in this broader context when applied to technology",
+					"Manufacturing textiles in this broader context when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one military use of drones?",
+				a: [
+					"They can conduct surveillance or carry out strikes without placing a pilot in the aircraft",
+					"They can only transport civilians in the social context",
+					"They are used only for weather forecasting",
+					"They cannot be remotely controlled in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one cost of increasing technological sophistication in weapons?",
+				a: [
+					"Greater complexity can bring financial, technical, organizational, and maintenance burdens",
+					"Sophistication always makes weapons cheaper in the social context",
+					"Complexity eliminates training needs in technological development",
+					"Advanced systems require no infrastructure in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is asymmetrical warfare?",
+				a: [
+					"Conflict in opposing sides have substantially different capabilities or strategies",
+					"War fought only with equal armies in this broader context",
+					"A conflict without technology in technological development",
+					"A form of naval communication in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 20: HOW NEW WEAPONS EMERGE
+			// =========================
+
+			{
+				q: "What does 'action and reaction' mean in military technological development?",
+				a: [
+					"One side's innovations can stimulate responses and countermeasures by opponents",
+					"Military technology develops without opponents in the social context",
+					"Weapons never influence strategy in technological development",
+					"Only civilian technology creates military change in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can social structure influence military technology?",
+				a: [
+					"Organizations, institutions, doctrines, and interests affect technologies are developed and adopted",
+					"Military technology is chosen only by physics",
+					"Organizations cannot affect weapons in technological development",
+					"Doctrine has no relation to equipment in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the chapter's discussion of the air weapon illustrate?",
+				a: [
+					"Organizational interests can shape how new military technologies are understood and used",
+					"Aircraft were accepted immediately everywhere in the social context",
+					"Air power has no organizational implications in this broader context",
+					"Air weapons developed independently of military institutions",
+				],
+				c: 0,
+			},
+			{
+				q: "How can social revolution enlarge the scale of warfare?",
+				a: [
+					"Political and social transformations can mobilize more people and resources for war",
+					"Revolutions always reduce military capacity in the social context",
+					"Social change cannot affect armies in the social context",
+					"War becomes impossible after revolutions in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does industrial technology provide for warfare?",
+				a: [
+					"Large-scale production and infrastructure for weapons, transport, and military logistics",
+					"Only individual hand tools in technological development",
+					"No additional production capacity in technological development",
+					"Only communication services within technological systems when applied to technology",
+				],
+				c: 0,
+			},
+			{
+				q: "Why is controlling military technologies difficult?",
+				a: [
+					"Military technologies can spread, be difficult to regulate, and involve competing security interests",
+					"All governments agree on every weapon in this broader context",
+					"Weapons cannot cross borders in technological development",
+					"Military technologies are always publicly controlled in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 21: ACCIDENTS, DISASTERS, AND NEGATIVE CONSEQUENCES
+			// =========================
+
+			{
+				q: "What is a 'simple' technological failure?",
+				a: [
+					"A failure that may arise from a relatively straightforward breakdown or error",
+					"A failure that requires no consequences in this broader context",
+					"A failure caused only by natural disasters",
+					"A failure that cannot be investigated in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What are 'normal accidents' in Charles Perrow's framework?",
+				a: [
+					"Accidents that can arise from complex interactions and tightly coupled systems",
+					"Accidents that occur only because workers are careless",
+					"Accidents that are always predictable in the social context",
+					"Accidents caused only by weather in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What does tight coupling mean in complex technological systems?",
+				a: [
+					"Parts or processes are closely connected so changes can propagate rapidly",
+					"Components are completely independent in technological development",
+					"Systems have no feedback in technological development",
+					"All components are manually operated in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can responsibility be difficult to assign after a technological disaster?",
+				a: [
+					"Multiple decisions, organizations, and system conditions may contribute to the outcome",
+					"Only one person is always responsible in this broader context",
+					"Technology cannot involve organizations in technological development",
+					"Victims never need to be considered in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is a chronic disaster?",
+				a: [
+					"A harmful condition that persists over time rather than occurring as one isolated event",
+					"A harmful event that begins and ends within exactly one twenty-four-hour period",
+					"A natural hazard whose effects cannot be influenced by human decisions or actions",
+					"A system failure that causes no harm to people or communities over time",
+				],
+				c: 0,
+			},
+			{
+				q: "What does the chapter's discussion of infrastructure emphasize?",
+				a: [
+					"Technological systems depend on interconnected physical and organizational systems whose failures can have cascading effects",
+					"Technological development is independent of the physical and organizational infrastructure around it",
+					"Failures in infrastructure are always contained and cannot affect connected systems",
+					"Infrastructure consists only of buildings, excluding networks and organized services",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 22: ORGANIZATIONS AND TECHNOLOGICAL CHANGE
+			// =========================
+
+			{
+				q: "How can technology be a cause of organizational structure?",
+				a: [
+					"The characteristics of a technology can influence how organizations divide work and coordinate activities",
+					"Technology has no effect on organizations in this broader context",
+					"Organizations always predate every technology in the social context",
+					"Only laws determine structure in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How can organizational structure be a consequence of technology?",
+				a: [
+					"Organizations may change their structures in response to new technologies",
+					"Organizations never adapt within technological systems when applied to technology",
+					"Technology cannot change communication in technological development",
+					"Structure is unrelated to equipment in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can organizational size affect technological innovation?",
+				a: [
+					"Size can influence resources, specialization, communication, and the ability to support innovation",
+					"Size has no relationship to innovation in this broader context",
+					"Only small organizations innovate in technological development",
+					"Only governments can innovate in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "How have new information technologies affected organizations?",
+				a: [
+					"They can change communication, coordination, information processing, and work practices",
+					"They eliminate all organizational hierarchies in the social context",
+					"They affect only hardware manufacturers in the social context",
+					"They make information less important in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What are interorganizational relations?",
+				a: [
+					"Relationships among organizations that can influence technological development and adoption",
+					"Relationships only within one department in the social context",
+					"Personal relationships unrelated to technology in the social context",
+					"Government ownership of all firms in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What role can entrepreneurs play in organizations and technological change?",
+				a: [
+					"They can identify opportunities, mobilize resources, and help introduce new technologies",
+					"They only operate existing machines in the social context",
+					"They cannot affect organizational change in the social context",
+					"They work exclusively for governments in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 23: PROFESSIONS, EXPERTISE, AND ETHICS
+			// =========================
+
+			{
+				q: "Why are experts important in shaping technology?",
+				a: [
+					"They possess specialized knowledge that can influence technical choices and policy decisions",
+					"Experts have no role in technology in this broader context",
+					"Experts only operate machines in technological development",
+					"Expertise is unrelated to decision-making in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "What role do engineers play in the control of technology?",
+				a: [
+					"Engineering decisions can shape how technologies are designed, implemented, and constrained",
+					"Engineers only perform administrative work in the social context",
+					"Engineers cannot influence safety in technological development",
+					"Engineering has no ethical dimension in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the chapter discuss institutional norms in science?",
+				a: [
+					"Scientific institutions establish expectations about conduct, evidence, and professional behavior",
+					"Science operates without norms in technological development",
+					"Norms replace evidence within technological systems when applied to technology",
+					"Scientific ethics applies only to engineers in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is an ethical problem with focusing only on technological means?",
+				a: [
+					"A technically effective means can still serve ethically troubling ends",
+					"Technical means are always morally neutral in every context",
+					"Ends never matter within technological systems when applied to technology",
+					"Ethics applies only to unsuccessful technologies in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "Why can expert disagreement matter in public policy?",
+				a: [
+					"Different experts may interpret evidence, uncertainty, and appropriate action differently",
+					"Experts always agree on every issue in this broader context",
+					"Disagreement means evidence is irrelevant in the social context",
+					"Experts cannot affect policy in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What tension can arise between expertise and democratic decision-making?",
+				a: [
+					"Technical expertise can inform decisions while democratic institutions must also address public values and choices",
+					"Experts should always replace democratic institutions in this broader context",
+					"Democracy makes expertise unnecessary in technological development",
+					"Technical issues never involve public values in this broader context",
+				],
+				c: 0,
+			},
+			// =========================
+			// CHAPTER 24: GOVERNING TECHNOLOGY
+			// =========================
+
+			{
+				q: "How can governments shape technological change?",
+				a: [
+					"Through laws, regulation, funding, procurement, standards, and other policies",
+					"Governments can influence technology only through patents",
+					"Governments have no technological role in the social context",
+					"Governments only respond after technologies disappear in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What constitutional power in the United States concerns intellectual property?",
+				a: [
+					"Congress can promote science and useful arts by securing limited exclusive rights to authors and inventors",
+					"Congress can prevent inventions from being developed or used throughout society",
+					"The Constitution prohibits patents and other protections for technological inventions",
+					"The judiciary, rather than Congress, has exclusive control over every invention",
+				],
+				c: 0,
+			},
+			{
+				q: "What was the Bayh-Dole Act of 1980 important for?",
+				a: [
+					"It changed how federally funded research inventions could be managed and commercialized",
+					"It abolished all patents in technological development",
+					"It ended university research in technological development",
+					"It prohibited technology transfer in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the government fund science and technology research?",
+				a: [
+					"Public funding can support research whose benefits may not be captured by private markets alone",
+					"Government research has no public purpose in this broader context",
+					"Only private firms can perform research in this broader context",
+					"Government funding always produces immediate profits in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What is one reason governments establish institutions to guide technology?",
+				a: [
+					"Technologies can have broad social consequences requiring regulation, oversight, or public coordination",
+					"Technology never affects the public in the social context",
+					"Institutions prevent all innovation in technological development",
+					"Only scientists need institutions in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "What is meant by democratic control of technology?",
+				a: [
+					"Public institutions and citizens have a role in shaping decisions about technological development and use",
+					"Only engineers should make all technological decisions",
+					"Technology is outside politics in technological development",
+					"Democratic control means banning technology in the social context",
+				],
+				c: 0,
+			},
+			// =========================
+			// TEXTBOOK OVERVIEW
+			// =========================
+
+			{
+				q: "What central relationship does the textbook examine throughout its chapters?",
+				a: [
+					"Technology shapes society while social, economic, cultural, and political forces shape technology",
+					"Technology develops independently of society in the social context",
+					"Society is unaffected by technology in the social context",
+					"Only economics determines technology in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Which broad issue connects technological change to globalization?",
+				a: [
+					"Technologies can facilitate worldwide connections while societies and cultures respond differently",
+					"Globalization prevents technology from spreading in the social context",
+					"Technology has no role in globalization in this broader context",
+					"Globalization affects only agriculture in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the textbook discuss inequality in relation to technology?",
+				a: [
+					"Technological change can alter employment, skills, wealth, and access to opportunities",
+					"Technology always reduces inequality in technological development",
+					"Inequality is unrelated to technological change in this broader context",
+					"Technology affects only environmental conditions in the social context",
+				],
+				c: 0,
+			},
+			{
+				q: "Which pair of topics reflects the book's concern with the health of Earth and its inhabitants?",
+				a: [
+					"Environmental technologies and medical/genetic technologies in this broader context",
+					"Printing and guilds only in technological development",
+					"Military weapons and clocks only in the social context",
+					"Television and newspapers only in technological development",
+				],
+				c: 0,
+			},
+			{
+				q: "Why does the textbook include both technological benefits and technological disruptions?",
+				a: [
+					"Technological change can create opportunities while also producing risks, costs, and unintended consequences",
+					"Technology has only negative consequences in the social context",
+					"Technology has only positive consequences in the social context",
+					"Benefits and disruptions cannot occur together in this broader context",
+				],
+				c: 0,
+			},
+			{
+				q: "What broad question does the final part of the textbook address?",
+				a: [
+					"How organizations, experts, professions, and governments shape and control technology",
+					"How to eliminate all technology in the social context",
+					"How to return every society to preindustrial life",
+					"How to make technology independent of politics",
+				],
+				c: 0,
+			},
+		],
+		finalExam: {
+			chapter3: [
+				// Chapter 3 - The Sources of Technological Change
+
+				{
+					q: "Contrast technological determinism with social constructivism as ways of interpreting the interaction of technological and social change.",
+					a: [
+						"Technological determinism views technology as shaping society, while social constructivism emphasizes how social forces shape technological development.",
+						"Technological determinism views society as controlling technology, while social constructivism views technology as developing independently of society.",
+						"Technological determinism focuses on economic forces, while social constructivism focuses exclusively on individual inventors.",
+						"Technological determinism explains technological failure, while social constructivism explains only successful inventions.",
+					],
+					c: 0,
+				},
+				{
+					q: "Briefly articulate the Great Breakthrough Thesis.",
+					a: [
+						"Technological progress primarily results from government funding and large-scale industrial research.",
+						"Major technological advances are primarily the result of individual geniuses and their revolutionary inventions.",
+						"Technological progress occurs mainly through the transfer of existing technologies between industries.",
+						"Technological advances are driven almost entirely by consumer demand and market competition.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does R&D stand for?",
+					a: [
+						"Research and Design",
+						"Resources and Development",
+						"Research and Development",
+						"Review and Distribution",
+					],
+					c: 2,
+				},
+				{
+					q: "How is scaling up related to R&D?",
+					a: [
+						"It involves turning research results into products or processes suitable for large-scale production.",
+						"It involves increasing the number of researchers working on an existing laboratory project.",
+						"It involves expanding the market for a product before its development has been completed.",
+						"It involves replacing older technologies with entirely new inventions.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why is scaling up an important part of technological advancement?",
+					a: [
+						"It allows inventors to avoid the need for further research and experimentation.",
+						"It ensures that new technologies can be patented before competitors develop similar products.",
+						"It makes technologies practical and affordable to produce or use on a much larger scale.",
+						"It guarantees that a new invention will immediately attract enough customers to become profitable.",
+					],
+					c: 2,
+				},
+				{
+					q: "In what ways did Charles Babbage’s computer provide a preview of today’s computers? What ideas and/or parts of his computer exist in modern computers?",
+					a: [
+						"It introduced wireless networking, graphical interfaces, and electronic touchscreens.",
+						"It included input devices, a processor, a control unit, memory storage, and an output mechanism.",
+						"It used transistors, integrated circuits, and magnetic disks to perform electronic calculations.",
+						"It introduced internet connectivity, operating systems, and computer programming languages.",
+					],
+					c: 1,
+				},
+				{
+					q: "What were some of the late 20th century technologies that were essential to the survival of the internal combustion engine?",
+					a: [
+						"Laser sensors and satellite navigation systems used to monitor vehicle locations.",
+						"Microprocessors and computers used to regulate spark timing and air-fuel ratios.",
+						"Digital cameras and wireless communication systems used to improve vehicle safety.",
+						"Hydrogen fuel cells and electric motors used to replace conventional engine components.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was tetraethyl lead an important contributor to the improvement of internal combustion engines?",
+					a: [
+						"It allowed engines to use lower-quality fuel while eliminating the need for spark plugs.",
+						"It allowed higher compression ratios, improving engine power and fuel economy.",
+						"It reduced engine temperatures by replacing the need for conventional cooling systems.",
+						"It allowed engines to operate without requiring changes to their combustion chambers.",
+					],
+					c: 1,
+				},
+				{
+					q: "What were some of the products and production methods developed in the bicycle industry that were subsequently used by the emerging automobile industry?",
+					a: [
+						"Ball bearings, spoke wheels, drive chains, electrical resistance welding, and stamped components.",
+						"Hydraulic brakes, diesel engines, pneumatic suspension, and computer-controlled assembly lines.",
+						"Steam turbines, magnetic storage, electrical generators, and interchangeable electronic circuits.",
+						"Fuel injection, catalytic converters, electronic ignition, and computerized engine controls.",
+					],
+					c: 0,
+				},
+				{
+					q: "What do economists mean by effective demand?",
+					a: [
+						"The general public's awareness that a new technology has become available.",
+						"The desire for a product combined with the ability and willingness to pay for it.",
+						"The number of companies capable of producing a particular technological invention.",
+						"The amount of research funding available to develop a new product or process.",
+					],
+					c: 1,
+				},
+				{
+					q: "What do economists mean by belated demand?",
+					a: [
+						"Demand that appears before a technology has been developed or introduced.",
+						"Demand that disappears when a competing technology becomes available.",
+						"Demand that emerges only after a technology has existed for some time and its potential uses become recognized.",
+						"Demand that remains consistently high despite increases in the price of a technology.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why are some technologies considered to be ahead of their time?",
+					a: [
+						"They are technically impossible to manufacture using the materials available at the time.",
+						"They are introduced before people recognize their usefulness or develop an effective demand for them.",
+						"They are designed specifically for markets that have already become saturated.",
+						"They require less development than existing technologies and therefore become obsolete quickly.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why did photographic portrait studios prosper during the second half of the 19th century?",
+					a: [
+						"Photography became a requirement for government identification and employment.",
+						"The growing commercial and industrial middle class wanted affordable portraits that reflected upper-class status.",
+						"Portrait studios replaced newspapers as the primary source of public information.",
+						"The aristocracy began rejecting painted portraits in favour of inexpensive photographs.",
+					],
+					c: 1,
+				},
+				{
+					q: "Does demand-pull affect revolutionary technology? Does it affect current technology gaining refinement? Why?",
+					a: [
+						"It strongly affects revolutionary technology but has little influence on refinements because existing products have established markets.",
+						"It has little influence on revolutionary breakthroughs because their uses are uncertain, but strongly affects refinements with predictable markets.",
+						"It affects both equally because consumers always know which new technologies they will eventually need.",
+						"It affects neither because technological development is determined entirely by scientific discoveries.",
+					],
+					c: 1,
+				},
+				{
+					q: "In what sectors of the economy are market forces of limited relevance for technological advance?",
+					a: [
+						"Retail and entertainment, where consumer preferences determine most production decisions.",
+						"Agriculture and transportation, where production costs always determine technological choices.",
+						"Military and medical sectors, where national security and human well-being can outweigh cost considerations.",
+						"Manufacturing and construction, where competition prevents expensive technological development.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why do centrally planned economies have a poor record of fostering technological advance?",
+					a: [
+						"They rely too heavily on competition between private businesses and independent inventors.",
+						"They prioritize unpredictable research over the production of established goods.",
+						"Their bureaucratic routines, production quotas, and reward systems discourage risky innovation.",
+						"They provide excessive financial rewards to managers who develop new products.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why is a market economy particularly effective in stimulating technological advance?",
+					a: [
+						"It eliminates financial risks and guarantees that all inventions will become commercially successful.",
+						"It provides financial incentives, encourages competition, and responds to demand for supporting products and services.",
+						"It allows businesses to avoid competition by relying on government-controlled production quotas.",
+						"It prioritizes research without requiring inventors to consider consumer needs or production costs.",
+					],
+					c: 1,
+				},
+				{
+					q: "What is one of the main arguments of the social constructivist approach to technological change?",
+					a: [
+						"Technologies succeed because they are always technically superior to competing alternatives.",
+						"Technological outcomes are shaped by social structures, interest groups, and the distribution of power.",
+						"Technological development follows a predictable path regardless of social circumstances.",
+						"Technological progress depends primarily on the availability of natural resources.",
+					],
+					c: 1,
+				},
+				{
+					q: "What is technological closure?",
+					a: [
+						"The point at which a technology is accepted as the established way of doing things while alternatives become marginalized.",
+						"The point at which research into a technology ends because its original inventor retires.",
+						"The process of removing outdated technologies from manufacturing facilities.",
+						"The stage at which a technology becomes too expensive for businesses to continue producing.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why are incremental improvements important to technological advancement?",
+					a: [
+						"They eliminate the need for major technological breakthroughs in every industry.",
+						"Their cumulative effects can produce substantial improvements in productivity and performance.",
+						"They allow companies to avoid investing in research and development.",
+						"They prevent established technologies from being replaced by competing inventions.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the term reverse salient describe in technological development?",
+					a: [
+						"A successful technology that becomes less profitable as consumer demand increases.",
+						"A bottleneck or obstacle that restricts the continued development of a technological system.",
+						"A process where an industry abandons its existing manufacturing techniques.",
+						"A situation where a new invention is developed without any supporting technologies.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is the transfer of technology between different industries not always automatic?",
+					a: [
+						"Industries are generally unwilling to use technologies that were originally developed elsewhere.",
+						"Technology transfer requires people and organizations with suitable knowledge, incentives, and connections between industries.",
+						"Technologies developed for one industry cannot be modified to solve problems in another.",
+						"Industries must independently recreate all technologies before they can adopt them.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the concept of technology as a coupling process emphasize?",
+					a: [
+						"Technological innovation results from a continuous interaction between science, technology, and the market.",
+						"Technological innovation occurs when scientific research is completely separated from commercial activity.",
+						"Technological development depends on one individual connecting unrelated inventions.",
+						"Technological advances occur when businesses eliminate the need for experimental development.",
+					],
+					c: 0,
+				},
+				{
+					q: "Which of the following is an example of a noneconomic source of technological advance discussed in Chapter 3?",
+					a: [
+						"Businesses reducing production costs to increase their profit margins.",
+						"Manufacturers developing products to respond to increasing consumer demand.",
+						"Individuals pursuing scientific questions out of curiosity or enjoyment without an immediate practical purpose.",
+						"Companies investing in new equipment to compete with other producers.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can technological development in the military and medical sectors differ from development in cost-sensitive industries?",
+					a: [
+						"These sectors are not affected by technological limitations or the need for further research.",
+						"Their decisions can prioritize national security, saving lives, and alleviating pain over minimizing costs.",
+						"Their products are generally developed without government involvement or public funding.",
+						"Their technologies are primarily selected according to their ability to reduce manufacturing expenses.",
+					],
+					c: 1,
+				},
+			],
+			chapter23: [
+				// Chapter 23 - Professions, Expertise, and Ethics
+
+				{
+					q: '1. What implications does Francis Bacon\'s aphorism "Knowledge is Power" have regarding the concentration of knowledge amongst the scientific and technological elite in modern societies?',
+					a: [
+						"Those who possess specialized knowledge can gain influence over decisions and resources, concentrating power among scientific and technological experts.",
+						"Scientific knowledge is distributed equally throughout society, preventing any particular group from gaining political influence.",
+						"Technological knowledge reduces the importance of expertise by allowing everyone to make equally informed decisions.",
+						"The concentration of knowledge ensures that governments must rely exclusively on scientific experts when creating policies.",
+					],
+					c: 0,
+				},
+				{
+					q: "2. How might this concentration of knowledge—and therefore power—affect democratic participation?",
+					a: [
+						"It increases participation by ensuring that citizens have equal access to specialized technical information.",
+						"It can limit participation because ordinary citizens may lack the knowledge needed to challenge or influence decisions made by experts.",
+						"It eliminates political disagreements by allowing technical experts to make decisions without public involvement.",
+						"It encourages direct democracy by transferring decision-making authority from elected officials to individual citizens.",
+					],
+					c: 1,
+				},
+				{
+					q: "3. Do scientific experts ever encounter difficulties converting their knowledge into power? Think about climate change.",
+					a: [
+						"No, scientific expertise automatically translates into political authority when evidence is widely available.",
+						"Yes, because scientific experts generally lack the technical knowledge needed to explain complex environmental issues.",
+						"Yes, because political ideology, special interests, and public disagreement can prevent scientific evidence from influencing policy.",
+						"No, because governments are legally required to follow the recommendations of scientific organizations.",
+					],
+					c: 2,
+				},
+				{
+					q: "4. Identify the reasons why engineers in particular have had a hard time converting their knowledge into power.",
+					a: [
+						"Engineers generally lack specialized knowledge and are unable to participate in organizational decision-making.",
+						"Engineers often work as employees, have limited influence over organizational goals, and remain subject to managerial authority.",
+						"Engineers are prohibited from entering management positions or communicating with government officials.",
+						"Engineering organizations generally discourage technical specialization and prioritize political involvement.",
+					],
+					c: 1,
+				},
+				{
+					q: "5. Why are technical issues often not solved on the basis of purely technical considerations?",
+					a: [
+						"Technical information is usually too unreliable to support decisions about modern technologies.",
+						"Engineers generally disagree about the scientific principles behind technological developments.",
+						"Technical decisions are also influenced by political interests, economic concerns, organizational power, and competing social priorities.",
+						"Modern technologies are too complicated for experts to evaluate without relying on public opinion.",
+					],
+					c: 2,
+				},
+				{
+					q: "6. Who was Thorstein Veblen?",
+					a: [
+						"A sociologist and economist who advocated giving engineers and technical experts greater control over industrial society.",
+						"An industrial entrepreneur who argued that private business owners should control all technological development.",
+						"A political scientist who believed that technological decisions should be made exclusively by elected representatives.",
+						"An engineer who developed the first theories of corporate management and organizational hierarchy.",
+					],
+					c: 0,
+				},
+				{
+					q: "7. What was Thorstein Veblen's prescription for the governance of a technologically advanced society?",
+					a: [
+						"Allowing financial institutions to determine which technologies should be developed and produced.",
+						'Transferring control of business enterprises to a "Soviet of Technicians" consisting of engineers and technical experts.',
+						"Giving elected politicians complete authority over industrial production and technological research.",
+						"Replacing large industrial organizations with independent inventors and small private businesses.",
+					],
+					c: 1,
+				},
+				{
+					q: '8. As formulated by John Kenneth Galbraith, what is the "technostructure"?',
+					a: [
+						"A government department responsible for regulating technological research and development.",
+						"A group of independent scientists who determine the direction of national scientific research.",
+						"A system of automated machinery that replaces human involvement in industrial decision-making.",
+						"The managers and engineers with specialized knowledge and talent who plan and make decisions within modern corporations.",
+					],
+					c: 3,
+				},
+				{
+					q: "9. Why does the movement of engineers into managerial positions have the paradoxical result of reducing the influence and authority of engineers?",
+					a: [
+						"Managers are required to abandon all technical knowledge and become entirely dependent on other employees.",
+						"Engineering and management require different priorities, and engineers entering management may adopt managerial values instead of maintaining their professional identity.",
+						"Engineers in management are legally prevented from making decisions involving technological development.",
+						"Managerial positions generally eliminate the need for specialized knowledge within large organizations.",
+					],
+					c: 1,
+				},
+				{
+					q: '10. What is a "whistle-blower"?',
+					a: [
+						"An employee who reports wrongdoing within an organization to the public or an outside authority.",
+						"A manager who reports poor employee performance through an organization's internal procedures.",
+						"An engineer who develops new technologies without receiving permission from management.",
+						"A government official who investigates organizations without disclosing their findings.",
+					],
+					c: 0,
+				},
+				{
+					q: "11. How does the aftermath of the Challenger disaster illustrate the perils of being a whistle-blower?",
+					a: [
+						"Engineers who raised concerns were immediately promoted because their warnings prevented the disaster.",
+						"Roger Boisjoly was praised by his employer and received financial compensation for reporting the technical problems.",
+						"Roger Boisjoly faced isolation and professional consequences after exposing concerns about the shuttle's safety.",
+						"The engineers involved were prohibited from providing information to the government investigation.",
+					],
+					c: 2,
+				},
+				{
+					q: "12. What is the central characteristic of a professional's work?",
+					a: [
+						"The ability to manage large organizations and supervise employees across different departments.",
+						"The possession and application of specialized knowledge that is generally limited to members of the profession.",
+						"The ability to make decisions without being accountable to clients or employers.",
+						"The responsibility to follow instructions from government agencies rather than professional organizations.",
+					],
+					c: 1,
+				},
+				{
+					q: "13. What does professional autonomy mean?",
+					a: [
+						"Professionals have the ability to regulate their own work and exercise independent judgment within their area of expertise.",
+						"Professionals are required to work independently without interacting with other members of their occupation.",
+						"Professionals have complete authority over the organizations that employ them.",
+						"Professionals are exempt from ethical standards and external regulation.",
+					],
+					c: 0,
+				},
+				{
+					q: "14. What is one important purpose of professional codes of ethics?",
+					a: [
+						"To ensure that professionals prioritize their employers' financial interests above all other concerns.",
+						"To eliminate disagreements between professionals and the organizations that employ them.",
+						"To protect clients and the public while establishing standards for professional conduct and competence.",
+						"To prevent individuals outside a profession from participating in technological development.",
+					],
+					c: 2,
+				},
+				{
+					q: "15. According to the National Society of Professional Engineers, what responsibility should engineers place above other professional obligations?",
+					a: [
+						"Protecting the financial interests and reputation of their employers.",
+						"Maintaining their professional independence from other engineering organizations.",
+						"Ensuring that technological projects are completed within their original budgets.",
+						"Holding paramount the safety, health, and welfare of the public.",
+					],
+					c: 3,
+				},
+				{
+					q: "16. What ethical conflict can arise when an engineer's responsibility to the public conflicts with their responsibilities to an employer?",
+					a: [
+						"The conflict between utilitarian ethics, which considers the greatest good, and duty-driven ethics, which emphasizes obligations to a particular role.",
+						"The conflict between scientific research and technological development, which prevents engineers from completing projects.",
+						"The conflict between professional autonomy and public education, which prevents engineers from sharing technical information.",
+						"The conflict between economic competition and scientific discovery, which eliminates the need for professional standards.",
+					],
+					c: 0,
+				},
+				{
+					q: "17. What is one major limitation engineers face while working as employees of organizations?",
+					a: [
+						"They generally have no freedom to determine how technical tasks should be completed.",
+						"They can often decide how to complete assigned work but have little influence over what goals or projects are selected.",
+						"They are required to make all organizational decisions independently of management.",
+						"They are generally excluded from technical discussions involving their own projects.",
+					],
+					c: 1,
+				},
+				{
+					q: "18. Why can organizational hierarchies make whistleblowing particularly difficult?",
+					a: [
+						"They require employees to publish all internal concerns before reporting them to management.",
+						"They prevent managers from controlling how information moves between departments.",
+						"They allow employees at lower levels to overrule decisions made by senior management.",
+						"They give senior officials authority over lower-level employees and can suppress information that challenges management.",
+					],
+					c: 3,
+				},
+				{
+					q: "19. Why might employees who report wrongdoing directly to outside organizations or the media face negative consequences?",
+					a: [
+						"Organizations may view going outside established communication channels as disloyalty or a challenge to authority.",
+						"Outside organizations are generally prohibited from receiving information about workplace safety.",
+						"Employees automatically lose their professional qualifications when they criticize management publicly.",
+						"Whistleblowing prevents organizations from conducting internal investigations into technical problems.",
+					],
+					c: 0,
+				},
+				{
+					q: "20. What happened to Roger Boisjoly after he provided evidence about the safety concerns surrounding the Challenger launch?",
+					a: [
+						"He was appointed to lead the engineering team responsible for future shuttle launches.",
+						"He was ostracized at Morton-Thiokol, experienced serious personal difficulties, and eventually left his job.",
+						"He was found responsible for the O-ring failure and permanently prohibited from engineering work.",
+						"He received immediate support from his employer and continued working on NASA projects.",
+					],
+					c: 1,
+				},
+				{
+					q: "21. Why might professional engineering associations provide limited support to whistle-blowers?",
+					a: [
+						"They generally lack access to information about the technical decisions made by their members.",
+						"They are legally required to protect employers from criticism by their employees.",
+						"They may be dominated by business interests and prioritize the concerns of industries over individual engineers.",
+						"They focus exclusively on investigating technological failures after they have caused public harm.",
+					],
+					c: 2,
+				},
+				{
+					q: "22. What does the Ford Pinto case illustrate about engineers and organizational decision-making?",
+					a: [
+						"Engineers can always prevent unsafe products from being released if they provide sufficient technical evidence.",
+						"Companies generally prioritize public safety over financial considerations when making product decisions.",
+						"Moving engineers into management automatically gives them greater independence from business interests.",
+						"Financial considerations and managerial priorities can override safety concerns, while engineers may be reluctant to challenge organizational decisions.",
+					],
+					c: 3,
+				},
+				{
+					q: "23. Why can scientific experts have difficulty influencing public policy even when there is strong scientific agreement?",
+					a: [
+						"Political leaders and influential groups may reject or challenge scientific findings because of ideological positions or special interests.",
+						"Scientific organizations are generally unwilling to communicate their findings to elected representatives.",
+						"Public policy decisions are legally required to exclude evidence produced by independent researchers.",
+						"Scientific agreement usually means that the underlying evidence is too uncertain to influence government decisions.",
+					],
+					c: 0,
+				},
+				{
+					q: "24. What is one important difference between engineers and traditional independent professionals such as doctors and lawyers?",
+					a: [
+						"Engineers generally have no specialized knowledge that distinguishes them from other occupations.",
+						"Engineers have historically worked mainly as employees of organizations, giving employers greater influence over their professional activities.",
+						"Engineers are not expected to follow professional ethical standards or maintain technical competence.",
+						"Engineers are generally prohibited from establishing independent consulting practices.",
+					],
+					c: 1,
+				},
+				{
+					q: "25. What broader lesson does Chapter 23 emphasize about the relationship between expertise and power?",
+					a: [
+						"Possessing specialized knowledge automatically guarantees authority over technological and political decisions.",
+						"Professional expertise is generally more influential than economic and political interests in modern societies.",
+						"Technical knowledge can provide opportunities for influence, but organizational hierarchies, political interests, and economic priorities can restrict its power.",
+						"Technological decisions are most effective when experts are completely separated from organizations and governments.",
+					],
+					c: 2,
+				},
+			],
+			safeFood: [
+				{
+					q: "How is food insecurity in Indigenous communities explained by historical colonialism?",
+					a: [
+						"It resulted from the destruction of traditional food systems, loss of land, and government control over food access.",
+						"It developed mainly because Indigenous communities gradually abandoned agriculture for imported foods.",
+						"It was caused primarily by the inability of Indigenous communities to adapt to modern food production.",
+						"It emerged because traditional food systems could not provide enough food for growing populations.",
+					],
+					c: 0,
+				},
+				{
+					q: "According to the authors, why is food insecurity not simply a matter of individual failure?",
+					a: [
+						"It is primarily caused by individual choices about nutrition and household spending.",
+						"It is connected to broader systems of colonialism, land dispossession, and government policies.",
+						"It occurs because individuals do not have enough knowledge about traditional food preparation.",
+						"It is mainly the result of differences in food preferences between Indigenous generations.",
+					],
+					c: 1,
+				},
+				{
+					q: "How do the authors explain the disagreement between Indigenous peoples and Canadian government policies regarding the selling of caught wildlife?",
+					a: [
+						"Indigenous peoples generally prefer commercial sales, while governments encourage traditional sharing.",
+						"Indigenous peoples reject all government involvement in wildlife conservation and food distribution.",
+						"Government restrictions can prevent traditional food sharing and selling, while Indigenous practices emphasize relationships, community, and access to harvested foods.",
+						"Government policies prohibit all forms of hunting, while Indigenous communities depend entirely on commercial fishing.",
+					],
+					c: 2,
+				},
+				{
+					q: "How do government regulations intended to improve Indigenous food security sometimes create additional barriers?",
+					a: [
+						"They require traditional foods to meet costly inspection and processing standards that many communities cannot access.",
+						"They provide too much funding for local food programs, making community participation difficult.",
+						"They prevent Indigenous communities from purchasing food from conventional grocery stores.",
+						"They require all traditional foods to be harvested exclusively by government employees.",
+					],
+					c: 0,
+				},
+				{
+					q: "Which example demonstrates how government limitations on Indigenous hunting, fishing, and trapping have undermined traditional food practices?",
+					a: [
+						"Providing Indigenous communities with unrestricted access to commercial fishing equipment.",
+						"Replacing provincial hunting laws with community-developed harvesting agreements.",
+						"Offering financial assistance to all Indigenous hunters and fishers.",
+						"Imposing catch limits, seasonal restrictions, firearms licensing, and controls over harvesting routes.",
+					],
+					c: 3,
+				},
+				{
+					q: "How is the term 'risk' defined by the Canadian Food Inspection Agency in relation to traditional wild foods?",
+					a: [
+						"Wild foods are considered safe when they are harvested using traditional methods.",
+						"Wild foods are considered high risk because they have not been produced, inspected, or processed in a federally inspected facility.",
+						"Risk refers exclusively to the possibility that wildlife populations will become endangered.",
+						"Risk is determined by whether traditional foods contain fewer nutrients than market-based foods.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why might the Canadian Food Inspection Agency's definition of food risk conflict with the interests and rights of Indigenous peoples?",
+					a: [
+						"It encourages Indigenous communities to replace all traditional foods with imported foods.",
+						"It prevents Indigenous peoples from participating in any form of food production.",
+						"It can restrict access to traditional foods and their sharing by applying industrial food standards to Indigenous harvesting practices.",
+						"It requires Indigenous communities to use traditional foods instead of commercially produced foods.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why should Indigenous peoples continue emphasizing the importance of land and culture in efforts to improve food security?",
+					a: [
+						"Traditional foods are connected to identity, cultural practices, spirituality, and relationships with the land.",
+						"Land ownership is the only factor that determines whether a community can afford nutritious food.",
+						"Cultural practices are separate from food security and should be addressed independently.",
+						"Traditional foods are important primarily because they can be sold for higher prices than market-based foods.",
+					],
+					c: 0,
+				},
+				{
+					q: "How did residential schools impact Indigenous food security?",
+					a: [
+						"They encouraged children to maintain traditional harvesting and food preparation practices.",
+						"They provided children with greater access to traditional foods and community ceremonies.",
+						"They improved the transfer of traditional food knowledge between generations.",
+						"They used starvation and food-based punishment, discouraged traditional foods, and disrupted the transfer of cultural knowledge and harvesting skills.",
+					],
+					c: 3,
+				},
+				{
+					q: "What is one important consequence of residential schools for the intergenerational transfer of Indigenous food knowledge?",
+					a: [
+						"Children became more familiar with traditional harvesting practices through formal instruction.",
+						"Children became disconnected from their communities, languages, and traditional food practices, disrupting the transfer of knowledge.",
+						"Traditional food knowledge became more widely available through government educational programs.",
+						"Traditional harvesting became less important because children were encouraged to return to their communities.",
+					],
+					c: 1,
+				},
+				{
+					q: "What do the authors mean when they describe food insecurity as part of the 'architecture' of settler colonialism?",
+					a: [
+						"Food insecurity is an accidental consequence of modern food transportation systems.",
+						"Food insecurity is caused entirely by environmental conditions unrelated to government policy.",
+						"Control over food systems is built into colonial structures and helps maintain control over Indigenous peoples and their lands.",
+						"Food insecurity is a temporary problem that will disappear through economic development.",
+					],
+					c: 2,
+				},
+				{
+					q: "What is meant by the term 'Indigenous food sovereignty' in the context of the article?",
+					a: [
+						"The ability of Indigenous peoples to control their own food systems and maintain their traditional food practices.",
+						"The ability of governments to determine which foods Indigenous communities are permitted to consume.",
+						"The replacement of traditional harvesting with commercially produced agricultural products.",
+						"The creation of a national food inspection system specifically for Indigenous communities.",
+					],
+					c: 0,
+				},
+				{
+					q: "According to the authors, what does settler colonialism involve?",
+					a: [
+						"A temporary system of trade that encourages cultural exchange between populations.",
+						"A system of domination, exploitation, and land theft intended to establish permanent occupation.",
+						"A process through which Indigenous communities voluntarily transfer control of their food systems.",
+						"A government strategy focused exclusively on improving agricultural productivity.",
+					],
+					c: 1,
+				},
+				{
+					q: "Which factors have contributed to the loss of Indigenous access to traditional foods over time?",
+					a: [
+						"Increased community participation in traditional harvesting and food sharing.",
+						"The expansion of Indigenous-controlled food processing facilities.",
+						"The introduction of more accessible traditional food markets.",
+						"Forced migration, land dispossession, climate change, and environmental contamination.",
+					],
+					c: 3,
+				},
+				{
+					q: "How did the destruction of the bison contribute to the colonial control of Indigenous food systems?",
+					a: [
+						"It increased the availability of traditional foods across the Prairie regions.",
+						"It encouraged Indigenous communities to establish independent commercial food industries.",
+						"It removed an important traditional food source and helped disrupt Indigenous connections to the land.",
+						"It allowed Indigenous communities to maintain their traditional food practices without government interference.",
+					],
+					c: 2,
+				},
+				{
+					q: "What was the purpose of the Pass System introduced in 1885?",
+					a: [
+						"To control Indigenous peoples' movement within and outside their communities through government travel approval.",
+						"To provide Indigenous hunters with permission to sell traditional foods commercially.",
+						"To establish independent transportation systems between Indigenous communities.",
+						"To allow Indigenous communities to manage their own provincial hunting regulations.",
+					],
+					c: 0,
+				},
+				{
+					q: "How did provincial hunting and game regulations contribute to the government's colonial objectives?",
+					a: [
+						"They guaranteed Indigenous communities unrestricted access to traditional hunting territories.",
+						"They encouraged Indigenous communities to develop their own wildlife conservation policies.",
+						"They transferred control over wildlife management from provincial governments to Indigenous nations.",
+						"They restricted traditional harvesting practices and helped weaken Indigenous connections to ancestral lands and food sources.",
+					],
+					c: 3,
+				},
+				{
+					q: "What happened when the federal government introduced restrictions on Indigenous agricultural production in the Prairie West?",
+					a: [
+						"Indigenous farmers received additional land to expand their agricultural operations.",
+						"Government policies undermined successful Indigenous agricultural production to prevent competition with non-Indigenous farmers.",
+						"Indigenous communities were encouraged to become the primary suppliers of agricultural products.",
+						"Agricultural regulations were removed from reserve lands.",
+					],
+					c: 1,
+				},
+				{
+					q: "How did fishing licenses demonstrate unequal treatment between Indigenous and non-Indigenous fishers?",
+					a: [
+						"Indigenous fishers received more commercial licenses than non-Indigenous fishers.",
+						"Both groups were required to use identical licensing systems and catch limits.",
+						"First Nations could receive one license to feed an entire community, while non-Indigenous fishers received individual commercial licenses.",
+						"Non-Indigenous fishers were prohibited from selling fish, while Indigenous fishers could sell unlimited quantities.",
+					],
+					c: 2,
+				},
+				{
+					q: "How did the introduction of market-based foods affect Indigenous diets?",
+					a: [
+						"It introduced foods such as pork and white flour, which were associated with poorer health outcomes.",
+						"It eliminated the need for Indigenous communities to rely on traditional food sources.",
+						"It made fresh and nutritious foods more affordable in northern communities.",
+						"It restored traditional food preparation and harvesting practices.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why are traditional foods considered important beyond their nutritional value?",
+					a: [
+						"They allow communities to become independent of all natural resources.",
+						"They are primarily used to generate income through commercial food markets.",
+						"They replace the need for cultural ceremonies and community gatherings.",
+						"They connect Indigenous peoples to their culture, spirituality, land, and community relationships.",
+					],
+					c: 3,
+				},
+				{
+					q: "Which of the following is included in the article's understanding of traditional foods?",
+					a: [
+						"Only foods that were consumed before European settlement.",
+						"Foods harvested from the land and water, including wild game, fish, berries, fruits, vegetables, and medicines.",
+						"Only animal products that have been processed in government-approved facilities.",
+						"Foods that are exclusively grown through large-scale commercial agriculture.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why do the authors use an expansive definition of traditional food?",
+					a: [
+						"To ensure that traditional food refers only to foods that have remained unchanged for thousands of years.",
+						"To distinguish Indigenous food from all forms of modern food production.",
+						"To recognize that traditional food includes its cultural meanings, acquisition methods, processing techniques, use, and nutritional consequences.",
+						"To classify all commercially available foods as part of Indigenous food systems.",
+					],
+					c: 2,
+				},
+				{
+					q: "How do Indigenous relationships with animals differ from a purely commercial understanding of wildlife?",
+					a: [
+						"Animals are understood as living beings within an interconnected system, with responsibilities associated with respectful harvesting.",
+						"Animals are viewed exclusively as economic resources that should be harvested for maximum profit.",
+						"Animals are considered separate from Indigenous spiritual and cultural responsibilities.",
+						"Animals are understood primarily through government regulations and commercial production standards.",
+					],
+					c: 0,
+				},
+				{
+					q: "What role do ceremonies and rituals play in traditional Indigenous food practices?",
+					a: [
+						"They are primarily used to establish government control over food distribution.",
+						"They replace the need for harvesting and gathering traditional foods.",
+						"They are performed only when traditional foods are unavailable.",
+						"They express gratitude and maintain cultural and spiritual relationships with the land, plants, and animals.",
+					],
+					c: 3,
+				},
+				{
+					q: "How have government restrictions affected the practice of sharing traditional foods?",
+					a: [
+						"They have made sharing mandatory for all Indigenous communities.",
+						"They can prevent food from being shared beyond immediate family, undermining generosity, reciprocity, and community support.",
+						"They have encouraged traditional food sharing by removing inspection requirements.",
+						"They have made traditional foods more accessible through unrestricted public distribution.",
+					],
+					c: 1,
+				},
+				{
+					q: "Under the Safe Food for Canadians Act, what is generally permitted for a hunter with a hunting license?",
+					a: [
+						"Selling harvested wild game to restaurants without inspection.",
+						"Serving uninspected wild game at any public gathering.",
+						"Hunting and sharing food with family, but not generally distributing it to the wider community.",
+						"Selling harvested wild game to any Indigenous community in Canada.",
+					],
+					c: 2,
+				},
+				{
+					q: "What exception to restrictions on selling and trading wild game is discussed in the article?",
+					a: [
+						"Inuit in Nunavut have rights under the Nunavut Land Claims Settlement Act to sell, barter, exchange, and trade lawfully harvested game.",
+						"All First Nations communities can sell wild game through federally funded grocery stores.",
+						"Indigenous hunters in Ontario can sell wild game if they obtain a provincial hunting license.",
+						"All northern communities are exempt from federal and provincial food safety regulations.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why do some Inuit have concerns about selling country food instead of sharing it?",
+					a: [
+						"Selling country food automatically makes traditional harvesting illegal.",
+						"Commercial sales prevent all forms of traditional food preparation.",
+						"Selling food requires communities to abandon hunting and fishing.",
+						"They may see selling rather than sharing as affecting cultural values and identity.",
+					],
+					c: 3,
+				},
+				{
+					q: "Why do the authors argue that applying industrial food safety standards to wild game can be problematic?",
+					a: [
+						"Industrial food standards require all traditional foods to be grown rather than harvested.",
+						"These standards are based on domesticated animal production and may not account for Indigenous wild harvesting practices.",
+						"Traditional foods are always harvested in commercial facilities.",
+						"Wild game cannot be transported or stored using any modern equipment.",
+					],
+					c: 1,
+				},
+				{
+					q: "What requirements can apply when wild foods are served at public gatherings in Ontario?",
+					a: [
+						"The food must be donated by a commercial grocery store and served without documentation.",
+						"The event must be held on reserve land and approved by a federal wildlife officer.",
+						"Food handling areas may need inspection, and organizers may have to notify public health authorities and inform attendees that the meat is uninspected.",
+						"The food must be processed in a traditional kitchen that is exempt from all health regulations.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why have some organizations chosen not to serve traditional foods at public events?",
+					a: [
+						"The complex requirements and involvement of multiple government ministries can make compliance difficult.",
+						"Traditional foods are not considered culturally important by community organizations.",
+						"Government policies require all public events to serve only imported foods.",
+						"Traditional foods cannot be prepared safely outside commercial restaurants.",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the Meno Ya Win Health Centre in Sioux Lookout known for in the article?",
+					a: [
+						"It operates a federal wildlife inspection facility for all northern Ontario communities.",
+						"It sells traditional foods commercially to surrounding communities.",
+						"It replaced its traditional food services with imported market-based meals.",
+						"It has a Miichim program that allows traditional foods to be served to patients under specific arrangements.",
+					],
+					c: 3,
+				},
+				{
+					q: "What is one limitation of the Miichim traditional food program at Meno Ya Win Health Centre?",
+					a: [
+						"The hospital is prohibited from serving traditional foods to patients more than once a year.",
+						"Traditional foods must be donated, kept separate from inspected meat, and accompanied by written notice that they are uninspected.",
+						"The program can only serve traditional foods that have been purchased from commercial suppliers.",
+						"Patients must harvest their own food before they can participate in the program.",
+					],
+					c: 1,
+				},
+				{
+					q: "What is Nutrition North Canada intended to do?",
+					a: [
+						"Provide subsidies for commercial hunting operations in northern communities.",
+						"Replace traditional food programs with government-operated grocery stores.",
+						"Help improve access to food in northern communities through subsidies for shipping eligible foods.",
+						"Provide unrestricted funding for Indigenous-controlled food inspection facilities.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can Nutrition North Canada's subsidy requirements create barriers for traditional foods?",
+					a: [
+						"Eligible wild foods must first be processed by an approved federally licensed abattoir, and few such facilities exist in northern Canada.",
+						"The program prohibits all transportation of traditional foods between communities.",
+						"The program only provides subsidies for foods harvested by non-Indigenous hunters.",
+						"Eligible foods must be purchased from international suppliers before being shipped north.",
+					],
+					c: 0,
+				},
+				{
+					q: "What difficulty do Indigenous communities face when trying to establish country food programs?",
+					a: [
+						"They are prohibited from employing community members as hunters and food processors.",
+						"They must replace traditional food knowledge with commercial food production methods.",
+						"They are unable to distribute traditional foods to Elders or community members.",
+						"They often lack the infrastructure, funding, equipment, and staff needed to meet regulatory requirements.",
+					],
+					c: 3,
+				},
+				{
+					q: "What is one example of a successful community country food program discussed in the article?",
+					a: [
+						"A federal program that imports processed meat into every First Nations community.",
+						"The Nelson House Country Foods Program, which stocks community freezers and distributes traditional foods to people facing hardships.",
+						"A provincial program that replaces traditional hunting with commercial farming.",
+						"A private business that sells inspected wild game to hospitals throughout Canada.",
+					],
+					c: 1,
+				},
+				{
+					q: "How does the Nelson House Country Foods Program support its community?",
+					a: [
+						"By limiting traditional food distribution to individuals who can afford to purchase it.",
+						"By replacing traditional food harvesting with imported market-based products.",
+						"By employing hunters, trappers, and fishers and distributing food to Elders, single parents, and people facing hardships.",
+						"By requiring community members to obtain commercial food licenses before receiving food.",
+					],
+					c: 2,
+				},
+				{
+					q: "What contradiction do the authors identify regarding traditional food safety and environmental contamination?",
+					a: [
+						"Governments focus on the risk of foodborne illness while often overlooking contamination and pollution in the land where traditional foods are harvested.",
+						"Government agencies focus entirely on protecting traditional food sources from industrial pollution.",
+						"Traditional foods are inspected more frequently than all industrially produced foods.",
+						"Environmental contamination has no relationship to Indigenous access to traditional foods.",
+					],
+					c: 0,
+				},
+				{
+					q: "How can environmental contamination affect Indigenous food security?",
+					a: [
+						"It increases the availability of traditional foods by reducing competition for wildlife.",
+						"It makes government food inspection requirements unnecessary.",
+						"It encourages communities to increase traditional harvesting without any health concerns.",
+						"It can lead communities to stop consuming traditional foods because of concerns about contaminants and health effects.",
+					],
+					c: 3,
+				},
+				{
+					q: "What do the authors suggest about the relationship between food and Indigenous identity?",
+					a: [
+						"Food is primarily an economic resource with little connection to cultural identity.",
+						"Food practices such as harvesting, cooking, and feasting are important expressions of culture and identity.",
+						"Indigenous identity is maintained independently of traditional food practices.",
+						"Traditional food practices are relevant only to communities living in remote areas.",
+					],
+					c: 1,
+				},
+				{
+					q: "According to Thomas King's description discussed in the article, what does land provide for Indigenous peoples?",
+					a: [
+						"Primarily commercial resources that can be exchanged for manufactured goods.",
+						"A location for government administration and resource extraction.",
+						"Languages, stories, histories, water, air, shelter, food, ceremonies, and a sense of home.",
+						"A source of agricultural production that is separate from cultural identity.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why do the authors argue that separating food from the land is harmful?",
+					a: [
+						"It overlooks the cultural, spiritual, and ecological relationships that connect Indigenous peoples with their food sources.",
+						"It makes traditional foods more nutritious and easier to distribute.",
+						"It encourages Indigenous communities to maintain complete control over food safety policies.",
+						"It allows traditional harvesting practices to become independent of the environment.",
+					],
+					c: 0,
+				},
+				{
+					q: "How do the authors describe the relationship between sharing traditional food and Indigenous cultural values?",
+					a: [
+						"Sharing is mainly a commercial activity intended to generate income.",
+						"Sharing is a practice that weakens community relationships by creating dependence.",
+						"Sharing is encouraged only when government food programs provide financial support.",
+						"Sharing expresses kindness, generosity, respect, and responsibility toward community members.",
+					],
+					c: 3,
+				},
+				{
+					q: "What do the authors argue about Indigenous peoples' ability to determine their own food safety practices?",
+					a: [
+						"Indigenous communities lack the knowledge needed to develop food safety practices.",
+						"Indigenous peoples are capable of defining their own protocols, but colonial government authority can prevent them from doing so.",
+						"Food safety practices should always be determined exclusively by federal agencies.",
+						"Indigenous food safety protocols are incompatible with traditional harvesting.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the article identify as an important step toward improving Indigenous food sovereignty?",
+					a: [
+						"Expanding government control over traditional food harvesting and distribution.",
+						"Replacing traditional food practices with standardized industrial food systems.",
+						"Supporting Indigenous self-determination, land-based food practices, and efforts to return control over food systems to Indigenous peoples.",
+						"Limiting traditional food sharing to reduce the need for community food programs.",
+					],
+					c: 2,
+				},
+				{
+					q: "What do the authors argue non-Indigenous people must be willing to do when working toward safer lands and waters?",
+					a: [
+						"Cede authority and listen to Indigenous voices in decisions affecting land, food, and communities.",
+						"Take responsibility for defining all Indigenous food safety protocols.",
+						"Encourage Indigenous communities to adopt only industrial food production systems.",
+						"Avoid participating in discussions about environmental protection and food sovereignty.",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the overall argument of 'Safe Food, Dangerous Lands?'",
+					a: [
+						"Indigenous food insecurity can be resolved primarily by expanding commercial food production.",
+						"Government food safety regulations have successfully restored Indigenous control over traditional food systems.",
+						"Traditional foods should be separated from cultural practices to improve public health.",
+						"Colonial policies and food safety regulations can undermine Indigenous food sovereignty by restricting access to traditional foods and weakening connections to land and culture.",
+					],
+					c: 3,
+				},
+			],
+			chapter22: [
+				{
+					q: "According to Robert Blauner, how did different workplace technologies affect workers and the work that they did?",
+					a: [
+						"Different technologies created different levels of worker autonomy, skill, and alienation depending on how the work was organized.",
+						"Workplace technologies generally increased worker independence regardless of the industry.",
+						"Technological changes affected production speed but had little influence on workers' experiences.",
+						"Workers experienced similar conditions because organizational structures mattered more than technology.",
+					],
+					c: 0,
+				},
+				{
+					q: "What did Joan Woodward's research reveal about the influence of different production technologies on organizational structures?",
+					a: [
+						"All production technologies were most effective when managed through centralized bureaucratic structures.",
+						"Organizational structures were determined primarily by the number of employees rather than production methods.",
+						"Different production technologies were associated with different organizational structures, with mass production favoring centralized bureaucracy and other forms favoring decentralization.",
+						"Production technologies had little influence on organizational structures once workers received proper training.",
+					],
+					c: 2,
+				},
+				{
+					q: "According to Charles Perrow, what are the two aspects of work done within an organization that most strongly affect organizational structures and procedures?",
+					a: [
+						"The number of employees and the amount of money spent on equipment.",
+						"The variability of tasks and the analyzability of problems encountered during work.",
+						"The amount of employee training and the level of managerial supervision.",
+						"The speed of production and the overall size of the organization.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why is there no such thing as an optimal, universally valid organizational form?",
+					a: [
+						"Organizations must always prioritize employee satisfaction over production requirements.",
+						"Technological complexity makes all organizational structures equally ineffective.",
+						"Bureaucratic structures are the only reliable form, but they cannot be used in every industry.",
+						"Different technologies, tasks, and cultural environments require organizational structures and procedures suited to their circumstances.",
+					],
+					c: 3,
+				},
+				{
+					q: "Why, according to David Noble, was record playback not used for the programming of machine tools?",
+					a: [
+						"It was too expensive because it required specialized magnetic tape that was unavailable to manufacturers.",
+						"It could not reproduce the precise movements needed to manufacture complex machine components.",
+						"It left control of the machine with skilled machinists, while numerical control transferred decision-making power to managers, engineers, and programmers.",
+						"It required machines to be operated manually and therefore offered no improvements in productivity.",
+					],
+					c: 2,
+				},
+				{
+					q: "How might modern information technology affect the work roles of workers and managers?",
+					a: [
+						"It can either empower workers through greater access to information or strengthen managerial control through centralized monitoring and decision-making.",
+						"It consistently reduces managerial authority by making all organizational information public.",
+						"It eliminates the need for workers to make decisions while leaving managerial responsibilities unchanged.",
+						"It primarily improves communication without affecting the distribution of authority within organizations.",
+					],
+					c: 0,
+				},
+				{
+					q: "For what purposes are face-to-face communications superior to electronically mediated communications?",
+					a: [
+						"Transmitting routine instructions and distributing standardized reports.",
+						"Sharing large quantities of technical information with employees in different locations.",
+						"Maintaining records and communicating information that requires little discussion.",
+						"Negotiating, maintaining relationships, and building trust through social cues such as body language.",
+					],
+					c: 3,
+				},
+				{
+					q: "In the automobile industry, how did impersonal, market-based relationships between OEMs and suppliers contribute to the decline of the industry in the 1970s and 1980s?",
+					a: [
+						"Suppliers were given too much authority over automobile manufacturers' production decisions.",
+						"Suppliers were excluded from early design discussions and lacked information about manufacturers' plans, limiting opportunities for cooperation and innovation.",
+						"Automobile manufacturers relied too heavily on suppliers to establish international sales agreements.",
+						"Suppliers were required to develop components exclusively for Japanese automobile manufacturers.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why are large organizations essential for the promotion of technological advance?",
+					a: [
+						"They eliminate the need for independent inventors and small businesses.",
+						"They guarantee that every invention developed within their facilities will become commercially successful.",
+						"They possess the financial resources, personnel, equipment, and organizational capacity needed to develop, scale up, and commercialize technologies.",
+						"They are generally more willing than small firms to pursue radical inventions that disrupt existing markets.",
+					],
+					c: 2,
+				},
+				{
+					q: "Under what circumstances does bureaucratic organization work well, and under what circumstances does it work poorly?",
+					a: [
+						"It works well for routine tasks in stable environments but struggles with uncertainty, experimentation, and creating new technologies.",
+						"It works well when employees have complete independence but poorly when tasks require coordination.",
+						"It works well in rapidly changing environments but poorly when organizations need predictable procedures.",
+						"It works well when organizations avoid formal procedures but poorly when employees follow established routines.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why may it be difficult to initiate and sustain entrepreneurial activities in many organizations?",
+					a: [
+						"Entrepreneurs generally lack the technical knowledge needed to develop new technologies.",
+						"Organizations rarely have access to employees who are interested in innovation.",
+						"Entrepreneurial activities require employees to avoid working with other departments.",
+						"Bureaucratic rules, established routines, risk avoidance, and resistance to unfamiliar ideas can discourage innovation.",
+					],
+					c: 3,
+				},
+				{
+					q: "Which workplace did Robert Blauner associate with relatively high levels of worker skill and autonomy?",
+					a: [
+						"Textile mills, where workers mainly operated machinery.",
+						"Printing, where skilled workers had considerable control over their work.",
+						"Automobile assembly lines, where tasks were tightly scheduled.",
+						"Mass production factories, where work was divided into repetitive operations.",
+					],
+					c: 1,
+				},
+				{
+					q: "Which production environment did Blauner associate with particularly high levels of worker alienation?",
+					a: [
+						"Small-scale printing operations involving skilled craftsmanship.",
+						"Continuous processing industries that required worker initiative.",
+						"Automobile assembly lines, where workers performed repetitive tasks within a rigid production system.",
+						"Small-batch production, where workers participated in multiple stages of production.",
+					],
+					c: 2,
+				},
+				{
+					q: "What are the three types of production technology identified by Joan Woodward?",
+					a: [
+						"Unit and small-batch production, large-batch and mass production, and continuous-process production.",
+						"Manual production, automated production, and computer-assisted production.",
+						"Individual production, cooperative production, and commercial production.",
+						"Craft production, industrial production, and information production.",
+					],
+					c: 0,
+				},
+				{
+					q: "According to Woodward, which type of production technology is most commonly associated with centralized bureaucratic management?",
+					a: [
+						"Small-batch production.",
+						"Unit production.",
+						"Continuous-process production.",
+						"Large-batch and mass production.",
+					],
+					c: 3,
+				},
+				{
+					q: "According to Charles Perrow, what does task variability refer to?",
+					a: [
+						"The amount of authority employees have when making organizational decisions.",
+						"The extent to which workers encounter unexpected or unfamiliar situations while performing their tasks.",
+						"The number of employees assigned to a particular production process.",
+						"The amount of time required to complete a standardized task.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does Perrow mean by the analyzability of work problems?",
+					a: [
+						"How easily an organization can calculate the financial cost of completing a task.",
+						"How frequently workers are required to consult their supervisors.",
+						"The extent to which problems can be understood and solved using established procedures and methods.",
+						"The degree to which workers can perform tasks without using technological equipment.",
+					],
+					c: 2,
+				},
+				{
+					q: "What did research comparing organizations in different countries reveal about the relationship between technology and organizational structure?",
+					a: [
+						"National cultures can influence worker expertise, autonomy, and organizational structures even when similar technologies are used.",
+						"Organizations using identical technologies always develop identical management structures.",
+						"Technological complexity completely determines organizational structures regardless of national culture.",
+						"National culture affects employee attitudes but has no influence on organizational processes.",
+					],
+					c: 0,
+				},
+				{
+					q: "How can organizations influence technological change through their control over demand?",
+					a: [
+						"By preventing other organizations from developing competing products.",
+						"By ensuring that all technological developments follow government regulations.",
+						"By requiring employees to use only technologies developed internally.",
+						"By acting as major purchasers whose requirements influence the design and development of products.",
+					],
+					c: 3,
+				},
+				{
+					q: "According to Robert Thomas, why might middle-level managers influence technological choices within organizations?",
+					a: [
+						"They usually have complete control over the organization's financial resources.",
+						"They can use technological changes to increase their organizational influence, visibility, and career opportunities.",
+						"They are always more familiar with production processes than frontline workers.",
+						"They are responsible for ensuring that all technologies remain unchanged.",
+					],
+					c: 1,
+				},
+				{
+					q: "What was one major consequence of the introduction of numerically controlled machine tools?",
+					a: [
+						"It increased the amount of manual decision-making required from skilled machinists.",
+						"It made managers more dependent on individual workers to program machines.",
+						"It reduced the need for certain forms of skilled labor and transferred some control over production from machinists to management.",
+						"It eliminated the need for engineers and programmers in manufacturing.",
+					],
+					c: 2,
+				},
+				{
+					q: "Why can large organizations sometimes be less effective at producing radical technological inventions?",
+					a: [
+						"They may prefer incremental improvements that protect existing markets rather than inventions that disrupt their established position.",
+						"They generally lack the financial resources needed to conduct research and development.",
+						"They are unable to employ specialists who can develop new technologies.",
+						"They must rely exclusively on inventions developed by independent entrepreneurs.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why can small firms and independent organizational units be important sources of technological innovation?",
+					a: [
+						"They are generally exempt from the risks associated with developing new technologies.",
+						"They have greater access to financial resources than established corporations.",
+						"They can avoid the need to demonstrate whether their inventions are technically feasible.",
+						"They may have greater flexibility and willingness to develop inventions that challenge existing technologies and markets.",
+					],
+					c: 3,
+				},
+				{
+					q: "How can modern digital information systems change traditional organizational hierarchies?",
+					a: [
+						"They require all decisions to be approved by senior executives.",
+						"They can make information more widely available, allowing authority to be delegated to individuals and teams.",
+						"They eliminate the need for communication between different organizational levels.",
+						"They ensure that managers retain exclusive control over organizational knowledge.",
+					],
+					c: 1,
+				},
+				{
+					q: "What is the main difficulty that entrepreneurs often face when introducing new ideas into established organizations?",
+					a: [
+						"They must always develop inventions without financial assistance.",
+						"They are generally unable to convince customers that new technologies are useful.",
+						"Their need for flexibility, experimentation, and tolerance for uncertainty can conflict with established organizational routines and procedures.",
+						"Their innovations are usually rejected because organizations cannot employ people with specialized skills.",
+					],
+					c: 2,
+				},
+			],
+			chapter24: [
+				{
+					q: "What was the first example of the U.S. federal government's efforts to encourage technological advance?",
+					a: [
+						"Providing financial assistance to private manufacturing companies.",
+						"Granting patents and copyrights to encourage the creation of new inventions and works.",
+						"Establishing federal agencies responsible for funding scientific research.",
+						"Building public infrastructure to support new transportation technologies.",
+					],
+					c: 1,
+				},
+				{
+					q: "How do patents encourage technological advance, and how can they discourage it?",
+					a: [
+						"They encourage innovation by protecting inventors' exclusive rights, but can discourage it by restricting access to existing inventions and knowledge.",
+						"They encourage innovation by making all inventions publicly available, but discourage it by eliminating competition between businesses.",
+						"They encourage innovation by preventing companies from copying products, but discourage it by requiring inventors to share all profits.",
+						"They encourage innovation by providing government funding, but discourage it by preventing universities from conducting research.",
+					],
+					c: 0,
+				},
+				{
+					q: "What is a 'negative externality'? Give an example.",
+					a: [
+						"A benefit received by someone who purchases a product, such as improved transportation.",
+						"A financial advantage that businesses receive from government subsidies for new technologies.",
+						"A cost imposed on others that is not included in the market transaction, such as pollution produced by automobiles.",
+						"A financial loss experienced by a company when consumers choose a competing product.",
+					],
+					c: 2,
+				},
+				{
+					q: "Which of the following identifies various ways that the government affects technological change?",
+					a: [
+						"By controlling all private businesses and requiring them to adopt identical technologies.",
+						"By limiting technological development to government-owned research facilities.",
+						"By allowing market forces to determine technological development without government involvement.",
+						"By providing research funding, establishing regulations, offering tax incentives, supporting infrastructure, and purchasing technologies.",
+					],
+					c: 3,
+				},
+				{
+					q: "What was the approximate distribution of federal government R&D funds among different energy sectors from 2003 to 2012?",
+					a: [
+						"Fossil fuels: 16.4%, nuclear: 17.1%, efficiency: 25.4%, renewables: 25.9%.",
+						"Fossil fuels: 25.4%, nuclear: 25.9%, efficiency: 16.4%, renewables: 17.1%.",
+						"Fossil fuels: 25.9%, nuclear: 16.4%, efficiency: 17.1%, renewables: 25.4%.",
+						"Fossil fuels: 17.1%, nuclear: 25.4%, efficiency: 25.9%, renewables: 16.4%.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the distribution of federal energy R&D funding suggest about the government's energy priorities?",
+					a: [
+						"The government historically placed considerable emphasis on fossil fuels and nuclear energy, although later funding increasingly supported renewable and clean energy.",
+						"The government consistently prioritized renewable energy over all other energy sources.",
+						"The government avoided supporting fossil fuel and nuclear technologies in favor of energy efficiency.",
+						"The government distributed funding equally among all energy sectors without favoring particular technologies.",
+					],
+					c: 0,
+				},
+				{
+					q: "Which of the following identifies important federal institutions involved in shaping science and technology policy?",
+					a: [
+						"The Department of Commerce, local school boards, and private technology companies exclusively.",
+						"The Supreme Court, state legislatures, and municipal planning departments exclusively.",
+						"The Office of Science and Technology Policy, National Science Foundation, NASA, Department of Energy, and Department of Defense.",
+						"The Federal Reserve, Department of Agriculture, and private research universities exclusively.",
+					],
+					c: 2,
+				},
+				{
+					q: "What are some technological systems that work in close conjunction with federal and state governments?",
+					a: [
+						"Personal computers, household appliances, and privately owned entertainment systems.",
+						"Independent manufacturing operations that do not depend on public infrastructure.",
+						"Privately operated businesses that provide products without government involvement.",
+						"Automobiles and air transportation, which depend on public infrastructure, safety standards, regulations, and government services.",
+					],
+					c: 3,
+				},
+				{
+					q: "What was the Office of Technology Assessment (OTA), and what happened to it?",
+					a: [
+						"It was a federal agency responsible for funding private technology companies, and it became part of NASA.",
+						"It was an organization that provided Congress with scientific and technological information, but it was dismantled in 1995 after losing congressional support.",
+						"It was a private organization that regulated the technology industry, and it was replaced by the Federal Communications Commission.",
+						"It was a presidential advisory committee responsible for military research, and it was transferred to the Department of Defense.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why was the Office of Technology Assessment eventually dismantled?",
+					a: [
+						"Its reports were considered too technical for Congress to understand.",
+						"It failed to investigate issues involving military and scientific technologies.",
+						"Its involvement in controversial issues and perceived lack of neutrality weakened its congressional support, particularly after Republicans gained control of Congress in 1994.",
+						"Its responsibilities were transferred to state governments because Congress no longer funded scientific research.",
+					],
+					c: 2,
+				},
+				{
+					q: "How may 'focusing events' shape future technology policies?",
+					a: [
+						"They bring sudden attention to technological problems and can push governments to consider new policies or funding priorities.",
+						"They prevent governments from changing existing technological policies.",
+						"They ensure that all technological decisions are made through long-term planning rather than public pressure.",
+						"They encourage governments to avoid addressing technologies that have already been developed.",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the 'iron triangle,' and how has it affected technology policy?",
+					a: [
+						"A relationship between scientists, universities, and consumers that ensures technology is developed according to public demand.",
+						"A relationship between state governments, federal courts, and private investors that determines patent ownership.",
+						"A partnership between government agencies, research universities, and technology companies that distributes research funding equally.",
+						"A coalition of congressional committees, government agencies, and affected interest groups that can promote technologies serving their own interests.",
+					],
+					c: 3,
+				},
+				{
+					q: "According to Ernest Fitzgerald, what are the two phases of innovative military programs?",
+					a: [
+						"The first phase is 'Too expensive to begin,' and the second is 'Too profitable to stop.'",
+						"The first phase is 'It's too early to tell,' and the second is 'It's too late to stop.'",
+						"The first phase is 'Too technically difficult,' and the second is 'Too politically important.'",
+						"The first phase is 'Too risky to approve,' and the second is 'Too successful to change.'",
+					],
+					c: 1,
+				},
+				{
+					q: "Why are efforts to democratize technological decisions often reactive in nature?",
+					a: [
+						"Citizens are usually involved in determining which technologies receive research funding before development begins.",
+						"Government agencies require public approval before conducting any technological research.",
+						"Citizens often have the opportunity to respond only after technologies have been developed or implemented, rather than influencing which technologies are initially pursued.",
+						"Technological decisions are generally made through direct voting by the entire population.",
+					],
+					c: 2,
+				},
+				{
+					q: "How has the growth of electronic media affected political processes in recent years?",
+					a: [
+						"It has increased awareness of political issues, but has also contributed to political divisions, echo chambers, and misleading or exaggerated discourse.",
+						"It has eliminated political disagreements by giving citizens access to identical information.",
+						"It has reduced public awareness of political issues by replacing traditional forms of communication.",
+						"It has made political decisions more democratic by allowing every citizen to vote directly on government policies.",
+					],
+					c: 0,
+				},
+				{
+					q: "What did Article I, Section 8 of the U.S. Constitution establish regarding technological and creative advances?",
+					a: [
+						"Congress could directly control the development of all privately owned technologies.",
+						"The federal government could establish research universities without state involvement.",
+						"Inventors and authors were required to make all discoveries immediately available to the public.",
+						"Congress could promote scientific and technological progress by granting authors and inventors exclusive rights for limited periods.",
+					],
+					c: 3,
+				},
+				{
+					q: "How did the Bayh-Dole Act of 1980 encourage technological innovation?",
+					a: [
+						"It prohibited universities from receiving federal research funding for commercial projects.",
+						"It allowed universities receiving federal research funding to obtain patents on inventions and processes developed through that research.",
+						"It transferred ownership of all university inventions directly to the federal government.",
+						"It required universities to make all federally funded inventions freely available without licensing.",
+					],
+					c: 1,
+				},
+				{
+					q: "Why can patenting university research create concerns about the traditional goals of higher education?",
+					a: [
+						"It prevents universities from conducting research that has no immediate commercial value.",
+						"It eliminates the possibility of universities receiving funding from private organizations.",
+						"The pursuit of licensing revenue may conflict with the free sharing of knowledge and the pursuit of research for its own sake.",
+						"It requires universities to focus exclusively on educating students rather than conducting research.",
+					],
+					c: 2,
+				},
+				{
+					q: "What is the 'free-rider problem' in relation to technological development?",
+					a: [
+						"People can benefit from a technology or service without contributing to the costs of creating or maintaining it.",
+						"Businesses are prevented from using technologies unless they purchase government licenses.",
+						"Companies are required to share their inventions with competitors without receiving compensation.",
+						"Consumers are forced to pay higher prices because businesses invest in expensive research.",
+					],
+					c: 0,
+				},
+				{
+					q: "Why might the government need to fund basic scientific research?",
+					a: [
+						"Basic research always produces immediate profits for the organizations conducting it.",
+						"Private companies are legally prohibited from conducting scientific research.",
+						"Basic research primarily benefits the organization that initially discovers something.",
+						"Its benefits can extend throughout society, even though the financial returns may be too small or uncertain to attract private investment.",
+					],
+					c: 3,
+				},
+				{
+					q: "How did government procurement contribute to the development of computers and semiconductors in the United States?",
+					a: [
+						"It prevented private companies from developing commercial computer products.",
+						"Government purchases created an initial market for products that private consumers were not yet buying in sufficient numbers.",
+						"It required manufacturers to sell their products exclusively to universities.",
+						"Government procurement replaced the need for research and development funding.",
+					],
+					c: 1,
+				},
+				{
+					q: "What does the concept of 'agency capture' describe?",
+					a: [
+						"When a government agency becomes responsible for developing all technologies within a particular industry.",
+						"When government agencies lose their ability to enforce regulations because of budget reductions.",
+						"When a regulatory agency becomes heavily influenced by the industry it is supposed to oversee.",
+						"When private businesses are required to transfer their employees to government agencies.",
+					],
+					c: 2,
+				},
+				{
+					q: "How did the Atomic Energy Commission help encourage the development of civilian nuclear power in the United States?",
+					a: [
+						"It promoted nuclear power through demonstration projects, technical assistance, and subsidized nuclear fuel.",
+						"It required electrical utilities to independently develop nuclear reactors without government assistance.",
+						"It prohibited private companies from participating in the nuclear power industry.",
+						"It transferred responsibility for nuclear power development entirely to state governments.",
+					],
+					c: 0,
+				},
+				{
+					q: "What is the 'sunk cost' problem in government technology programs?",
+					a: [
+						"Government programs are cancelled whenever their initial research costs become too high.",
+						"Technologies are abandoned because private businesses refuse to purchase them.",
+						"Governments spend too little money on technologies that have already proven successful.",
+						"Once substantial resources and commitments have been invested, it becomes difficult to terminate a program even when serious problems emerge.",
+					],
+					c: 3,
+				},
+				{
+					q: "Why can local public participation be particularly effective in influencing technological decisions?",
+					a: [
+						"Local communities always have more technical expertise than federal agencies.",
+						"People are often more motivated to participate when technological decisions have visible and direct effects on their communities.",
+						"Local governments have complete authority over all national technological policies.",
+						"Local participation eliminates disagreements between citizens and technology developers.",
+					],
+					c: 1,
+				},
+			],
+		},
+	},
 };
 
-if (window.questionBank) Object.assign(window.questionBank, window.archiveBank);
+if (window.questionBank) {
+	Object.assign(window.questionBank, window.archiveBank);
+}

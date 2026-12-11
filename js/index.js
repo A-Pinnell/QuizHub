@@ -2098,6 +2098,11 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 3.3.1
+- Moved Technology, Society and Indigenous People (SOCI-2755) to Archived Courses.
+- Added Cloud Computing and Computer Architecture Final Exam Quick Play options.
+- Added multi-part questions to Cloud Computing final exam
+
 Version 3.3.0
 - Added section-selectable Final Exam Practice for Computer Architecture and Cloud Computing, with dedicated question banks and Party Mode support.
 - Added an Archived Courses menu for Computer Graphics, Data Science, and Software Engineering, with an option to include archived banks in Mixed Study.

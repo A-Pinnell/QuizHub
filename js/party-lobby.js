@@ -61,7 +61,12 @@
       ["finalExam","Final Exam Practice"],
       ["test1","Midterm Practice"]
     ],
-    SocIndi:[["reviewQuiz","Exam 1 Quiz"],["textbookQuiz","Textbook Quiz"]],
+    SocIndi:[
+      ["reviewQuiz","Exam 1 Quiz"],
+      ["review2Quiz","Exam 2 Quiz"],
+      ["finalExam","Final Exam Practice"],
+      ["textbookQuiz","Textbook Quiz"]
+    ],
     DataSci:[["test1","Test 1 Practice"]],
     SoftEngi:[["test1","Lectures 1–6 Practice"]]
   };

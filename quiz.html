@@ -68,7 +68,7 @@
 				document.documentElement.classList.add("native-app");
 			}
 		</script>
-		<link rel="stylesheet" href="css/quiz.css?v=competition-captcha-v2" />
+		<link rel="stylesheet" href="css/quiz.css?v=multi-part-questions-v2" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/quiz-music-picker.css" />
@@ -78,9 +78,9 @@
 		<link rel="stylesheet" href="css/dev.css" />
 		<script src="./js/audio-focus.js" defer></script>
 		<script src="./js/load-preferences.js"></script>
-		<script src="./js/dev-scenes.js" defer></script>
+		<script src="./js/dev-scenes.js?v=multi-part-questions-v2" defer></script>
 		<script src="./js/dev.js" defer></script>
-		<script src="./js/questionBank.js" defer></script>
+		<script src="./js/questionBank.js?v=multi-part-questions-v2" defer></script>
 		<script
 			src="./js/net-hub-storage.js?v=uploaded-music-blob-url"
 			defer></script>
@@ -91,10 +91,11 @@
 		<script src="./js/party-client.js?v=join-leave-notices" defer></script>
 		<script src="./js/quiz-music-picker.js" defer></script>
 		<script src="./js/short-answer.js" defer></script>
+		<script src="./js/multi-part.js?v=multi-part-questions-v1" defer></script>
 		<script
 			type="module"
 			src="./js/semantic-short-answer-runtime.js?v=semantic-local-7"></script>
-		<script src="./js/quiz-bootstrap.js?v=competition-captcha-v2" defer></script>
+		<script src="./js/quiz-bootstrap.js?v=party-multipart-v1" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
@@ -1291,6 +1292,11 @@
 							<button class="answer"></button>
 							<button class="answer"></button>
 						</section>
+						<section
+							class="multi-part-builder"
+							id="multiPartBuilder"
+							aria-label="Multi-part question"
+							hidden></section>
 						<section
 							class="short-answer-builder"
 							id="shortAnswerBuilder"

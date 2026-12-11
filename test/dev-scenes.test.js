@@ -39,7 +39,7 @@ test("Developer Menu scenes cover every root HTML page and selectable quiz", () 
 	assert.ok(sceneIds.has("party-win"));
 });
 
-test("Computer Architecture and Cloud Computing final exams use dedicated sectioned banks", () => {
+test("Sectioned final exams use dedicated sectioned banks", () => {
 	const questionBankContext = { window: {} };
 	vm.runInNewContext(
 		fs.readFileSync(path.join(root, "js", "questionBank.js"), "utf8"),
@@ -47,7 +47,7 @@ test("Computer Architecture and Cloud Computing final exams use dedicated sectio
 	);
 	const questionBank = questionBankContext.window.questionBank;
 
-	for (const category of ["CompArch", "CloudComp"]) {
+	for (const category of ["CompArch", "CloudComp", "SocIndi"]) {
 		const finalExam = quizCatalog[category].find(
 			(quiz) => quiz.id === "finalExam",
 		);
@@ -92,6 +92,10 @@ test("Computer Architecture and Cloud Computing final exams use dedicated sectio
 	assert.match(
 		partyLobbyScript,
 		/CloudComp:\[[\s\S]*?\["finalExam","Final Exam Practice"\]/,
+	);
+	assert.match(
+		partyLobbyScript,
+		/SocIndi:\[[\s\S]*?\["finalExam","Final Exam Practice"\]/,
 	);
 });
 

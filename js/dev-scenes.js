@@ -43,10 +43,12 @@
 				label: "Final Exam Practice",
 				detail: "for Dec 16",
 				focusSections: [
+					{ id: "OperatingSystemSupport", label: "Operating System Support" },
 					{ id: "instructionPipelining", label: "Instruction Pipelining" },
 					{ id: "RISC", label: "RISC Architecture" },
 					{ id: "ParallelProcessing", label: "Parallel Processing" },
 					{ id: "SuperscalarProcessors", label: "Superscalar Processors" },
+					{ id: "MultiPart", label: "Multi-Part Questions" },
 				],
 			},
 		],
@@ -78,6 +80,23 @@
 						id: "Week9_Tuesday",
 						label: "Multi Cloud Architecture Fundamentals",
 					},
+					{
+						id: "Week9_Thursday",
+						label: "Multi-Cloud Architecture Implementation & Operations",
+					},
+					{
+						id: "Week10_Tuesday",
+						label: "Cloud Data Engineering Foundations",
+					},
+					{
+						id: "Week11_Thursday",
+						label: "Cloud AI/ML Services",
+					},
+					{
+						id: "Week12_Tuesday",
+						label: "Cloud Governance and FinOps",
+					},
+					{ id: "MultiPart", label: "Multi-Part Questions" },
 				],
 			},
 		],
@@ -91,6 +110,17 @@
 				id: "review2Quiz",
 				label: "Exam 2 Quiz",
 				detail: "Based on expected Exam 2 material",
+			},
+			{
+				id: "finalExam",
+				label: "Final Exam Practice",
+				detail: "Section-based final exam review",
+				focusSections: [
+					{ id: "chapter3", label: "Chapter 3" },
+					{ id: "chapter22", label: "Chapter 22" },
+					{ id: "chapter23", label: "Chapter 23" },
+					{ id: "chapter24", label: "Chapter 24" },
+				],
 			},
 			{
 				id: "textbookQuiz",

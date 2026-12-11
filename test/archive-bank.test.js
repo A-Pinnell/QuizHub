@@ -9,7 +9,7 @@ test("archived course banks are split from the regular bank and merge when loade
 	const context = { window: {} };
 	vm.runInNewContext(fs.readFileSync("js/questionBank.js", "utf8"), context);
 
-	const archivedCourses = ["DataSci", "SoftEngi", "CompGFX"];
+	const archivedCourses = ["DataSci", "SoftEngi", "CompGFX", "SocIndi"];
 	assert.ok(archivedCourses.every((course) => !context.window.questionBank[course]));
 
 	vm.runInNewContext(fs.readFileSync("js/archiveBank.js", "utf8"), context);

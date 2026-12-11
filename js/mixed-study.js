@@ -13,7 +13,7 @@
 		SoftEngi: "Software Engineering",
 		CompGFX: "Computer Graphics",
 	};
-	const archivedCourses = new Set(["DataSci", "SoftEngi", "CompGFX"]);
+	const archivedCourses = new Set(["DataSci", "SoftEngi", "CompGFX", "SocIndi"]);
 	const sources = [
 		["CompArch", "quiz1", null, "First Slides Practice"],
 		["CompArch", "quiz2", null, "5a & 5b Practice"],
@@ -26,6 +26,10 @@
 		["CloudComp", "quiz4", null, "Cloud Databases Foundations Review"],
 		["CloudComp", "test1", null, "Midterm Practice", true],
 		["SocIndi", "textbookQuiz", null, "Textbook Quiz"],
+		["SocIndi", "finalExam", "chapter3", "Final Exam: Chapter 3"],
+		["SocIndi", "finalExam", "chapter22", "Final Exam: Chapter 22"],
+		["SocIndi", "finalExam", "chapter23", "Final Exam: Chapter 23"],
+		["SocIndi", "finalExam", "chapter24", "Final Exam: Chapter 24"],
 		["SocIndi", "reviewQuiz", "CHAPTER 1", "Chapter 1", true],
 		["SocIndi", "reviewQuiz", "CHAPTER 2", "Chapter 2", true],
 		["SocIndi", "reviewQuiz", "CHAPTER 4", "Chapter 4", true],
@@ -85,6 +89,11 @@
 		if (source.category === "SocIndi") {
 			if (source.quiz === "textbookQuiz") {
 				return Array.isArray(course.textbook) ? course.textbook : [];
+			}
+			if (source.quiz === "finalExam") {
+				return Array.isArray(course.finalExam?.[source.section])
+					? course.finalExam[source.section]
+					: [];
 			}
 			return Array.isArray(course.review?.[source.section])
 				? course.review[source.section]

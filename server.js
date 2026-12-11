@@ -12,6 +12,7 @@ const {
 } = require("node:crypto");
 const { WebSocket, WebSocketServer } = require("ws");
 const mixedStudy = require("./js/mixed-study.js");
+const multiPart = require("./js/multi-part.js");
 
 const root = __dirname;
 const port = Number.parseInt(process.env.PORT || "8080", 10);
@@ -598,6 +599,12 @@ function publicRoom(room) {
       questionNumber: room.question.questionNumber,
       questionIndex: room.question.questionIndex,
       answerOrder: room.question.answerOrder,
+      ...(Number.isInteger(room.question.partIndex)
+        ? {
+            partIndex: room.question.partIndex,
+            partType: room.question.partType
+          }
+        : {}),
       ...(room.question.scrambledPlayerIds
         ? { scrambledPlayerIds: room.question.scrambledPlayerIds }
         : {}),
@@ -1046,6 +1053,9 @@ function getCompetitionPoints(room, member, correct, regularPoints, rankPoints) 
     member.competitionStreakBonus = false;
     return points + streakBonus;
   }
+  if (!room.allInDecisions.get(member.id) && regularPoints > 0) {
+    return regularPoints;
+  }
   if (!room.allInDecisions.get(member.id)) return 0;
   if (member.competitionShield) {
     member.competitionShield = false;
@@ -1182,9 +1192,14 @@ function revealRoomAnswers(room) {
   const answerDetails = [...room.players.values()].map((member) => {
     const selected = room.answers.get(member.id);
     const correct = selected === correctIndex;
-    const regularPoints = correct
-      ? room.partyOptions.earlyPointBonus && member.id === firstCorrectPlayerId ? 3 : 1
+    const writtenPoints = room.question.partType === "written"
+      ? room.writtenPoints?.get(member.id) || 0
       : 0;
+    const regularPoints = room.question.partType === "written"
+      ? writtenPoints
+      : correct
+        ? room.partyOptions.earlyPointBonus && member.id === firstCorrectPlayerId ? 3 : 1
+        : 0;
     const pointsEarned = getCompetitionPoints(
       room,
       member,
@@ -1202,6 +1217,9 @@ function revealRoomAnswers(room) {
       playerId: member.id,
       selectedIndex: selected,
       correct,
+      ...(room.question.partType === "written"
+        ? { writtenResponse: room.writtenResponses?.get(member.id) || "" }
+        : {}),
       pointsEarned,
       score: member.score,
       overallScore: member.overallScore,
@@ -1226,6 +1244,8 @@ function removePlayer(room, player) {
   rememberPlayerScore(room, player);
   room.players.delete(player.id);
   room.answers?.delete(player.id);
+  room.writtenResponses?.delete(player.id);
+  room.writtenPoints?.delete(player.id);
   clearCompetitionCaptchaPlayer(room, player.id);
   room.ghostRequests?.delete(player.id);
   room.ghostRequests?.forEach((requesters, targetId) => {
@@ -1943,7 +1963,13 @@ function handleMessage(socket, rawMessage) {
       const config = message.config;
       if (!config || !Array.isArray(config.questionSequence) ||
           config.questionSequence.length < 1 || config.questionSequence.length > maxQuizQuestions ||
-          !config.questionSequence.every((index) => Number.isInteger(index) && index >= 0)) {
+          !config.questionSequence.every((index) => Number.isInteger(index) && index >= 0) ||
+          (config.questionPartSequence !== undefined &&
+            (!Array.isArray(config.questionPartSequence) ||
+             config.questionPartSequence.length !== config.questionSequence.length ||
+             !config.questionPartSequence.every((partIndex) =>
+               partIndex === null || Number.isInteger(partIndex) && partIndex >= 0
+             )))) {
         return sendError(socket, "Invalid quiz question sequence.");
       }
       const proceduralType = room.category === "CompArch" && room.quiz === "binary" ? "binary"
@@ -2099,9 +2125,30 @@ function handleMessage(socket, rawMessage) {
         break;
       }
       const { questionNumber, questionIndex, answerOrder } = message;
+      const expectedPartIndex = room.quizConfig.questionPartSequence?.[questionNumber] ?? null;
+      const partIndex = message.partIndex ?? null;
+      const partType = message.partType ?? null;
+      const validWrittenPart = message.writtenPart &&
+        typeof message.writtenPart === "object" &&
+        !Array.isArray(message.writtenPart) &&
+        typeof message.writtenPart.answer === "string" &&
+        message.writtenPart.answer.length > 0 &&
+        message.writtenPart.answer.length <= 2000 &&
+        (message.writtenPart.keywords === undefined ||
+          Array.isArray(message.writtenPart.keywords) &&
+          message.writtenPart.keywords.length <= 24 &&
+          message.writtenPart.keywords.every(
+            (keyword) => typeof keyword === "string" && keyword.length > 0 && keyword.length <= 200
+          ));
       if (!Number.isInteger(questionNumber) || questionNumber !== room.questionNumber + 1 ||
           questionNumber >= room.quizConfig.questionSequence.length ||
           room.quizConfig.questionSequence[questionNumber] !== questionIndex ||
+          partIndex !== expectedPartIndex ||
+          (partIndex === null
+            ? partType !== null || message.writtenPart !== undefined
+            : !["multiple-choice", "written"].includes(partType) ||
+              partType === "written" && !validWrittenPart ||
+              partType === "multiple-choice" && message.writtenPart !== undefined) ||
           !Array.isArray(answerOrder) || answerOrder.length < 2 || answerOrder.length > 4 ||
           !answerOrder.every((index) => Number.isInteger(index) && index >= 0 && index < 4) ||
           new Set(answerOrder).size !== answerOrder.length) {
@@ -2125,8 +2172,12 @@ function handleMessage(socket, rawMessage) {
         questionIndex,
         answerOrder,
         correctIndex,
+        ...(partIndex !== null ? { partIndex, partType } : {}),
+        ...(partType === "written" ? { writtenPart: message.writtenPart } : {}),
         scrambledPlayerIds
       };
+      room.writtenResponses = new Map();
+      room.writtenPoints = new Map();
       decrementScrambleTurns(room, scrambledPlayerIds);
       room.answersLocked = [];
       room.activity = new Map();
@@ -2162,6 +2213,7 @@ function handleMessage(socket, rawMessage) {
         questionNumber: room.question.questionNumber,
         questionIndex: room.question.questionIndex,
         answerOrder: room.question.answerOrder,
+        ...(Number.isInteger(partIndex) ? { partIndex, partType } : {}),
         scrambledPlayerIds,
         iceyPlayerIds: [...room.iceyPlayerIds],
         scrambledPlayers: scrambledPlayerIds.map((playerId) => ({
@@ -2242,6 +2294,34 @@ function handleMessage(socket, rawMessage) {
       if (message.answerIndex !== null &&
           (!Number.isInteger(message.answerIndex) || !room.question.answerOrder.includes(message.answerIndex))) {
         return sendError(socket, "Choose one of the available answers.");
+      }
+      let writtenPoints = 0;
+      if (room.question.partType === "written") {
+        if (message.answerIndex === null) {
+          if (message.writtenResponse !== undefined) {
+            return sendError(socket, "A skipped written response cannot include an answer.");
+          }
+        } else {
+          if (typeof message.writtenResponse !== "string" ||
+              !message.writtenResponse.trim() ||
+              message.writtenResponse.length > 2000) {
+            return sendError(socket, "Enter a valid written response.");
+          }
+          writtenPoints = multiPart.gradePart(
+            { ...room.question.writtenPart, type: "written" },
+            message.writtenResponse
+          ).points;
+          const expectedAnswerIndex = writtenPoints === 3
+            ? room.question.correctIndex
+            : room.question.answerOrder.find((index) => index !== room.question.correctIndex);
+          if (message.answerIndex !== expectedAnswerIndex) {
+            return sendError(socket, "Your written response score did not match.");
+          }
+          room.writtenResponses.set(player.id, message.writtenResponse.trim());
+          room.writtenPoints.set(player.id, writtenPoints);
+        }
+      } else if (message.writtenResponse !== undefined) {
+        return sendError(socket, "Written responses are not accepted for this question.");
       }
       if (room.splitAnswers.get(player.id)?.includes(message.answerIndex)) {
         return sendError(socket, "That answer was removed by Split. Choose one of the remaining answers.");
@@ -2340,6 +2420,10 @@ function handleMessage(socket, rawMessage) {
       if (!isCompetitionMode(room) || room.stage !== "quiz" || !room.question ||
           room.question.procedural || typeof message.powerup !== "string") {
         return sendError(socket, "Competition Mode powerups are not available.");
+      }
+      if (room.question.partType === "written" &&
+          ["copycat", "scramble", "split", "switch"].includes(message.powerup)) {
+        return sendError(socket, "That powerup is not available for a written response.");
       }
       if (room.hostDisplay && player.host) {
         return sendError(socket, "The Host Display cannot use powerups.");

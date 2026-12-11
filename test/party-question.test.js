@@ -70,6 +70,57 @@ test("party non-binary questions still receive four answer choices", () => {
 	assert.equal(partyQuestion.isTrueFalseQuestion(result), false);
 });
 
+test("Party Mode expands each multi-part question into ordered rounds", () => {
+	const bank = [
+		{ q: "Regular", a: ["yes", "no"], c: 0 },
+		{
+			q: "Combined",
+			a: ["BLANK", "BLANK", "BLANK", "BLANK"],
+			c: 0,
+			interaction: {
+				type: "multi-part",
+				parts: [
+					{ type: "multiple-choice", options: ["a", "b"], correctIndex: 1 },
+					{ type: "written", prompt: "Explain", answer: "Because" },
+				],
+			},
+		},
+	];
+
+	assert.deepEqual(
+		partyQuestion.expandMultiPartSequence([0, 1], bank),
+		{
+			questionSequence: [0, 1, 1],
+			questionPartSequence: [null, 0, 1],
+		},
+	);
+});
+
+test("Party Mode builds multiple-choice and written multi-part round questions", () => {
+	const question = {
+		q: "Combined",
+		a: ["BLANK", "BLANK", "BLANK", "BLANK"],
+		c: 0,
+		interaction: {
+			type: "multi-part",
+			parts: [
+				{ type: "multiple-choice", options: ["a", "b"], correctIndex: 1 },
+				{ type: "written", prompt: "Explain", answer: "Because" },
+			],
+		},
+	};
+
+	const choiceRound = partyQuestion.getPartyRoundQuestion(question, 0);
+	assert.deepEqual(Array.from(choiceRound.a), ["a", "b"]);
+	assert.equal(choiceRound.c, 1);
+	assert.equal(choiceRound.interaction.partIndex, 0);
+
+	const writtenRound = partyQuestion.getPartyRoundQuestion(question, 1);
+	assert.deepEqual(Array.from(writtenRound.a), ["Correct response", "Try again"]);
+	assert.equal(writtenRound.c, 0);
+	assert.equal(writtenRound.interaction.part.type, "written");
+});
+
 test("Host Display players see labels only while the display keeps answer text", () => {
 	assert.equal(partyQuestion.getAnswerButtonText("A", "True", true), "A");
 	assert.equal(partyQuestion.getAnswerButtonText("B", "False", true), "B");
