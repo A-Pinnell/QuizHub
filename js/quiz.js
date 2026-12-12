@@ -1706,7 +1706,7 @@ if (isSoftEngi) {
 	if (softengiComposer && questionHeading) {
 		if (
 			!window.quizHubPreferences.clamshellMode ||
-			!clamshellViewport.matches
+			(!clamshellViewport.matches && !isForcedMobileDisplay())
 		) {
 			softengiComposer.parentElement.insertBefore(
 				questionHeading,

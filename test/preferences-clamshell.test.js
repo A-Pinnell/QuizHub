@@ -14,10 +14,14 @@ function loadPreferences({
 	disabled = false,
 	savedClamshell = false,
 	displayMode = "desktop",
+	developerDisplayMode = null,
 } = {}) {
 	const values = new Map([
 		["quizHubClamshellMode", String(savedClamshell)],
 	]);
+	if (developerDisplayMode) {
+		values.set("quizHubDeveloperDisplayMode", developerDisplayMode);
+	}
 	const classes = new Map([
 		[`dev-display-${displayMode}`, displayMode !== "desktop"],
 	]);
@@ -157,6 +161,18 @@ test("developer mobile preview allows Clamshell mode on a desktop-sized window",
 	assert.equal(state.preferences.clamshellMode, true);
 	assert.equal(state.values.get("quizHubClamshellMode"), "true");
 	assert.equal(state.reloadCount(), 1);
+});
+
+test("stored developer Mobile mode preserves Clamshell before display classes load", () => {
+	const state = loadPreferences({
+		disabled: true,
+		savedClamshell: true,
+		developerDisplayMode: "mobile",
+	});
+
+	assert.equal(state.preferences.clamshellModeAvailable, true);
+	assert.equal(state.preferences.clamshellMode, true);
+	assert.equal(state.classes.get("clamshell-mode"), true);
 });
 
 test("developer Cover Screen preview keeps Clamshell mode unavailable", () => {

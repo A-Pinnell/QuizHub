@@ -9,6 +9,11 @@
 	function isClamshellModeAvailable() {
 		if (root.classList.contains("dev-display-cover")) return false;
 		if (root.classList.contains("dev-display-mobile")) return true;
+		const developerDisplayMode = storage.getItem(
+			"quizHubDeveloperDisplayMode",
+		);
+		if (developerDisplayMode === "cover") return false;
+		if (developerDisplayMode === "mobile") return true;
 		return !clamshellDisabledMedia.matches;
 	}
 	storage.removeItem("quizHubFullscreen");
