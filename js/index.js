@@ -1251,23 +1251,23 @@ function showMenuPage(page) {
 	if (isCoverMenuDisplay()) {
 		const pageCount = Math.ceil(menuCards.length / coverMenuPageSize);
 		menuPage = (page + pageCount) % pageCount;
-		if (isDeveloperMobileMenu()) {
-			menuTrack.style.display = "grid";
-			menuTrack.style.width = "100%";
-			menuTrack.style.gridTemplateColumns = "minmax(0, 1fr)";
-			menuTrack.style.gridTemplateRows = "repeat(2, minmax(0, 1fr))";
-			menuTrack.style.transform = "none";
-			menuTrack.style.transition = "none";
-			menuPages.forEach((menu) => {
-				menu.style.display = "contents";
-			});
-			menuCards.forEach((card, index) => {
-				card.style.display =
-					index >= menuPage * coverMenuPageSize &&
-					index < (menuPage + 1) * coverMenuPageSize
-						? "flex"
-						: "none";
-			});
+		menuTrack.style.display = "grid";
+		menuTrack.style.width = "100%";
+		menuTrack.style.gridTemplateColumns = "minmax(0, 1fr)";
+		menuTrack.style.gridTemplateRows = "repeat(2, minmax(0, 1fr))";
+		menuTrack.style.transform = "none";
+		menuTrack.style.transition = "none";
+		menuPages.forEach((menu) => {
+			menu.style.display = "contents";
+		});
+		menuCards.forEach((card, index) => {
+			card.style.display =
+				index >= menuPage * coverMenuPageSize &&
+				index < (menuPage + 1) * coverMenuPageSize
+					? "flex"
+					: "none";
+		});
+		if (isForcedMobileDisplay()) {
 			const menuArea = document.querySelector(".menu-area");
 			const viewport = document.querySelector(".menu-viewport");
 			menuArea.style.flexDirection = "row";
@@ -1287,11 +1287,6 @@ function showMenuPage(page) {
 			});
 			return;
 		}
-		resetDeveloperMobileMenu();
-		menuTrack.style.width = `${pageCount * 100}%`;
-		menuTrack.style.transform = `translateX(-${(menuPage * 100) / pageCount}%)`;
-		menuTrack.style.transition =
-			"transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)";
 		return;
 	}
 

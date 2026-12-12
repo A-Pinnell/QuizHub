@@ -7893,8 +7893,8 @@ window.questionBank = {
 			OperatingSystemSupport: [
 				// Slide 1 - Operating System Support
 				{
-					q: "The operating system is responsible for managing resources and supporting program execution.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The operating system is responsible for managing resources and supporting program execution.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7910,8 +7910,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The lecture includes understanding process states, the process control block, and context switching.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The lecture includes understanding process states, the process control block, and context switching.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7927,8 +7927,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Convenience refers to making the computer easier to use.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Convenience refers to making the computer easier to use.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7944,8 +7944,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Application programs are shown as a layer between utilities and the end user.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Application programs are shown as a layer between utilities and the end user.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7961,8 +7961,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Error detection and response are among the services provided by an operating system.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Error detection and response are among the services provided by an operating system.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7978,8 +7978,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "User and kernel execution modes help protect the operating system from unauthorized operations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["User and kernel execution modes help protect the operating system from unauthorized operations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -7995,8 +7995,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The operating system determines how much processor time is devoted to particular user programs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The operating system determines how much processor time is devoted to particular user programs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8012,8 +8012,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Interactive and batch systems are both included in the operating system types listed on this slide.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Interactive and batch systems are both included in the operating system types listed on this slide.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8029,8 +8029,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Early computer systems in the late 1940s to mid-1950s generally operated without an operating system.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Early computer systems in the late 1940s to mid-1950s generally operated without an operating system.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8046,8 +8046,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "After a job finishes, control returns to the monitor so it can read the next job.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["After a job finishes, control returns to the monitor so it can read the next job.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8063,8 +8063,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Privileged instructions, such as I/O operations, were intended to be executed only by the monitor.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Privileged instructions, such as I/O operations, were intended to be executed only by the monitor.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8080,8 +8080,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The example on this slide indicates that the computer spends over 96% of its time waiting for I/O devices.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The example on this slide indicates that the computer spends over 96% of its time waiting for I/O devices.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8097,8 +8097,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Multiprogramming with two programs requires enough memory to hold the operating system and both user programs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Multiprogramming with two programs requires enough memory to hold the operating system and both user programs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8114,8 +8114,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Multiprogramming allows the processor to switch between programs rather than waiting for one program to finish all its operations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Multiprogramming allows the processor to switch between programs rather than waiting for one program to finish all its operations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8131,8 +8131,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Multiprogramming can improve processor utilization by allowing another job to execute while one job waits for I/O.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Multiprogramming can improve processor utilization by allowing another job to execute while one job waits for I/O.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8148,8 +8148,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In a time-sharing system, the operating system interleaves user programs in short bursts or quanta of computation.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In a time-sharing system, the operating system interleaves user programs in short bursts or quanta of computation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8165,8 +8165,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "I/O scheduling determines which pending I/O request will be handled by an available I/O device.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["I/O scheduling determines which pending I/O request will be handled by an available I/O device.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8182,8 +8182,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Once a job is submitted, it becomes a process for the short-term scheduler or a swapped-out job for the medium-term scheduler.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Once a job is submitted, it becomes a process for the short-term scheduler or a swapped-out job for the medium-term scheduler.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8199,8 +8199,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Medium-term scheduling can involve memory management when virtual memory is not available.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Medium-term scheduling can involve memory management when virtual memory is not available.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8216,8 +8216,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The short-term scheduler is also called the dispatcher on this slide.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The short-term scheduler is also called the dispatcher on this slide.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8228,8 +8228,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "A process in the ready state is waiting for access to the processor rather than waiting for an I/O resource.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A process in the ready state is waiting for access to the processor rather than waiting for an I/O resource.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8245,15 +8245,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The process control block can contain I/O status information and accounting information.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The process control block can contain I/O status information and accounting information.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 23 - Scheduling Example
 				{
-					q: "When process B is selected, its saved context data are restored so execution can continue where it left off.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["When process B is selected, its saved context data are restored so execution can continue where it left off.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8269,8 +8269,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The slide identifies round-robin scheduling and priority levels as possible ways to select processes from the short-term queue.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The slide identifies round-robin scheduling and priority levels as possible ways to select processes from the short-term queue.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8286,8 +8286,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The processor alternates between executing operating-system instructions and executing user processes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The processor alternates between executing operating-system instructions and executing user processes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8303,8 +8303,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The operating system must manage the trade-off between parallel execution and shared-resource contention.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The operating system must manage the trade-off between parallel execution and shared-resource contention.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8320,8 +8320,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In a multiprogramming system, the user portion of memory is subdivided and shared among active processes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In a multiprogramming system, the user portion of memory is subdivided and shared among active processes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8337,8 +8337,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Increasing main memory is presented as a possible solution, although it is expensive and can lead to larger programs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Increasing main memory is presented as a possible solution, although it is expensive and can lead to larger programs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8354,8 +8354,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "If all processes in main memory are blocked, the system may swap out a blocked process and bring in a ready one.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["If all processes in main memory are blocked, the system may swap out a blocked process and bring in a ready one.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8371,8 +8371,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A process requiring 3 MB placed in a 4 MB partition leaves 1 MB of wasted memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A process requiring 3 MB placed in a 4 MB partition leaves 1 MB of wasted memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8388,9 +8388,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Fixed-size partitions must all be equal in size.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 32 - Variable Sized Partitions (1)
@@ -8405,8 +8405,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Variable-sized partitioning can leave a small unused space at the end of memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Variable-sized partitioning can leave a small unused space at the end of memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8422,8 +8422,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Joining adjacent free spaces is one solution to the fragmentation caused by variable-sized partitions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Joining adjacent free spaces is one solution to the fragmentation caused by variable-sized partitions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8439,8 +8439,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Dynamic partitioning can result in scattered free spaces between allocated memory regions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Dynamic partitioning can result in scattered free spaces between allocated memory regions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8456,9 +8456,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A process is guaranteed to load into the same memory location every time it executes.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 36 - Logical and Physical Addresses…
@@ -8473,8 +8473,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A physical address identifies the actual location of data in the computer's main memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A physical address identifies the actual location of data in the computer's main memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8485,9 +8485,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A process using paging must occupy contiguous page frames in physical memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 38 - Allocation of Free Frames
@@ -8502,15 +8502,15 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Paging allows a process's pages to be placed in non-contiguous physical page frames.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Paging allows a process's pages to be placed in non-contiguous physical page frames.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 39 - Logical and Physical Addresses - Paging
 				{
-					q: "The page table identifies the physical frame location associated with each page of a process.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The page table identifies the physical frame location associated with each page of a process.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8526,8 +8526,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A page fault occurs when a required page is not currently in memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A page fault occurs when a required page is not currently in memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8543,8 +8543,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Reducing the number of running processes is listed as one possible solution to thrashing.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Reducing the number of running processes is listed as one possible solution to thrashing.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8560,8 +8560,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Virtual memory provides the user with the perception of a larger memory space than the available physical main memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Virtual memory provides the user with the perception of a larger memory space than the available physical main memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8577,8 +8577,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The TLB is a special cache that stores recently used page-table entries.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The TLB is a special cache that stores recently used page-table entries.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8594,8 +8594,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A TLB is used to make address translation more efficient by caching recent page-table entries.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A TLB is used to make address translation more efficient by caching recent page-table entries.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8611,8 +8611,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "If the required page-table entry is not present in the TLB, it must be accessed from the page table.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["If the required page-table entry is not present in the TLB, it must be accessed from the page table.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8628,8 +8628,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Segmentation commonly allocates different segments to a program and its data.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Segmentation commonly allocates different segments to a program and its data.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8645,8 +8645,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Segmentation can support sharing and protection, and some systems combine it with paging.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Segmentation can support sharing and protection, and some systems combine it with paging.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8662,8 +8662,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Containers isolate applications while sharing the host operating system kernel.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Containers isolate applications while sharing the host operating system kernel.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8679,16 +8679,16 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Thrashing occurs when paging activity overwhelms useful processing work.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Thrashing occurs when paging activity overwhelms useful processing work.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
 			instructionPipelining: [
 				// Slide 2 - Learning Objectives
 				{
-					q: "Instruction pipelining improves potential CPU throughput by overlapping instruction execution.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Instruction pipelining improves potential CPU throughput by overlapping instruction execution.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8704,8 +8704,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The CPU is responsible for fetching instructions, interpreting them, processing data, and writing results.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The CPU is responsible for fetching instructions, interpreting them, processing data, and writing results.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8721,8 +8721,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Instruction decoding generally occurs before the processor calculates operand addresses.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Instruction decoding generally occurs before the processor calculates operand addresses.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8738,15 +8738,15 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Instruction pipelining allows different instruction operations to overlap.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Instruction pipelining allows different instruction operations to overlap.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 6 - Classic Five-Stage Instruction Pipeline
 				{
-					q: "The ID stage performs instruction decoding and register reading.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The ID stage performs instruction decoding and register reading.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8762,9 +8762,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A two-stage pipeline always doubles execution speed when both stages are operating.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 8 - Timing Diagram for Instruction Pipeline Operation
@@ -8779,15 +8779,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The FO stage retrieves operands from memory, but operands already stored in registers do not need to be fetched.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The FO stage retrieves operands from memory, but operands already stored in registers do not need to be fetched.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 9 - Effect of a Conditional Branch
 				{
-					q: "When a branch is taken, instructions that are no longer useful may need to be flushed from the pipeline.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["When a branch is taken, instructions that are no longer useful may need to be flushed from the pipeline.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8803,8 +8803,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A six-stage pipeline includes stages for calculating operands, fetching operands, and writing operands.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A six-stage pipeline includes stages for calculating operands, fetching operands, and writing operands.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8820,8 +8820,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In the alternative pipeline diagram, time progresses vertically down the figure.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the alternative pipeline diagram, time progresses vertically down the figure.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8837,9 +8837,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Increasing pipeline depth always improves performance without introducing additional costs or delays.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 13 - Calculating Pipeline Performance
@@ -8854,8 +8854,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "CPU execution time can be calculated using instruction count, CPI, and clock cycle time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["CPU execution time can be calculated using instruction count, CPI, and clock cycle time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8871,9 +8871,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Pipelining necessarily reduces the latency of every individual instruction.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 15 - Sequential Versus Pipelined Execution
@@ -8888,8 +8888,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "In sequential execution, each instruction completes all five stages before the next instruction begins.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In sequential execution, each instruction completes all five stages before the next instruction begins.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8905,8 +8905,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "An ideal pipeline executing five instructions across five stages requires nine clock cycles.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An ideal pipeline executing five instructions across five stages requires nine clock cycles.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8922,8 +8922,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "In the five-instruction example, pipelining takes approximately 36% of the sequential execution time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the five-instruction example, pipelining takes approximately 36% of the sequential execution time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8939,8 +8939,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "In the five-instruction example, two additional stall cycles reduce the speedup from approximately 2.78 to 2.27.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the five-instruction example, two additional stall cycles reduce the speedup from approximately 2.78 to 2.27.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8956,8 +8956,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Pipelining primarily improves throughput rather than necessarily reducing individual instruction latency.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Pipelining primarily improves throughput rather than necessarily reducing individual instruction latency.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8973,8 +8973,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "A pipeline bubble refers to a temporary stall or delay in the pipeline.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A pipeline bubble refers to a temporary stall or delay in the pipeline.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -8990,8 +8990,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Resource hazards arise from hardware limitations rather than dependencies between instruction results.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Resource hazards arise from hardware limitations rather than dependencies between instruction results.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9007,8 +9007,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Providing multiple execution units or additional memory ports can help reduce resource hazards.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Providing multiple execution units or additional memory ports can help reduce resource hazards.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9024,8 +9024,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A data hazard can occur when a succeeding instruction needs an operand value that a preceding instruction has not yet updated.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A data hazard can occur when a succeeding instruction needs an operand value that a preceding instruction has not yet updated.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9041,8 +9041,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "In the diagram, the dependent SUB instruction must wait because the ADD result is not immediately available.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the diagram, the dependent SUB instruction must wait because the ADD result is not immediately available.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9058,8 +9058,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Compiler scheduling can reduce stalls by placing independent instructions between dependent instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Compiler scheduling can reduce stalls by placing independent instructions between dependent instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9075,8 +9075,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Forwarding allows the SUB instruction to receive the ADD result directly without waiting for normal register write-back.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Forwarding allows the SUB instruction to receive the ADD result directly without waiting for normal register write-back.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9092,8 +9092,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In the load-use example, ID* represents an additional cycle where the ADD instruction is held in decode.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the load-use example, ID* represents an additional cycle where the ADD instruction is held in decode.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9109,8 +9109,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "With the usual five-stage pipeline assumptions, an immediate load-use dependency generally requires one stall even when forwarding is available.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["With the usual five-stage pipeline assumptions, an immediate load-use dependency generally requires one stall even when forwarding is available.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9126,9 +9126,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Forwarding can provide a result before the processor has actually produced it.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 30 - Types of Data Hazard
@@ -9143,8 +9143,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A WAW hazard occurs when two instructions write to the same location in the reverse order intended by the original sequence.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A WAW hazard occurs when two instructions write to the same location in the reverse order intended by the original sequence.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9160,8 +9160,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A resource conflict can cause an instruction to wait before entering its next pipeline stage.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A resource conflict can cause an instruction to wait before entering its next pipeline stage.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9177,8 +9177,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A control hazard can cause instructions to enter the pipeline that must later be discarded.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A control hazard can cause instructions to enter the pipeline that must later be discarded.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9194,8 +9194,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Dynamic branch prediction uses past branch outcomes to help predict future outcomes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Dynamic branch prediction uses past branch outcomes to help predict future outcomes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9211,9 +9211,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A two-bit saturating-counter predictor can change its prediction after a single incorrect branch outcome.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 35 - From Pipelining to Superscalar Execution
@@ -9228,8 +9228,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Superscalar processors can issue multiple instructions during a single clock cycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Superscalar processors can issue multiple instructions during a single clock cycle.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9245,8 +9245,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Actual pipeline performance can be limited by dependencies, resource conflicts, and incorrect branch predictions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Actual pipeline performance can be limited by dependencies, resource conflicts, and incorrect branch predictions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -9263,8 +9263,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "One of the learning objectives is to explain how compiler optimization can improve register usage.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["One of the learning objectives is to explain how compiler optimization can improve register usage.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9280,8 +9280,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The IBM System/360 helped establish the idea of separating architecture from implementation.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The IBM System/360 helped establish the idea of separating architecture from implementation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9297,8 +9297,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Pipelining introduced parallelism into the instruction fetch and execute process.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Pipelining introduced parallelism into the instruction fetch and execute process.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9314,8 +9314,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "RISC emphasizes simplicity and regularity, but does not guarantee that every instruction takes exactly one clock cycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["RISC emphasizes simplicity and regularity, but does not guarantee that every instruction takes exactly one clock cycle.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9326,9 +9326,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "All ARM processors use identical hardware implementations and have the same performance characteristics.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 7 - Why RISC Remains Important
@@ -9343,8 +9343,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "RISC-V is an open-standard instruction-set architecture whose specifications are publicly available for implementation.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["RISC-V is an open-standard instruction-set architecture whose specifications are publicly available for implementation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9360,8 +9360,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In a load/store architecture, arithmetic and logical operations generally operate on values held in registers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In a load/store architecture, arithmetic and logical operations generally operate on values held in registers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9377,8 +9377,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The semantic gap describes differences between high-level language operations and the instructions supported by hardware.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The semantic gap describes differences between high-level language operations and the instructions supported by hardware.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9394,8 +9394,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Execution sequencing influences the organization of processor control and instruction pipelines.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Execution sequencing influences the organization of processor control and instruction pipelines.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9411,8 +9411,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Conditional statements such as IF and LOOP are primarily associated with controlling program execution sequence.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Conditional statements such as IF and LOOP are primarily associated with controlling program execution sequence.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9428,8 +9428,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The cost of procedure calls can be affected by how many parameters are passed and how deeply calls are nested.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The cost of procedure calls can be affected by how many parameters are passed and how deeply calls are nested.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9445,8 +9445,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Local variables normally cease to exist when the function or block in which they are declared finishes executing.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Local variables normally cease to exist when the function or block in which they are declared finishes executing.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9462,9 +9462,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "An array containing five values is considered a scalar variable because it is declared inside a function.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 15 - What Is Locality of Reference?
@@ -9479,8 +9479,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Repeatedly accessing the same variable inside a loop is an example of temporal locality.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Repeatedly accessing the same variable inside a loop is an example of temporal locality.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9496,8 +9496,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Spatial locality describes the tendency to access nearby memory locations within a short period of time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Spatial locality describes the tendency to access nearby memory locations within a short period of time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9513,8 +9513,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Cache memory can take advantage of spatial locality by loading nearby memory locations together in a cache block.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cache memory can take advantage of spatial locality by loading nearby memory locations together in a cache block.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9530,8 +9530,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In nested procedure calls, the most recently called procedure normally returns before the procedures that called it.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In nested procedure calls, the most recently called procedure normally returns before the procedures that called it.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9547,8 +9547,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "RISC design implications include using more registers, carefully designing pipelines, and simplifying the instruction set.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["RISC design implications include using more registers, carefully designing pipelines, and simplifying the instruction set.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9564,8 +9564,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Reducing memory references through greater register usage is one of the principles associated with RISC.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Reducing memory references through greater register usage is one of the principles associated with RISC.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9581,8 +9581,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A software-based approach to register optimization involves having the compiler allocate registers to frequently used variables.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A software-based approach to register optimization involves having the compiler allocate registers to frequently used variables.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9598,8 +9598,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "When a procedure call occurs, variables belonging to the calling procedure may need to be restored when execution returns.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["When a procedure call occurs, variables belonging to the calling procedure may need to be restored when execution returns.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9615,8 +9615,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Register windows allow procedure calls to switch to a different set of registers rather than always saving and restoring every register through memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Register windows allow procedure calls to switch to a different set of registers rather than always saving and restoring every register through memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9632,8 +9632,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Temporary registers from one register window overlap with parameter registers in the next window.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Temporary registers from one register window overlap with parameter registers in the next window.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9649,8 +9649,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Overlapping register windows allow adjacent procedures to exchange parameters without physically copying the values between registers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Overlapping register windows allow adjacent procedures to exchange parameters without physically copying the values between registers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9666,9 +9666,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Parameter and local registers at one procedure level are physically identical to all registers at the next procedure level.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 27 - Circular Buffer Diagram
@@ -9683,8 +9683,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "When a circular register window buffer becomes full, an interrupt can occur so that an older window is saved to memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["When a circular register window buffer becomes full, an interrupt can occur so that an older window is saved to memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9700,8 +9700,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The Saved Window Pointer (SWP) identifies the window most recently saved in memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The Saved Window Pointer (SWP) identifies the window most recently saved in memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9717,8 +9717,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The lecture identifies using a dedicated set of registers for global variables as another possible approach.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The lecture identifies using a dedicated set of registers for global variables as another possible approach.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9734,8 +9734,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Cache memory generally stores blocks of memory, while registers hold individual values.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cache memory generally stores blocks of memory, while registers hold individual values.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9751,8 +9751,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Symbolic registers that have overlapping lifetimes cannot safely share the same physical register.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Symbolic registers that have overlapping lifetimes cannot safely share the same physical register.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9768,9 +9768,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "CISC instructions necessarily produce smaller executable files because their symbolic representations are shorter.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 33 - Why CISC? (2)
@@ -9785,8 +9785,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A more complex control unit and larger microprogram control store can introduce execution overhead.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A more complex control unit and larger microprogram control store can introduce execution overhead.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9802,8 +9802,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "RISC architectures commonly use relatively simple instruction formats and hardwired control rather than microprogrammed control.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["RISC architectures commonly use relatively simple instruction formats and hardwired control rather than microprogrammed control.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9819,9 +9819,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The instruction-set category alone guarantees whether a processor will have better performance.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 36 - RISC Pipelining
@@ -9836,8 +9836,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Load and store instructions require an additional memory phase to transfer data between registers and memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Load and store instructions require an additional memory phase to transfer data between registers and memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9853,8 +9853,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The five-stage pipeline commonly consists of instruction fetch, instruction decode, execute, memory access, and write-back.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The five-stage pipeline commonly consists of instruction fetch, instruction decode, execute, memory access, and write-back.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9870,8 +9870,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Pipelining improves potential instruction throughput by allowing multiple instructions to occupy different stages simultaneously.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Pipelining improves potential instruction throughput by allowing multiple instructions to occupy different stages simultaneously.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9887,8 +9887,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Delayed loads can allow instructions to be rearranged so useful work occurs while a loaded value becomes available.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Delayed loads can allow instructions to be rearranged so useful work occurs while a loaded value becomes available.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9904,8 +9904,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Unrolling a loop twice can reduce the number of loop tests and branches by performing two iterations before branching.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Unrolling a loop twice can reduce the number of loop tests and branches by performing two iterations before branching.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9921,8 +9921,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In delayed branch execution, the instruction immediately following the branch is called the delay slot.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In delayed branch execution, the instruction immediately following the branch is called the delay slot.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9938,15 +9938,15 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "An optimized delayed branch can use an otherwise idle delay slot to execute a useful instruction.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An optimized delayed branch can use an otherwise idle delay slot to execute a useful instruction.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 43 - Summary
 				{
-					q: "Modern processor performance depends on more than simply whether an architecture is classified as RISC or CISC.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Modern processor performance depends on more than simply whether an architecture is classified as RISC or CISC.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -9963,8 +9963,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Flynn's taxonomy classifies processor organizations using instruction and data streams.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Flynn's taxonomy classifies processor organizations using instruction and data streams.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9980,8 +9980,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A traditional single-core processor is an example of a single instruction stream.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A traditional single-core processor is an example of a single instruction stream.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -9997,8 +9997,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In a multiple instruction stream architecture, different cores can execute different tasks.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In a multiple instruction stream architecture, different cores can execute different tasks.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10014,9 +10014,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A single instruction stream typically uses multiple independent instruction sequences.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 7 - Single vs. Multiple Data Streams
@@ -10031,8 +10031,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A multiple data stream architecture can process several data sequences simultaneously.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A multiple data stream architecture can process several data sequences simultaneously.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10048,9 +10048,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Single data stream processing supports the same level of parallel data processing as multiple data streams.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 9 - SISD
@@ -10065,8 +10065,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "SISD is associated with a uniprocessor organization.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["SISD is associated with a uniprocessor organization.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10082,8 +10082,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "SIMD processing elements execute instructions on different sets of data on a lockstep basis.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["SIMD processing elements execute instructions on different sets of data on a lockstep basis.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10099,8 +10099,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "MISD involves a sequence of data being transmitted to multiple processors.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["MISD involves a sequence of data being transmitted to multiple processors.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10116,8 +10116,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "SMP systems, clusters, and NUMA systems are examples associated with MIMD.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["SMP systems, clusters, and NUMA systems are examples associated with MIMD.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10128,8 +10128,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "The taxonomy diagram shows vector and array processors as types of SIMD organization.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The taxonomy diagram shows vector and array processors as types of SIMD organization.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10145,8 +10145,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In the SISD diagram, the processing unit receives an instruction stream from the control unit.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the SISD diagram, the processing unit receives an instruction stream from the control unit.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10162,8 +10162,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The SIMD diagram shows one control unit distributing an instruction stream to multiple processing elements.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The SIMD diagram shows one control unit distributing an instruction stream to multiple processing elements.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10179,8 +10179,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A vector processor can add corresponding elements of two vectors using one vector instruction.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A vector processor can add corresponding elements of two vectors using one vector instruction.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10196,8 +10196,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The instruction VADD A, B represents a vector addition operation.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The instruction VADD A, B represents a vector addition operation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10213,8 +10213,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Vector processors can be more efficient than scalar processors for suitable repetitive data-parallel tasks.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Vector processors can be more efficient than scalar processors for suitable repetitive data-parallel tasks.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10230,8 +10230,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Modern CPUs can also contain SIMD or vector extensions such as AVX and SSE.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Modern CPUs can also contain SIMD or vector extensions such as AVX and SSE.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10247,8 +10247,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In MIMD shared-memory organization, processors can use different instruction streams while accessing shared memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In MIMD shared-memory organization, processors can use different instruction streams while accessing shared memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10264,8 +10264,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In distributed-memory MIMD, each processing unit is associated with its own local memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In distributed-memory MIMD, each processing unit is associated with its own local memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10281,8 +10281,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "MIMD processors are general-purpose processors capable of processing the instructions necessary for their tasks.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["MIMD processors are general-purpose processors capable of processing the instructions necessary for their tasks.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10298,8 +10298,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Modern CPUs may combine private L1 caches with a larger L3 cache shared among multiple cores.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Modern CPUs may combine private L1 caches with a larger L3 cache shared among multiple cores.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10315,8 +10315,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The diagram shows each core with separate instruction and data caches.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The diagram shows each core with separate instruction and data caches.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10332,8 +10332,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "High-speed die-to-die links allow chiplets within the same package to communicate.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["High-speed die-to-die links allow chiplets within the same package to communicate.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10349,8 +10349,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In an SMP system, memory access time to a given memory area is approximately the same for each processor.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In an SMP system, memory access time to a given memory area is approximately the same for each processor.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10366,8 +10366,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "CC-NUMA maintains cache coherence among the caches of the various processors.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["CC-NUMA maintains cache coherence among the caches of the various processors.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10383,8 +10383,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The CC-NUMA diagram shows processor groups with local caches and main memory connected through an interconnection network.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The CC-NUMA diagram shows processor groups with local caches and main memory connected through an interconnection network.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10400,8 +10400,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Clusters communicate through fixed paths or network connections.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Clusters communicate through fixed paths or network connections.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10417,8 +10417,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "An SMP system is controlled by an integrated operating system that coordinates processor interaction.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An SMP system is controlled by an integrated operating system that coordinates processor interaction.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10434,8 +10434,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "SMP availability can improve because the failure of one processor does not necessarily halt the entire system.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["SMP availability can improve because the failure of one processor does not necessarily halt the entire system.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10451,8 +10451,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A tightly coupled multiprocessor may allow simultaneous access to separate blocks of memory.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A tightly coupled multiprocessor may allow simultaneous access to separate blocks of memory.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10468,8 +10468,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The time-shared bus is described as a simple mechanism for constructing a multiprocessor system.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The time-shared bus is described as a simple mechanism for constructing a multiprocessor system.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10485,8 +10485,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The operating system must coordinate memory management when multiple processors share pages or segments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The operating system must coordinate memory management when multiple processors share pages or segments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10502,9 +10502,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "With a write-back policy, main memory is updated whenever a processor writes to its cache.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 36 - Software Solutions
@@ -10519,8 +10519,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Software solutions can make conservative decisions that result in inefficient cache utilization.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Software solutions can make conservative decisions that result in inefficient cache utilization.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10536,8 +10536,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Hardware cache-coherence protocols can provide more efficient cache use and remain transparent to the programmer.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Hardware cache-coherence protocols can provide more efficient cache use and remain transparent to the programmer.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10553,8 +10553,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Directory protocols can suffer from a central bottleneck and communication overhead.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Directory protocols can suffer from a central bottleneck and communication overhead.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10570,8 +10570,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Snoopy protocols are well suited to bus-based multiprocessor systems because a shared bus supports broadcasting.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Snoopy protocols are well suited to bus-based multiprocessor systems because a shared bus supports broadcasting.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10587,8 +10587,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Write invalidate supports multiple readers but allows only one writer at a time for a cache line.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Write invalidate supports multiple readers but allows only one writer at a time for a cache line.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10604,8 +10604,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Some systems use an adaptive mixture of write invalidate and write update.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Some systems use an adaptive mixture of write invalidate and write update.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10621,8 +10621,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In the Shared state, a cache line may also be present in another cache.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the Shared state, a cache line may also be present in another cache.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10638,8 +10638,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "False sharing can cause unnecessary cache-line invalidations and transfers between processor cores.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["False sharing can cause unnecessary cache-line invalidations and transfers between processor cores.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10655,8 +10655,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In the example, Core 2 may need to obtain ownership of the cache line when it modifies counter B.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the example, Core 2 may need to obtain ownership of the cache line when it modifies counter B.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10672,9 +10672,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "False sharing normally causes incorrect results rather than performance problems.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 46 - Increasing Performance
@@ -10689,8 +10689,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Increasing clock frequency and the number of instructions completed per cycle can improve processor performance.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Increasing clock frequency and the number of instructions completed per cycle can improve processor performance.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10706,8 +10706,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "If 25% of a program is serial, its maximum theoretical speedup is 4, regardless of the number of cores.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["If 25% of a program is serial, its maximum theoretical speedup is 4, regardless of the number of cores.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10723,8 +10723,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Amdahl's Law illustrates that the serial portion of a program limits its potential parallel speedup.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Amdahl's Law illustrates that the serial portion of a program limits its potential parallel speedup.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10735,8 +10735,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "In the four-core example, the parallel portion takes 22.5 seconds to execute.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the four-core example, the parallel portion takes 22.5 seconds to execute.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10752,8 +10752,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Eventually, the unchanged serial portion can dominate the total execution time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Eventually, the unchanged serial portion can dominate the total execution time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10764,9 +10764,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Doubling the number of cores always doubles the theoretical speedup under Amdahl's Law.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 52 - Multithreading and Chip Multiprocessors
@@ -10781,8 +10781,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Multithreading involves dividing instruction streams into smaller threads that can execute in parallel.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Multithreading involves dividing instruction streams into smaller threads that can execute in parallel.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10798,8 +10798,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A thread switch within the same process is typically less costly than a process switch.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A thread switch within the same process is typically less costly than a process switch.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10815,8 +10815,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Implicit threads can be defined statically by a compiler or dynamically by hardware.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Implicit threads can be defined statically by a compiler or dynamically by hardware.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10832,8 +10832,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Blocked multithreading can switch threads when an event such as a cache miss causes a delay.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Blocked multithreading can switch threads when an event such as a cache miss causes a delay.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10849,8 +10849,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In chip multiprocessing, multiple processors are placed on a single chip and can handle separate threads.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In chip multiprocessing, multiple processors are placed on a single chip and can handle separate threads.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10866,8 +10866,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A cluster is a group of interconnected computers that work together as a unified resource.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A cluster is a group of interconnected computers that work together as a unified resource.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10883,8 +10883,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A cluster configuration consists of multiple interconnected computers rather than just multiple cores on one processor.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A cluster configuration consists of multiple interconnected computers rather than just multiple cores on one processor.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10900,8 +10900,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "High availability and incremental scalability are listed as cluster benefits.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["High availability and incremental scalability are listed as cluster benefits.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10917,8 +10917,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Failback involves restoring applications and data to the original system after the problem is fixed.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Failback involves restoring applications and data to the original system after the problem is fixed.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10934,8 +10934,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "An application written from scratch for parallel execution may use message passing to move data between nodes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An application written from scratch for parallel execution may use message passing to move data between nodes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10951,8 +10951,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cluster computer architecture uses multiple connected computers to provide computing resources.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cluster computer architecture uses multiple connected computers to provide computing resources.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10968,8 +10968,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "SMP systems are generally easier to manage and control than clusters.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["SMP systems are generally easier to manage and control than clusters.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -10985,8 +10985,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In NUMA, all processors can access all parts of memory, but access times depend on the memory region.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In NUMA, all processors can access all parts of memory, but access times depend on the memory region.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11002,8 +11002,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Cloud data centres can use clusters to distribute workloads across interconnected servers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud data centres can use clusters to distribute workloads across interconnected servers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11019,8 +11019,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "NUMA processors share a global address space, but local and remote memory accesses have different costs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["NUMA processors share a global address space, but local and remote memory accesses have different costs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11036,8 +11036,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "NUMA aims to retain a shared-memory system while allowing larger-scale multiprocessing.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["NUMA aims to retain a shared-memory system while allowing larger-scale multiprocessing.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11053,8 +11053,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Effective parallel processing depends on more than simply having multiple processor cores.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Effective parallel processing depends on more than simply having multiple processor cores.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -11071,8 +11071,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Superscalar processing can be applied to both RISC and CISC architectures.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Superscalar processing can be applied to both RISC and CISC architectures.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11088,8 +11088,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Data dependencies, branches, and resource conflicts can limit superscalar performance.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Data dependencies, branches, and resource conflicts can limit superscalar performance.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11105,15 +11105,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Issuing three instructions in one cycle guarantees that all three finish during that cycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 6 - General Superscalar Organization
 				{
-					q: "A general superscalar organization uses multiple execution paths to process independent instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A general superscalar organization uses multiple execution paths to process independent instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11129,8 +11129,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Register renaming, instruction scheduling, and multiple execution units are components of modern superscalar processors.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Register renaming, instruction scheduling, and multiple execution units are components of modern superscalar processors.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11146,8 +11146,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Registers such as RAX and RBX are examples of architectural registers in x86-64.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Registers such as RAX and RBX are examples of architectural registers in x86-64.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11163,9 +11163,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Modern processors typically have fewer physical registers than architectural registers.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 10 - Eliminating WAW Hazards
@@ -11180,15 +11180,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A WAW hazard occurs when two instructions write to the same architectural register.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A WAW hazard occurs when two instructions write to the same architectural register.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 11 - Register Renaming and WAW Hazards
 				{
-					q: "In the example, R1 is ultimately associated with P11 because it contains the newer instruction's result.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In the example, R1 is ultimately associated with P11 because it contains the newer instruction's result.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11204,8 +11204,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A WAR hazard can occur when a later write happens before an earlier instruction has read a register.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A WAR hazard can occur when a later write happens before an earlier instruction has read a register.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11221,8 +11221,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Register renaming allows I1 to keep reading the original value of R2 even after I2 executes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Register renaming allows I1 to keep reading the original value of R2 even after I2 executes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11238,8 +11238,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A modern superscalar CPU can execute instructions out of order while maintaining program-order retirement.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A modern superscalar CPU can execute instructions out of order while maintaining program-order retirement.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11255,8 +11255,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "I1 and I2 can execute in parallel because neither depends on the other's result.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["I1 and I2 can execute in parallel because neither depends on the other's result.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11272,8 +11272,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Register renaming removes false dependencies, while scheduling identifies instructions that are ready to execute.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Register renaming removes false dependencies, while scheduling identifies instructions that are ready to execute.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11289,8 +11289,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A superpipelined processor may perform two pipeline stages during one external clock cycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A superpipelined processor may perform two pipeline stages during one external clock cycle.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11306,8 +11306,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Superpipelining improves instruction processing by dividing pipeline stages into smaller parts.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Superpipelining improves instruction processing by dividing pipeline stages into smaller parts.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11323,8 +11323,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Procedural dependencies and resource conflicts can prevent instructions from executing in parallel.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Procedural dependencies and resource conflicts can prevent instructions from executing in parallel.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11340,8 +11340,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A true data dependency occurs when an instruction needs a value produced by an earlier instruction.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A true data dependency occurs when an instruction needs a value produced by an earlier instruction.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11357,8 +11357,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Branch prediction and speculative execution can reduce the performance impact of control dependencies.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Branch prediction and speculative execution can reduce the performance impact of control dependencies.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11374,8 +11374,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The calculation of R7 is independent of the branch condition in the example.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The calculation of R7 is independent of the branch condition in the example.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11391,8 +11391,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Adding another arithmetic unit can help reduce conflicts between arithmetic instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Adding another arithmetic unit can help reduce conflicts between arithmetic instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11408,8 +11408,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Variable-length instructions can create a fetching dependency because the next instruction's location may not be known until decoding begins.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Variable-length instructions can create a fetching dependency because the next instruction's location may not be known until decoding begins.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11425,8 +11425,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Machine parallelism is determined partly by the number of instructions the hardware can fetch and execute simultaneously.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Machine parallelism is determined partly by the number of instructions the hardware can fetch and execute simultaneously.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11442,9 +11442,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Having four execution units guarantees that four instructions will always execute simultaneously.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 27 - Comparison Between ILP and MLP
@@ -11459,8 +11459,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Machine-level parallelism focuses on the hardware capability to execute instructions concurrently.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Machine-level parallelism focuses on the hardware capability to execute instructions concurrently.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11476,8 +11476,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Having several independent orders does not guarantee simultaneous preparation if there are insufficient chefs or cooking stations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Having several independent orders does not guarantee simultaneous preparation if there are insufficient chefs or cooking stations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11493,9 +11493,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The order in which instructions execute must always be identical to the order in which their results become visible.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 30 - In-Order Issue, In-Order Completion
@@ -11510,8 +11510,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "In-order issue and in-order completion require instructions to be issued and completed in program order.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In-order issue and in-order completion require instructions to be issued and completed in program order.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11527,8 +11527,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The example takes eight cycles from decoding the first instruction to writing the final results.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The example takes eight cycles from decoding the first instruction to writing the final results.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11544,8 +11544,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Out-of-order completion can introduce output dependencies when multiple instructions write to the same register.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Out-of-order completion can introduce output dependencies when multiple instructions write to the same register.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11561,8 +11561,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Out-of-order completion allows instructions to finish at different times while instruction issuing remains in program order.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Out-of-order completion allows instructions to finish at different times while instruction issuing remains in program order.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11578,8 +11578,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The processor can continue fetching and decoding instructions while the instruction window has available space.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The processor can continue fetching and decoding instructions while the instruction window has available space.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11595,8 +11595,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The instruction window allows the processor to find ready instructions even when earlier instructions are stalled.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The instruction window allows the processor to find ready instructions even when earlier instructions are stalled.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11607,8 +11607,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "I4 must wait for I1 because it requires the value loaded into R1.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["I4 must wait for I1 because it requires the value loaded into R1.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11624,9 +11624,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Out-of-order execution means that the processor must also retire instructions out of program order.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 38 - Comparing In-Order and Out-of-Order Execution
@@ -11641,8 +11641,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Out-of-order execution generally requires more complex hardware than simple in-order execution.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Out-of-order execution generally requires more complex hardware than simple in-order execution.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11658,8 +11658,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The reorder buffer helps preserve precise architectural state by retiring instructions in program order.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The reorder buffer helps preserve precise architectural state by retiring instructions in program order.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11675,8 +11675,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Register renaming can remove the false WAR dependency between I2 and I3 without removing the true dependency between I1 and I2.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Register renaming can remove the false WAR dependency between I2 and I3 without removing the true dependency between I1 and I2.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11692,8 +11692,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "WAR and WAW dependencies are false dependencies that can often be removed through register renaming.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["WAR and WAW dependencies are false dependencies that can often be removed through register renaming.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11709,8 +11709,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The reorder buffer allows results to be committed to the register file in program order.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The reorder buffer allows results to be committed to the register file in program order.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11726,8 +11726,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Branch mispredictions can reduce the performance of superscalar processors.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Branch mispredictions can reduce the performance of superscalar processors.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11743,9 +11743,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The penalty of a branch misprediction is identical for every processor.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 45 - Why Branch Prediction Is Needed
@@ -11760,8 +11760,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Branch prediction allows a processor to continue working instead of waiting for every branch condition to be resolved.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Branch prediction allows a processor to continue working instead of waiting for every branch condition to be resolved.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11777,8 +11777,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A branch predictor can learn that a loop's branch is usually taken during repeated iterations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A branch predictor can learn that a loop's branch is usually taken during repeated iterations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11794,8 +11794,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The branch misprediction penalty depends on the processor's design and how far speculative execution has progressed.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The branch misprediction penalty depends on the processor's design and how far speculative execution has progressed.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11811,8 +11811,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A numerical branch prediction example can be used to demonstrate the cost of incorrect predictions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A numerical branch prediction example can be used to demonstrate the cost of incorrect predictions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11828,8 +11828,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Speculative execution allows instructions to execute before a branch outcome is confirmed, while in-order retirement preserves program correctness.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Speculative execution allows instructions to execute before a branch outcome is confirmed, while in-order retirement preserves program correctness.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11845,8 +11845,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Speculative execution can allow useful work to begin while a branch condition is still being evaluated.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Speculative execution can allow useful work to begin while a branch condition is still being evaluated.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11862,8 +11862,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "When the prediction is correct, the processor has already made progress along the correct execution path.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["When the prediction is correct, the processor has already made progress along the correct execution path.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11879,8 +11879,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Results from an incorrect speculative path must not become part of the official architectural state.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Results from an incorrect speculative path must not become part of the official architectural state.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11896,8 +11896,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Out-of-order execution allows independent instructions to make progress while another instruction waits for data.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Out-of-order execution allows independent instructions to make progress while another instruction waits for data.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11913,8 +11913,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "In-order retirement helps preserve precise exceptions and a consistent architectural state.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In-order retirement helps preserve precise exceptions and a consistent architectural state.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11930,8 +11930,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A processor can execute instructions from a predicted path while delaying their official commitment.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A processor can execute instructions from a predicted path while delaying their official commitment.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11947,8 +11947,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A larger instruction window can reveal more independent work, but it also increases hardware complexity and resource requirements.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A larger instruction window can reveal more independent work, but it also increases hardware complexity and resource requirements.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11964,8 +11964,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Machine parallelism depends on both available hardware resources and the ability to identify ready instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Machine parallelism depends on both available hardware resources and the ability to identify ready instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11981,8 +11981,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A four-issue processor may issue fewer than four instructions per cycle because of dependencies or unavailable resources.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A four-issue processor may issue fewer than four instructions per cycle because of dependencies or unavailable resources.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -11998,8 +11998,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The speedup possible from additional machine parallelism depends on the instructions available to execute independently.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The speedup possible from additional machine parallelism depends on the instructions available to execute independently.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12015,9 +12015,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Increasing issue width guarantees a proportional increase in program performance.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 61 - Independent Instructions Example
@@ -12032,8 +12032,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A 2-wide processor requires at least two issue cycles to issue four independent instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A 2-wide processor requires at least two issue cycles to issue four independent instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12049,8 +12049,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Increasing issue width cannot eliminate true data dependencies between instructions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Increasing issue width cannot eliminate true data dependencies between instructions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12066,8 +12066,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Incorrect branch predictions can force the processor to discard speculative work and restart instruction fetching.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Incorrect branch predictions can force the processor to discard speculative work and restart instruction fetching.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12083,9 +12083,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Issue width alone determines how many instructions can physically execute simultaneously, regardless of execution-unit availability.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 65 - Memory Delays
@@ -12100,9 +12100,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Increasing issue width automatically reduces memory access latency and cache misses.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 66 - Simple Comparison of Issue Widths
@@ -12117,8 +12117,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A wider issue processor provides more opportunities for parallel execution, not guaranteed proportional speedup.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A wider issue processor provides more opportunities for parallel execution, not guaranteed proportional speedup.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12134,8 +12134,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Superscalar execution attempts to increase the amount of useful work completed per clock cycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Superscalar execution attempts to increase the amount of useful work completed per clock cycle.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12151,8 +12151,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A superscalar implementation requires mechanisms for detecting dependencies and initiating multiple instructions in parallel.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A superscalar implementation requires mechanisms for detecting dependencies and initiating multiple instructions in parallel.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -12168,8 +12168,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Modern superscalar processors use techniques such as register renaming, speculative execution, and in-order retirement to improve performance while preserving correct results.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Modern superscalar processors use techniques such as register renaming, speculative execution, and in-order retirement to improve performance while preserving correct results.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -14649,9 +14649,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Zero Trust assumes that attackers are never already inside the environment.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "What problem does Zero Trust address when attackers move between systems after compromising one system?",
@@ -14679,9 +14679,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Cloud-native architectures make static network perimeters more effective.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "Which factor helped drive the adoption of Zero Trust?",
@@ -14714,9 +14714,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Zero Trust gives users implicit trust when they are connected to the corporate network.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 
 			{
@@ -14755,9 +14755,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Applications and APIs are excluded from the Zero Trust pillar model.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "Which Zero Trust pillar includes classification and protection?",
@@ -14806,9 +14806,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Authentication should happen only after access is granted.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "Which of the following can be used as an authentication method?",
@@ -14841,9 +14841,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Authorization is unrelated to what an identity is permitted to access.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "Which is an example of a workload identity?",
@@ -14897,8 +14897,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: A service account is a non-human identity commonly used for automation.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["A service account is a non-human identity commonly used for automation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -14968,8 +14968,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: MFA can provide additional protection even if an attacker obtains a user's password.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["MFA can provide additional protection even if an attacker obtains a user's password.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -14993,9 +14993,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Adaptive access makes decisions based only on a username and password.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 
 			{
@@ -15019,8 +15019,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: A device being company-managed can be considered when evaluating access.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["A device being company-managed can be considered when evaluating access.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15044,9 +15044,9 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Location alone should be treated as proof that an activity is malicious.",
-				a: ["True", "False", "BLANK", "BLANK"],
-				c: 1,
+					q: "Which assessment of this statement is correct?",
+				a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+				c: 0,
 			},
 			{
 				q: "What is a risk score?",
@@ -15095,8 +15095,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: The PDP is sometimes described as the 'central policy brain.'",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["The PDP is sometimes described as the 'central policy brain.'", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15135,8 +15135,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: A PEP can be implemented as a gateway, proxy, or agent.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["A PEP can be implemented as a gateway, proxy, or agent.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15181,8 +15181,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Microsegmentation can limit unnecessary communication between systems.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Microsegmentation can limit unnecessary communication between systems.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15231,8 +15231,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Microsegmentation primarily focuses on East-West traffic.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Microsegmentation primarily focuses on East-West traffic.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15297,8 +15297,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Traditional firewalls commonly focus on North-South traffic.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Traditional firewalls commonly focus on North-South traffic.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15337,8 +15337,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Software-Defined Perimeters can reduce the attack surface by avoiding open ports waiting for unsolicited traffic.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Software-Defined Perimeters can reduce the attack surface by avoiding open ports waiting for unsolicited traffic.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 
@@ -15398,8 +15398,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Identity boundaries are defined by identity rather than IP ranges.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Identity boundaries are defined by identity rather than IP ranges.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15464,8 +15464,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Identity-aware firewalls can enforce policies between microservices.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Identity-aware firewalls can enforce policies between microservices.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15494,8 +15494,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: ZTNA grants access to specific applications rather than entire networks.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["ZTNA grants access to specific applications rather than entire networks.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15555,8 +15555,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Security groups can act as instance-level stateful firewalls.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Security groups can act as instance-level stateful firewalls.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15636,8 +15636,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Service meshes can use mTLS to authenticate service-to-service communication.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Service meshes can use mTLS to authenticate service-to-service communication.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15671,8 +15671,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Each Kubernetes pod can receive a unique, verifiable identity.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Each Kubernetes pod can receive a unique, verifiable identity.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15737,8 +15737,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Continuous monitoring is used to detect, analyze, and respond to anomalies.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Continuous monitoring is used to detect, analyze, and respond to anomalies.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15850,8 +15850,8 @@ window.questionBank = {
 				c: 2,
 			},
 			{
-				q: "True or False: Measured service means that cloud resource usage is monitored, controlled, and billed according to consumption.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Measured service means that cloud resource usage is monitored, controlled, and billed according to consumption.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15895,8 +15895,8 @@ window.questionBank = {
 				c: 2,
 			},
 			{
-				q: "True or False: Serverless computing, edge computing, AI-driven cloud services, and multi-cloud architectures are described as major trends of the 2020s.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Serverless computing, edge computing, AI-driven cloud services, and multi-cloud architectures are described as major trends of the 2020s.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15955,8 +15955,8 @@ window.questionBank = {
 				c: 1,
 			},
 			{
-				q: "True or False: Microsoft 365, Google Workspace, and Salesforce are examples of SaaS offerings.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Microsoft 365, Google Workspace, and Salesforce are examples of SaaS offerings.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -15995,8 +15995,8 @@ window.questionBank = {
 				c: 2,
 			},
 			{
-				q: "True or False: Cloud computing use cases include website hosting, data warehousing, machine learning pipelines, IoT device management, backup, disaster recovery, and virtual desktops.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Cloud computing use cases include website hosting, data warehousing, machine learning pipelines, IoT device management, backup, disaster recovery, and virtual desktops.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16076,8 +16076,8 @@ window.questionBank = {
 				c: 3,
 			},
 			{
-				q: "True or False: Type 1 hypervisors generally provide higher performance and stronger isolation than Type 2 hypervisors.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Type 1 hypervisors generally provide higher performance and stronger isolation than Type 2 hypervisors.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16136,8 +16136,8 @@ window.questionBank = {
 				c: 3,
 			},
 			{
-				q: "True or False: The Kubernetes scheduler selects worker nodes for new pods based on resource requirements and constraints.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["The Kubernetes scheduler selects worker nodes for new pods based on resource requirements and constraints.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16196,8 +16196,8 @@ window.questionBank = {
 				c: 2,
 			},
 			{
-				q: "True or False: In the described AWS serverless architecture, Lambda can execute application logic and interact with DynamoDB for data or S3 for files.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["In the described AWS serverless architecture, Lambda can execute application logic and interact with DynamoDB for data or S3 for files.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16251,8 +16251,8 @@ window.questionBank = {
 				c: 3,
 			},
 			{
-				q: "True or False: IAM policies can define permissions, while multi-factor authentication (MFA) strengthens account security.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["IAM policies can define permissions, while multi-factor authentication (MFA) strengthens account security.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16337,8 +16337,8 @@ window.questionBank = {
 				c: 3,
 			},
 			{
-				q: "True or False: Auto scaling can automatically adjust cloud capacity based on CPU usage, request volume, or custom metrics.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Auto scaling can automatically adjust cloud capacity based on CPU usage, request volume, or custom metrics.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16392,8 +16392,8 @@ window.questionBank = {
 				c: 1,
 			},
 			{
-				q: "True or False: Serverless functions are typically stateless between invocations, so persistent state should be stored externally.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Serverless functions are typically stateless between invocations, so persistent state should be stored externally.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16452,8 +16452,8 @@ window.questionBank = {
 				c: 3,
 			},
 			{
-				q: "True or False: Throughput measures data transfer rate, while latency measures the time required to complete an individual I/O operation.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Throughput measures data transfer rate, while latency measures the time required to complete an individual I/O operation.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16507,8 +16507,8 @@ window.questionBank = {
 				c: 1,
 			},
 			{
-				q: "True or False: A multi-availability-zone deployment helps prevent a single availability zone failure from causing an application outage.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["A multi-availability-zone deployment helps prevent a single availability zone failure from causing an application outage.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -16542,8 +16542,8 @@ window.questionBank = {
 				c: 0,
 			},
 			{
-				q: "True or False: Its recommended to encrypt data both in transit and at rest by default.",
-				a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+				a: ["Its recommended to encrypt data both in transit and at rest by default.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 				c: 0,
 			},
 			{
@@ -20052,9 +20052,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Using a managed cloud database means the customer no longer needs to configure security or monitor database activity.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 2 - Learning Objectives
@@ -20069,9 +20069,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Maintaining database backups is sufficient for disaster recovery, even if restoration procedures have never been tested.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 4 - Shared Responsibility for Databases
@@ -20086,8 +20086,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Although a cloud provider may maintain automated backup infrastructure, the customer must configure retention requirements and test restoration procedures.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Although a cloud provider may maintain automated backup infrastructure, the customer must configure retention requirements and test restoration procedures.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20103,9 +20103,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Transparent Data Encryption generally requires an application to manually encrypt and decrypt every database query.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 6 - Identity & Access Control
@@ -20120,8 +20120,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "DDL commands modify database structures, while DML commands are used to insert, retrieve, update, and delete records.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["DDL commands modify database structures, while DML commands are used to insert, retrieve, update, and delete records.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20137,8 +20137,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A Bastion Host or AWS Systems Manager Session Manager can provide controlled administrative access to private database resources.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A Bastion Host or AWS Systems Manager Session Manager can provide controlled administrative access to private database resources.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20154,8 +20154,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A BACPAC file packages a database's schema and data into a single file, while a database dump commonly contains exported SQL statements or data.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A BACPAC file packages a database's schema and data into a single file, while a database dump commonly contains exported SQL statements or data.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20171,9 +20171,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Recovery Time Objective (RTO) describes the acceptable amount of data loss, while Recovery Point Objective (RPO) describes the time required to restore a service.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 10 - Monitoring & Observability
@@ -20188,8 +20188,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "An alerting strategy should distinguish between different incident severities and route alerts to the appropriate technical staff.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An alerting strategy should distinguish between different incident severities and route alerts to the appropriate technical staff.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20205,8 +20205,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Connection pooling reduces the overhead of repeatedly opening and closing database connections by maintaining reusable connections.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Connection pooling reduces the overhead of repeatedly opening and closing database connections by maintaining reusable connections.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20222,9 +20222,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Organizations should delete unused backups and snapshots without checking retention requirements because unused backup storage always represents unnecessary expenditure.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 13 - Serverless Database Patterns
@@ -20239,9 +20239,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Serverless databases are always less expensive than provisioned databases, even when they experience sustained high usage.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 14 - Multi-Region & Global Databases
@@ -20256,8 +20256,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Multi-region database architectures can introduce additional costs through replicated storage and cross-region data transfers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Multi-region database architectures can introduce additional costs through replicated storage and cross-region data transfers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20273,8 +20273,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "During a blue-green cutover, the new environment is prepared and tested while the existing production environment continues serving users before traffic is redirected.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["During a blue-green cutover, the new environment is prepared and tested while the existing production environment continues serving users before traffic is redirected.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20290,8 +20290,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Access reviews help organizations identify users or applications that no longer require permissions to production databases.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Access reviews help organizations identify users or applications that no longer require permissions to production databases.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20307,8 +20307,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Credential leakage can be mitigated by avoiding hardcoded credentials, rotating secrets, and using identity-based access where possible.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Credential leakage can be mitigated by avoiding hardcoded credentials, rotating secrets, and using identity-based access where possible.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20324,8 +20324,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "An incident-response runbook should identify who to contact, which metrics to examine, how to investigate the problem, and how to verify recovery.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An incident-response runbook should identify who to contact, which metrics to examine, how to investigate the problem, and how to verify recovery.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20341,9 +20341,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Having automated backups configured guarantees successful recovery, even if the organization has never tested its restoration procedures.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 20 - Recommended Observability Stack
@@ -20358,8 +20358,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Central logging and SIEM systems can help correlate database authentication events with unusual activity from other application components.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Central logging and SIEM systems can help correlate database authentication events with unusual activity from other application components.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20375,8 +20375,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Over-relying on vertical scaling can be problematic because increasing the size of a database instance does not necessarily address every performance issue.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Over-relying on vertical scaling can be problematic because increasing the size of a database instance does not necessarily address every performance issue.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20392,8 +20392,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "FinOps for data focuses on managing and optimizing cloud expenditure associated with data and database services.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["FinOps for data focuses on managing and optimizing cloud expenditure associated with data and database services.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20409,8 +20409,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The financial-system example uses a relational database, Multi-AZ deployment, cross-region disaster recovery, and strict encryption.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The financial-system example uses a relational database, Multi-AZ deployment, cross-region disaster recovery, and strict encryption.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20426,8 +20426,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Serverless and multi-region architectures provide flexibility, but they can also introduce additional costs, consistency concerns, latency, and operational complexity.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Serverless and multi-region architectures provide flexibility, but they can also introduce additional costs, consistency concerns, latency, and operational complexity.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20456,8 +20456,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "DevOps treats building and operating software as connected activities rather than completely separate processes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["DevOps treats building and operating software as connected activities rather than completely separate processes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20473,8 +20473,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "DevOps encourages collaboration between development, operations, security, and business teams.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["DevOps encourages collaboration between development, operations, security, and business teams.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20490,8 +20490,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Infrastructure as Code involves defining infrastructure through version-controlled files or templates.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Infrastructure as Code involves defining infrastructure through version-controlled files or templates.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20507,8 +20507,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The cloud's pay-as-you-go model can align costs with actual pipeline usage and compute time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The cloud's pay-as-you-go model can align costs with actual pipeline usage and compute time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20524,8 +20524,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Continuous deployment releases qualifying changes to production without requiring a human approval gate.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Continuous deployment releases qualifying changes to production without requiring a human approval gate.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20541,8 +20541,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The artifact stage stores the packaged output that can be promoted to later environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The artifact stage stores the packaged output that can be promoted to later environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20558,8 +20558,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Protected branches can require code reviews, successful status checks, and signed commits before accepting changes.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Protected branches can require code reviews, successful status checks, and signed commits before accepting changes.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20575,8 +20575,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Ephemeral build agents are temporary cloud-hosted runners that can be created when needed and removed after a job.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Ephemeral build agents are temporary cloud-hosted runners that can be created when needed and removed after a job.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20592,8 +20592,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Static Application Security Testing (SAST) examines source code for potential security weaknesses without requiring the application to run.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Static Application Security Testing (SAST) examines source code for potential security weaknesses without requiring the application to run.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20609,8 +20609,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "NuGet, npm, PyPI, and Maven are examples of package registries or package management ecosystems.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["NuGet, npm, PyPI, and Maven are examples of package registries or package management ecosystems.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20621,8 +20621,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "A recreate deployment stops the old application version before starting the new one, which can cause downtime.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A recreate deployment stops the old application version before starting the new one, which can cause downtime.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20638,8 +20638,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "AWS CodePipeline, CodeBuild, and CodeDeploy are examples of services associated with AWS CI/CD.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["AWS CodePipeline, CodeBuild, and CodeDeploy are examples of services associated with AWS CI/CD.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20655,8 +20655,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Drift detection identifies differences between the infrastructure defined in code and the infrastructure that actually exists.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Drift detection identifies differences between the infrastructure defined in code and the infrastructure that actually exists.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20672,8 +20672,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Using the same container image in development, testing, staging, and production helps reduce environment differences.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Using the same container image in development, testing, staging, and production helps reduce environment differences.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20689,8 +20689,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Kubernetes resource requests and limits help prevent one workload from consuming excessive resources and affecting others.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Kubernetes resource requests and limits help prevent one workload from consuming excessive resources and affecting others.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20706,8 +20706,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The production environment should use a controlled release process with monitoring and rollback readiness.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The production environment should use a controlled release process with monitoring and rollback readiness.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20723,8 +20723,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Least privilege means that each pipeline role should receive only the permissions required for its particular stage.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Least privilege means that each pipeline role should receive only the permissions required for its particular stage.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20740,8 +20740,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Change failure rate measures the percentage of deployments that result in incidents or other failures.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Change failure rate measures the percentage of deployments that result in incidents or other failures.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20757,8 +20757,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Monorepo pipelines can use path-based triggers to run only the relevant builds and tests when specific parts of a repository change.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Monorepo pipelines can use path-based triggers to run only the relevant builds and tests when specific parts of a repository change.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20774,8 +20774,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Audit logging records pipeline actions so that teams can investigate events and review what happened during builds and deployments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Audit logging records pipeline actions so that teams can investigate events and review what happened during builds and deployments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20791,8 +20791,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Treating the pipeline as a product means assigning ownership to it, testing it, monitoring it, and improving it over time.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Treating the pipeline as a product means assigning ownership to it, testing it, monitoring it, and improving it over time.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20808,8 +20808,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Environment drift occurs when manual changes or inconsistent configurations cause environments such as staging and production to diverge.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Environment drift occurs when manual changes or inconsistent configurations cause environments such as staging and production to diverge.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20825,15 +20825,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Infrastructure as Code and containers help make environments more reproducible and reduce differences between development, testing, and production.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Infrastructure as Code and containers help make environments more reproducible and reduce differences between development, testing, and production.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 25 - Summary & Next Steps
 				{
-					q: "The CI/CD pipeline model follows the stages of source, build, test, artifact, and deploy.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The CI/CD pipeline model follows the stages of source, build, test, artifact, and deploy.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -20850,15 +20850,15 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Adopting multiple cloud providers requires coordination of application design, identity, networking, data placement, and costs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Adopting multiple cloud providers requires coordination of application design, identity, networking, data placement, and costs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 2 - Learning Objectives
 				{
-					q: "The decision framework includes assessing business drivers, mapping workloads, selecting patterns, defining boundaries, and validating the design.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The decision framework includes assessing business drivers, mapping workloads, selecting patterns, defining boundaries, and validating the design.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20874,9 +20874,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Using multiple public cloud providers automatically eliminates vendor lock-in, regardless of application dependencies.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 4 - Multi-Cloud vs. Hybrid Cloud vs. Poly-Cloud
@@ -20891,8 +20891,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Poly-cloud emphasizes selecting different cloud providers for their specialized services and capabilities.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Poly-cloud emphasizes selecting different cloud providers for their specialized services and capabilities.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20908,8 +20908,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Cost optimization through multi-cloud should consider networking, data transfers, training, licensing, and operational effort in addition to compute prices.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cost optimization through multi-cloud should consider networking, data transfers, training, licensing, and operational effort in addition to compute prices.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20925,8 +20925,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Using multiple cloud providers can improve negotiation power by giving an organization alternatives when discussing prices and contract terms.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Using multiple cloud providers can improve negotiation power by giving an organization alternatives when discussing prices and contract terms.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20942,8 +20942,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Containers, Infrastructure as Code, and well-defined APIs can support migration flexibility, but they do not guarantee complete portability.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Containers, Infrastructure as Code, and well-defined APIs can support migration flexibility, but they do not guarantee complete portability.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20959,8 +20959,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Using multiple providers can increase the security surface because there are more accounts, interfaces, configurations, and network paths to protect.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Using multiple providers can increase the security surface because there are more accounts, interfaces, configurations, and network paths to protect.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20976,8 +20976,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "An active-passive architecture normally uses one cloud for production traffic and maintains another as a standby recovery environment.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An active-passive architecture normally uses one cloud for production traffic and maintains another as a standby recovery environment.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -20993,8 +20993,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "An active-active architecture can use a global load balancer to distribute requests across multiple cloud environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An active-active architecture can use a global load balancer to distribute requests across multiple cloud environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21010,8 +21010,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A hot standby is generally more expensive than a pilot-light design because more resources are kept provisioned and ready for failover.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A hot standby is generally more expensive than a pilot-light design because more resources are kept provisioned and ready for failover.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21027,8 +21027,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Cold-start latency can occur when additional resources in a secondary cloud take time to start and become ready during peak demand.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cold-start latency can occur when additional resources in a secondary cloud take time to start and become ready during peak demand.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21044,8 +21044,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Egress costs can become a significant part of total cost of ownership when large amounts of data are transferred between cloud providers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Egress costs can become a significant part of total cost of ownership when large amounts of data are transferred between cloud providers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21061,8 +21061,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Zero-trust networking assumes that users, devices, and services should be authenticated and authorized rather than trusted automatically because of their network location.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Zero-trust networking assumes that users, devices, and services should be authenticated and authorized rather than trusted automatically because of their network location.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21078,8 +21078,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Workload identity federation can allow applications and automated services to access resources in another cloud without storing permanent credentials in their code.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Workload identity federation can allow applications and automated services to access resources in another cloud without storing permanent credentials in their code.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21095,8 +21095,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Service meshes and sidecars operate at the application layer and can provide service-to-service security, identity, and traffic management.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Service meshes and sidecars operate at the application layer and can provide service-to-service security, identity, and traffic management.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21112,8 +21112,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Kubernetes and containers can improve workload portability, but provider-specific storage, networking, identity, and managed services may still limit portability.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Kubernetes and containers can improve workload portability, but provider-specific storage, networking, identity, and managed services may still limit portability.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21129,8 +21129,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Regulatory partitioning can involve separating workloads into cloud environments that meet different regulatory requirements.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Regulatory partitioning can involve separating workloads into cloud environments that meet different regulatory requirements.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21146,8 +21146,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Media and streaming organizations may use multiple CDNs, cloud platforms, and encoding services to improve content distribution and processing.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Media and streaming organizations may use multiple CDNs, cloud platforms, and encoding services to improve content distribution and processing.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21163,8 +21163,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The validation stage involves piloting the design and measuring factors such as total cost of ownership, performance, security, and recovery capability.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The validation stage involves piloting the design and measuring factors such as total cost of ownership, performance, security, and recovery capability.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21180,8 +21180,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Ignoring egress costs can cause a multi-cloud architecture to become significantly more expensive than expected, even when compute prices appear low.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Ignoring egress costs can cause a multi-cloud architecture to become significantly more expensive than expected, even when compute prices appear low.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21197,8 +21197,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Showback makes cloud costs visible to responsible teams without necessarily transferring the financial charge to them.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Showback makes cloud costs visible to responsible teams without necessarily transferring the financial charge to them.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21214,8 +21214,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Spot or preemptible instances are suitable for workloads such as certain batch-processing tasks that can tolerate interruptions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Spot or preemptible instances are suitable for workloads such as certain batch-processing tasks that can tolerate interruptions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21231,15 +21231,15 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Centralized observability combines metrics, logs, and traces to help teams understand system health and investigate problems across cloud environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Centralized observability combines metrics, logs, and traces to help teams understand system health and investigate problems across cloud environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
 				// Slide 25 - Summary and Next Steps
 				{
-					q: "Identity, networking, observability, governance, and cost management are important shared concerns in multi-cloud environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Identity, networking, observability, governance, and cost management are important shared concerns in multi-cloud environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -21256,8 +21256,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Successful multi-cloud operations require more than simply deploying workloads to multiple cloud providers.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Successful multi-cloud operations require more than simply deploying workloads to multiple cloud providers.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21273,8 +21273,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Externalizing configuration through environment variables, config maps, and secret managers can help applications run across different environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Externalizing configuration through environment variables, config maps, and secret managers can help applications run across different environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21290,8 +21290,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A portable application separates business logic from provider-specific infrastructure and keeps persistent state outside replaceable compute resources.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A portable application separates business logic from provider-specific infrastructure and keeps persistent state outside replaceable compute resources.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21307,8 +21307,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A single Kubernetes cluster spanning multiple clouds can introduce networking and latency complexity because nodes communicate across provider boundaries.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A single Kubernetes cluster spanning multiple clouds can introduce networking and latency complexity because nodes communicate across provider boundaries.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21319,8 +21319,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A shared IaC module strategy can provide common abstractions while still allowing provider-specific extensions when necessary.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A shared IaC module strategy can provide common abstractions while still allowing provider-specific extensions when necessary.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21336,8 +21336,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "GitOps stores declarative desired state in version control and synchronizes that state with the corresponding cloud environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["GitOps stores declarative desired state in version control and synchronizes that state with the corresponding cloud environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21353,8 +21353,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Partitioning data by region or sovereignty can help organizations satisfy data placement requirements and reduce unnecessary cross-cloud operations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Partitioning data by region or sovereignty can help organizations satisfy data placement requirements and reduce unnecessary cross-cloud operations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21370,8 +21370,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Strong consistency generally provides immediate agreement between readers but can introduce additional latency and cost in distributed environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Strong consistency generally provides immediate agreement between readers but can introduce additional latency and cost in distributed environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21387,8 +21387,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Consistent labels, trace IDs, and service maps help correlate monitoring information across different cloud environments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Consistent labels, trace IDs, and service maps help correlate monitoring information across different cloud environments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21404,8 +21404,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A centralized key management strategy can coordinate encryption governance while still using provider-specific key stores.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A centralized key management strategy can coordinate encryption governance while still using provider-specific key stores.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21421,8 +21421,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Zero trust relies on continuous verification, least-privilege access, and identity-based decisions rather than automatically trusting network location.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Zero trust relies on continuous verification, least-privilege access, and identity-based decisions rather than automatically trusting network location.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21438,8 +21438,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Open Policy Agent and Gatekeeper can evaluate policies during Kubernetes admission and runtime operations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Open Policy Agent and Gatekeeper can evaluate policies during Kubernetes admission and runtime operations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21455,8 +21455,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "An account factory can automate the creation of new cloud accounts or projects using approved templates and configurations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An account factory can automate the creation of new cloud accounts or projects using approved templates and configurations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21472,8 +21472,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Service meshes can provide traffic shaping, retries, observability, and policy enforcement, but they also introduce operational complexity and resource overhead.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Service meshes can provide traffic shaping, retries, observability, and policy enforcement, but they also introduce operational complexity and resource overhead.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21489,8 +21489,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Weighted routing can gradually direct a percentage of requests toward a new deployment or cloud environment.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Weighted routing can gradually direct a percentage of requests toward a new deployment or cloud environment.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21506,9 +21506,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Having workloads deployed across multiple cloud providers automatically guarantees that an organization has a working disaster recovery plan.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 18 - Performance Optimization
@@ -21523,8 +21523,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Connection pooling reduces repeated connection setup overhead by reusing established connections.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Connection pooling reduces repeated connection setup overhead by reusing established connections.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21540,9 +21540,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Using multiple cloud providers automatically eliminates vendor lock-in, even when applications rely heavily on proprietary services from each provider.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 20 - FinOps for Multi-Cloud
@@ -21557,8 +21557,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Chargeback allocates cloud costs to responsible teams or business units, while showback reports their spending without necessarily transferring the charge.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Chargeback allocates cloud costs to responsible teams or business units, while showback reports their spending without necessarily transferring the charge.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21574,9 +21574,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A cloud provider's certification automatically guarantees that every application deployed by a customer is compliant with applicable regulations.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 22 - Organizational Models
@@ -21591,8 +21591,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A decentralized model can provide teams with flexibility and speed, but may create inconsistent controls, duplicated effort, and difficult cost management.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A decentralized model can provide teams with flexibility and speed, but may create inconsistent controls, duplicated effort, and difficult cost management.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21608,8 +21608,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "The tooling landscape presents examples of products within different categories rather than prescribing one mandatory tool for every organization.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The tooling landscape presents examples of products within different categories rather than prescribing one mandatory tool for every organization.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21620,8 +21620,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "At the Adaptive maturity level, workload placement decisions are continuously informed by cost, risk, performance, and business requirements.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["At the Adaptive maturity level, workload placement decisions are continuously informed by cost, risk, performance, and business requirements.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21650,9 +21650,9 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Cloud data engineering focuses only on storing information and does not involve transforming or delivering it.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 3 - What Is Cloud Data Engineering?
@@ -21667,8 +21667,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Data latency measures the time between data being generated and becoming available to the systems that need it.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Data latency measures the time between data being generated and becoming available to the systems that need it.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21684,8 +21684,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Analytics engineers commonly work with semantic models, dbt transformations, and consistent business metrics.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Analytics engineers commonly work with semantic models, dbt transformations, and consistent business metrics.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21696,8 +21696,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Apache Airflow, Dagster, and Prefect are examples of tools used for pipeline orchestration.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Apache Airflow, Dagster, and Prefect are examples of tools used for pipeline orchestration.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21713,8 +21713,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A lakehouse combines characteristics of data lakes and warehouses, including ACID capabilities on object storage.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A lakehouse combines characteristics of data lakes and warehouses, including ACID capabilities on object storage.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21730,8 +21730,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Micro-batch processing groups incoming events into small time windows and processes them frequently.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Micro-batch processing groups incoming events into small time windows and processes them frequently.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21747,8 +21747,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "ELT can use the computing capabilities of a cloud data warehouse to perform transformations after loading raw data.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["ELT can use the computing capabilities of a cloud data warehouse to perform transformations after loading raw data.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21764,8 +21764,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Parquet and ORC are column-oriented formats that can improve efficiency for analytical queries reading selected columns.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Parquet and ORC are column-oriented formats that can improve efficiency for analytical queries reading selected columns.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21781,8 +21781,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Change Data Capture can identify inserted, updated, and deleted records in a source database.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Change Data Capture can identify inserted, updated, and deleted records in a source database.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21798,8 +21798,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Apache Spark supports large-scale transformations by distributing processing across multiple machines.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Apache Spark supports large-scale transformations by distributing processing across multiple machines.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21815,8 +21815,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Backfills allow historical periods or missing data to be processed after a pipeline interruption or change.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Backfills allow historical periods or missing data to be processed after a pipeline interruption or change.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21832,8 +21832,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "In medallion architecture, Bronze represents raw data, Silver represents cleaned data, and Gold represents business-ready data.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["In medallion architecture, Bronze represents raw data, Silver represents cleaned data, and Gold represents business-ready data.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21844,8 +21844,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "A dataset can be complete but still inaccurate if all required fields are present but contain incorrect values.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A dataset can be complete but still inaccurate if all required fields are present but contain incorrect values.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21861,8 +21861,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Schema-on-read interprets the structure of data when it is queried rather than enforcing it when the data is loaded.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Schema-on-read interprets the structure of data when it is queried rather than enforcing it when the data is loaded.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21873,8 +21873,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Google Cloud Pub/Sub is identified as an event ingestion service in the platform comparison.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Google Cloud Pub/Sub is identified as an event ingestion service in the platform comparison.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21890,8 +21890,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A business glossary establishes shared definitions for business terms and metrics across an organization.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A business glossary establishes shared definitions for business terms and metrics across an organization.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21907,8 +21907,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Encryption at rest protects stored information, while TLS helps protect information transmitted between systems.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Encryption at rest protects stored information, while TLS helps protect information transmitted between systems.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21924,8 +21924,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cross-region replication and data leaving a cloud environment can introduce additional data transfer costs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cross-region replication and data leaving a cloud environment can introduce additional data transfer costs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21941,8 +21941,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Schema drift alerts help detect unexpected changes to dataset columns or data types that could affect downstream systems.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Schema drift alerts help detect unexpected changes to dataset columns or data types that could affect downstream systems.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21958,8 +21958,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Over-engineering occurs when teams introduce unnecessary architectural complexity for workloads that could use simpler solutions.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Over-engineering occurs when teams introduce unnecessary architectural complexity for workloads that could use simpler solutions.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21975,8 +21975,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Treating data as a product includes providing clear ownership, SLAs, documentation, and versioning.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Treating data as a product includes providing clear ownership, SLAs, documentation, and versioning.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -21992,8 +21992,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "BigQuery, Snowflake, Redshift, and Synapse are identified as warehouse technologies in the technology snapshot.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["BigQuery, Snowflake, Redshift, and Synapse are identified as warehouse technologies in the technology snapshot.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22009,9 +22009,9 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Selecting cloud services alone guarantees a reliable data platform without additional architectural design.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 25 - Summary and Next Steps
@@ -22026,8 +22026,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "A successful cloud data platform must deliver trusted data reliably and economically to the people and systems that depend on it.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A successful cloud data platform must deliver trusted data reliably and economically to the people and systems that depend on it.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -22044,8 +22044,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud AI/ML services allow organizations to use advanced machine learning capabilities without purchasing and maintaining their own dedicated GPU infrastructure.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud AI/ML services allow organizations to use advanced machine learning capabilities without purchasing and maintaining their own dedicated GPU infrastructure.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22061,8 +22061,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud AI/ML platforms can support the full machine learning process, from data preparation through deployment and monitoring.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud AI/ML platforms can support the full machine learning process, from data preparation through deployment and monitoring.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22078,8 +22078,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud AI platforms can accelerate experimentation through managed notebooks, AutoML services, and pre-built models.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud AI platforms can accelerate experimentation through managed notebooks, AutoML services, and pre-built models.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22090,8 +22090,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The monitoring stage can track model drift, performance, security issues, and operational costs after deployment.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The monitoring stage can track model drift, performance, security issues, and operational costs after deployment.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22107,8 +22107,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "AWS Bedrock provides access to foundation models for generative AI applications.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["AWS Bedrock provides access to foundation models for generative AI applications.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22124,8 +22124,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "LoRA is a parameter-efficient fine-tuning technique that can help customize foundation models.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["LoRA is a parameter-efficient fine-tuning technique that can help customize foundation models.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22141,8 +22141,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Experiment tracking records parameters, metrics, and artifacts so teams can compare and reproduce training experiments.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Experiment tracking records parameters, metrics, and artifacts so teams can compare and reproduce training experiments.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22158,8 +22158,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Feature stores help maintain consistency between features used during model training and those used in production.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Feature stores help maintain consistency between features used during model training and those used in production.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22170,8 +22170,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Differential privacy and federated learning are approaches that can support privacy protection in AI systems.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Differential privacy and federated learning are approaches that can support privacy protection in AI systems.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22187,8 +22187,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Model inversion and data poisoning are examples of threats that organizations should consider when securing AI workloads.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Model inversion and data poisoning are examples of threats that organizations should consider when securing AI workloads.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22204,8 +22204,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Spending alerts, resource tagging, chargeback processes, and idle resource detection are cost governance practices.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Spending alerts, resource tagging, chargeback processes, and idle resource detection are cost governance practices.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22221,8 +22221,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "A RAG application combines embeddings, a vector database, and a language model to generate context-aware responses.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A RAG application combines embeddings, a vector database, and a language model to generate context-aware responses.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22238,8 +22238,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Financial institutions can use machine learning for fraud detection, credit risk assessment, and document processing.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Financial institutions can use machine learning for fraud detection, credit risk assessment, and document processing.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22255,8 +22255,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud AI projects can face challenges involving insufficient labeled data, skills shortages, unpredictable costs, and evolving regulations.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud AI projects can face challenges involving insufficient labeled data, skills shortages, unpredictable costs, and evolving regulations.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22272,8 +22272,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud AI best practices recommend applying least privilege, monitoring model drift, and integrating responsible AI throughout the model lifecycle.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud AI best practices recommend applying least privilege, monitoring model drift, and integrating responsible AI throughout the model lifecycle.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22289,8 +22289,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Building scalable cloud AI solutions requires attention to security, governance, responsible AI, and cost management.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Building scalable cloud AI solutions requires attention to security, governance, responsible AI, and cost management.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
@@ -22307,8 +22307,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud governance and FinOps help organizations ensure that cloud adoption delivers business value while maintaining appropriate controls.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud governance and FinOps help organizations ensure that cloud adoption delivers business value while maintaining appropriate controls.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22336,9 +22336,9 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud governance is exclusively an IT responsibility and does not require participation from finance, legal, or business stakeholders.",
-					a: ["True", "False", "BLANK", "BLANK"],
-					c: 1,
+					q: "Which assessment of this statement is correct?",
+					a: ["The statement is false as written.", "The statement is true as written.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
+					c: 0,
 				},
 
 				// Slide 4 - Why Cloud Governance Matters
@@ -22353,8 +22353,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud governance improves operational clarity by establishing ownership, responsibilities, and escalation procedures.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud governance improves operational clarity by establishing ownership, responsibilities, and escalation procedures.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22365,8 +22365,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The five major governance pillars are cost, security, compliance, operations, and architecture.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The five major governance pillars are cost, security, compliance, operations, and architecture.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22382,8 +22382,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "The governance layer establishes policies, monitors enforcement, handles exceptions, and supports continuous improvement.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The governance layer establishes policies, monitors enforcement, handles exceptions, and supports continuous improvement.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22394,8 +22394,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "A decentralized operating model maximizes team flexibility but can increase configuration drift and governance risks.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["A decentralized operating model maximizes team flexibility but can increase configuration drift and governance risks.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22411,8 +22411,8 @@ window.questionBank = {
 					c: 3,
 				},
 				{
-					q: "Naming and tagging standards help organizations consistently identify cloud resources and track their costs.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Naming and tagging standards help organizations consistently identify cloud resources and track their costs.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22428,8 +22428,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "An account factory automates the provisioning of new cloud accounts or subscriptions using established organizational standards.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["An account factory automates the provisioning of new cloud accounts or subscriptions using established organizational standards.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22440,8 +22440,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "GDPR and PIPEDA are privacy regulations that govern aspects of collecting, storing, and processing personal information.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["GDPR and PIPEDA are privacy regulations that govern aspects of collecting, storing, and processing personal information.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22457,8 +22457,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Continuous compliance aims to maintain audit readiness through ongoing evidence collection rather than relying only on periodic audits.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Continuous compliance aims to maintain audit readiness through ongoing evidence collection rather than relying only on periodic audits.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22469,8 +22469,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Risk treatment strategies can include mitigating, transferring, accepting, or avoiding a risk.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Risk treatment strategies can include mitigating, transferring, accepting, or avoiding a risk.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22486,8 +22486,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "Infrastructure as Code can make pull requests and deployment pipelines part of an organization's official change audit trail.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Infrastructure as Code can make pull requests and deployment pipelines part of an organization's official change audit trail.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22503,8 +22503,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "FinOps is an ongoing cultural and operational practice rather than a one-time cost reduction project.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["FinOps is an ongoing cultural and operational practice rather than a one-time cost reduction project.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22520,8 +22520,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "FinOps decisions should focus on business value delivered rather than always selecting the lowest-priced service.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["FinOps decisions should focus on business value delivered rather than always selecting the lowest-priced service.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22532,8 +22532,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "The Inform phase includes spending visibility, allocation, forecasting, benchmarking, and anomaly detection.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The Inform phase includes spending visibility, allocation, forecasting, benchmarking, and anomaly detection.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22549,8 +22549,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Shared expenses such as networking, platform infrastructure, and support services may require fair allocation methods.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Shared expenses such as networking, platform infrastructure, and support services may require fair allocation methods.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22566,8 +22566,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Anomaly detection identifies unusual spending patterns by comparing current costs against historical baselines.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Anomaly detection identifies unusual spending patterns by comparing current costs against historical baselines.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22583,8 +22583,8 @@ window.questionBank = {
 					c: 1,
 				},
 				{
-					q: "Unit economics connects technical spending to measurable business outcomes such as cost per user or cost per order.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Unit economics connects technical spending to measurable business outcomes such as cost per user or cost per order.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22600,8 +22600,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Different pricing models, discount structures, and commitment strategies can make multi-cloud cost comparisons difficult.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Different pricing models, discount structures, and commitment strategies can make multi-cloud cost comparisons difficult.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22617,8 +22617,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Cloud Centers of Excellence and FinOps forums can provide shared spaces for technical, security, and financial stakeholders to collaborate.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Cloud Centers of Excellence and FinOps forums can provide shared spaces for technical, security, and financial stakeholders to collaborate.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22629,8 +22629,8 @@ window.questionBank = {
 					c: 2,
 				},
 				{
-					q: "At the Adaptive maturity level, organizations can make real-time cloud placement and spending decisions aligned with business value.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["At the Adaptive maturity level, organizations can make real-time cloud placement and spending decisions aligned with business value.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22646,8 +22646,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "The implementation roadmap introduces cost visibility and budgets before progressing toward more advanced automation and continuous compliance.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["The implementation roadmap introduces cost visibility and budgets before progressing toward more advanced automation and continuous compliance.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 
@@ -22663,8 +22663,8 @@ window.questionBank = {
 					c: 0,
 				},
 				{
-					q: "Governance and FinOps maturity improves through continuous measurement, optimization, and refinement of organizational practices.",
-					a: ["True", "False", "BLANK", "BLANK"],
+					q: "Which assessment of this statement is correct?",
+					a: ["Governance and FinOps maturity improves through continuous measurement, optimization, and refinement of organizational practices.", "The statement is false.", "The statement is only partly true.", "The statement cannot be determined from the given information."],
 					c: 0,
 				},
 			],
