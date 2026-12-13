@@ -3368,3 +3368,164 @@ test("Competition Mode validates Switch, Bounty, Jinx, Copycat, Icey, and Captch
   const proceduralStartMessages = await Promise.all(proceduralStarts);
   assert.equal(proceduralStartMessages[0].config.partyOptions.competitionMode, false);
 });
+
+test("Competition Mode Word Match reveals submitted words to the host", async (t) => {
+  const port = 22080 + Math.floor(Math.random() * 1000);
+  const server = spawn(process.execPath, ["server.js"], {
+    cwd: process.cwd(),
+    env: { ...process.env, PORT: String(port) },
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  let serverOutput = "";
+  server.stdout.on("data", (chunk) => { serverOutput += chunk.toString(); });
+  server.stderr.on("data", (chunk) => { serverOutput += chunk.toString(); });
+  const sockets = [];
+  t.after(() => {
+    sockets.forEach((socket) => socket.close());
+    server.kill();
+  });
+
+  let ready = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (server.exitCode !== null) throw new Error(`Party server exited: ${serverOutput}`);
+    try {
+      const response = await fetch(`http://localhost:${port}/`);
+      if (response.ok) {
+        ready = true;
+        break;
+      }
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  assert.equal(ready, true, `Party server did not start: ${serverOutput}`);
+
+  async function connect() {
+    const socket = new WebSocket(`ws://localhost:${port}/party`);
+    sockets.push(socket);
+    await once(socket, "open");
+    return socket;
+  }
+
+  const host = await connect();
+  const hostedPromise = waitForMessage(host, "hosted");
+  send(host, {
+    type: "host",
+    capacity: 3,
+    player: { name: "Host", color: "#ff0000" }
+  });
+  const hosted = await hostedPromise;
+
+  async function join(name, color) {
+    const socket = await connect();
+    const joinedPromise = waitForMessage(socket, "joined");
+    send(socket, {
+      type: "join",
+      code: hosted.room.code,
+      player: { name, color }
+    });
+    return { socket, joined: await joinedPromise };
+  }
+  const firstGuest = await join("First Guest", "#0000ff");
+  const secondGuest = await join("Second Guest", "#00ff00");
+  const players = [host, firstGuest.socket, secondGuest.socket];
+
+  const hostDisplayUpdate = waitForMessage(host, "room-state", (message) =>
+    message.room.hostDisplay === true &&
+    message.room.hostDisplayPlayerId === firstGuest.joined.playerId
+  );
+  send(host, {
+    type: "host-display-options",
+    code: hosted.room.code,
+    enabled: true,
+    playerId: firstGuest.joined.playerId
+  });
+  await hostDisplayUpdate;
+  const competitionUpdate = waitForMessage(host, "room-state", (message) =>
+    message.room.partyOptions.competitionMode === true
+  );
+  send(host, {
+    type: "party-options",
+    code: hosted.room.code,
+    options: {
+      showPlayerScores: true,
+      showLockedAnswers: false,
+      earlyPointBonus: true,
+      competitionMode: true
+    }
+  });
+  await competitionUpdate;
+
+  const launches = players.map((socket) => waitForMessage(socket, "launch"));
+  send(host, {
+    type: "launch",
+    code: hosted.room.code,
+    category: "CloudComp",
+    quiz: "finalExam"
+  });
+  await Promise.all(launches);
+
+  const starts = players.map((socket) => waitForMessage(socket, "quiz-start"));
+  send(host, {
+    type: "quiz-start",
+    code: hosted.room.code,
+    config: {
+      questionSequence: [0],
+      orderMode: "static",
+      questionPresentation: "word-match"
+    }
+  });
+  const startMessages = await Promise.all(starts);
+  assert.ok(startMessages.every((message) => message.config.partyOptions.competitionMode));
+
+  const questions = players.map((socket) => waitForMessage(socket, "question"));
+  send(host, {
+    type: "question",
+    code: hosted.room.code,
+    questionNumber: 0,
+    questionIndex: 0,
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0,
+    presentation: "word-match",
+    wordMatchAnswerCount: 2
+  });
+  await Promise.all(questions);
+
+  const invalidResponse = waitForMessage(firstGuest.socket, "error");
+  send(firstGuest.socket, {
+    type: "answer",
+    code: hosted.room.code,
+    questionNumber: 0,
+    answerIndex: 1,
+    writtenResponse: "not-json"
+  });
+  assert.match((await invalidResponse).message, /valid Word Match response/);
+
+  const reveals = players.map((socket) => waitForMessage(socket, "reveal"));
+  send(firstGuest.socket, {
+    type: "answer",
+    code: hosted.room.code,
+    questionNumber: 0,
+    answerIndex: 0,
+    writtenResponse: JSON.stringify(["hybrid", "cloud"])
+  });
+  send(secondGuest.socket, {
+    type: "answer",
+    code: hosted.room.code,
+    questionNumber: 0,
+    answerIndex: 1,
+    writtenResponse: JSON.stringify(["hybrid", "server"])
+  });
+  const [hostReveal, firstGuestReveal, secondGuestReveal] = await Promise.all(reveals);
+  assert.deepEqual(hostReveal, firstGuestReveal);
+  assert.deepEqual(hostReveal, secondGuestReveal);
+  assert.deepEqual(
+    hostReveal.answers.find((answer) => answer.playerId === firstGuest.joined.playerId)
+      ?.writtenResponse,
+    JSON.stringify(["hybrid", "cloud"])
+  );
+  assert.deepEqual(
+    hostReveal.answers.find((answer) => answer.playerId === secondGuest.joined.playerId)
+      ?.writtenResponse,
+    JSON.stringify(["hybrid", "server"])
+  );
+});

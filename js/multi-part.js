@@ -19,6 +19,26 @@
 		throw new Error("A multi-part question has an unsupported part type.");
 	}
 
+	function shufflePartOptions(part, random = Math.random) {
+		if (part?.type !== "multiple-choice") return part;
+		const optionOrder = part.options.map((_, index) => index);
+		for (let index = optionOrder.length - 1; index > 0; index--) {
+			const swapIndex = Math.min(
+				index,
+				Math.max(0, Math.floor(random() * (index + 1))),
+			);
+			[optionOrder[index], optionOrder[swapIndex]] = [
+				optionOrder[swapIndex],
+				optionOrder[index],
+			];
+		}
+		return {
+			...part,
+			options: optionOrder.map((index) => part.options[index]),
+			correctIndex: optionOrder.indexOf(part.correctIndex),
+		};
+	}
+
 	function getMaximumPoints(question) {
 		if (!isQuestion(question) || !Array.isArray(question.interaction.parts)) {
 			throw new Error("A multi-part question has no parts.");
@@ -61,5 +81,11 @@
 		throw new Error("A multi-part question has an unsupported part type.");
 	}
 
-	return { getMaximumPoints, getPartMaximumPoints, gradePart, isQuestion };
+	return {
+		getMaximumPoints,
+		getPartMaximumPoints,
+		gradePart,
+		isQuestion,
+		shufflePartOptions,
+	};
 });

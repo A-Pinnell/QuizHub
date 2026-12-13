@@ -605,6 +605,10 @@ function publicRoom(room) {
             partType: room.question.partType
           }
         : {}),
+      presentation: room.question.presentation || "multiple-choice",
+      ...(room.question.presentation === "word-match"
+        ? { wordMatchAnswerCount: room.question.wordMatchAnswerCount }
+        : {}),
       ...(room.question.scrambledPlayerIds
         ? { scrambledPlayerIds: room.question.scrambledPlayerIds }
         : {}),
@@ -1218,6 +1222,9 @@ function revealRoomAnswers(room) {
       selectedIndex: selected,
       correct,
       ...(room.question.partType === "written"
+        ? { writtenResponse: room.writtenResponses?.get(member.id) || "" }
+        : {}),
+      ...(room.question.presentation === "word-match"
         ? { writtenResponse: room.writtenResponses?.get(member.id) || "" }
         : {}),
       pointsEarned,
@@ -1972,6 +1979,12 @@ function handleMessage(socket, rawMessage) {
              )))) {
         return sendError(socket, "Invalid quiz question sequence.");
       }
+      if (config.questionPresentation !== undefined &&
+          (config.questionPresentation !== "word-match" ||
+            !["CompArch", "CloudComp"].includes(room.category) ||
+            room.quiz !== "finalExam")) {
+        return sendError(socket, "Invalid Word Match quiz presentation.");
+      }
       const proceduralType = room.category === "CompArch" && room.quiz === "binary" ? "binary"
         : room.category === "CompArch" && room.quiz === "hexadecimal" ? "hexadecimal" : null;
       if (isCompetitionMode(room) && proceduralType) {
@@ -2128,6 +2141,8 @@ function handleMessage(socket, rawMessage) {
       const expectedPartIndex = room.quizConfig.questionPartSequence?.[questionNumber] ?? null;
       const partIndex = message.partIndex ?? null;
       const partType = message.partType ?? null;
+      const presentation = message.presentation ?? "multiple-choice";
+      const wordMatchAnswerCount = message.wordMatchAnswerCount;
       const validWrittenPart = message.writtenPart &&
         typeof message.writtenPart === "object" &&
         !Array.isArray(message.writtenPart) &&
@@ -2144,6 +2159,14 @@ function handleMessage(socket, rawMessage) {
           questionNumber >= room.quizConfig.questionSequence.length ||
           room.quizConfig.questionSequence[questionNumber] !== questionIndex ||
           partIndex !== expectedPartIndex ||
+          !["multiple-choice", "word-match"].includes(presentation) ||
+          (presentation === "word-match" &&
+            (partIndex !== null ||
+              room.quizConfig.questionPresentation !== "word-match" ||
+              !Number.isInteger(wordMatchAnswerCount) ||
+              wordMatchAnswerCount < 1 ||
+              wordMatchAnswerCount > 32)) ||
+          (presentation !== "word-match" && wordMatchAnswerCount !== undefined) ||
           (partIndex === null
             ? partType !== null || message.writtenPart !== undefined
             : !["multiple-choice", "written"].includes(partType) ||
@@ -2172,6 +2195,8 @@ function handleMessage(socket, rawMessage) {
         questionIndex,
         answerOrder,
         correctIndex,
+        presentation,
+        ...(presentation === "word-match" ? { wordMatchAnswerCount } : {}),
         ...(partIndex !== null ? { partIndex, partType } : {}),
         ...(partType === "written" ? { writtenPart: message.writtenPart } : {}),
         scrambledPlayerIds
@@ -2213,6 +2238,10 @@ function handleMessage(socket, rawMessage) {
         questionNumber: room.question.questionNumber,
         questionIndex: room.question.questionIndex,
         answerOrder: room.question.answerOrder,
+        presentation: room.question.presentation,
+        ...(room.question.presentation === "word-match"
+          ? { wordMatchAnswerCount: room.question.wordMatchAnswerCount }
+          : {}),
         ...(Number.isInteger(partIndex) ? { partIndex, partType } : {}),
         scrambledPlayerIds,
         iceyPlayerIds: [...room.iceyPlayerIds],
@@ -2296,7 +2325,36 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Choose one of the available answers.");
       }
       let writtenPoints = 0;
-      if (room.question.partType === "written") {
+      if (room.question.presentation === "word-match") {
+        if (message.answerIndex === null) {
+          if (message.writtenResponse !== undefined) {
+            return sendError(socket, "A skipped Word Match response cannot include an answer.");
+          }
+        } else {
+          if (typeof message.writtenResponse !== "string" ||
+              !message.writtenResponse.trim() ||
+              message.writtenResponse.length > 2000) {
+            return sendError(socket, "Enter a valid Word Match response.");
+          }
+          let wordMatchResponse;
+          try {
+            wordMatchResponse = JSON.parse(message.writtenResponse);
+          } catch {
+            return sendError(socket, "Enter a valid Word Match response.");
+          }
+          if (!Array.isArray(wordMatchResponse) ||
+              wordMatchResponse.length !== room.question.wordMatchAnswerCount ||
+              !wordMatchResponse.every((word) =>
+                typeof word === "string" &&
+                word.trim().length > 0 &&
+                word.length <= 100 &&
+                !/\s/u.test(word.trim())
+              )) {
+            return sendError(socket, "Enter one word for every Word Match blank.");
+          }
+          room.writtenResponses.set(player.id, JSON.stringify(wordMatchResponse));
+        }
+      } else if (room.question.partType === "written") {
         if (message.answerIndex === null) {
           if (message.writtenResponse !== undefined) {
             return sendError(socket, "A skipped written response cannot include an answer.");

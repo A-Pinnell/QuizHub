@@ -5,6 +5,8 @@
 })(typeof window === "undefined" ? null : window, function () {
 	"use strict";
 
+	const maxAttempts = 3;
+
 	const domainTerms = {
 		CompArch: [
 			"instruction set architecture",
@@ -357,6 +359,133 @@
 			.replace(/\s+/g, " ");
 	}
 
+	function getInflectionForms(answer) {
+		const normalized = normalizeAnswer(answer);
+		const forms = new Set([normalized]);
+		if (!normalized || /\s/u.test(normalized)) return [...forms];
+		if (
+			normalized.length > 3 &&
+			normalized.endsWith("s") &&
+			!/(?:ss|us|is)$/u.test(normalized)
+		) {
+			forms.add(normalized.slice(0, -1));
+		}
+		if (normalized.length > 4 && normalized.endsWith("es")) {
+			forms.add(normalized.slice(0, -2));
+		}
+		if (normalized.length > 4 && normalized.endsWith("ies")) {
+			forms.add(`${normalized.slice(0, -3)}y`);
+		}
+		return [...forms];
+	}
+
+	function isOneEditAway(left, right) {
+		if (left === right) return true;
+		if (Math.abs(left.length - right.length) > 1) return false;
+		if (left.length === right.length) {
+			const mismatches = [];
+			for (let index = 0; index < left.length; index++) {
+				if (left[index] !== right[index]) mismatches.push(index);
+				if (mismatches.length > 2) return false;
+			}
+			return (
+				mismatches.length === 1 ||
+				(mismatches.length === 2 &&
+					mismatches[1] === mismatches[0] + 1 &&
+					left[mismatches[0]] === right[mismatches[1]] &&
+					left[mismatches[1]] === right[mismatches[0]])
+			);
+		}
+
+		const shorter = left.length < right.length ? left : right;
+		const longer = left.length < right.length ? right : left;
+		let shortIndex = 0;
+		let longIndex = 0;
+		let skipped = false;
+		while (shortIndex < shorter.length && longIndex < longer.length) {
+			if (shorter[shortIndex] === longer[longIndex]) {
+				shortIndex++;
+				longIndex++;
+			} else if (skipped) {
+				return false;
+			} else {
+				skipped = true;
+				longIndex++;
+			}
+		}
+		return true;
+	}
+
+	function matchesAnswer(expected, submitted) {
+		const expectedForms = getInflectionForms(expected);
+		const submittedForms = getInflectionForms(submitted);
+		for (const expectedForm of expectedForms) {
+			for (const submittedForm of submittedForms) {
+				if (expectedForm === submittedForm) return true;
+				if (
+					Math.max(expectedForm.length, submittedForm.length) >= 6 &&
+					isOneEditAway(expectedForm, submittedForm)
+				) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	function createSeededRandom(seed) {
+		let state = Array.from(String(seed)).reduce(
+			(value, character) =>
+				Math.imul(value ^ character.charCodeAt(0), 16777619) >>> 0,
+			2166136261,
+		);
+		return () => {
+			state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+			return state / 0x100000000;
+		};
+	}
+
+	function countWrongWords(expectedWords, submittedWords) {
+		if (!Array.isArray(expectedWords) || !Array.isArray(submittedWords)) {
+			throw new TypeError("Word-match answers must be arrays of words.");
+		}
+		const wordCount = Math.max(expectedWords.length, submittedWords.length);
+		let wrongCount = 0;
+		for (let index = 0; index < wordCount; index++) {
+			if (!matchesAnswer(expectedWords[index] || "", submittedWords[index] || "")) {
+				wrongCount++;
+			}
+		}
+		return wrongCount;
+	}
+
+	function evaluateAttempt(expectedWords, submittedWords, attemptsUsed) {
+		if (!Number.isInteger(attemptsUsed) || attemptsUsed < 0) {
+			throw new TypeError("Word-match attempts used must be a non-negative integer.");
+		}
+		const attemptNumber = attemptsUsed + 1;
+		const wrongCount = countWrongWords(expectedWords, submittedWords);
+		const correctIndexes = expectedWords.reduce((indexes, expected, index) => {
+			if (matchesAnswer(expected, submittedWords[index] || "")) {
+				indexes.push(index);
+			}
+			return indexes;
+		}, []);
+		const firstIncorrectIndex = expectedWords.findIndex(
+			(expected, index) =>
+				!matchesAnswer(expected, submittedWords[index] || ""),
+		);
+		const correct = wrongCount === 0;
+		return {
+			attemptsUsed: attemptNumber,
+			attemptsRemaining: Math.max(0, maxAttempts - attemptNumber),
+			correct,
+			correctIndexes,
+			finished: correct || attemptNumber >= maxAttempts,
+			firstIncorrectIndex,
+		};
+	}
+
 	function create(answer, category, random = Math.random) {
 		const matches = getTermMatches(answer, category);
 		if (!matches.length) return null;
@@ -383,28 +512,38 @@
 			.slice(0, blankCount)
 			.sort((left, right) => left.start - right.start);
 		const parts = [];
+		const missingWords = [];
 		let cursor = 0;
 		for (const blank of blanks) {
 			parts.push({ text: answer.slice(cursor, blank.start), missing: false });
-			parts.push({
-				text: answer.slice(blank.start, blank.end),
-				missing: true,
-			});
+			const blankText = answer.slice(blank.start, blank.end);
+			for (const segment of blankText.split(/(\s+|-)/u)) {
+				if (!segment) continue;
+				if (/^\s+$/u.test(segment) || segment === "-") {
+					parts.push({ text: segment, missing: false });
+				} else {
+					parts.push({ text: segment, missing: true });
+					missingWords.push(segment);
+				}
+			}
 			cursor = blank.end;
 		}
 		parts.push({ text: answer.slice(cursor), missing: false });
 		return {
 			parts,
-			missingWords: blanks.map((blank) =>
-				answer.slice(blank.start, blank.end),
-			),
+			missingWords,
 		};
 	}
 
 	return {
 		create,
+		createSeededRandom,
+		countWrongWords,
+		evaluateAttempt,
 		getAlternatingQuestionPositions,
 		hasDomainTerms,
+		matchesAnswer,
+		maxAttempts,
 		normalizeAnswer,
 	};
 });

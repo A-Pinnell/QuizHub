@@ -73,3 +73,26 @@ test("multi-part responses are graded and the question maximum sums each part", 
 		{ points: 2, maxPoints: 3, correct: false },
 	);
 });
+
+test("multiple-choice parts shuffle options while keeping the correct answer aligned", () => {
+	const part = {
+		type: "multiple-choice",
+		options: ["Correct", "Incorrect one", "Incorrect two"],
+		correctIndex: 0,
+	};
+	const shuffled = multiPart.shufflePartOptions(part, () => 0);
+
+	assert.deepEqual(shuffled.options, [
+		"Incorrect one",
+		"Incorrect two",
+		"Correct",
+	]);
+	assert.equal(shuffled.correctIndex, 2);
+	assert.deepEqual(multiPart.gradePart(shuffled, shuffled.correctIndex), {
+		points: 1,
+		maxPoints: 1,
+		correct: true,
+	});
+	assert.equal(part.correctIndex, 0);
+	assert.deepEqual(part.options, ["Correct", "Incorrect one", "Incorrect two"]);
+});

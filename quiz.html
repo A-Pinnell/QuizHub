@@ -68,7 +68,7 @@
 				document.documentElement.classList.add("native-app");
 			}
 		</script>
-		<link rel="stylesheet" href="css/quiz.css?v=word-match-final-exams-v1" />
+		<link rel="stylesheet" href="css/quiz.css?v=word-match-locked-boxes-v1" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/quiz-music-picker.css" />
@@ -91,12 +91,12 @@
 		<script src="./js/party-client.js?v=join-leave-notices" defer></script>
 		<script src="./js/quiz-music-picker.js" defer></script>
 		<script src="./js/short-answer.js" defer></script>
-		<script src="./js/word-match.js" defer></script>
+		<script src="./js/word-match.js?v=word-match-hyphenated-blanks-v1" defer></script>
 		<script src="./js/multi-part.js?v=multi-part-questions-v1" defer></script>
 		<script
 			type="module"
 			src="./js/semantic-short-answer-runtime.js?v=semantic-local-7"></script>
-		<script src="./js/quiz-bootstrap.js?v=word-match-final-exams-v1" defer></script>
+		<script src="./js/quiz-bootstrap.js?v=word-match-close-match-v1" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
@@ -1333,7 +1333,7 @@
 							aria-label="Complete the missing course terms"
 							hidden>
 							<p class="word-match-instructions">
-								Fill in the missing course terms.
+								Fill in the missing course terms. You have up to 3 attempts.
 							</p>
 							<p class="word-match-answer" id="wordMatchAnswer"></p>
 							<button
@@ -1382,6 +1382,14 @@
 		<div
 			class="competition-points-toast"
 			id="competitionPointsToast"
+			role="status"
+			aria-live="polite"
+			aria-atomic="true"
+			hidden></div>
+
+		<div
+			class="competition-word-match-toast"
+			id="competitionWordMatchToast"
 			role="status"
 			aria-live="polite"
 			aria-atomic="true"
