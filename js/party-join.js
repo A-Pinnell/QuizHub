@@ -1,5 +1,13 @@
 (function(){
   "use strict";
+  const mindgraphMode=new URLSearchParams(location.search).get("mindgraph")==="1";
+  const joinButton=document.getElementById("partyJoinButton");
+  if(mindgraphMode){
+    document.title="Join The Mindgraph";
+    document.getElementById("partyJoinKicker").textContent="JOIN THE MINDGRAPH";
+    document.querySelector("h1").textContent="Enter Mindgraph room code";
+    joinButton.textContent="JOIN MINDGRAPH";
+  }
   const form=document.getElementById("partyJoinForm");
   const error=document.getElementById("partyJoinError");
   const photoInput=document.getElementById("partyPlayerPhoto");
@@ -7,7 +15,6 @@
   const checkRoomButton=document.getElementById("partyCheckRoom");
   const profileFields=document.getElementById("partyProfileFields");
   const roomAvailability=document.getElementById("partyRoomAvailability");
-  const joinButton=document.getElementById("partyJoinButton");
   let validRoomCode="";
   let isJoining=false;
   let photo="";
@@ -93,7 +100,7 @@
         sessionStorage.setItem("quizHubPartyReconnect",JSON.stringify({
           code:roomCode,playerId:message.playerId
         }));
-        window.location.href=`party-lobby.html?code=${encodeURIComponent(roomCode)}&playerId=${encodeURIComponent(message.playerId)}`;
+        window.location.href=`party-lobby.html?code=${encodeURIComponent(roomCode)}&playerId=${encodeURIComponent(message.playerId)}${mindgraphMode?"&mindgraph=1":""}`;
       }else{
         error.textContent=message.message;
         if(/name is already in the room/i.test(message.message)){

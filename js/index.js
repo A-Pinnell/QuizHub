@@ -23,6 +23,7 @@ const soundFiles = {
 	popup: resolveAssetUrl("sfx/Popup.wav"),
 	arrow: resolveAssetUrl("sfx/ArrowButton.wav"),
 	select: resolveAssetUrl("sfx/QuizSelect.wav"),
+	mindgraphLaunch: resolveAssetUrl("sfx/mindgraph/HS_SE_002.wav"),
 	incorrect: resolveAssetUrl("sfx/Incorrect.wav"),
 	titleEnd: resolveAssetUrl("sfx/TitleEnd.wav"),
 	started: resolveAssetUrl("secret/Started.mp3"),
@@ -35,6 +36,7 @@ let activeHighlightSound = null;
 Object.entries(soundFiles).forEach(([name, path]) => {
 	const sound = new Audio(path);
 	sound.preload = "auto";
+	if (name === "mindgraphLaunch") sound.volume = 0.5;
 	soundCache[name] = sound;
 });
 
@@ -609,6 +611,26 @@ function startExternalQuiz(target) {
 	}, 4500);
 }
 
+function launchMindgraph() {
+	if (leaving) return;
+	playSound("mindgraphLaunch");
+	stopQuizMusicPreview(false);
+	menuMusic.pause();
+	menuMusic.currentTime = 0;
+	closeQuizMenu();
+	leaving = true;
+	document.body.classList.add("mindgraph-launching");
+	const transition = document.createElement("div");
+	transition.className = "mindgraph-launch-transition";
+	transition.setAttribute("aria-hidden", "true");
+	transition.innerHTML =
+		'<span class="transition-node transition-node-a"></span><span class="transition-node transition-node-b"></span><span class="transition-node transition-node-c"></span>';
+	document.body.appendChild(transition);
+	window.setTimeout(() => {
+		window.location.href = "mindgraph.html";
+	}, 1250);
+}
+
 function showLoadingComplete() {
 	if (loadingCompletionTimer !== null || loadingCompleteScheduled) return;
 	const minimumDisplayDuration = slowLoadingEnabled
@@ -823,6 +845,10 @@ document.querySelectorAll(".course-card").forEach((card) => {
 		}
 	});
 });
+
+document
+	.getElementById("mindgraphLaunch")
+	?.addEventListener("click", launchMindgraph);
 
 const partyModeModal = document.getElementById("partyModeModal");
 const partyNoConnectionModal = document.getElementById(
@@ -2093,6 +2119,12 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 3.4.0
+- IN BETA : A new mode called Mindgraph has been added to Computer Arch, this is a new kind of practice to truely test your knowledge before the final exam
+- Cloud Computing has been moved to archived courses
+- You can now scroll the quiz selection menu
+- Various tweaks and improvements
+
 Version 3.3.2
 - Improved Party Mode Host Display for multi-part questions, including larger content, answer feedback, and Competition Mode controls.
 - Archived Courses now remains available from the main menu, with its visibility toggle moved to the Party Mode lobby.

@@ -591,10 +591,14 @@ function publicRoom(room) {
     partyOptions: room.partyOptions,
     category: room.category,
     quiz: room.quiz,
+    mindgraphMode: room.mindgraphMode === true,
     netHubQuizId: room.netHubQuizId,
     quizTheme: room.quizTheme,
     mixedSources: room.mixedSources,
     quizConfig: room.quizConfig,
+    mindgraphState: room.mindgraphState,
+    mindgraphProgress: Object.fromEntries(room.mindgraphProgress || []),
+    mindgraphSuggestions: [...(room.mindgraphSuggestions || [])],
     question: room.question && {
       questionNumber: room.question.questionNumber,
       questionIndex: room.question.questionIndex,
@@ -604,6 +608,7 @@ function publicRoom(room) {
             partIndex: room.question.partIndex,
             partType: room.question.partType
           }
+
         : {}),
       presentation: room.question.presentation || "multiple-choice",
       ...(room.question.presentation === "word-match"
@@ -666,6 +671,25 @@ function publicRoom(room) {
   };
 }
 
+function dataSafeTopic(topicId, topicTitle) {
+  if (typeof topicId !== "string" || topicId.length > 64) return null;
+  const topicPrefixes = new Set([
+    "os-role", "processes", "memory-management", "memory-performance",
+    "pipeline-basics", "pipeline-hazards", "dependencies", "branch-ilp",
+    "risc-cisc", "load-store", "register-compiler", "risc-pipeline",
+    "flynn", "multiprocessor-org", "cache-coherence", "threads-scalability",
+    "superscalar", "ilp-dependencies", "ooo-renaming", "speculation"
+  ]);
+  if (topicPrefixes.has(topicId) || /^day-(?:7|8|9|10|11)-extra-[12]$/.test(topicId)) {
+    return {
+      title: typeof topicTitle === "string" && topicTitle.trim()
+        ? topicTitle.trim().slice(0, 120)
+        : topicId
+    };
+  }
+  return null;
+}
+
 function broadcast(room, message) {
   const serialized = JSON.stringify(message);
   room.players.forEach((player) => {
@@ -687,7 +711,7 @@ function broadcastRoom(room) {
 }
 
 function allReady(room) {
-  return room.players.size >= 2 && room.players.size <= room.capacity &&
+  return room.players.size >= (room.mindgraphMode ? 1 : 2) && room.players.size <= room.capacity &&
     [...room.players.values()].every((player) =>
       player.ready && (player.fakePlayer || player.socket?.readyState === WebSocket.OPEN)
     );
@@ -944,6 +968,25 @@ function getAllInChainCount(room) {
 
 function revealIfReady(room) {
   if (canRevealRoomAnswers(room)) revealRoomAnswers(room);
+}
+
+function resetMindgraphQuestion(room) {
+  room.reveal = null;
+  room.question = null;
+  room.answers = new Map();
+  room.answersLocked = [];
+  room.allInDecisions = new Map();
+  room.splitAnswers = new Map();
+  room.topThiefPlayerId = null;
+  room.iceyPlayerIds.clear();
+  room.jinxPlayerIds.clear();
+  room.switchRequests.clear();
+  room.copycatRequests.clear();
+  room.ghostRequests.clear();
+  clearCompetitionCaptcha(room);
+  room.revealPlayersUsed = false;
+  room.firstCorrectPlayerId = null;
+  room.firstAnsweredPlayerId = null;
 }
 
 function defaultUnchosenWagers(room) {
@@ -1222,7 +1265,10 @@ function revealRoomAnswers(room) {
       selectedIndex: selected,
       correct,
       ...(room.question.partType === "written"
-        ? { writtenResponse: room.writtenResponses?.get(member.id) || "" }
+        ? {
+            writtenResponse: room.writtenResponses?.get(member.id) || "",
+            writtenPoints
+          }
         : {}),
       ...(room.question.presentation === "word-match"
         ? { writtenResponse: room.writtenResponses?.get(member.id) || "" }
@@ -1261,6 +1307,7 @@ function removePlayer(room, player) {
   });
   room.allInDecisions?.delete(player.id);
   room.activity?.delete(player.id);
+  room.mindgraphProgress?.delete(player.id);
   room.splitAnswers?.delete(player.id);
   room.iceyPlayerIds?.delete(player.id);
   room.jinxPlayerIds?.delete(player.id);
@@ -1350,13 +1397,15 @@ function handleMessage(socket, rawMessage) {
         socket,
         expireTimer: null
       };
-      const hostDisplay = message.hostDisplay === true;
+      const hostDisplay = message.hostDisplay === true || message.mindgraph === true;
       const room = {
         code, capacity, stage: "lobby", players: new Map([[player.id, player]]),
         playerHistory: new Map(),
         excludedQuizzesEnabled: false,
         question: null, answers: new Map(), answersLocked: [], activity: new Map(), reveal: null, quizConfig: null, mixedSources: null,
-        hostDisplay: false, hostDisplayPlayerId: null, quizTheme: null,
+        mindgraphState: null, mindgraphProgress: new Map(), mindgraphSuggestions: [],
+        hostDisplay, hostDisplayPlayerId: message.mindgraph === true ? player.id : null,
+        mindgraphMode: message.mindgraph === true,
         netHubQuizId: null,
         partyOptions: { showPlayerScores: true, showLockedAnswers: false, earlyPointBonus: true, competitionMode: false },
         allInDecisions: new Map(),
@@ -1543,6 +1592,193 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "There is no active Captcha to resume.");
       }
       sendCompetitionCaptcha(room, player.id, challenge);
+      break;
+    }
+    case "mindgraph-suggestion": {
+      if (!room.mindgraphMode || !["lobby", "setup", "quiz"].includes(room.stage)) {
+        return sendError(socket, "The Mindgraph session is not active.");
+      }
+      if (player.host ||
+          typeof message.text !== "string" || !message.text.trim() || message.text.length > 240) {
+        return sendError(socket, "Choose a valid Mindgraph suggestion.");
+      }
+      room.mindgraphSuggestions.push({
+        id: randomUUID(),
+        playerId: player.id,
+        playerName: player.name,
+        text: message.text.trim(),
+        createdAt: Date.now()
+      });
+      room.mindgraphSuggestions = room.mindgraphSuggestions.slice(-30);
+      broadcastRoom(room);
+      break;
+    }
+    case "mindgraph-question": {
+      const isController = player.host || (
+        room.hostDisplay && player.id === room.hostDisplayPlayerId
+      );
+      if (!room.mindgraphMode || !isController || room.stage !== "quiz") {
+        return sendError(socket, "Only the Mindgraph controller can open a question.");
+      }
+      const topic = dataSafeTopic(message.topicId, message.topicTitle);
+      const questionIndex = message.questionIndex;
+      const partType = message.partType ?? "multiple-choice";
+      const answerOrder = message.answerOrder;
+      const writtenPart = message.writtenPart;
+      const validWrittenPart = writtenPart &&
+        typeof writtenPart === "object" &&
+        !Array.isArray(writtenPart) &&
+        typeof writtenPart.answer === "string" &&
+        writtenPart.answer.trim().length > 0 &&
+        writtenPart.answer.length <= 2000 &&
+        Array.isArray(writtenPart.keywords) &&
+        writtenPart.keywords.length <= 24 &&
+        writtenPart.keywords.every(
+          (keyword) => typeof keyword === "string" &&
+            keyword.trim().length > 0 && keyword.length <= 200
+        );
+      if (!topic || !Number.isInteger(questionIndex) || questionIndex < 0 || questionIndex >= 20 ||
+          !["multiple-choice", "written"].includes(partType) ||
+          (partType === "written"
+            ? !Number.isInteger(message.partIndex) ||
+              message.partIndex < 0 || message.partIndex > 1 ||
+              !validWrittenPart
+            : message.partIndex !== undefined || writtenPart !== undefined) ||
+          !Array.isArray(answerOrder) || answerOrder.length !== 4 ||
+          new Set(answerOrder).size !== 4 ||
+          !answerOrder.every((index) => Number.isInteger(index) && index >= 0 && index < 4) ||
+          !Number.isInteger(message.correctIndex) || message.correctIndex < 0 || message.correctIndex >= 4 ||
+          typeof message.prompt !== "string" || !message.prompt.trim() || message.prompt.length > 1200 ||
+          !Array.isArray(message.answers) || message.answers.length !== 4 ||
+          !message.answers.every((answer) => typeof answer === "string" && answer.trim())) {
+        return sendError(socket, "Invalid Mindgraph question.");
+      }
+      const questionNumber = room.questionNumber + 1;
+      room.questionNumber = questionNumber;
+      const scrambledPlayerIds = getScrambledPlayerIds(room);
+      room.question = {
+        questionNumber,
+        questionIndex: message.topicId,
+        topicQuestionIndex: questionIndex,
+        answerOrder,
+        correctIndex: message.correctIndex,
+        presentation: "multiple-choice",
+        partType,
+        scrambledPlayerIds,
+        ...(partType === "written"
+          ? {
+              partIndex: message.partIndex,
+              writtenPart
+            }
+          : {})
+      };
+      room.writtenResponses = new Map();
+      room.writtenPoints = new Map();
+      room.answers = new Map();
+      room.answersLocked = [];
+      room.allInDecisions = new Map();
+      room.splitAnswers = new Map();
+      room.reveal = null;
+      room.topThiefPlayerId = null;
+      room.iceyPlayerIds.clear();
+      room.jinxPlayerIds.clear();
+      room.switchRequests.clear();
+      room.copycatRequests.clear();
+      room.ghostRequests.clear();
+      clearCompetitionCaptcha(room);
+      room.revealPlayersUsed = false;
+      room.firstCorrectPlayerId = null;
+      room.firstAnsweredPlayerId = null;
+      room.activity = new Map();
+      room.players.forEach((member) => {
+        room.activity.set(member.id, room.hostDisplay && member.host ? "answered" : "thinking");
+        if (room.hostDisplay && member.host) {
+          room.answers.set(member.id, null);
+          room.answersLocked.push(member.id);
+        }
+      });
+      decrementScrambleTurns(room, scrambledPlayerIds);
+      broadcast(room, {
+        type: "mindgraph-question",
+        questionNumber,
+        topicId: message.topicId,
+        topicTitle: topic.title,
+        topicQuestionIndex: questionIndex,
+        ...(partType === "written"
+          ? { partType, partIndex: message.partIndex }
+          : {}),
+        prompt: message.prompt,
+        answers: message.answers,
+        answerOrder,
+        scrambledPlayerIds
+      });
+      broadcastRoom(room);
+      break;
+    }
+    case "mindgraph-reveal": {
+      const isController = player.host || (
+        room.hostDisplay && player.id === room.hostDisplayPlayerId
+      );
+      if (!room.mindgraphMode || !isController || room.stage !== "quiz" ||
+          !room.question || room.reveal ||
+          message.questionNumber !== room.questionNumber) {
+        return sendError(socket, "There is no Mindgraph question to reveal.");
+      }
+      revealRoomAnswers(room);
+      break;
+    }
+    case "mindgraph-next": {
+      const isController = player.host || (
+        room.hostDisplay && player.id === room.hostDisplayPlayerId
+      );
+      if (!room.mindgraphMode || !isController || room.stage !== "quiz" ||
+          !room.reveal || message.questionNumber !== room.questionNumber) {
+        return sendError(socket, "Reveal the current Mindgraph question first.");
+      }
+      resetMindgraphQuestion(room);
+      broadcast(room, { type: "mindgraph-next", questionNumber: room.questionNumber });
+      broadcastRoom(room);
+      break;
+    }
+    case "mindgraph-return-to-graph": {
+      const isController = player.host || (
+        room.hostDisplay && player.id === room.hostDisplayPlayerId
+      );
+      if (!room.mindgraphMode || !isController || room.stage !== "quiz" ||
+          message.questionNumber !== room.questionNumber ||
+          typeof message.topicComplete !== "boolean" ||
+          !["multiple-choice", "advanced"].includes(message.mode ?? "multiple-choice")) {
+        return sendError(socket, "Only the Mindgraph controller can return to the graph.");
+      }
+      const mode = message.mode ?? "multiple-choice";
+      const topic = message.topicComplete
+        ? dataSafeTopic(message.topicId, "")
+        : null;
+      if (message.topicComplete &&
+          (!room.question || !room.reveal || !topic ||
+           room.question.questionIndex !== message.topicId ||
+           (mode === "advanced") !== (room.question.partType === "written"))) {
+        return sendError(socket, "The Mindgraph topic is not ready to complete.");
+      }
+      const dayId = room.mindgraphState?.dayId || null;
+      resetMindgraphQuestion(room);
+      room.mindgraphState = {
+        view: "graph",
+        dayId,
+        topicId: null,
+        mode,
+        questionIndex: 0,
+        finalIndex: room.mindgraphState?.finalIndex || 0,
+        updatedByPlayerId: player.id
+      };
+      broadcast(room, {
+        type: "mindgraph-graph-return",
+        questionNumber: room.questionNumber,
+        topicComplete: message.topicComplete,
+        mode,
+        ...(topic ? { topicId: message.topicId } : {})
+      });
+      broadcastRoom(room);
       break;
     }
     case "captcha-solved": {
@@ -1746,12 +1982,12 @@ function handleMessage(socket, rawMessage) {
       const hostDisplayPlayer = room.hostDisplayPlayerId
         ? findPlayer(room, room.hostDisplayPlayerId)
         : null;
-      if (room.hostDisplay && (!hostDisplayPlayer ||
+      if (room.hostDisplay && !room.mindgraphMode && (!hostDisplayPlayer ||
           hostDisplayPlayer.socket?.readyState !== WebSocket.OPEN)) {
         return sendError(socket, "Select a connected player account in Party Options before starting.");
       }
       if (room.stage !== "lobby") return sendError(socket, "The quiz has already been selected.");
-      if (room.hostDisplay && room.players.size < 3) {
+      if (room.hostDisplay && !room.mindgraphMode && room.players.size < 3) {
         return sendError(socket, "Host Display needs at least one other player in addition to the host and selected answering account.");
       }
       const category = typeof message.category === "string" ? message.category : "";
@@ -1759,14 +1995,18 @@ function handleMessage(socket, rawMessage) {
       const netHubQuizId = typeof message.netHubQuizId === "string"
         ? message.netHubQuizId
         : null;
+      if (category === "Mindgraph" && room.capacity > 10) {
+        return sendError(socket, "The Mindgraph supports up to 10 players.");
+      }
       if (message.quizTheme !== undefined && !quizThemes.has(message.quizTheme)) {
         return sendError(socket, "Select a valid quiz style.");
       }
       if (isCompetitionMode(room) &&
-          category === "CompArch" && ["binary", "hexadecimal"].includes(quiz)) {
+          category === "CompArch" && ["binary", "hexadecimal", "mindgraph"].includes(quiz)) {
         room.partyOptions.competitionMode = false;
       }
       const validQuizzes = {
+        Mindgraph: ["session"],
         CompArch: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1", "binary", "hexadecimal"],
         CompGFX: ["test1", ...(room.excludedQuizzesEnabled ? ["lautest"] : [])],
         CloudComp: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1"],
@@ -1791,7 +2031,7 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Select a valid course and quiz.");
       }
       if (isCompetitionMode(room) &&
-          category === "CompArch" && ["binary", "hexadecimal"].includes(quiz)) {
+          category === "CompArch" && ["binary", "hexadecimal", "mindgraph"].includes(quiz)) {
         room.partyOptions.competitionMode = false;
       }
       room.stage = "setup";
@@ -1801,6 +2041,24 @@ function handleMessage(socket, rawMessage) {
       room.quizTheme = message.quizTheme || "default";
       room.mixedSources = mixedSources;
       room.quizConfig = null;
+      room.mindgraphState = null;
+      room.mindgraphProgress = new Map();
+      if (category === "Mindgraph") {
+        room.partyOptions.competitionMode = true;
+        room.stage = "quiz";
+        room.quizConfig = { mindgraph: true };
+        room.questionNumber = -1;
+        room.players.forEach((member) => {
+          member.score = 0;
+          member.overallScore = 0;
+          member.competitionCharge = 0;
+          member.competitionShield = false;
+          member.competitionStreakBonus = false;
+          member.competitionStreakKeeper = false;
+          member.competitionPowerupsUsed = 0;
+          rememberPlayerScore(room, member);
+        });
+      }
       room.players.forEach((member) => { member.handoff = true; });
       broadcast(room, {
         type: "launch",
@@ -1810,6 +2068,54 @@ function handleMessage(socket, rawMessage) {
         quizTheme: room.quizTheme,
         mixedSources
       });
+      break;
+    }
+    case "mindgraph-state": {
+      if ((!player.host && !(room.hostDisplay && player.id === room.hostDisplayPlayerId)) ||
+          room.category !== "Mindgraph" || !["setup", "quiz"].includes(room.stage)) {
+        return sendError(socket, "Only the Mindgraph host can update the shared view.");
+      }
+      const state = message.state;
+      const validView = ["graph", "practice", "final"].includes(state?.view);
+      const validMode = ["multiple-choice", "advanced"].includes(state?.mode);
+      const validIndex = (value) => value === undefined || Number.isInteger(value) && value >= 0;
+      if (!validView || !validMode ||
+          typeof state.dayId !== "string" && state.dayId !== null ||
+          typeof state.topicId !== "string" && state.topicId !== null ||
+          !validIndex(state.questionIndex) || !validIndex(state.finalIndex)) {
+        return sendError(socket, "Invalid Mindgraph state.");
+      }
+      room.mindgraphState = {
+        view: state.view,
+        dayId: state.dayId,
+        topicId: state.topicId,
+        mode: state.mode,
+        questionIndex: state.questionIndex ?? 0,
+        finalIndex: state.finalIndex ?? 0,
+        updatedByPlayerId: player.id
+      };
+      broadcastRoom(room);
+      break;
+    }
+    case "mindgraph-progress": {
+      if (room.category !== "Mindgraph" || !["setup", "quiz"].includes(room.stage)) {
+        return sendError(socket, "The Mindgraph room is not active.");
+      }
+      const progress = message.progress;
+      if (!progress ||
+          !Number.isInteger(progress.completedTopics) || progress.completedTopics < 0 || progress.completedTopics > 30 ||
+          !Number.isInteger(progress.advancedTopics) || progress.advancedTopics < 0 || progress.advancedTopics > 30 ||
+          typeof progress.finalCompleted !== "boolean" ||
+          !Number.isFinite(progress.finalScore) || progress.finalScore < 0) {
+        return sendError(socket, "Invalid Mindgraph progress.");
+      }
+      room.mindgraphProgress.set(player.id, {
+        completedTopics: progress.completedTopics,
+        advancedTopics: progress.advancedTopics,
+        finalCompleted: progress.finalCompleted,
+        finalScore: progress.finalScore
+      });
+      broadcastRoom(room);
       break;
     }
     case "party-options": {
@@ -1914,6 +2220,8 @@ function handleMessage(socket, rawMessage) {
       room.quizTheme = null;
       room.mixedSources = null;
       room.quizConfig = null;
+      room.mindgraphState = null;
+      room.mindgraphProgress = new Map();
       room.question = null;
       room.answers = new Map();
       room.answersLocked = [];
@@ -2441,7 +2749,15 @@ function handleMessage(socket, rawMessage) {
           answerIndex: room.answers.get(switchTargetId)
         });
       }
-      send(player.socket, { type: "answer-confirmed" });
+      send(player.socket, {
+        type: "answer-confirmed",
+        ...(room.mindgraphMode
+          ? {
+              correct: room.answers.get(player.id) === room.question.correctIndex,
+              correctIndex: room.question.correctIndex
+            }
+          : {})
+      });
       revealIfReady(room);
       break;
     }
@@ -2685,7 +3001,9 @@ function handleMessage(socket, rawMessage) {
           return sendError(socket, "Scramble is already in effect.");
         }
         room.players.forEach((member) => {
-          if (member.id !== player.id) room.scrambleRemaining.set(member.id, 3);
+          if (member.id !== player.id && !member.host && !member.fakePlayer) {
+            room.scrambleRemaining.set(member.id, 3);
+          }
         });
         player.competitionCharge -= powerupCost;
         send(player.socket, { type: "powerup-applied", powerup: "scramble", questions: 3 });
@@ -2920,7 +3238,9 @@ function handleMessage(socket, rawMessage) {
       break;
     }
     case "skip-question": {
-      if (!room.hostDisplay || player.id !== room.hostDisplayPlayerId) {
+      const isMindgraphHost = room.mindgraphMode && player.host;
+      if ((!room.hostDisplay || player.id !== room.hostDisplayPlayerId) &&
+          !isMindgraphHost) {
         return sendError(socket, "Only the selected Host Display player can skip the question for everyone.");
       }
       if (room.stage !== "quiz" || !room.question || room.reveal) {

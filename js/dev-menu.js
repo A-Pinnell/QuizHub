@@ -29,6 +29,16 @@
 	const setCompetitionCharge = document.getElementById(
 		"devSetCompetitionCharge",
 	);
+	const mindgraphDay = document.getElementById("devMindgraphDay");
+	const mindgraphUnlockFinal = document.getElementById(
+		"devMindgraphUnlockFinal",
+	);
+	const mindgraphDeleteJourneys = document.getElementById(
+		"devMindgraphDeleteJourneys",
+	);
+	const mindgraphCompleteDay = document.getElementById(
+		"devMindgraphCompleteDay",
+	);
 	const menuStatus = document.getElementById("devMenuStatus");
 	const closeButton = document.getElementById("devMenuClose");
 	let page = "other";
@@ -127,6 +137,15 @@
 		}
 		if ("excludedQuizzesEnabled" in context)
 			excludedQuizzes.checked = context.excludedQuizzesEnabled;
+		if ("mindgraphJourneyActive" in context) {
+			mindgraphUnlockFinal.disabled = !context.mindgraphJourneyActive;
+			mindgraphDay.disabled = !context.mindgraphJourneyActive;
+			mindgraphCompleteDay.disabled = !context.mindgraphJourneyActive;
+		}
+		if ("mindgraphSavedJourneyCount" in context) {
+			mindgraphDeleteJourneys.disabled =
+				context.mindgraphSavedJourneyCount < 1;
+		}
 	}
 
 	window.addEventListener("message", (event) => {
@@ -230,6 +249,15 @@
 			charge,
 		});
 	});
+	mindgraphUnlockFinal.addEventListener("click", () =>
+		sendAction("mindgraph-unlock-final"),
+	);
+	mindgraphDeleteJourneys.addEventListener("click", () =>
+		sendAction("mindgraph-delete-journeys"),
+	);
+	mindgraphCompleteDay.addEventListener("click", () =>
+		sendAction("mindgraph-complete-day", { value: mindgraphDay.value }),
+	);
 	closeButton.addEventListener("click", () => sendAction("close"));
 	document.addEventListener("keydown", (event) => {
 		if (event.key === "Escape") {

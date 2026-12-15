@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>The Mindgraph · QuizHub</title>
+		<link rel="icon" type="image/png" href="assets/icon.png" />
+		<link rel="stylesheet" href="css/quiz-music-picker.css" />
+		<link rel="stylesheet" href="css/mindgraph.css" />
+		<script src="./js/load-preferences.js"></script>
+		<script src="./js/dev-scenes.js" defer></script>
+		<script src="./js/dev.js" defer></script>
+		<script src="./js/party-config.js?v=nethub-d1-v1" defer></script>
+		<script src="./js/party-client.js" defer></script>
+		<script src="./js/short-answer.js" defer></script>
+		<script src="./js/multi-part.js" defer></script>
+		<script src="./js/questionBank.js" defer></script>
+		<script src="./js/mindgraph-mcq-banks.js" defer></script>
+		<script src="./js/mindgraph-day7-written.js" defer></script>
+		<script src="./js/mindgraph-day8-written.js" defer></script>
+		<script src="./js/mindgraph-day9-written.js" defer></script>
+		<script src="./js/mindgraph-day10-written.js" defer></script>
+		<script src="./js/mindgraph-day11-written.js" defer></script>
+		<script src="./js/mindgraph-data.js" defer></script>
+		<script src="./js/quiz-music-picker.js" defer></script>
+		<script type="module" src="./js/semantic-short-answer-runtime.js"></script>
+		<script src="./js/mindgraph.js" defer></script>
+	</head>
+	<body class="mindgraph-title-screen">
+		<div class="mindgraph-shell">
+			<header class="mindgraph-header">
+				<a
+					class="mindgraph-back"
+					id="mindgraphBack"
+					href="index.html"
+					aria-label="Return to QuizHub">
+					<span aria-hidden="true">←</span>
+					<span>QuizHub</span>
+				</a>
+				<div class="mindgraph-brand" aria-label="The Mindgraph">
+					<span>QUIZHUB MINDGRAPH</span>
+					<strong>COMP-2453</strong>
+				</div>
+				<div class="mindgraph-header-actions">
+					<span class="party-pill" id="partyPill" hidden></span>
+					<button
+						class="icon-button mindgraph-music-toggle"
+						id="mindgraphMusicToggle"
+						type="button"
+						aria-label="Mute music"
+						aria-pressed="false">
+						♫
+					</button>
+					<button
+						class="icon-button mindgraph-sound-toggle"
+						id="mindgraphSoundToggle"
+						type="button"
+						aria-label="Mute sound effects"
+						aria-pressed="false">
+						SFX
+					</button>
+					<button
+						class="icon-button mindgraph-music-picker-toggle"
+						id="mindgraphMusicPickerButton"
+						type="button"
+						aria-label="Choose quiz song"
+						title="Choose quiz song"
+						hidden>
+						💿
+					</button>
+					<button class="icon-button" id="saveButton" type="button" hidden>
+						Save
+					</button>
+				</div>
+			</header>
+
+			<main>
+				<section class="entry-screen" id="entryScreen">
+					<div class="title-stage" aria-label="QuizHub The Mindgraph">
+						<div class="title-grid" aria-hidden="true"></div>
+						<div class="title-orbit orbit-one" aria-hidden="true"></div>
+						<div class="title-orbit orbit-two" aria-hidden="true"></div>
+						<div class="title-scanline" aria-hidden="true"></div>
+						<div class="title-constellation" aria-hidden="true">
+							<span></span><span></span><span></span><span></span><span></span>
+							<span></span><span></span><span></span>
+						</div>
+						<div class="quizhub-title" aria-label="QuizHub">
+							<span>Q</span><span>U</span><span>I</span><span>Z</span
+							><span class="title-space">&nbsp;</span><span>H</span
+							><span>u</span><span>b</span><span>!</span>
+						</div>
+						<div class="mindgraph-title" aria-label="MINDGRAPH">
+							<span aria-hidden="true">M</span><span aria-hidden="true">I</span
+							><span aria-hidden="true">N</span><span aria-hidden="true">D</span
+							><span aria-hidden="true">G</span><span aria-hidden="true">R</span
+							><span aria-hidden="true">A</span><span aria-hidden="true">P</span
+							><span aria-hidden="true">H</span>
+						</div>
+						<div class="mindgraph-beta" aria-label="Beta version">
+							V0.0.1 - COMP 2453
+						</div>
+
+						<div class="entry-actions" id="singleplayerActions">
+							<button
+								class="primary-button title-action"
+								id="newJourneyButton"
+								type="button">
+								start journey
+							</button>
+							<button
+								class="secondary-button title-action"
+								id="resumeJourneyButton"
+								type="button">
+								Resume journey
+							</button>
+						</div>
+						<section
+							class="mindgraph-multiplayer"
+							id="mindgraphMultiplayer"
+							aria-label="Mindgraph multiplayer">
+							<div class="multiplayer-choice" id="multiplayerChoice">
+								<button
+									class="primary-button title-action"
+									id="hostMindgraphButton"
+									type="button">
+									Host multiplayer session
+								</button>
+								<button
+									class="secondary-button title-action"
+									id="joinMindgraphButton"
+									type="button">
+									Join multiplayer session
+								</button>
+							</div>
+							<form class="multiplayer-join" id="multiplayerJoinForm" hidden>
+								<label>
+									<span>Room code</span>
+									<input
+										id="multiplayerCodeInput"
+										maxlength="4"
+										required
+										autocomplete="off"
+										placeholder="ABCD" />
+								</label>
+								<label>
+									<span>Your name</span>
+									<input
+										id="multiplayerNameInput"
+										maxlength="24"
+										required
+										autocomplete="nickname" />
+								</label>
+								<button class="primary-button" type="submit">
+									Join session
+								</button>
+								<button
+									class="secondary-button"
+									id="cancelMultiplayerJoin"
+									type="button">
+									Back
+								</button>
+							</form>
+							<div class="multiplayer-session" id="multiplayerSession" hidden>
+								<div class="session-code">
+									<span>Room code</span>
+									<strong id="multiplayerRoomCode">---- </strong>
+								</div>
+								<div>
+									<p class="eyebrow">Players</p>
+									<ul
+										class="session-player-list"
+										id="multiplayerPlayerList"></ul>
+								</div>
+								<p
+									class="session-status"
+									id="multiplayerStatus"
+									aria-live="polite"></p>
+								<label class="controller-picker" id="controllerPicker" hidden>
+									<span>Controller account</span>
+									<select id="mindgraphControllerSelect"></select>
+								</label>
+								<button
+									class="primary-button"
+									id="startMindgraphSession"
+									type="button"
+									hidden>
+									Start Mindgraph
+								</button>
+							</div>
+						</section>
+					</div>
+				</section>
+
+				<section class="journey-screen" id="journeyScreen" hidden>
+					<div class="journey-status">
+						<div>
+							<p class="eyebrow">Your learning path</p>
+							<h2 id="journeyCode">MG-XXXXXX</h2>
+						</div>
+						<div class="progress-summary">
+							<div>
+								<span>Overall progress</span>
+								<strong id="progressLabel">0%</strong>
+							</div>
+							<div
+								class="progress-track"
+								role="progressbar"
+								aria-label="Mindgraph progress"
+								aria-valuemin="0"
+								aria-valuemax="100"
+								aria-valuenow="0">
+								<span id="progressBar"></span>
+							</div>
+						</div>
+						<aside class="party-suggestions" id="partySuggestions" hidden>
+							<ul id="suggestionList"></ul>
+						</aside>
+					</div>
+					<section class="guest-session-view" id="guestSessionView" hidden>
+						<div class="guest-suggestion-panel" id="guestSuggestionPanel">
+							<p class="eyebrow">Host Display session</p>
+							<h2>Suggest what the host should explore</h2>
+							<p>
+								The host controls the graph. Send a topic, question, or idea and
+								it will appear on their screen.
+							</p>
+							<form id="guestSuggestionForm">
+								<label for="guestSuggestionInput">Your suggestion</label>
+								<textarea
+									id="guestSuggestionInput"
+									rows="3"
+									maxlength="240"
+									required
+									placeholder="Try Day 8 — pipeline hazards…"></textarea>
+								<button class="primary-button" type="submit">
+									Send suggestion
+								</button>
+							</form>
+							<p
+								class="guest-session-status"
+								id="guestSessionStatus"
+								aria-live="polite"></p>
+						</div>
+						<section
+							class="mindgraph-party-question"
+							id="guestPartyQuestion"
+							hidden>
+							<button
+								class="text-button"
+								id="guestReturnGraphButton"
+								type="button"
+								hidden>
+								← Back to the graph
+							</button>
+							<p class="eyebrow" id="guestPartyQuestionNumber">Question 1</p>
+							<h2 id="guestPartyQuestionPrompt"></h2>
+							<section
+								class="mindgraph-bounty-panel"
+								id="mindgraphBountyPanel"
+								aria-label="Active bounties"
+								hidden></section>
+							<div class="answer-grid" id="guestPartyAnswers"></div>
+							<div class="competition-toolbar">
+								<div class="mindgraph-player-stats">
+									<span id="guestPartyScore">0 points</span>
+									<span id="guestPartyCharge">0 charge</span>
+								</div>
+								<button
+									class="secondary-button"
+									id="guestAllInButton"
+									type="button">
+									All In
+								</button>
+								<button
+									class="secondary-button"
+									id="guestPowerupButton"
+									type="button">
+									Powerups
+								</button>
+								<button
+									class="secondary-button"
+									id="guestSkipButton"
+									type="button">
+									Skip
+								</button>
+							</div>
+							<p
+								class="competition-status"
+								id="guestPartyStatus"
+								aria-live="polite"></p>
+						</section>
+					</section>
+
+					<section class="graph-view" id="graphView">
+						<div class="graph-intro">
+							<div>
+								<p class="eyebrow">CHOOSE YOUR DESTINY</p>
+								<h2>THE ARCHITECTURAL MIND</h2>
+							</div>
+							<p>
+								Drag to move. Scroll to zoom. Select a day to expand its topics,
+								where you can choose multiple choice and written questions.
+								Complete them all to unlock the ultimate challenge.
+							</p>
+						</div>
+						<div class="graph-viewport" id="mindgraphCanvas" tabindex="0">
+							<div class="graph-stage" id="graphStage">
+								<svg
+									class="graph-connections"
+									id="graphConnections"
+									aria-hidden="true"></svg>
+								<button class="graph-core" id="graphCore" type="button">
+									<span
+										class="core-half core-half-left"
+										aria-hidden="true"></span>
+									<span
+										class="core-half core-half-right"
+										aria-hidden="true"></span>
+									<span class="core-content">
+										<span>T H E C O R E</span>
+										<strong>COMP-2453</strong>
+										<small>Final Practice</small>
+									</span>
+								</button>
+								<div id="dayNodes"></div>
+								<div id="topicNodes"></div>
+							</div>
+							<div class="graph-controls" aria-label="Graph controls">
+								<button id="zoomOutButton" type="button" aria-label="Zoom out">
+									−
+								</button>
+								<span id="zoomLabel">100%</span>
+								<button id="zoomInButton" type="button" aria-label="Zoom in">
+									+
+								</button>
+								<button id="resetGraphButton" type="button">Reset view</button>
+							</div>
+							<section
+								class="mindgraph-scoreboard"
+								id="mindgraphScoreboard"
+								hidden>
+								<p class="eyebrow">Top 5</p>
+								<ol id="mindgraphScoreList"></ol>
+							</section>
+							<section
+								class="mindgraph-competition"
+								id="mindgraphCompetition"
+								hidden>
+								<div>
+									<span id="hostPartyCharge">0 charge</span>
+									<strong id="hostPartyScore">0 points</strong>
+								</div>
+								<button
+									class="secondary-button"
+									id="hostAllInButton"
+									type="button">
+									All In
+								</button>
+								<button
+									class="secondary-button"
+									id="hostPowerupButton"
+									type="button">
+									Powerups
+								</button>
+							</section>
+							<section class="final-graph-card" id="finalGraphCard" hidden>
+								<p class="eyebrow">All topics complete</p>
+								<h2>Architecture Synthesis</h2>
+								<p>
+									Enter the mixed final practice from the center of the graph.
+								</p>
+								<div>
+									<button
+										class="primary-button"
+										id="beginFinalFromGraph"
+										type="button">
+										Begin final practice
+									</button>
+									<button
+										class="secondary-button"
+										id="closeFinalGraphCard"
+										type="button">
+										Close
+									</button>
+								</div>
+							</section>
+						</div>
+					</section>
+
+					<section class="practice-view" id="practiceView" hidden>
+						<div class="practice-header">
+							<button class="text-button" id="practiceBackButton" type="button">
+								← Back to the graph
+							</button>
+							<div>
+								<p class="eyebrow" id="practiceEyebrow">Topic practice</p>
+								<h2 id="practiceTitle">Topic</h2>
+							</div>
+							<span class="practice-counter" id="practiceCounter">1 / 3</span>
+						</div>
+						<div class="practice-progress">
+							<span id="practiceProgressBar"></span>
+						</div>
+						<article class="question-card" id="questionCard">
+							<div class="question-type" id="questionType">Multiple choice</div>
+							<h3 id="questionPrompt"></h3>
+							<div class="answer-grid" id="answerGrid"></div>
+							<div class="written-wrap" id="writtenWrap" hidden>
+								<label for="writtenAnswer">Your answer</label>
+								<textarea
+									id="writtenAnswer"
+									rows="5"
+									placeholder="Explain the concept in your own words…"></textarea>
+								<p
+									class="semantic-status"
+									id="semanticStatus"
+									aria-live="polite"></p>
+							</div>
+							<div class="hint-box" id="hintBox" hidden>
+								<strong>Hint</strong>
+								<p id="hintText"></p>
+							</div>
+							<div class="feedback-box" id="feedbackBox" hidden>
+								<strong id="feedbackTitle"></strong>
+								<p id="feedbackText"></p>
+							</div>
+							<div class="question-actions">
+								<button class="secondary-button" id="hintButton" type="button">
+									Show hint
+								</button>
+								<button
+									class="primary-button"
+									id="submitAnswerButton"
+									type="button">
+									Check answer
+								</button>
+								<button
+									class="secondary-button"
+									id="skipQuestionButton"
+									type="button">
+									Skip
+								</button>
+								<button
+									class="primary-button"
+									id="nextQuestionButton"
+									type="button"
+									hidden>
+									Continue
+								</button>
+							</div>
+						</article>
+						<section class="advanced-unlock" id="advancedUnlock" hidden>
+							<div>
+								<p class="eyebrow">Concept mastery</p>
+								<h3>Advanced written practice unlocked</h3>
+								<p>
+									Work through 10 two-part, notes-based written questions. Each
+									part is checked as you move forward.
+								</p>
+							</div>
+							<button
+								class="primary-button"
+								id="startAdvancedButton"
+								type="button">
+								Start written practice
+							</button>
+						</section>
+					</section>
+
+					<section class="final-view" id="finalView" hidden>
+						<div class="practice-header">
+							<button class="text-button" id="finalBackButton" type="button">
+								← Back to the graph
+							</button>
+							<div>
+								<p class="eyebrow">Final practice</p>
+								<h2>The Architecture Synthesis</h2>
+							</div>
+							<span class="practice-counter" id="finalCounter">1 / 10</span>
+						</div>
+						<div class="practice-progress">
+							<span id="finalProgressBar"></span>
+						</div>
+						<article class="question-card" id="finalQuestionCard">
+							<div class="question-type" id="finalQuestionType"></div>
+							<h3 id="finalQuestionPrompt"></h3>
+							<div id="finalAnswerArea"></div>
+							<div class="feedback-box" id="finalFeedback" hidden>
+								<strong id="finalFeedbackTitle"></strong>
+								<p id="finalFeedbackText"></p>
+							</div>
+							<div class="question-actions">
+								<button
+									class="primary-button"
+									id="finalSubmitButton"
+									type="button">
+									Check answer
+								</button>
+								<button
+									class="secondary-button"
+									id="skipFinalQuestionButton"
+									type="button">
+									Skip
+								</button>
+								<button
+									class="primary-button"
+									id="finalNextButton"
+									type="button"
+									hidden>
+									Continue
+								</button>
+							</div>
+						</article>
+						<section class="final-results" id="finalResults" hidden>
+							<p class="eyebrow">Final practice complete</p>
+							<div class="result-score">
+								<strong id="finalScore">0%</strong>
+							</div>
+							<h2 id="finalResultTitle">Architecture synthesis complete</h2>
+							<p id="finalResultText"></p>
+							<div class="entry-actions">
+								<button
+									class="primary-button"
+									id="retryFinalButton"
+									type="button">
+									Retry final practice
+								</button>
+								<button
+									class="secondary-button"
+									id="returnGraphButton"
+									type="button">
+									Return to graph
+								</button>
+							</div>
+						</section>
+					</section>
+				</section>
+			</main>
+		</div>
+
+		<dialog class="mindgraph-dialog" id="resumeDialog">
+			<form method="dialog" id="resumeForm">
+				<p class="eyebrow">Return to your path</p>
+				<h2>Resume a journey</h2>
+				<label>
+					<span>Journey code</span>
+					<input
+						id="resumeCodeInput"
+						maxlength="12"
+						required
+						autocomplete="off"
+						placeholder="MG-XXXXXX" />
+				</label>
+				<p class="dialog-error" id="resumeError" role="alert"></p>
+				<div class="dialog-actions">
+					<button
+						class="secondary-button"
+						type="button"
+						data-close-dialog="resumeDialog">
+						Cancel
+					</button>
+					<button class="primary-button" value="default">Resume journey</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog
+			class="mindgraph-dialog mindgraph-powerups-dialog"
+			id="mindgraphPowerupsDialog">
+			<form method="dialog">
+				<p class="eyebrow">Competition powerups</p>
+				<h2>Use a powerup</h2>
+				<div class="powerup-grid">
+					<button type="button" data-mindgraph-powerup="captcha">Captcha · 50</button>
+					<button type="button" data-mindgraph-powerup="icey">Icey · 5 / player</button>
+					<button type="button" data-mindgraph-powerup="split">Split · 10</button>
+					<button type="button" data-mindgraph-powerup="shield">
+						Shield · 10
+					</button>
+					<button type="button" data-mindgraph-powerup="scramble">Scramble · 15</button>
+					<button type="button" data-mindgraph-powerup="ghost">Ghost · 5</button>
+					<button type="button" data-mindgraph-powerup="streak-bonus">
+						Streak Bonus · 10
+					</button>
+					<button type="button" data-mindgraph-powerup="streak-keeper">
+						Streak Keeper · 20
+					</button>
+					<button type="button" data-mindgraph-powerup="charge-drain">Charge Drainer · 15</button>
+					<button type="button" data-mindgraph-powerup="thief">Thief · 2 / point</button>
+					<button type="button" data-mindgraph-powerup="top-thief">
+						Top Thief · 30
+					</button>
+					<button type="button" data-mindgraph-powerup="switch">Switch · 20</button>
+					<button type="button" data-mindgraph-powerup="bounty">Bounty · 10 / 20 / 50</button>
+					<button type="button" data-mindgraph-powerup="jinx">Jinx · 20</button>
+					<button type="button" data-mindgraph-powerup="copycat">Copycat · 15</button>
+					<button type="button" data-mindgraph-powerup="reveal-players">Reveal Players · 10</button>
+				</div>
+				<p class="dialog-error" id="mindgraphPowerupStatus" role="status"></p>
+				<div class="dialog-actions">
+					<button class="secondary-button" value="close">Close</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog
+			class="mindgraph-dialog mindgraph-powerup-target-dialog"
+			id="mindgraphPowerupTargetDialog"
+			aria-labelledby="mindgraphPowerupTargetTitle">
+			<form method="dialog">
+				<p class="eyebrow">Competition powerups</p>
+				<h2 id="mindgraphPowerupTargetTitle">Choose a player</h2>
+				<div id="mindgraphPowerupTargetChoices"></div>
+				<div id="mindgraphThiefAmount" hidden>
+					<label for="mindgraphThiefPoints">Points to steal</label>
+					<input id="mindgraphThiefPoints" type="number" min="1" value="1" />
+					<p id="mindgraphThiefLimit"></p>
+					<p id="mindgraphThiefCost" aria-live="polite"></p>
+				</div>
+				<div id="mindgraphBountyOptions" hidden>
+					<p>Predict the selected player's result</p>
+					<label><input type="radio" name="mindgraphBountyPrediction" value="correct" checked /> Will be correct</label>
+					<label><input type="radio" name="mindgraphBountyPrediction" value="wrong" /> Will be wrong</label>
+					<p>Starting charge bet</p>
+					<label><input type="radio" name="mindgraphBountyStake" value="10" checked /> 10 charges</label>
+					<label><input type="radio" name="mindgraphBountyStake" value="20" /> 20 charges</label>
+					<label><input type="radio" name="mindgraphBountyStake" value="50" /> 50 charges</label>
+				</div>
+				<p class="dialog-error" id="mindgraphPowerupTargetStatus" role="status"></p>
+				<div class="dialog-actions">
+					<button class="secondary-button" type="submit" value="cancel">Cancel</button>
+					<button class="primary-button" id="mindgraphPowerupTargetConfirm" type="button">Use powerup</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog
+			class="mindgraph-dialog mindgraph-captcha-dialog"
+			id="mindgraphCaptchaDialog"
+			aria-labelledby="mindgraphCaptchaTitle">
+			<form method="dialog">
+				<h2 id="mindgraphCaptchaTitle">Captcha</h2>
+				<p id="mindgraphCaptchaPrompt"></p>
+				<p id="mindgraphCaptchaTimer" role="timer" hidden></p>
+				<div id="mindgraphCaptchaGrid" aria-label="Captcha puzzle tiles"></div>
+				<p id="mindgraphCaptchaStatus" role="status" aria-live="polite"></p>
+				<button class="primary-button" id="mindgraphCaptchaVerify" type="button">Verify</button>
+			</form>
+		</dialog>
+
+		<dialog class="mindgraph-dialog" id="leaveQuizDialog">
+			<form method="dialog">
+				<p class="eyebrow">Leave this quiz?</p>
+				<h2>Return to the graph</h2>
+				<p>All progress on this quiz will be lost.</p>
+				<div class="dialog-actions">
+					<button
+						class="secondary-button"
+						id="cancelLeaveQuizButton"
+						type="button">
+						Stay in quiz
+					</button>
+					<button
+						class="primary-button"
+						id="confirmLeaveQuizButton"
+						type="button">
+						Return to graph
+					</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog class="mindgraph-dialog save-dialog" id="saveDialog">
+			<form method="dialog">
+				<p class="eyebrow">Journey saved</p>
+				<h2 id="saveDialogTitle">Your path is safe</h2>
+				<p>
+					Return with this journey code:
+					<strong id="saveDialogCode">MG-XXXXXX</strong>
+				</p>
+				<div class="dialog-actions">
+					<button class="primary-button" value="default">Done</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog
+			class="mindgraph-dialog quiz-insights-dialog"
+			id="topicInsightsDialog"
+			aria-labelledby="topicInsightsTitle">
+			<p class="eyebrow">Topic debrief</p>
+			<h2 id="topicInsightsTitle">Topic results</h2>
+			<p class="insights-summary" id="topicInsightsSummary"></p>
+			<div class="insights-columns">
+				<section>
+					<h3 id="topicInsightsBestHeading">Best understood</h3>
+					<ul id="topicInsightsBest"></ul>
+				</section>
+				<section>
+					<h3 id="topicInsightsReviewHeading">Needs practice</h3>
+					<ul id="topicInsightsReview"></ul>
+				</section>
+			</div>
+			<div class="dialog-actions">
+				<button
+					class="primary-button"
+					type="button"
+					data-close-dialog="topicInsightsDialog">
+					Continue
+				</button>
+			</div>
+		</dialog>
+
+		<div
+			class="mindgraph-competition-announcement"
+			id="mindgraphCompetitionAnnouncement"
+			role="status"
+			aria-live="polite"
+			hidden></div>
+		<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	</body>
+</html>

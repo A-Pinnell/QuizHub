@@ -86,7 +86,7 @@
 				document.documentElement.classList.add("native-app");
 			}
 		</script>
-		<link rel="stylesheet" href="css/title.css?v=course-label-data" />
+		<link rel="stylesheet" href="css/title.css?v=mindgraph-v3" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/offline-app.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
@@ -102,7 +102,7 @@
 		<script src="./js/party-config.js?v=nethub-d1-v1" defer></script>
 		<script src="./js/mixed-study.js" defer></script>
 		<script src="./js/party-client.js" defer></script>
-		<script src="./js/index.js?v=archived-lobby-toggle-v1" defer></script>
+		<script src="./js/index.js?v=mindgraph-v3" defer></script>
 		<script
 			src="./js/net-hub-storage.js?v=user-made-remove-music"
 			defer></script>
@@ -254,7 +254,7 @@
 							><span class="stem-letter">b</span
 							><span class="stem-letter">!</span>
 						</h1>
-						<div class="tagline">Version 3.3.2</div>
+						<div class="tagline">Version 3.4.0</div>
 						<a
 							class="textbook-library-link"
 							id="textbookLibraryLink"
@@ -280,26 +280,34 @@
 					<div class="menu-viewport">
 						<div class="menu-track" id="menuTrack">
 							<section class="menu" aria-label="Quiz courses page 1">
-								<button
-									class="card course-card"
-									data-course="CompArch"
-									data-label="false"
-									data-label-content="UPDATED!">
-									<div class="card-content">
-										<h2>COMP-2453</h2>
-										<p>Intro Comp Arch</p>
-									</div>
-								</button>
-								<button
-									class="card course-card"
-									data-course="CloudComp"
-									data-label="false"
-									data-label-content="UPDATED!">
-									<div class="card-content">
-										<h2>COMP-4312</h2>
-										<p>Cloud Computing</p>
-									</div>
-								</button>
+								<div class="course-card-stack">
+									<button
+										class="card course-card"
+										data-course="CompArch"
+										data-label="false"
+										data-label-content="UPDATED!">
+										<div class="card-content">
+											<h2>COMP-2453</h2>
+											<p>Intro Comp Arch</p>
+										</div>
+									</button>
+									<button
+										class="mindgraph-launch"
+										id="mindgraphLaunch"
+										type="button"
+										aria-label="Launch The Mindgraph">
+										<span class="mindgraph-launch-mark" aria-hidden="true"
+											>M</span
+										>
+										<span>
+											<strong>MINDGRAPH</strong>
+											<small>A New Experience</small>
+										</span>
+										<span class="mindgraph-launch-arrow" aria-hidden="true"
+											>→</span
+										>
+									</button>
+								</div>
 							</section>
 							<section class="menu" aria-label="Quiz courses page 2">
 								<button
@@ -908,6 +916,13 @@
 						data-course="SoftEngi">
 						<h3>COMP-3415</h3>
 						<span>Software Engineering</span>
+					</button>
+					<button
+						class="archived-course-card"
+						type="button"
+						data-course="CloudComp">
+						<h3>COMP-4312</h3>
+						<span>Cloud Computing</span>
 					</button>
 				</div>
 			</div>

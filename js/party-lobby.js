@@ -437,7 +437,7 @@
     competitionModeInput.disabled=!canEdit||!room.hostDisplay||!compatible;
     competitionModeHint.textContent=compatible
       ?"All-in wagers and charge-based powerups for standard A–D quizzes."
-      :"Unavailable for procedural Binary and Hexadecimal quizzes.";
+      :"Unavailable for procedural quizzes and The Mindgraph.";
     optionsHint.textContent=canEdit
       ?"The host controls these settings for everyone."
       :"Only the host can change these settings.";

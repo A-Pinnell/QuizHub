@@ -7,10 +7,11 @@ const assert = require("node:assert/strict");
 const WebSocket = require("ws");
 
 function waitForMessage(socket, type, predicate = () => true, timeoutMs = 3000) {
+  const caller = new Error().stack.split("\n").slice(2, 5).join("\n");
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       socket.off("message", onMessage);
-      reject(new Error(`Timed out waiting for ${type}.`));
+      reject(new Error(`Timed out waiting for ${type} from:\n${caller}`));
     }, timeoutMs);
     function onMessage(data) {
       const message = JSON.parse(data.toString());
@@ -82,7 +83,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
       code: hostedRoom.room.code,
       player: { name: `${category} Guest`, color: "#0000ff" }
     });
-    await joinedPromise;
+    const joinedRoom = await joinedPromise;
 
     const hostLaunchPromise = waitForMessage(quizHost, "launch");
     const guestLaunchPromise = waitForMessage(quizGuest, "launch");
@@ -111,6 +112,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   await verifyPartyQuizLaunch("CompArch", "quiz3");
   await verifyPartyQuizLaunch("CompArch", "quiz4");
   await verifyPartyQuizLaunch("CompArch", "finalExam");
+  await verifyPartyQuizLaunch("Mindgraph", "session");
   await verifyPartyQuizLaunch("CloudComp", "test1");
   await verifyPartyQuizLaunch("CloudComp", "quiz3");
   await verifyPartyQuizLaunch("CloudComp", "quiz4");
@@ -123,6 +125,422 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     `nethub_${netHubQuizId.replaceAll("-", "")}`,
     netHubQuizId
   );
+
+  const mindgraphHost = await connect();
+  const mindgraphHostedPromise = waitForMessage(mindgraphHost, "hosted");
+  send(mindgraphHost, {
+    type: "host",
+    capacity: 10,
+    hostDisplay: true,
+    mindgraph: true,
+    player: { name: "Mindgraph Host", color: "#59e5ff" }
+  });
+  const mindgraphHosted = await mindgraphHostedPromise;
+  assert.equal(mindgraphHosted.room.hostDisplay, true);
+  assert.equal(mindgraphHosted.room.mindgraphMode, true);
+
+  const mindgraphGuest = await connect();
+  const mindgraphJoinedPromise = waitForMessage(mindgraphGuest, "joined");
+  send(mindgraphGuest, {
+    type: "join",
+    code: mindgraphHosted.room.code,
+    player: { name: "Mindgraph Guest", color: "#a78bfa" }
+  });
+  const mindgraphJoined = await mindgraphJoinedPromise;
+
+  const suggestionPromise = waitForMessage(
+    mindgraphHost,
+    "room-state",
+    (message) => message.room.mindgraphSuggestions?.some(
+      (suggestion) => suggestion.playerId === mindgraphJoined.playerId &&
+        suggestion.text === "Please explore Day 7 virtual memory."
+    )
+  );
+  send(mindgraphGuest, {
+    type: "mindgraph-suggestion",
+    code: mindgraphHosted.room.code,
+    text: "Please explore Day 7 virtual memory."
+  });
+  const suggestionRoom = await suggestionPromise;
+  assert.equal(
+    suggestionRoom.room.mindgraphSuggestions.find(
+      (suggestion) => suggestion.playerId === mindgraphJoined.playerId
+    ).playerName,
+    "Mindgraph Guest"
+  );
+
+  const controllerPromise = waitForMessage(
+    mindgraphHost,
+    "room-state",
+    (message) => message.room.hostDisplayPlayerId === mindgraphJoined.playerId
+  );
+  send(mindgraphHost, {
+    type: "host-display-options",
+    code: mindgraphHosted.room.code,
+    enabled: true,
+    playerId: mindgraphJoined.playerId
+  });
+  const controllerRoom = await controllerPromise;
+  assert.equal(controllerRoom.room.hostDisplayPlayerId, mindgraphJoined.playerId);
+
+  const noneControllerPromise = waitForMessage(
+    mindgraphHost,
+    "room-state",
+    (message) => message.room.hostDisplay === true &&
+      message.room.hostDisplayPlayerId === null
+  );
+  send(mindgraphHost, {
+    type: "host-display-options",
+    code: mindgraphHosted.room.code,
+    enabled: true,
+    playerId: ""
+  });
+  const noneControllerRoom = await noneControllerPromise;
+  assert.equal(noneControllerRoom.room.hostDisplay, true);
+
+  const restoreControllerPromise = waitForMessage(
+    mindgraphHost,
+    "room-state",
+    (message) => message.room.hostDisplay === true &&
+      message.room.hostDisplayPlayerId === mindgraphJoined.playerId
+  );
+  send(mindgraphHost, {
+    type: "host-display-options",
+    code: mindgraphHosted.room.code,
+    enabled: true,
+    playerId: mindgraphJoined.playerId
+  });
+  await restoreControllerPromise;
+
+  const mindgraphLaunchPromise = waitForMessage(
+    mindgraphHost,
+    "launch",
+    (message) => message.category === "Mindgraph" && message.quiz === "session"
+  );
+  send(mindgraphHost, {
+    type: "launch",
+    code: mindgraphHosted.room.code,
+    category: "Mindgraph",
+    quiz: "session"
+  });
+  await mindgraphLaunchPromise;
+
+  const hostMindgraphState = waitForMessage(
+    mindgraphHost,
+    "room-state",
+    (message) => message.room.mindgraphState?.updatedByPlayerId === mindgraphJoined.playerId
+  );
+  const controllerMindgraphState = waitForMessage(
+    mindgraphGuest,
+    "room-state",
+    (message) => message.room.mindgraphState?.updatedByPlayerId === mindgraphJoined.playerId
+  );
+  send(mindgraphGuest, {
+    type: "mindgraph-state",
+    code: mindgraphHosted.room.code,
+    state: {
+      view: "graph",
+      dayId: "day-7",
+      topicId: null,
+      mode: "multiple-choice",
+      questionIndex: 0,
+      finalIndex: 0
+    }
+  });
+  const [hostMindgraphStateMessage, controllerMindgraphStateMessage] = await Promise.all([
+    hostMindgraphState,
+    controllerMindgraphState
+  ]);
+  for (const message of [hostMindgraphStateMessage, controllerMindgraphStateMessage]) {
+    assert.equal(message.room.mindgraphState.dayId, "day-7");
+    assert.equal(message.room.mindgraphState.updatedByPlayerId, mindgraphJoined.playerId);
+  }
+
+  const questionPromise = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.topicId === "os-role"
+  );
+  send(mindgraphGuest, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 0,
+    prompt: "What is the operating system's primary role?",
+    answers: ["Manage hardware", "Compile programs", "Replace hardware", "Store source"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  assert.equal((await questionPromise).topicQuestionIndex, 0);
+
+  const chargePromise = waitForMessage(
+    mindgraphGuest,
+    "room-state",
+    (message) => message.room.players.find(
+      (player) => player.id === mindgraphJoined.playerId
+    )?.competitionCharge === 20
+  );
+  send(mindgraphHost, {
+    type: "dev-set-competition-charge",
+    code: mindgraphHosted.room.code,
+    charge: 20,
+    allPlayers: true
+  });
+  await chargePromise;
+
+  const powerupPromise = waitForMessage(
+    mindgraphGuest,
+    "powerup-applied",
+    (message) => message.powerup === "shield"
+  );
+  const powerupErrorPromise = waitForMessage(mindgraphGuest, "error").then((error) => {
+    throw new Error(error.message);
+  });
+  send(mindgraphGuest, {
+    type: "competition-powerup",
+    code: mindgraphHosted.room.code,
+    powerup: "shield"
+  });
+  await Promise.race([powerupPromise, powerupErrorPromise]);
+
+  const splitPromise = waitForMessage(
+    mindgraphGuest,
+    "powerup-applied",
+    (message) => message.powerup === "split"
+  );
+  send(mindgraphGuest, {
+    type: "competition-powerup",
+    code: mindgraphHosted.room.code,
+    powerup: "split"
+  });
+  const splitApplied = await splitPromise;
+  assert.equal(splitApplied.removedAnswers.length, 2);
+  assert.equal(splitApplied.removedAnswers.includes(0), false);
+
+  const answerPromise = waitForMessage(
+    mindgraphGuest,
+    "reveal",
+    (message) => message.answers?.some(
+      (entry) => entry.playerId === mindgraphJoined.playerId && entry.correct
+    )
+  );
+  const answerFeedbackPromise = waitForMessage(mindgraphGuest, "answer-confirmed");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 0,
+    answerIndex: 0
+  });
+  const [revealed, answerFeedback] = await Promise.all([
+    answerPromise,
+    answerFeedbackPromise
+  ]);
+  assert.equal(answerFeedback.correct, true);
+  assert.equal(answerFeedback.correctIndex, 0);
+  assert.equal(revealed.answers.find(
+    (entry) => entry.playerId === mindgraphJoined.playerId
+  ).pointsEarned, 1);
+
+  const hostNextQuestion = waitForMessage(mindgraphHost, "mindgraph-next");
+  const guestNextQuestion = waitForMessage(mindgraphGuest, "mindgraph-next");
+  send(mindgraphHost, {
+    type: "mindgraph-next",
+    code: mindgraphHosted.room.code,
+    questionNumber: 0
+  });
+  await Promise.all([hostNextQuestion, guestNextQuestion]);
+
+  const nextQuestionPromise = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 1
+  );
+  send(mindgraphHost, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 1,
+    prompt: "What is another operating-system responsibility?",
+    answers: ["Manage memory", "Replace users", "Compile all code", "Remove hardware"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  assert.equal((await nextQuestionPromise).topicQuestionIndex, 1);
+  const answerAfterSplitReset = waitForMessage(mindgraphGuest, "answer-confirmed");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 1,
+    answerIndex: splitApplied.removedAnswers[0]
+  });
+  assert.equal((await answerAfterSplitReset).correct, false);
+
+  const secondHostNext = waitForMessage(mindgraphHost, "mindgraph-next");
+  const secondGuestNext = waitForMessage(mindgraphGuest, "mindgraph-next");
+  send(mindgraphHost, {
+    type: "mindgraph-next",
+    code: mindgraphHosted.room.code,
+    questionNumber: 1
+  });
+  await Promise.all([secondHostNext, secondGuestNext]);
+  const thirdQuestion = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 2
+  );
+  send(mindgraphHost, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 2,
+    prompt: "What does virtual memory provide?",
+    answers: ["An abstraction of physical memory", "A faster ALU", "More registers", "A new instruction set"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  await thirdQuestion;
+  const skippedAnswerConfirmation = waitForMessage(
+    mindgraphGuest,
+    "answer-confirmed"
+  );
+  const skippedAnswerReveal = waitForMessage(mindgraphGuest, "reveal");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 2,
+    answerIndex: null
+  });
+  const [skipConfirmation, skipReveal] = await Promise.all([
+    skippedAnswerConfirmation,
+    skippedAnswerReveal
+  ]);
+  assert.equal(skipConfirmation.correct, false);
+  const playerSkippedAnswer = skipReveal.answers.find(
+    (entry) => entry.playerId === mindgraphJoined.playerId
+  );
+  assert.equal(playerSkippedAnswer.selectedIndex, null);
+  assert.equal(playerSkippedAnswer.pointsEarned, 0);
+
+  const fourthHostNext = waitForMessage(mindgraphHost, "mindgraph-next");
+  const fourthGuestNext = waitForMessage(mindgraphGuest, "mindgraph-next");
+  send(mindgraphHost, {
+    type: "mindgraph-next",
+    code: mindgraphHosted.room.code,
+    questionNumber: 2
+  });
+  await Promise.all([fourthHostNext, fourthGuestNext]);
+  const fourthQuestion = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 3
+  );
+  send(mindgraphHost, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 3,
+    prompt: "What is an operating system?",
+    answers: ["System software", "A compiler only", "A CPU register", "A network cable"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  await fourthQuestion;
+  const hostGraphReturn = waitForMessage(mindgraphHost, "mindgraph-graph-return");
+  const guestGraphReturn = waitForMessage(mindgraphGuest, "mindgraph-graph-return");
+  const hostSkipReveal = waitForMessage(mindgraphHost, "reveal");
+  const guestSkipReveal = waitForMessage(mindgraphGuest, "reveal");
+  send(mindgraphHost, {
+    type: "skip-question",
+    code: mindgraphHosted.room.code,
+    questionNumber: 3
+  });
+  const [hostSkip, guestSkip] = await Promise.all([
+    hostSkipReveal,
+    guestSkipReveal
+  ]);
+  assert.equal(hostSkip.answers.find(
+    (entry) => entry.playerId === mindgraphJoined.playerId
+  ).pointsEarned, 0);
+  send(mindgraphHost, {
+    type: "mindgraph-return-to-graph",
+    code: mindgraphHosted.room.code,
+    questionNumber: 3,
+    topicComplete: false
+  });
+  const graphReturnMessages = await Promise.all([hostGraphReturn, guestGraphReturn]);
+  assert.equal(graphReturnMessages.every((message) => !message.topicComplete), true);
+
+  const writtenQuestionPromise = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 4
+  );
+  send(mindgraphGuest, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 0,
+    partType: "written",
+    partIndex: 0,
+    prompt: "Explain register renaming.",
+    writtenPart: {
+      answer: "Register renaming removes false register dependencies.",
+      keywords: ["register", "renaming", "false", "dependencies"]
+    },
+    answers: ["Full credit", "Partial credit", "Limited credit", "No credit"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  const writtenQuestion = await writtenQuestionPromise;
+  assert.equal(writtenQuestion.partType, "written");
+  assert.equal(writtenQuestion.partIndex, 0);
+
+  const writtenAnswerConfirmation = waitForMessage(
+    mindgraphGuest,
+    "answer-confirmed"
+  );
+  const writtenRevealPromise = waitForMessage(mindgraphGuest, "reveal");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4,
+    answerIndex: 0,
+    writtenResponse: "Register renaming removes false register dependencies."
+  });
+  const [writtenConfirmation, writtenReveal] = await Promise.all([
+    writtenAnswerConfirmation,
+    writtenRevealPromise
+  ]);
+  assert.equal(writtenConfirmation.correct, true);
+  const writtenPlayerAnswer = writtenReveal.answers.find(
+    (entry) => entry.playerId === mindgraphJoined.playerId
+  );
+  assert.equal(writtenPlayerAnswer.writtenPoints, 3);
+  assert.equal(
+    writtenPlayerAnswer.writtenResponse,
+    "Register renaming removes false register dependencies."
+  );
+
+  const writtenGraphReturn = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-graph-return"
+  );
+  send(mindgraphGuest, {
+    type: "mindgraph-return-to-graph",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4,
+    topicComplete: true,
+    topicId: "os-role",
+    mode: "advanced"
+  });
+  assert.equal((await writtenGraphReturn).mode, "advanced");
+  mindgraphHost.close();
+  mindgraphGuest.close();
 
   const host = await connect();
   const missingRoomError = waitForMessage(host, "error");
