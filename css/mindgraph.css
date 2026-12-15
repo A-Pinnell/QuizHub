@@ -2870,6 +2870,7 @@ body.mindgraph-complete {
 	color: var(--ink);
 	background: var(--panel);
 	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+	animation: mindgraph-party-dialog-enter 110ms ease-out both;
 }
 
 .mindgraph-party-dialog::backdrop {
@@ -2893,6 +2894,24 @@ body.mindgraph-complete {
 
 .mindgraph-party-dialog-heading h2 {
 	margin: 0;
+}
+
+@keyframes mindgraph-party-dialog-enter {
+	from {
+		opacity: 0;
+		transform: translateY(6px) scale(0.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mindgraph-party-dialog {
+		animation: none;
+	}
 }
 
 .mindgraph-player-quiz .guest-session-view {

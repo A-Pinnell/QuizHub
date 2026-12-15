@@ -329,6 +329,7 @@
 			partyHost = false;
 			partyController = false;
 			partySessionStarted = false;
+			partyUsesCurrentJourney = false;
 			partyQuizActive = false;
 			partyQuestionNumber = -1;
 			partyQuestionAnswered = false;
@@ -421,7 +422,6 @@
 		multiplayerStatus: document.getElementById("multiplayerStatus"),
 		startMindgraphSession: document.getElementById("startMindgraphSession"),
 		invitePlayersButton: document.getElementById("invitePlayersButton"),
-		joinGraphSessionButton: document.getElementById("joinGraphSessionButton"),
 		multiplayerHome: document.getElementById("mindgraphMultiplayerHome"),
 		multiplayerSection: document.getElementById("mindgraphMultiplayer"),
 		graphPartyDialog: document.getElementById("graphPartyDialog"),
@@ -639,6 +639,7 @@
 	let appearSoundTimer = null;
 	let partyConnectionInitialized = false;
 	let partySessionStarted = false;
+	let partyUsesCurrentJourney = false;
 	let partyQuestion = null;
 	let partyQuizActive = false;
 	let partyQuestionNumber = -1;
@@ -2862,11 +2863,16 @@
 					partyRoomSnapshot?.hostDisplayPlayerId === partyPlayerId;
 				syncPartyPermissions();
 				if (partyHost || partyController) {
-					startJourney(
-						normalizeJourney({
-							id: `MG-${partyRoomCode || "PARTY"}`,
-						}),
-					);
+					if (partyUsesCurrentJourney && currentJourney) {
+						syncPartyState("graph");
+						syncPartyProgress();
+					} else {
+						startJourney(
+							normalizeJourney({
+								id: `MG-${partyRoomCode || "PARTY"}`,
+							}),
+						);
+					}
 				} else {
 					startGuestSession();
 				}
@@ -3537,7 +3543,7 @@
 			room.players.length >= room.capacity
 				? "This session is full."
 				: `Share code ${room.code} to invite players (${room.players.length} of ${room.capacity} connected).`;
-		elements.startMindgraphSession.hidden = !partyHost;
+		elements.startMindgraphSession.hidden = !partyHost || partySessionStarted;
 		elements.startMindgraphSession.disabled = room.players.length < 1;
 		elements.controllerPicker.hidden = !partyHost;
 		const controller =
@@ -3969,8 +3975,15 @@
 	async function hostMindgraphSession() {
 		if (!window.QuizHubPartyClient) {
 			showToast("The multiplayer connection is unavailable.");
-			elements.singleplayerActions.hidden = false;
-			elements.multiplayerChoice.hidden = false;
+			if (partyUsesCurrentJourney) {
+				partyUsesCurrentJourney = false;
+				elements.multiplayerChoice.hidden = false;
+				elements.multiplayerJoinForm.hidden = true;
+				elements.multiplayerSession.hidden = true;
+			} else {
+				elements.singleplayerActions.hidden = false;
+				elements.multiplayerChoice.hidden = false;
+			}
 			return;
 		}
 		partyMode = true;
@@ -3987,55 +4000,56 @@
 			});
 		} catch (error) {
 			showToast(error.message);
+			const keepCurrentJourney = partyUsesCurrentJourney;
 			partyConnection?.close();
 			partyConnection = null;
 			partyConnectionInitialized = false;
 			partyMode = false;
 			partyHost = false;
+			partyUsesCurrentJourney = false;
 			partyRoomCode = "";
 			partyPlayerId = "";
 			elements.partyPill.hidden = true;
-			elements.singleplayerActions.hidden = false;
-			elements.multiplayerChoice.hidden = false;
+			if (keepCurrentJourney) {
+				elements.multiplayerChoice.hidden = false;
+				elements.multiplayerJoinForm.hidden = true;
+			} else {
+				elements.singleplayerActions.hidden = false;
+				elements.multiplayerChoice.hidden = false;
+			}
 			elements.multiplayerSession.hidden = true;
-			startTitleMusic();
+			if (keepCurrentJourney) startGraphMusic();
+			else startTitleMusic();
 		}
 	}
 
 	function openGraphInviteLobby() {
-		if (partyMode) {
-			showToast(
-				partyHost
-					? `Share room code ${partyRoomCode} to invite players.`
-					: "Only the host can invite players to this session.",
-			);
+		if (partyMode && !partyHost) {
+			showToast("Only the host can invite players to this session.");
 			return;
 		}
-		stopGraphMusic();
-		elements.journeyScreen.hidden = true;
-		elements.entryScreen.hidden = false;
-		elements.singleplayerActions.hidden = true;
-		elements.multiplayerChoice.hidden = true;
-		elements.multiplayerJoinForm.hidden = true;
-		elements.multiplayerSession.hidden = true;
-		updateMindgraphBack();
-		animateMindgraphView(elements.entryScreen);
-		void hostMindgraphSession();
+		openGraphPartyDialog();
+		if (!partyMode) {
+			partyUsesCurrentJourney = true;
+			void hostMindgraphSession();
+		}
 	}
 
-	function openGraphJoinDialog() {
+	function openGraphPartyDialog() {
 		if (!partyMode) {
 			elements.multiplayerChoice.hidden = true;
-			elements.multiplayerJoinForm.hidden = false;
-			elements.multiplayerSession.hidden = true;
-			elements.multiplayerStatus.textContent = "";
+			elements.multiplayerJoinForm.hidden = true;
+			elements.multiplayerSession.hidden = false;
+			elements.startMindgraphSession.hidden = true;
+			elements.multiplayerStatus.textContent =
+				"Creating a room for your current journey…";
 		}
 		elements.graphPartyDialogTitle.textContent = partyMode
 			? "Mindgraph session"
-			: "Join a session";
+			: "Invite players";
 		elements.graphPartyDialogContent.append(elements.multiplayerSection);
 		elements.graphPartyDialog.showModal();
-		if (!partyMode) elements.multiplayerCodeInput.focus();
+		playMindgraphSound("popupOpen");
 	}
 
 	async function joinMindgraphSession(event) {
@@ -4314,7 +4328,6 @@
 	updateMindgraphAudioControls();
 	updateMindgraphGoldStars();
 	elements.invitePlayersButton.addEventListener("click", openGraphInviteLobby);
-	elements.joinGraphSessionButton.addEventListener("click", openGraphJoinDialog);
 	elements.closeGraphPartyDialogButton.addEventListener("click", () => {
 		elements.graphPartyDialog.close();
 	});
@@ -4325,6 +4338,17 @@
 		.getElementById("hostMindgraphButton")
 		.addEventListener("click", () => {
 			playMindgraphSound("popupOpen");
+			partyUsesCurrentJourney =
+				elements.graphPartyDialog.open &&
+				!elements.journeyScreen.hidden &&
+				!elements.graphView.hidden;
+			if (partyUsesCurrentJourney) {
+				elements.multiplayerChoice.hidden = true;
+				elements.multiplayerSession.hidden = false;
+				elements.startMindgraphSession.hidden = true;
+				elements.multiplayerStatus.textContent =
+					"Creating a room for your current journey…";
+			}
 			elements.singleplayerActions.hidden = true;
 			elements.multiplayerChoice.hidden = true;
 			void hostMindgraphSession();

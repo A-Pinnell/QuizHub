@@ -488,26 +488,6 @@ test("Mindgraph multiplayer uses a dedicated main-menu session flow", () => {
 	assert.match(mindgraphScript, /classList\.toggle\("completed"/);
 });
 
-test("joining Mindgraph from the graph opens a party dialog over the journey", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-
-	assert.match(mindgraphHtml, /id="joinGraphSessionButton"/);
-	assert.match(mindgraphHtml, /<dialog[\s\S]*id="graphPartyDialog"/);
-	assert.match(
-		mindgraphScript,
-		/joinGraphSessionButton\.addEventListener\("click", openGraphJoinDialog\)/,
-	);
-	assert.match(
-		mindgraphScript,
-		/function openGraphJoinDialog\(\)[\s\S]*graphPartyDialog\.showModal\(\)/,
-	);
-	assert.match(
-		mindgraphScript,
-		/graphPartyDialog\.addEventListener\("close"[\s\S]*multiplayerHome\.append\(elements\.multiplayerSection\)/,
-	);
-});
-
 test("Mindgraph multiplayer shuffles answers per player and wires every Competition powerup", () => {
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
@@ -684,9 +664,30 @@ test("the graph menu can host an invite lobby and the title screen shows earned 
 		mindgraphHtml,
 		/id="invitePlayersButton"[\s\S]*?>\s*Invite players/,
 	);
+	assert.doesNotMatch(mindgraphHtml, /id="joinGraphSessionButton"/);
 	assert.match(
 		mindgraphScript,
-		/function openGraphInviteLobby\(\)[\s\S]*?hostMindgraphSession\(\)/,
+		/function openGraphInviteLobby\(\)[\s\S]*openGraphPartyDialog\(\)[\s\S]*partyUsesCurrentJourney = true;[\s\S]*hostMindgraphSession\(\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/invitePlayersButton\.addEventListener\("click", openGraphInviteLobby\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function openGraphPartyDialog\(\)[\s\S]*graphPartyDialog\.showModal\(\)/,
+	);
+	assert.match(
+		fs.readFileSync("css/mindgraph.css", "utf8"),
+		/\.mindgraph-party-dialog\s*\{[^}]*animation: mindgraph-party-dialog-enter 110ms/,
+	);
+	const graphInviteFlow = mindgraphScript.match(
+		/function openGraphInviteLobby\(\)[\s\S]*?\n\t\}/,
+	)[0];
+	assert.doesNotMatch(graphInviteFlow, /journeyScreen\.hidden = true/);
+	assert.match(
+		mindgraphScript,
+		/partyUsesCurrentJourney && currentJourney[\s\S]*syncPartyState\("graph"\);[\s\S]*syncPartyProgress\(\)/,
 	);
 	assert.match(mindgraphHtml, /id="mindgraphGoldStars"/);
 	assert.match(mindgraphScript, /const goldStarsCookie = "quizHubMindgraphGoldStars"/);
