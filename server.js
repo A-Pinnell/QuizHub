@@ -2689,11 +2689,15 @@ function handleMessage(socket, rawMessage) {
         revealRoomAnswers(room);
         break;
       }
-      if (message.answerIndex !== null &&
+      const writtenResponseQuestion =
+        room.question.partType === "written" &&
+        typeof message.writtenResponse === "string";
+      if (!writtenResponseQuestion && message.answerIndex !== null &&
           (!Number.isInteger(message.answerIndex) || !room.question.answerOrder.includes(message.answerIndex))) {
         return sendError(socket, "Choose one of the available answers.");
       }
       let writtenPoints = 0;
+      let answerIndex = message.answerIndex;
       if (room.question.presentation === "word-match") {
         if (message.answerIndex === null) {
           if (message.writtenResponse !== undefined) {
@@ -2738,22 +2742,19 @@ function handleMessage(socket, rawMessage) {
             { ...room.question.writtenPart, type: "written" },
             message.writtenResponse
           ).points;
-          const expectedAnswerIndex = writtenPoints === 3
+          answerIndex = writtenPoints === 3
             ? room.question.correctIndex
             : room.question.answerOrder.find((index) => index !== room.question.correctIndex);
-          if (message.answerIndex !== expectedAnswerIndex) {
-            return sendError(socket, "Your written response score did not match.");
-          }
           room.writtenResponses.set(player.id, message.writtenResponse.trim());
           room.writtenPoints.set(player.id, writtenPoints);
         }
       } else if (message.writtenResponse !== undefined) {
         return sendError(socket, "Written responses are not accepted for this question.");
       }
-      if (room.splitAnswers.get(player.id)?.includes(message.answerIndex)) {
+      if (room.splitAnswers.get(player.id)?.includes(answerIndex)) {
         return sendError(socket, "That answer was removed by Split. Choose one of the remaining answers.");
       }
-      room.answers.set(player.id, message.answerIndex);
+      room.answers.set(player.id, answerIndex);
       if (room.question.partType === "written") {
         const text = room.writtenResponses.get(player.id) || "";
         if (text) room.writtenDrafts.set(player.id, text);
@@ -2772,7 +2773,7 @@ function handleMessage(socket, rawMessage) {
       if (switchTargetId && room.answers.has(switchTargetId) &&
           Number.isInteger(room.answers.get(switchTargetId))) {
         const targetAnswer = room.answers.get(switchTargetId);
-        room.answers.set(switchTargetId, message.answerIndex);
+        room.answers.set(switchTargetId, answerIndex);
         room.answers.set(player.id, targetAnswer);
         room.switchRequests.delete(player.id);
         switchApplied = true;
@@ -2793,14 +2794,14 @@ function handleMessage(socket, rawMessage) {
             send(requester.socket, {
               type: "ghost-answer-revealed",
               targetPlayerId: player.id,
-              answerIndex: message.answerIndex
+              answerIndex
             });
           }
         }
         room.ghostRequests.delete(player.id);
       }
       if (room.firstAnsweredPlayerId === null) room.firstAnsweredPlayerId = player.id;
-      if (message.answerIndex === room.question.correctIndex && room.firstCorrectPlayerId === null) {
+      if (answerIndex === room.question.correctIndex && room.firstCorrectPlayerId === null) {
         room.firstCorrectPlayerId = player.id;
       }
       room.answersLocked = [...room.answers.keys()];

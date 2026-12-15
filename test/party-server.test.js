@@ -568,7 +568,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     type: "answer",
     code: mindgraphHosted.room.code,
     questionNumber: 4,
-    answerIndex: 1,
+    answerIndex: 0,
     writtenResponse: "Register renaming."
   });
   const writtenConfirmation = await writtenAnswerConfirmation;
@@ -583,7 +583,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     type: "answer",
     code: mindgraphHosted.room.code,
     questionNumber: 4,
-    answerIndex: 1,
+    answerIndex: 0,
     writtenResponse: "Register renaming."
   });
   const [
@@ -632,7 +632,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   const hostWrittenNext = waitForMessage(mindgraphHost, "mindgraph-next");
   const guestWrittenNext = waitForMessage(mindgraphGuest, "mindgraph-next");
   const secondGuestWrittenNext = waitForMessage(mindgraphSecondGuest, "mindgraph-next");
-  send(mindgraphHost, {
+  send(mindgraphGuest, {
     type: "mindgraph-next",
     code: mindgraphHosted.room.code,
     questionNumber: 4
@@ -683,14 +683,12 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     type: "answer",
     code: mindgraphHosted.room.code,
     questionNumber: 5,
-    answerIndex: 0,
     writtenResponse: "Second concept consequence."
   });
   send(mindgraphSecondGuest, {
     type: "answer",
     code: mindgraphHosted.room.code,
     questionNumber: 5,
-    answerIndex: 0,
     writtenResponse: "Second concept consequence."
   });
   const [

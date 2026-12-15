@@ -626,7 +626,14 @@ test("party written practice accepts guest answers and keeps the host display re
 		mindgraphHtml.indexOf("js/multi-part.js") <
 			mindgraphHtml.indexOf("js/mindgraph.js"),
 	);
-	assert.match(mindgraphScript, /window\.QuizHubMultiPart\.gradePart/);
+	assert.match(
+		mindgraphScript,
+		/function submitPartyWrittenAnswer\([\s\S]*?writtenResponse: response[\s\S]*?(?=\n\tfunction renderPartyQuestion)/,
+	);
+	assert.doesNotMatch(
+		mindgraphScript,
+		/function submitPartyWrittenAnswer\([\s\S]*?partyQuestion\.correctIndex[\s\S]*?(?=\n\tfunction renderPartyQuestion)/,
+	);
 	assert.match(mindgraphScript, /writtenWrap\.hidden = !isWritten \|\| partyHost/);
 	assert.match(mindgraphScript, /getPartHint\(writtenPart\)/);
 	assert.match(
@@ -676,6 +683,10 @@ test("party written practice accepts guest answers and keeps the host display re
 		/partyController = room\.hostDisplayPlayerId === partyPlayerId/,
 	);
 	assert.match(mindgraphScript, /function isMindgraphController\(\)/);
+	assert.match(
+		mindgraphScript,
+		/room\.players\?\.filter\([\s\S]*!\(room\.hostDisplay && player\.host\)/,
+	);
 	assert.match(serverScript, /partType === "written"[\s\S]*validWrittenPart/);
 	assert.match(serverScript, /writtenPoints[\s\S]*writtenResponse/);
 	assert.match(serverScript, /case "written-draft"/);

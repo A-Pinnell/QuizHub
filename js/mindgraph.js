@@ -3536,7 +3536,10 @@
 			(total, progress) => total + (progress.completedTopics || 0),
 			0,
 		);
-		const players = room.players?.length || 0;
+		const players =
+			room.players?.filter(
+				(player) => !(room.hostDisplay && player.host),
+			).length || 0;
 		elements.partyPill.textContent = `${players} players`;
 		renderScoreboard(room);
 	}
@@ -3626,6 +3629,9 @@
 	}
 
 	function renderMultiplayerRoom(room) {
+		const players = room.players.filter(
+			(player) => !(room.hostDisplay && player.host),
+		);
 		elements.multiplayerSession.hidden = false;
 		elements.multiplayerRoomCode.textContent = room.code;
 		elements.multiplayerPlayerList.replaceChildren(
@@ -3638,7 +3644,7 @@
 		elements.multiplayerStatus.textContent =
 			room.players.length >= room.capacity
 				? "This session is full."
-				: `Share code ${room.code} to invite players (${room.players.length} of ${room.capacity} connected).`;
+				: `Share code ${room.code} to invite players (${players.length} of ${room.capacity} connected).`;
 		elements.startMindgraphSession.hidden = !partyHost || partySessionStarted;
 		elements.startMindgraphSession.disabled = room.players.length < 1;
 		elements.controllerPicker.hidden = !partyHost;
@@ -3916,36 +3922,10 @@
 			input.focus();
 			return;
 		}
-		const part = getPartyWrittenPart();
-		if (!part || !window.QuizHubMultiPart?.gradePart) {
-			showToast("Written-answer grading is unavailable for this question.");
-			return;
-		}
-		const points = window.QuizHubMultiPart.gradePart(
-			{
-				...part,
-				type: "written",
-				keywords: Array.isArray(part.keywords)
-					? part.keywords.slice(0, 24)
-					: [],
-			},
-			response,
-		).points;
-		const answerIndex =
-			points === 3
-				? partyQuestion.correctIndex
-				: partyQuestion.answerOrder.find(
-						(index) => index !== partyQuestion.correctIndex,
-					);
-		if (!Number.isInteger(answerIndex)) {
-			showToast("Written-answer grading returned an invalid score.");
-			return;
-		}
 		partyQuestionAnswered = true;
 		window.clearTimeout(partyWrittenDraftTimer);
 		partyWrittenDraftTimer = null;
 		partyWrittenDraftPendingText = "";
-		partyQuestionSelectedPosition = answerIndex;
 		elements.skipQuestionButton.hidden = true;
 		elements.guestSkipButton.hidden = true;
 		input.disabled = true;
@@ -3956,7 +3936,6 @@
 				type: "answer",
 				code: partyRoomCode,
 				questionNumber: partyQuestionNumber,
-				answerIndex,
 				writtenResponse: response,
 			})
 			.catch((error) => {
