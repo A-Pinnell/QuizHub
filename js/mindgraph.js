@@ -2872,6 +2872,7 @@
 				elements.partySuggestions.hidden = true;
 				document.body.classList.add("mindgraph-controller");
 			}
+			applyHostMindgraphProgress(room);
 			updateCompetitionPanel(room);
 			renderMindgraphBounties();
 			syncMindgraphCaptcha(room);
@@ -3514,6 +3515,31 @@
 		const players = room.players?.length || 0;
 		elements.partyPill.textContent = `${players} players`;
 		renderScoreboard(room);
+	}
+
+	function applyHostMindgraphProgress(room) {
+		if (partyHost || !partyController || !currentJourney) return;
+		const hostId = room.players?.find((player) => player.host)?.id;
+		const completedTopicIds =
+			hostId && room.mindgraphProgress?.[hostId]?.completedTopicIds;
+		if (!Array.isArray(completedTopicIds)) return;
+		const completed = new Set(completedTopicIds);
+		let changed = false;
+		for (const topic of data.days.flatMap((day) => day.topics)) {
+			if (!completed.has(topic.id)) continue;
+			const progress = getTopicProgress(topic.id);
+			if (progress.mcComplete) continue;
+			currentJourney.topicProgress[topic.id] = {
+				...progress,
+				mcComplete: true,
+				mcScore: topic.questions.length,
+			};
+			changed = true;
+		}
+		if (!changed) return;
+		saveCurrentJourney();
+		updateProgress();
+		if (!elements.graphView.hidden) renderGraph();
 	}
 
 	function renderScoreboard(room) {
@@ -4165,6 +4191,10 @@
 				code: partyRoomCode,
 				progress: {
 					completedTopics: completedTopicCount(),
+					completedTopicIds: data.days
+						.flatMap((day) => day.topics)
+						.filter((topic) => getTopicProgress(topic.id).mcComplete)
+						.map((topic) => topic.id),
 					advancedTopics: data.days
 						.flatMap((day) => day.topics)
 						.filter((topic) => getTopicProgress(topic.id).advancedComplete)

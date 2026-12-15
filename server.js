@@ -2102,8 +2102,13 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "The Mindgraph room is not active.");
       }
       const progress = message.progress;
+      const completedTopicIds = progress?.completedTopicIds;
       if (!progress ||
           !Number.isInteger(progress.completedTopics) || progress.completedTopics < 0 || progress.completedTopics > 30 ||
+          (completedTopicIds !== undefined &&
+            (!Array.isArray(completedTopicIds) || completedTopicIds.length > 30 ||
+              completedTopicIds.some((topicId) => typeof topicId !== "string" || topicId.length > 80) ||
+              new Set(completedTopicIds).size !== completedTopicIds.length)) ||
           !Number.isInteger(progress.advancedTopics) || progress.advancedTopics < 0 || progress.advancedTopics > 30 ||
           typeof progress.finalCompleted !== "boolean" ||
           !Number.isFinite(progress.finalScore) || progress.finalScore < 0) {
@@ -2111,6 +2116,9 @@ function handleMessage(socket, rawMessage) {
       }
       room.mindgraphProgress.set(player.id, {
         completedTopics: progress.completedTopics,
+        ...(Array.isArray(completedTopicIds)
+          ? { completedTopicIds: [...completedTopicIds] }
+          : {}),
         advancedTopics: progress.advancedTopics,
         finalCompleted: progress.finalCompleted,
         finalScore: progress.finalScore

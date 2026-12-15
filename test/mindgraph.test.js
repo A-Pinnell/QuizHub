@@ -720,6 +720,14 @@ test("the graph menu can host an invite lobby and the title screen shows earned 
 		mindgraphScript,
 		/partyUsesCurrentJourney && currentJourney[\s\S]*syncPartyState\("graph"\);[\s\S]*syncPartyProgress\(\)/,
 	);
+	assert.match(
+		mindgraphScript,
+		/completedTopicIds: data\.days[\s\S]*?\.map\(\(topic\) => topic\.id\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function applyHostMindgraphProgress\(room\)[\s\S]*?currentJourney\.topicProgress\[topic\.id\][\s\S]*?renderGraph\(\)/,
+	);
 	assert.match(mindgraphHtml, /id="mindgraphGoldStars"/);
 	assert.match(mindgraphScript, /const goldStarsCookie = "quizHubMindgraphGoldStars"/);
 	assert.match(

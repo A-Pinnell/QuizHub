@@ -225,6 +225,30 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   });
   await mindgraphLaunchPromise;
 
+  const completedTopicIds = Array.from({ length: 30 }, (_, index) => `topic-${index}`);
+  const mindgraphProgressPromise = waitForMessage(
+    mindgraphGuest,
+    "room-state",
+    (message) =>
+      message.room.mindgraphProgress?.[mindgraphHosted.playerId]?.completedTopics === 30
+  );
+  send(mindgraphHost, {
+    type: "mindgraph-progress",
+    code: mindgraphHosted.room.code,
+    progress: {
+      completedTopics: 30,
+      completedTopicIds,
+      advancedTopics: 0,
+      finalCompleted: false,
+      finalScore: 0
+    }
+  });
+  const mindgraphProgressRoom = await mindgraphProgressPromise;
+  assert.deepEqual(
+    mindgraphProgressRoom.room.mindgraphProgress[mindgraphHosted.playerId].completedTopicIds,
+    completedTopicIds
+  );
+
   const hostMindgraphState = waitForMessage(
     mindgraphHost,
     "room-state",
