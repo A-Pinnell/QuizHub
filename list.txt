@@ -1,3 +1,0 @@
-MindGraph
-Being able to join from graph menu
-Other finetuning

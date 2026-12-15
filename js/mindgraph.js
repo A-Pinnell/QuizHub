@@ -2862,15 +2862,6 @@
 				} else if (!elements.dayNodes.childElementCount) {
 					renderGraph();
 				}
-				elements.guestSessionView.hidden = true;
-				elements.journeyScreen.hidden = false;
-				elements.entryScreen.hidden = true;
-				elements.graphView.hidden = false;
-				elements.practiceView.hidden = true;
-				elements.finalView.hidden = true;
-				elements.saveButton.hidden = true;
-				elements.partySuggestions.hidden = true;
-				document.body.classList.add("mindgraph-controller");
 			}
 			applyHostMindgraphProgress(room);
 			updateCompetitionPanel(room);

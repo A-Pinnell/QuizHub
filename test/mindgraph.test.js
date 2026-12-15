@@ -156,6 +156,32 @@ test("the assigned host display controller gets the graph and only the host disp
 	);
 });
 
+test("host display controller room updates do not reset its active practice view", () => {
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const roomStateHandlerStart = mindgraphScript.indexOf(
+		'partyConnection.on("room-state", (message) => {',
+	);
+	const roomStateHandlerEnd = mindgraphScript.indexOf(
+		'partyConnection.on("close", () => {',
+		roomStateHandlerStart,
+	);
+	assert.notEqual(roomStateHandlerStart, -1);
+	assert.notEqual(roomStateHandlerEnd, -1);
+	const roomStateHandler = mindgraphScript.slice(
+		roomStateHandlerStart,
+		roomStateHandlerEnd,
+	);
+
+	assert.doesNotMatch(
+		roomStateHandler,
+		/elements\.(graphView|practiceView|finalView)\.hidden\s*=/,
+	);
+	assert.match(
+		roomStateHandler,
+		/if \(\s*\(partyHost \|\| partyController\)[\s\S]*?applyPartyState\(room\.mindgraphState\)/,
+	);
+});
+
 test("every topic has multiple-choice, hint, and advanced written practice", () => {
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	assert.match(mindgraphHtml, /js\/questionBank\.js/);
