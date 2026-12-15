@@ -203,6 +203,39 @@
 		});
 	}
 
+	async function submitMindgraphAllIn() {
+		if (
+			!partyQuizActive ||
+			!partyQuestion ||
+			partyQuestionAnswered ||
+			partyQuestionRevealed ||
+			partyAllInLocked ||
+			partyAllInPending
+		)
+			return;
+		const player = partyRoomSnapshot?.players?.find(
+			(entry) => entry.id === partyPlayerId,
+		);
+		const score = Number(player?.score) || 0;
+		if (score <= 0) {
+			showToast("You need points to go All In.");
+			updateCompetitionPanel(partyRoomSnapshot);
+			return;
+		}
+		partyAllInPending = true;
+		updateCompetitionPanel(partyRoomSnapshot);
+		try {
+			await sendCompetitionAction("all-in-decision", {
+				questionNumber: partyQuestionNumber,
+				allIn: true,
+			});
+		} catch (error) {
+			partyAllInPending = false;
+			updateCompetitionPanel(partyRoomSnapshot);
+			showToast(error.message);
+		}
+	}
+
 	function bindCompetitionControls() {
 		elements.controllerSelect.addEventListener("change", () => {
 			sendCompetitionAction("host-display-options", {
@@ -212,10 +245,7 @@
 		});
 		[elements.hostAllInButton, elements.guestAllInButton].forEach((button) => {
 			button.addEventListener("click", () => {
-				sendCompetitionAction("all-in-decision", {
-					questionNumber: partyQuestionNumber,
-					allIn: true,
-				}).catch((error) => showToast(error.message));
+				submitMindgraphAllIn();
 			});
 		});
 		[elements.hostPowerupButton, elements.guestPowerupButton].forEach(
@@ -335,6 +365,8 @@
 			partyQuestionAnswered = false;
 			partyQuestionSkipped = false;
 			partyQuestionRevealed = false;
+			partyAllInLocked = false;
+			partyAllInPending = false;
 			partyPendingQuestionIndex = null;
 			partyRoomSnapshot = null;
 			shownSuggestionIds.clear();
@@ -649,6 +681,7 @@
 	let partyQuestionSelectedPosition = -1;
 	let partyPracticeMode = "multiple-choice";
 	let partyAllInLocked = false;
+	let partyAllInPending = false;
 	let partySplitUsed = false;
 	let partyAdvanceTimer = null;
 	let partyPendingQuestionIndex = null;
@@ -3094,12 +3127,19 @@
 		partyConnection.on("all-in-locked", (message) => {
 			if (message.playerId === partyPlayerId) {
 				partyAllInLocked = true;
-				elements.guestPartyStatus.textContent = "All In locked.";
+				partyAllInPending = false;
 				updateCompetitionPanel(partyRoomSnapshot);
 			}
+			const chainCount = Number(message.allInChainCount) || 1;
+			const multiplier = Number(message.allInMultiplier) || chainCount + 1;
+			const status =
+				`All In chain: ${chainCount} player${chainCount === 1 ? "" : "s"} — ` +
+				`${multiplier}× points if correct, lose all your points if wrong.`;
+			elements.guestPartyStatus.textContent = status;
+			elements.powerupStatus.textContent = status;
 			showCompetitionAnnouncement(
 				`${message.playerName || "A player"} went ALL IN! ` +
-					`The chain is now ${message.allInMultiplier || 2}×.`,
+					`The chain is now ${multiplier}×.`,
 			);
 		});
 		partyConnection.on("powerup-used", (message) => {
@@ -3337,6 +3377,10 @@
 			elements.guestPartyStatus.textContent = `Captcha timed out. ${message.pointsLost || 0} points lost.`;
 		});
 		partyConnection.on("error", (message) => {
+			if (partyAllInPending) {
+				partyAllInPending = false;
+				updateCompetitionPanel(partyRoomSnapshot);
+			}
 			if (mindgraphCaptchaRequestPending) {
 				mindgraphCaptchaRequestPending = false;
 				elements.captchaStatus.textContent = message.message;
@@ -3368,6 +3412,7 @@
 			partyQuestionAnswered = false;
 			partyQuestionSelectedPosition = -1;
 			partyAllInLocked = false;
+			partyAllInPending = false;
 			if (
 				isMindgraphController() &&
 				Number.isInteger(partyPendingQuestionIndex)
@@ -3392,6 +3437,7 @@
 			partyQuestionAnswered = false;
 			partyQuestionSelectedPosition = -1;
 			partyAllInLocked = false;
+			partyAllInPending = false;
 			elements.competitionPanel.hidden = true;
 			if (message.topicComplete && (partyHost || partyController)) {
 				const topicId = message.topicId || activeTopicId;
@@ -3560,19 +3606,27 @@
 	}
 
 	function updateCompetitionPanel(room) {
-		const own = room.players.find((player) => player.id === partyPlayerId);
-		const charge = own?.competitionCharge || 0;
-		const score = own?.score || 0;
+		const own = room?.players?.find((player) => player.id === partyPlayerId);
+		const charge = Number(own?.competitionCharge) || 0;
+		const score = Number(own?.score) || 0;
+		const allInLocked =
+			partyAllInLocked || room?.allInLocked?.includes(partyPlayerId) === true;
 		elements.hostPartyCharge.textContent = `${charge} charge`;
 		elements.hostPartyScore.textContent = `${score} points`;
 		elements.guestPartyCharge.textContent = `${charge} charge`;
 		elements.guestPartyScore.textContent = `${score} points`;
 		elements.hostAllInButton.hidden = partyHost;
 		elements.hostPowerupButton.hidden = partyHost;
-		elements.hostAllInButton.disabled =
-			partyQuestionAnswered || partyAllInLocked || score <= 0;
-		elements.guestAllInButton.disabled =
-			partyQuestionAnswered || partyAllInLocked || score <= 0;
+		const allInDisabled =
+			!partyQuizActive ||
+			!partyQuestion ||
+			partyQuestionAnswered ||
+			partyQuestionRevealed ||
+			allInLocked ||
+			partyAllInPending ||
+			score <= 0;
+		elements.hostAllInButton.disabled = allInDisabled;
+		elements.guestAllInButton.disabled = allInDisabled;
 		renderCompetitionPowerups();
 	}
 
@@ -3742,6 +3796,7 @@
 		partyQuestionRevealed = false;
 		partyQuestionSelectedPosition = -1;
 		partyAllInLocked = false;
+		partyAllInPending = false;
 		const fullQuestionDisplay = partyHost;
 		document.body.classList.toggle(
 			"mindgraph-player-quiz",

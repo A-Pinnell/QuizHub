@@ -532,6 +532,37 @@ test("Mindgraph multiplayer shuffles answers per player and wires every Competit
 	assert.match(mindgraphScript, /guestReturnGraphButton\.hidden = !partyController/);
 });
 
+test("Mindgraph power announcements and All In behavior match Competition mode", () => {
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const serverScript = fs.readFileSync("server.js", "utf8");
+
+	assert.match(
+		mindgraphCss,
+		/\.mindgraph-competition-announcement[\s\S]*top: max\(12px, env\(safe-area-inset-top\)\)[\s\S]*z-index: 10001/,
+	);
+	assert.match(
+		mindgraphScript,
+		/partyConnection\.on\("powerup-used", \(message\) => \{[\s\S]*showCompetitionAnnouncement\(/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function submitMindgraphAllIn\(\)[\s\S]*score <= 0[\s\S]*sendCompetitionAction\("all-in-decision"/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function updateCompetitionPanel\(room\)[\s\S]*score <= 0/,
+	);
+	assert.match(
+		mindgraphScript,
+		/partyConnection\.on\("all-in-locked"[\s\S]*points if correct, lose all your points if wrong/,
+	);
+	assert.match(
+		serverScript,
+		/if \(player\.score <= 0\)[\s\S]*You need points to go All In/,
+	);
+});
+
 test("Mindgraph multiplayer has immediate feedback and synchronized quiz exit", () => {
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");

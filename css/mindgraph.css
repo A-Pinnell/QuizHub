@@ -3059,10 +3059,10 @@ body.mindgraph-complete {
 
 .mindgraph-competition-announcement {
 	position: fixed;
-	top: max(82px, env(safe-area-inset-top));
+	top: max(12px, env(safe-area-inset-top));
 	left: 50%;
-	z-index: 120;
-	width: min(700px, calc(100% - 32px));
+	z-index: 10001;
+	width: min(760px, calc(100vw - 24px));
 	padding: 14px 20px;
 	border: 1px solid rgba(255, 207, 87, 0.52);
 	border-radius: 14px;
