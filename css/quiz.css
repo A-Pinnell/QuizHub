@@ -488,6 +488,35 @@ body.compgfx-mode .question-image-view {
 	line-height: 1.5;
 	resize: vertical;
 }
+.party-multipart-live-responses {
+	margin-top: 16px;
+	padding: 14px;
+	border: 1px solid var(--quiz-panel-border);
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--quiz-panel-bg) 85%, white);
+}
+.party-multipart-live-responses h3 {
+	margin: 0 0 8px;
+	font-size: 0.9rem;
+}
+.party-multipart-live-responses ol {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding-left: 1.4rem;
+}
+.party-multipart-live-responses li {
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+.party-multipart-live-responses li p {
+	margin: 4px 0 0;
+}
+.party-multipart-live-responses .written-live-draft-state {
+	margin-left: 6px;
+	font-size: 0.75rem;
+	opacity: 0.75;
+}
 .multi-part-submit {
 	margin-top: 12px;
 }

@@ -938,6 +938,9 @@ let competitionAnsweredPlayerIds = new Set();
 let competitionRevealedPlayers = false;
 let competitionRoomSnapshot = null;
 let networkAnswerPending = false;
+let networkWrittenDraftTimer = null;
+let networkWrittenDraftPendingText = "";
+let networkWrittenDrafts = new Map();
 let competitionIceyTimeout = null;
 let competitionCaptchaChallengeId = null;
 let competitionCaptchaPuzzleId = null;
@@ -3770,6 +3773,10 @@ function displayNetworkQuestion(message) {
 		currentQuestionIndex !== message.questionIndex ||
 		questionNumber !== message.questionNumber + 1;
 	if (isNewQuestion) {
+		window.clearTimeout(networkWrittenDraftTimer);
+		networkWrittenDraftTimer = null;
+		networkWrittenDraftPendingText = "";
+		syncNetworkWrittenDrafts(message.writtenDrafts);
 		stopCompetitionCaptcha();
 		competitionDecisionLocked = false;
 		competitionDecisionPending = false;
@@ -3933,7 +3940,7 @@ function skipNetworkQuestion() {
 		quizEnded ||
 		answered ||
 		skipQuestionPending ||
-		!hostDisplayAnswerer
+		!canControlPartyQuiz
 	)
 		return;
 	skipQuestionPending = true;
@@ -4300,18 +4307,26 @@ function getPartyRoundCorrectAnswer() {
 
 function renderWordMatchQuestion() {
 	let blankNumber = 0;
+	const showFullSentence = !networkPartyActive || partyHostDisplay;
 	wordMatchAnswer.replaceChildren(
-		...currentWordMatchQuestion.parts.map((part) => {
-			if (!part.missing) return document.createTextNode(part.text);
-			blankNumber++;
-			const input = document.createElement("input");
-			input.type = "text";
-			input.className = "word-match-blank";
-			input.autocomplete = "off";
-			input.setAttribute("aria-label", `Missing course term ${blankNumber}`);
-			input.placeholder = "________";
-			return input;
-		}),
+		...currentWordMatchQuestion.parts
+			.filter((part) => part.missing || showFullSentence)
+			.map((part) => {
+				if (!part.missing) return document.createTextNode(part.text);
+				blankNumber++;
+				const input = document.createElement("input");
+				input.type = "text";
+				input.className = "word-match-blank";
+				input.autocomplete = "off";
+				input.setAttribute(
+					"aria-label",
+					`Missing course term ${blankNumber}`,
+				);
+				input.placeholder = showFullSentence
+					? "________"
+					: `Word ${blankNumber}`;
+				return input;
+			}),
 	);
 	wordMatchAnswer
 		.querySelector(".word-match-blank")
@@ -5746,6 +5761,113 @@ function isPartyMultiPartQuestion(question = current) {
 	return question?.interaction?.type === "party-multi-part" && partyModeActive;
 }
 
+function renderNetworkWrittenDrafts() {
+	const list = multiPartBuilder.querySelector(
+		".party-multipart-live-responses ol",
+	);
+	if (!list) return;
+	list.replaceChildren();
+	const drafts = [...networkWrittenDrafts.values()].filter((draft) =>
+		draft.text.trim(),
+	);
+	if (!drafts.length) {
+		const empty = document.createElement("li");
+		empty.textContent = "Ideas will appear here as everyone types.";
+		list.appendChild(empty);
+		return;
+	}
+	drafts.forEach((draft) => {
+		const item = document.createElement("li");
+		const name = document.createElement("strong");
+		name.textContent = draft.playerName;
+		const state = document.createElement("span");
+		state.className = "written-live-draft-state";
+		state.textContent = draft.locked ? "submitted" : "typing";
+		const text = document.createElement("p");
+		text.textContent = draft.text;
+		item.append(name, state, text);
+		list.appendChild(item);
+	});
+}
+
+function syncNetworkWrittenDrafts(drafts) {
+	networkWrittenDrafts = new Map(
+		(Array.isArray(drafts) ? drafts : [])
+			.filter(
+				(draft) =>
+					draft &&
+					typeof draft.playerId === "string" &&
+					typeof draft.text === "string",
+			)
+			.map((draft) => [
+				draft.playerId,
+				{
+					playerName:
+						typeof draft.playerName === "string"
+							? draft.playerName
+							: "Player",
+					text: draft.text,
+					locked: draft.locked === true,
+				},
+			]),
+	);
+	renderNetworkWrittenDrafts();
+}
+
+function updateNetworkWrittenDraft(draft) {
+	if (
+		typeof draft.playerId !== "string" ||
+		typeof draft.text !== "string" ||
+		typeof draft.playerName !== "string"
+	) {
+		return;
+	}
+	if (draft.text.trim()) {
+		networkWrittenDrafts.set(draft.playerId, {
+			playerName: draft.playerName,
+			text: draft.text,
+			locked: draft.locked === true,
+		});
+	} else {
+		networkWrittenDrafts.delete(draft.playerId);
+	}
+	renderNetworkWrittenDrafts();
+}
+
+function queueNetworkWrittenDraft(text) {
+	if (!networkPartyActive) return;
+	const ownName =
+		partyPlayers.find((player) => player.id === partyPlayerId)?.name || "You";
+	updateNetworkWrittenDraft({
+		playerId: partyPlayerId,
+		playerName: ownName,
+		text,
+		locked: false,
+	});
+	networkWrittenDraftPendingText = text;
+	if (networkWrittenDraftTimer !== null) return;
+	const questionNumber = sequencePosition;
+	networkWrittenDraftTimer = window.setTimeout(() => {
+		networkWrittenDraftTimer = null;
+		if (sequencePosition !== questionNumber || answered) return;
+		const draftText = networkWrittenDraftPendingText;
+		networkWrittenDraftPendingText = "";
+		partyConnection
+			.send({
+				type: "written-draft",
+				code: partyRoomCode,
+				questionNumber,
+				text: draftText,
+			})
+			.catch((error) => {
+				if (sequencePosition === questionNumber) {
+					setupError.textContent =
+						`Could not share your draft: ${error.message}`;
+				}
+			});
+	}, 100);
+}
+
 function renderPartyMultiPartPart() {
 	const { part, partIndex, totalParts } = current.interaction;
 	const wrapper = document.createElement("article");
@@ -5788,9 +5910,13 @@ function renderPartyMultiPartPart() {
 		const input = document.createElement("textarea");
 		input.className = "multi-part-written-input";
 		input.rows = 3;
+		input.maxLength = 2000;
 		input.autocomplete = "off";
 		input.setAttribute("aria-label", part.prompt);
 		input.placeholder = "Write your response…";
+		input.addEventListener("input", () => {
+			queueNetworkWrittenDraft(input.value);
+		});
 		const status = document.createElement("p");
 		status.className = "multi-part-status";
 		status.setAttribute("aria-live", "polite");
@@ -5798,6 +5924,18 @@ function renderPartyMultiPartPart() {
 		submit.type = "button";
 		submit.className = "control multi-part-submit";
 		submit.textContent = "SUBMIT RESPONSE";
+		const hint = document.createElement("p");
+		hint.className = "multi-part-hint";
+		hint.textContent = window.QuizHubMultiPart.getPartHint(part);
+		hint.hidden = true;
+		const hintButton = document.createElement("button");
+		hintButton.type = "button";
+		hintButton.className = "control multi-part-hint-button";
+		hintButton.textContent = "SHOW HINT";
+		hintButton.addEventListener("click", () => {
+			hint.hidden = !hint.hidden;
+			hintButton.textContent = hint.hidden ? "SHOW HINT" : "HIDE HINT";
+		});
 		submit.addEventListener("click", () => {
 			const response = input.value.trim();
 			if (!response) {
@@ -5815,10 +5953,20 @@ function renderPartyMultiPartPart() {
 				submit.click();
 			}
 		});
-		wrapper.append(input, submit, status);
+		wrapper.append(input, submit, hintButton, hint, status);
+		if (networkPartyActive) {
+			const liveResponses = document.createElement("section");
+			liveResponses.className = "party-multipart-live-responses";
+			const liveTitle = document.createElement("h3");
+			liveTitle.textContent = "Everyone’s live ideas";
+			const liveList = document.createElement("ol");
+			liveResponses.append(liveTitle, liveList);
+			wrapper.appendChild(liveResponses);
+		}
 	}
 
 	multiPartBuilder.replaceChildren(wrapper);
+	renderNetworkWrittenDrafts();
 	if (part.type === "written") {
 		wrapper.querySelector("textarea")?.focus();
 	} else {
@@ -5900,6 +6048,18 @@ function renderMultiPartPart() {
 		submit.type = "button";
 		submit.className = "control multi-part-submit";
 		submit.textContent = "CHECK RESPONSE";
+		const hint = document.createElement("p");
+		hint.className = "multi-part-hint";
+		hint.textContent = window.QuizHubMultiPart.getPartHint(part);
+		hint.hidden = true;
+		const hintButton = document.createElement("button");
+		hintButton.type = "button";
+		hintButton.className = "control multi-part-hint-button";
+		hintButton.textContent = "SHOW HINT";
+		hintButton.addEventListener("click", () => {
+			hint.hidden = !hint.hidden;
+			hintButton.textContent = hint.hidden ? "SHOW HINT" : "HIDE HINT";
+		});
 		submit.addEventListener("click", () => {
 			const response = input.value.trim();
 			if (!response) {
@@ -5917,7 +6077,7 @@ function renderMultiPartPart() {
 				submit.click();
 			}
 		});
-		wrapper.append(input, submit);
+		wrapper.append(input, submit, hintButton, hint);
 	}
 
 	multiPartBuilder.replaceChildren(wrapper);
@@ -7208,17 +7368,9 @@ function skip() {
 		statisticsPracticeGameOverPending
 	)
 		return;
-	if (networkPartyActive && !canControlPartyQuiz) return;
-	if (networkPartyActive && hostDisplayAnswerer) {
-		skipNetworkQuestion();
-		return;
-	}
-	if (partyHostDisplay) {
-		submitNetworkAnswer(null);
-		return;
-	}
 	if (networkPartyActive) {
-		submitNetworkAnswer(null);
+		if (!canControlPartyQuiz) return;
+		skipNetworkQuestion();
 		return;
 	}
 	playSound("popup");
@@ -7661,9 +7813,7 @@ wordMatchSubmit.addEventListener("click", () => {
 		return;
 	}
 	if (networkPartyActive) {
-		const wrongIndex = current.a.findIndex(
-			(answer, index) => answer !== "BLANK" && index !== current.c,
-		);
+		const wrongIndex = current.a.findIndex((_, index) => index !== current.c);
 		if (!attemptResult.correct && wrongIndex < 0) {
 			setupError.textContent =
 				"Could not submit the Word Match answer because no incorrect choice is available.";
@@ -7673,6 +7823,10 @@ wordMatchSubmit.addEventListener("click", () => {
 			attemptResult.correct ? current.c : wrongIndex,
 			JSON.stringify(answers),
 		);
+		if (!attemptResult.correct && attemptResult.finished) {
+			feedback.textContent = "No attempts remaining. This answer is incorrect.";
+			feedback.className = "motivation visible wrong";
+		}
 		return;
 	}
 	revealQuestion("answer", current.c, {
@@ -7794,6 +7948,16 @@ if (networkPartyActive) {
 				partyChoices.push({
 					playerId: message.playerId,
 					selectedIndex: message.answerIndex,
+				});
+				partyConnection.on("written-draft", (message) => {
+					if (
+						message.questionNumber !== sequencePosition ||
+						current?.interaction?.type !== "party-multi-part" ||
+						current.interaction.part.type !== "written"
+					) {
+						return;
+					}
+					updateNetworkWrittenDraft(message);
 				});
 			const selectedButton = answersEl.querySelector(
 				`.answer[data-original-index="${message.answerIndex}"]`,
@@ -8093,6 +8257,13 @@ if (networkPartyActive) {
 	partyConnection.on("left", () => location.replace("index.html"));
 	partyConnection.on("room-state", (message) => {
 		competitionRoomSnapshot = message.room;
+		if (
+			message.room.question?.questionNumber === sequencePosition &&
+			current?.interaction?.type === "party-multi-part" &&
+			current.interaction.part.type === "written"
+		) {
+			syncNetworkWrittenDrafts(message.room.question.writtenDrafts);
+		}
 		competitionAnsweredPlayerIds = new Set(
 			message.room.answeredPlayerIds || message.room.answersLocked || [],
 		);

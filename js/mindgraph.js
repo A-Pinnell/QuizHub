@@ -489,11 +489,17 @@
 			"guestPartyQuestionPrompt",
 		),
 		guestPartyAnswers: document.getElementById("guestPartyAnswers"),
+		guestWrittenActivity: document.getElementById("guestWrittenActivity"),
+		guestWrittenDraftList: document.getElementById("guestWrittenDraftList"),
+		guestWrittenHintBox: document.getElementById("guestWrittenHintBox"),
+		guestWrittenHintText: document.getElementById("guestWrittenHintText"),
+		guestWrittenHintButton: document.getElementById("guestWrittenHintButton"),
 		guestPartyScore: document.getElementById("guestPartyScore"),
 		guestPartyCharge: document.getElementById("guestPartyCharge"),
 		guestAllInButton: document.getElementById("guestAllInButton"),
 		guestPowerupButton: document.getElementById("guestPowerupButton"),
 		guestSkipButton: document.getElementById("guestSkipButton"),
+		guestAdvanceButton: document.getElementById("guestAdvanceButton"),
 		guestPartyStatus: document.getElementById("guestPartyStatus"),
 		mindgraphBountyPanel: document.getElementById("mindgraphBountyPanel"),
 		powerupsDialog: document.getElementById("mindgraphPowerupsDialog"),
@@ -549,6 +555,8 @@
 		answerGrid: document.getElementById("answerGrid"),
 		writtenWrap: document.getElementById("writtenWrap"),
 		writtenAnswer: document.getElementById("writtenAnswer"),
+		partyWrittenActivity: document.getElementById("partyWrittenActivity"),
+		partyWrittenDraftList: document.getElementById("partyWrittenDraftList"),
 		semanticStatus: document.getElementById("semanticStatus"),
 		hintBox: document.getElementById("hintBox"),
 		hintText: document.getElementById("hintText"),
@@ -685,6 +693,9 @@
 	let partySplitUsed = false;
 	let partyAdvanceTimer = null;
 	let partyPendingQuestionIndex = null;
+	let partyWrittenDraftTimer = null;
+	let partyWrittenDraftPendingText = "";
+	let partyWrittenDrafts = new Map();
 	let mindgraphPowerupPending = false;
 	let mindgraphTargetPowerup = "";
 	let mindgraphIceyTimer = null;
@@ -2160,7 +2171,8 @@
 		elements.semanticStatus.textContent = advancedPartStatus;
 		elements.hintBox.hidden = true;
 		elements.feedbackBox.hidden = true;
-		elements.hintButton.hidden = isAdvanced;
+		elements.hintButton.hidden = !isAdvanced;
+		elements.hintButton.textContent = "Show hint";
 		elements.submitAnswerButton.hidden = !isAdvanced;
 		elements.submitAnswerButton.disabled = false;
 		elements.submitAnswerButton.textContent = isAdvanced
@@ -2840,6 +2852,12 @@
 		partyConnection.on("room-state", (message) => {
 			const room = message.room;
 			partyRoomSnapshot = room;
+			if (
+				room?.question?.partType === "written" &&
+				room.question.questionNumber === partyQuestionNumber
+			) {
+				syncMindgraphWrittenDrafts(room.question.writtenDrafts);
+			}
 			if (room?.capacity > maxPartyPlayers) {
 				showToast("This Mindgraph room exceeds the 10-player limit.");
 				return;
@@ -2905,6 +2923,15 @@
 		});
 		partyConnection.on("mindgraph-question", (message) => {
 			renderPartyQuestion(message);
+		});
+		partyConnection.on("written-draft", (message) => {
+			if (
+				partyQuestion?.partType !== "written" ||
+				message.questionNumber !== partyQuestionNumber
+			) {
+				return;
+			}
+			updateMindgraphWrittenDraft(message);
 		});
 		partyConnection.on("host-display-music", (message) => {
 			if (!partyHost) return;
@@ -3030,23 +3057,29 @@
 						player,
 					]),
 				);
+				const writtenPart = getPartyWrittenPart();
+				const correctAnswer =
+					message.correctAnswer || writtenPart?.answer || "No answer provided.";
 				const responses = (message.answers || [])
 					.filter(
 						(entry) =>
-							entry.playerId !== hostPlayerId &&
-							entry.selectedIndex !== undefined,
+							entry.playerId !== hostPlayerId,
 					)
 					.map((entry) => {
 						const playerName = players.get(entry.playerId)?.name || "Player";
-						return `${playerName} · ${entry.writtenPoints || 0}/3: ${entry.writtenResponse || "Skipped"}`;
+						return `${playerName} · ${entry.writtenPoints || 0}/3: ${entry.writtenResponse || "No response"}`;
 					});
+				const review = [
+					`Correct answer: ${correctAnswer}`,
+					...responses,
+				].join("\n");
 				if (partyHost) {
 					elements.feedbackBox.hidden = false;
 					elements.feedbackBox.classList.remove("correct", "incorrect");
-					elements.feedbackTitle.textContent = "Written responses";
-					elements.feedbackText.textContent = responses.join("\n");
+					elements.feedbackTitle.textContent = "Written answer review";
+					elements.feedbackText.textContent = review;
 				} else {
-					elements.guestPartyStatus.textContent = responses.join("\n");
+					elements.guestPartyStatus.textContent = review;
 				}
 			} else {
 				answerButtons.forEach((button, index) => {
@@ -3061,20 +3094,21 @@
 			const ownAnswer = message.answers?.find(
 				(entry) => entry.playerId === partyPlayerId,
 			);
-			if (partyQuestion?.partType === "written" && !partyHost && ownAnswer) {
-				const found = getTopic(partyQuestion.topicId);
-				const part =
-					found?.topic.advanced.questions[
-						Math.floor(partyQuestion.topicQuestionIndex / 2)
-					]?.parts[partyQuestion.partIndex];
-				elements.guestPartyStatus.textContent = ownAnswer.writtenResponse
-					? `Your answer earned ${ownAnswer.writtenPoints || 0}/3 points. Expected answer: ${part?.answer || ""}`
-					: "No written response was submitted.";
-			} else if (!partyHost && ownAnswer) {
+			if (partyQuestion?.partType !== "written" && !partyHost && ownAnswer) {
 				elements.guestPartyStatus.textContent = partyQuestionSkipped
 					? `Skipped. 0 points earned · ${ownAnswer.score} total. Correct answer: ${partyQuestion.answers[correctPosition]}.`
 					: `${ownAnswer.pointsEarned} points earned · ${ownAnswer.score} total`;
 			}
+			elements.nextQuestionButton.hidden = !isMindgraphController();
+			elements.guestAdvanceButton.hidden = !isMindgraphController();
+			const advanceLabel =
+				partyQuestion?.topicQuestionIndex >= 19
+					? "Finish topic"
+					: partyQuestion?.partType === "written"
+						? "Next part"
+						: "Next question";
+			elements.nextQuestionButton.textContent = advanceLabel;
+			elements.guestAdvanceButton.textContent = advanceLabel;
 			updateCompetitionPanel({
 				players:
 					message.answers?.map((entry) => ({
@@ -3090,30 +3124,8 @@
 				window.clearTimeout(partyAdvanceTimer);
 				partyAdvanceTimer = window.setTimeout(() => {
 					partyAdvanceTimer = null;
-					if (!partyQuestion || !partyQuestionRevealed) return;
-					const found = getTopic(partyQuestion.topicId);
-					if (!found) {
-						showToast("The active Mindgraph topic could not be found.");
-						return;
-					}
-					const nextIndex = partyQuestion.topicQuestionIndex + 1;
-					if (nextIndex >= 20) {
-						sendCompetitionAction("mindgraph-return-to-graph", {
-							questionNumber: partyQuestionNumber,
-							topicComplete: true,
-							topicId: found.topic.id,
-							mode: partyPracticeMode,
-						}).catch((error) => showToast(error.message));
-						return;
-					}
-					partyPendingQuestionIndex = nextIndex;
-					sendCompetitionAction("mindgraph-next", {
-						questionNumber: partyQuestionNumber,
-					}).catch((error) => {
-						partyPendingQuestionIndex = null;
-						showToast(error.message);
-					});
-				}, 2200);
+					advanceMindgraphPartyQuestion();
+				}, 5000);
 			}
 		});
 		partyConnection.on("all-in-locked", (message) => {
@@ -3398,7 +3410,10 @@
 			showToast(message.message);
 		});
 		partyConnection.on("mindgraph-next", () => {
+			window.clearTimeout(partyWrittenDraftTimer);
+			partyWrittenDraftTimer = null;
 			partyQuestion = null;
+			syncMindgraphWrittenDrafts([]);
 			partyQuestionSkipped = false;
 			partyQuestionRevealed = false;
 			partyQuestionAnswered = false;
@@ -3418,12 +3433,15 @@
 		partyConnection.on("mindgraph-graph-return", (message) => {
 			window.clearTimeout(partyAdvanceTimer);
 			partyAdvanceTimer = null;
+			window.clearTimeout(partyWrittenDraftTimer);
+			partyWrittenDraftTimer = null;
 			stopMindgraphIcey();
 			stopMindgraphJinx();
 			stopMindgraphCaptcha();
 			partyPendingQuestionIndex = null;
 			partyQuizActive = false;
 			partyQuestion = null;
+			syncMindgraphWrittenDrafts([]);
 			partyQuestionSkipped = false;
 			partyQuestionRevealed = false;
 			partyQuestionAnswered = false;
@@ -3704,6 +3722,48 @@
 			});
 	}
 
+	function advanceMindgraphPartyQuestion() {
+		if (
+			!partyQuestion ||
+			!partyQuestionRevealed ||
+			!isMindgraphController() ||
+			Number.isInteger(partyPendingQuestionIndex)
+		) {
+			return;
+		}
+		const found = getTopic(partyQuestion.topicId);
+		if (!found) {
+			showToast("The active Mindgraph topic could not be found.");
+			return;
+		}
+		const nextIndex = partyQuestion.topicQuestionIndex + 1;
+		partyPendingQuestionIndex = nextIndex;
+		elements.nextQuestionButton.disabled = true;
+		elements.guestAdvanceButton.disabled = true;
+		if (nextIndex >= 20) {
+			sendCompetitionAction("mindgraph-return-to-graph", {
+				questionNumber: partyQuestionNumber,
+				topicComplete: true,
+				topicId: found.topic.id,
+				mode: partyPracticeMode,
+			}).catch((error) => {
+				partyPendingQuestionIndex = null;
+				elements.nextQuestionButton.disabled = false;
+				elements.guestAdvanceButton.disabled = false;
+				showToast(error.message);
+			});
+			return;
+		}
+		sendCompetitionAction("mindgraph-next", {
+			questionNumber: partyQuestionNumber,
+		}).catch((error) => {
+			partyPendingQuestionIndex = null;
+			elements.nextQuestionButton.disabled = false;
+			elements.guestAdvanceButton.disabled = false;
+			showToast(error.message);
+		});
+	}
+
 	function getPartyWrittenPart(message = partyQuestion) {
 		const found = message ? getTopic(message.topicId) : null;
 		const questionIndex = Math.floor(message.topicQuestionIndex / 2);
@@ -3711,6 +3771,118 @@
 		return (
 			found?.topic.advanced.questions[questionIndex]?.parts[partIndex] || null
 		);
+	}
+
+	function renderMindgraphWrittenDraftList(list) {
+		list.replaceChildren();
+		const drafts = [...partyWrittenDrafts.values()].filter((draft) =>
+			draft.text.trim(),
+		);
+		if (!drafts.length) {
+			const empty = document.createElement("li");
+			empty.textContent = "Ideas will appear here as everyone types.";
+			list.appendChild(empty);
+			return;
+		}
+		drafts.forEach((draft) => {
+			const item = document.createElement("li");
+			const name = document.createElement("strong");
+			name.textContent = draft.playerName;
+			const state = document.createElement("span");
+			state.className = "written-live-draft-state";
+			state.textContent = draft.locked ? "submitted" : "typing";
+			const text = document.createElement("p");
+			text.textContent = draft.text;
+			item.append(name, state, text);
+			list.appendChild(item);
+		});
+	}
+
+	function renderMindgraphWrittenDrafts() {
+		const visible = partyQuestion?.partType === "written";
+		elements.partyWrittenActivity.hidden = !visible;
+		elements.guestWrittenActivity.hidden = !visible;
+		renderMindgraphWrittenDraftList(elements.partyWrittenDraftList);
+		renderMindgraphWrittenDraftList(elements.guestWrittenDraftList);
+	}
+
+	function syncMindgraphWrittenDrafts(drafts) {
+		partyWrittenDrafts = new Map(
+			(Array.isArray(drafts) ? drafts : [])
+				.filter(
+					(draft) =>
+						draft &&
+						typeof draft.playerId === "string" &&
+						typeof draft.text === "string",
+				)
+				.map((draft) => [
+					draft.playerId,
+					{
+						playerName:
+							typeof draft.playerName === "string"
+								? draft.playerName
+								: "Player",
+						text: draft.text,
+						locked: draft.locked === true,
+					},
+				]),
+		);
+		renderMindgraphWrittenDrafts();
+	}
+
+	function updateMindgraphWrittenDraft(draft) {
+		if (
+			typeof draft.playerId !== "string" ||
+			typeof draft.text !== "string" ||
+			typeof draft.playerName !== "string"
+		) {
+			return;
+		}
+		if (draft.text.trim()) {
+			partyWrittenDrafts.set(draft.playerId, {
+				playerName: draft.playerName,
+				text: draft.text,
+				locked: draft.locked === true,
+			});
+		} else {
+			partyWrittenDrafts.delete(draft.playerId);
+		}
+		renderMindgraphWrittenDrafts();
+	}
+
+	function queueMindgraphWrittenDraft(text) {
+		const playerName =
+			partyRoomSnapshot?.players?.find(
+				(player) => player.id === partyPlayerId,
+			)?.name || "You";
+		updateMindgraphWrittenDraft({
+			playerId: partyPlayerId,
+			playerName,
+			text,
+			locked: false,
+		});
+		partyWrittenDraftPendingText = text;
+		if (partyWrittenDraftTimer !== null) return;
+		const questionNumber = partyQuestionNumber;
+		partyWrittenDraftTimer = window.setTimeout(() => {
+			partyWrittenDraftTimer = null;
+			if (partyQuestionNumber !== questionNumber || partyQuestionAnswered) return;
+			const draftText = partyWrittenDraftPendingText;
+			partyWrittenDraftPendingText = "";
+			partyConnection
+				.send({
+					type: "written-draft",
+					code: partyRoomCode,
+					questionNumber,
+					text: draftText,
+				})
+				.catch((error) => {
+					if (partyQuestionNumber === questionNumber) {
+						elements.guestPartyStatus.textContent =
+							`Could not share your draft: ${error.message}`;
+					}
+				});
+		}, 100);
 	}
 
 	function submitPartyWrittenAnswer(input, button) {
@@ -3754,6 +3926,9 @@
 			return;
 		}
 		partyQuestionAnswered = true;
+		window.clearTimeout(partyWrittenDraftTimer);
+		partyWrittenDraftTimer = null;
+		partyWrittenDraftPendingText = "";
 		partyQuestionSelectedPosition = answerIndex;
 		elements.skipQuestionButton.hidden = true;
 		elements.guestSkipButton.hidden = true;
@@ -3799,6 +3974,12 @@
 		}
 		partyQuestion = message;
 		const isWritten = message.partType === "written";
+		window.clearTimeout(partyWrittenDraftTimer);
+		partyWrittenDraftTimer = null;
+		partyWrittenDraftPendingText = "";
+		syncMindgraphWrittenDrafts(message.writtenDrafts);
+		const writtenPart = isWritten ? getPartyWrittenPart(message) : null;
+		const writtenHint = window.QuizHubMultiPart.getPartHint(writtenPart);
 		partyQuizActive = true;
 		startMindgraphQuizMusic();
 		activeTopicId = message.topicId;
@@ -3835,6 +4016,12 @@
 				"mindgraph-written-answer",
 				isWritten,
 			);
+			elements.guestWrittenHintBox.hidden = true;
+			elements.guestWrittenHintText.textContent = writtenHint;
+			elements.guestWrittenHintButton.hidden = !isWritten;
+			elements.guestWrittenHintButton.textContent = "Show hint";
+			elements.guestAdvanceButton.hidden = true;
+			elements.guestAdvanceButton.disabled = false;
 			elements.guestPartyQuestionNumber.textContent = isWritten
 				? `Written ${Math.floor(topicQuestionIndex / 2) + 1} / 10 · Part ${(message.partIndex ?? topicQuestionIndex % 2) + 1} / 2`
 				: `Question ${topicQuestionIndex + 1} / 20`;
@@ -3866,7 +4053,10 @@
 			elements.writtenAnswer.value = "";
 			elements.writtenAnswer.disabled = false;
 			elements.submitAnswerButton.disabled = false;
-			elements.hintButton.hidden = true;
+			elements.hintButton.hidden = !isWritten;
+			elements.hintButton.textContent = "Show hint";
+			elements.hintText.textContent = writtenHint;
+			elements.hintBox.hidden = true;
 			elements.submitAnswerButton.hidden = !isWritten || partyHost;
 			elements.skipQuestionButton.hidden = false;
 			elements.skipQuestionButton.disabled = false;
@@ -3874,6 +4064,7 @@
 				? "Skip for everyone"
 				: "Skip";
 			elements.nextQuestionButton.hidden = true;
+			elements.nextQuestionButton.disabled = false;
 			elements.answerGrid.replaceChildren(
 				...message.answers.map((answer, index) => {
 					const button = document.createElement("button");
@@ -3942,6 +4133,9 @@
 				textarea.maxLength = 2000;
 				textarea.placeholder = "Explain your answer in your own words…";
 				textarea.setAttribute("aria-label", "Your written response");
+				textarea.addEventListener("input", () => {
+					queueMindgraphWrittenDraft(textarea.value);
+				});
 				const submitButton = document.createElement("button");
 				submitButton.type = "button";
 				submitButton.className = "primary-button";
@@ -4131,6 +4325,11 @@
 		if (!/^[A-Z]{4}$/.test(code) || !name) {
 			elements.multiplayerStatus.textContent =
 				"Enter a four-letter code and your name.";
+			return;
+		}
+		if (!window.QuizHubPartyClient) {
+			elements.multiplayerStatus.textContent =
+				"The multiplayer connection could not load. Check your connection or disable the blocker for QuizHub, then reload.";
 			return;
 		}
 		partyMode = true;
@@ -4616,10 +4815,32 @@
 		openDay(activeDayId || data.days[0].id);
 	});
 	elements.hintButton.addEventListener("click", () => {
+		if (partyQuizActive && partyQuestion?.partType === "written") {
+			elements.hintBox.hidden = !elements.hintBox.hidden;
+			elements.hintButton.textContent = elements.hintBox.hidden
+				? "Show hint"
+				: "Hide hint";
+			return;
+		}
 		const found = getTopic(activeTopicId);
 		if (!found) return;
+		if (practiceMode === "advanced") {
+			const part =
+				found.topic.advanced.questions[questionIndex]?.parts[
+					advancedPartIndex
+				];
+			elements.hintText.textContent =
+				window.QuizHubMultiPart.getPartHint(part);
+			elements.hintBox.hidden = false;
+			return;
+		}
 		elements.hintText.textContent = found.topic.questions[questionIndex].hint;
 		elements.hintBox.hidden = false;
+	});
+	elements.guestWrittenHintButton.addEventListener("click", () => {
+		elements.guestWrittenHintBox.hidden = !elements.guestWrittenHintBox.hidden;
+		elements.guestWrittenHintButton.textContent =
+			elements.guestWrittenHintBox.hidden ? "Show hint" : "Hide hint";
 	});
 	elements.skipQuestionButton.addEventListener("click", () => {
 		if (partyQuizActive) skipPartyQuestion();
@@ -4636,7 +4857,17 @@
 		}
 		void submitTopicAnswer();
 	});
-	elements.nextQuestionButton.addEventListener("click", nextTopicQuestion);
+	elements.nextQuestionButton.addEventListener("click", () => {
+		if (partyQuizActive) {
+			advanceMindgraphPartyQuestion();
+			return;
+		}
+		nextTopicQuestion();
+	});
+	elements.guestAdvanceButton.addEventListener(
+		"click",
+		advanceMindgraphPartyQuestion,
+	);
 	document
 		.getElementById("startAdvancedButton")
 		.addEventListener("click", () => {

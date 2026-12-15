@@ -61,7 +61,24 @@
 				.toLowerCase();
 			return normalizedResponse.includes(normalizedKeyword);
 		}).length;
-		return Math.round((matched / keywords.length) * 3);
+		const coverage = matched / keywords.length;
+		if (coverage >= 0.6) return 3;
+		if (coverage >= 0.35) return 2;
+		return matched > 0 ? 1 : 0;
+	}
+
+	function getPartHint(part) {
+		if (part?.type !== "written") return "";
+		const keywords = Array.isArray(part.keywords)
+			? part.keywords
+					.filter((keyword) => typeof keyword === "string")
+					.map((keyword) => keyword.trim())
+					.filter(Boolean)
+			: [];
+		if (keywords.length) {
+			return `Key ideas to consider: ${keywords.slice(0, 3).join(", ")}.`;
+		}
+		return "State the main idea, then explain how or why it works.";
 	}
 
 	function gradePart(part, response) {
@@ -84,6 +101,7 @@
 	return {
 		getMaximumPoints,
 		getPartMaximumPoints,
+		getPartHint,
 		gradePart,
 		isQuestion,
 		shufflePartOptions,

@@ -2937,6 +2937,8 @@ body.mindgraph-complete {
 	grid-template-areas:
 		"number stats"
 		"prompt prompt"
+		"drafts drafts"
+		"hint hint"
 		"answers answers"
 		"toolbar toolbar"
 		"status status";
@@ -2963,6 +2965,56 @@ body.mindgraph-complete {
 	font-size: clamp(1.6rem, 3.8vw, 2.8rem);
 	letter-spacing: 0;
 	line-height: 1.2;
+}
+
+.mindgraph-player-quiz #guestWrittenHintBox {
+	grid-area: hint;
+	margin: 0;
+}
+
+.mindgraph-player-quiz #guestWrittenActivity {
+	grid-area: drafts;
+}
+
+.written-live-drafts {
+	padding: 14px 16px;
+	border: 1px solid rgba(89, 229, 255, 0.2);
+	border-radius: 12px;
+	background: rgba(89, 229, 255, 0.05);
+	color: var(--quiz-question-text, #fff);
+}
+
+.written-live-drafts h3,
+.written-live-drafts h4 {
+	margin: 0 0 8px;
+	font-size: 0.9rem;
+}
+
+.written-live-drafts ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.written-live-drafts li {
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.written-live-drafts li p {
+	margin: 4px 0 0;
+}
+
+.written-live-drafts strong {
+	color: var(--cyan, #59e5ff);
+}
+
+.written-live-draft-state {
+	margin-left: 6px;
+	font-size: 0.75rem;
+	opacity: 0.75;
 }
 
 .mindgraph-player-quiz .mindgraph-player-stats {

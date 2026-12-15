@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const { test } = require("node:test");
+const { getPartHint } = require("../js/multi-part.js");
 
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync("js/questionBank.js", "utf8"), context);
@@ -271,6 +272,11 @@ test("every topic has multiple-choice, hint, and advanced written practice", () 
 						assert.ok(part.answer.includes(topic.advanced.answer));
 					}
 					assert.ok(part.keywords.length >= 3);
+					assert.equal(part.type, "written");
+					assert.ok(
+						getPartHint(part).trim(),
+						`${topic.id} written question ${questionIndex + 1}, part ${partIndex + 1} needs a hint`,
+					);
 				}
 			}
 			for (const question of topic.questions) {
@@ -550,7 +556,7 @@ test("Mindgraph multiplayer shuffles answers per player and wires every Competit
 	);
 	assert.match(
 		serverScript,
-		/const scrambledPlayerIds = getScrambledPlayerIds\(room\);[\s\S]*scrambledPlayerIds,[\s\S]*decrementScrambleTurns\(room, scrambledPlayerIds\);[\s\S]*scrambledPlayerIds\s*\n\s*\}\);/,
+		/const scrambledPlayerIds = partType === "written"\s*\?\s*\[\]\s*:\s*getScrambledPlayerIds\(room\);[\s\S]*decrementScrambleTurns\(room, scrambledPlayerIds\);/,
 	);
 	assert.match(mindgraphScript, /function submitMindgraphCaptcha\(\)/);
 	assert.match(mindgraphScript, /function startMindgraphJinx\(\)/);
@@ -613,6 +619,7 @@ test("Mindgraph multiplayer has immediate feedback and synchronized quiz exit", 
 test("party written practice accepts guest answers and keeps the host display read-only", () => {
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const quizScript = fs.readFileSync("js/quiz.js", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
 
 	assert.ok(
@@ -621,9 +628,31 @@ test("party written practice accepts guest answers and keeps the host display re
 	);
 	assert.match(mindgraphScript, /window\.QuizHubMultiPart\.gradePart/);
 	assert.match(mindgraphScript, /writtenWrap\.hidden = !isWritten \|\| partyHost/);
+	assert.match(mindgraphScript, /getPartHint\(writtenPart\)/);
+	assert.match(mindgraphHtml, /id="guestWrittenHintButton"/);
+	assert.match(mindgraphHtml, /id="guestAdvanceButton"/);
+	assert.match(mindgraphHtml, /id="guestWrittenDraftList"/);
+	assert.match(mindgraphHtml, /id="partyWrittenDraftList"/);
+	assert.match(mindgraphScript, /type: "written-draft"/);
+	assert.match(
+		mindgraphScript,
+		/function renderMindgraphWrittenDrafts\(\)[\s\S]*renderMindgraphWrittenDraftList\(elements\.partyWrittenDraftList\)[\s\S]*renderMindgraphWrittenDraftList\(elements\.guestWrittenDraftList\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/partyConnection\.on\("written-draft", \(message\) =>[\s\S]*updateMindgraphWrittenDraft\(message\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/textarea\.addEventListener\("input", \(\) => \{\s*queueMindgraphWrittenDraft\(textarea\.value\)/,
+	);
 	assert.match(
 		mindgraphScript,
 		/const fullQuestionDisplay = partyHost;[\s\S]*if \(fullQuestionDisplay\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function advanceMindgraphPartyQuestion\(\)[\s\S]*sendCompetitionAction\("mindgraph-next"/,
 	);
 	assert.match(mindgraphScript, /const textarea = document\.createElement\("textarea"\)/);
 	assert.match(
@@ -633,6 +662,10 @@ test("party written practice accepts guest answers and keeps the host display re
 	assert.match(mindgraphScript, /function isMindgraphController\(\)/);
 	assert.match(serverScript, /partType === "written"[\s\S]*validWrittenPart/);
 	assert.match(serverScript, /writtenPoints[\s\S]*writtenResponse/);
+	assert.match(serverScript, /case "written-draft"/);
+	assert.match(quizScript, /queueNetworkWrittenDraft\(input\.value\)/);
+	assert.match(quizScript, /party-multipart-live-responses/);
+	assert.match(serverScript, /correctAnswer: room\.question\.writtenPart\.answer/);
 });
 
 test("the host display shows full answer text while player controllers use letter choices", () => {

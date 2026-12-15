@@ -524,6 +524,28 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   assert.equal(writtenQuestion.partType, "written");
   assert.equal(writtenQuestion.partIndex, 0);
 
+  const hostWrittenDraft = waitForMessage(mindgraphHost, "written-draft");
+  const guestWrittenDraft = waitForMessage(mindgraphGuest, "written-draft");
+  send(mindgraphGuest, {
+    type: "written-draft",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4,
+    text: "Register renaming removes false dependencies"
+  });
+  const mindgraphDrafts = await Promise.all([
+    hostWrittenDraft,
+    guestWrittenDraft
+  ]);
+  assert.equal(
+    mindgraphDrafts.every(
+      (message) =>
+        message.playerId === mindgraphJoined.playerId &&
+        message.playerName === "Mindgraph Guest" &&
+        message.text === "Register renaming removes false dependencies"
+    ),
+    true
+  );
+
   const writtenAnswerConfirmation = waitForMessage(
     mindgraphGuest,
     "answer-confirmed"
@@ -1284,14 +1306,14 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     code: displayHosted.room.code,
     questionNumber: 1
   });
-  assert.match((await unselectedSkipRejected).message, /selected Host Display player/i);
+  assert.match((await unselectedSkipRejected).message, /host or selected Host Display player/i);
   send(displayOther, {
     type: "answer",
     code: displayHosted.room.code,
     questionNumber: 1,
     answerIndex: 0
   });
-  send(displayGuest, {
+  send(displayHost, {
     type: "skip-question",
     code: displayHosted.room.code,
     questionNumber: 1

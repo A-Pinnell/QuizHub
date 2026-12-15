@@ -617,6 +617,18 @@ function publicRoom(room) {
       ...(room.question.scrambledPlayerIds
         ? { scrambledPlayerIds: room.question.scrambledPlayerIds }
         : {}),
+      ...(room.question.partType === "written"
+        ? {
+            writtenDrafts: [...(room.writtenDrafts || new Map())].map(
+              ([playerId, text]) => ({
+                playerId,
+                playerName: room.players.get(playerId)?.name || "Player",
+                text,
+                locked: room.answers?.has(playerId) === true
+              })
+            )
+          }
+        : {}),
       ...(room.question.procedural ? {
         procedural: true,
         prompt: room.question.prompt,
@@ -973,6 +985,7 @@ function revealIfReady(room) {
 function resetMindgraphQuestion(room) {
   room.reveal = null;
   room.question = null;
+  room.writtenDrafts = new Map();
   room.answers = new Map();
   room.answersLocked = [];
   room.allInDecisions = new Map();
@@ -1285,7 +1298,13 @@ function revealRoomAnswers(room) {
     };
   });
   room.topThiefPlayerId = null;
-  room.reveal = { correctIndex, answers: answerDetails };
+  room.reveal = {
+    correctIndex,
+    answers: answerDetails,
+    ...(room.question.partType === "written"
+      ? { correctAnswer: room.question.writtenPart.answer }
+      : {})
+  };
   broadcast(room, { type: "reveal", ...room.reveal });
 }
 
@@ -1298,6 +1317,7 @@ function removePlayer(room, player) {
   room.players.delete(player.id);
   room.answers?.delete(player.id);
   room.writtenResponses?.delete(player.id);
+  room.writtenDrafts?.delete(player.id);
   room.writtenPoints?.delete(player.id);
   clearCompetitionCaptchaPlayer(room, player.id);
   room.ghostRequests?.delete(player.id);
@@ -1655,7 +1675,9 @@ function handleMessage(socket, rawMessage) {
       }
       const questionNumber = room.questionNumber + 1;
       room.questionNumber = questionNumber;
-      const scrambledPlayerIds = getScrambledPlayerIds(room);
+      const scrambledPlayerIds = partType === "written"
+        ? []
+        : getScrambledPlayerIds(room);
       room.question = {
         questionNumber,
         questionIndex: message.topicId,
@@ -1673,6 +1695,7 @@ function handleMessage(socket, rawMessage) {
           : {})
       };
       room.writtenResponses = new Map();
+      room.writtenDrafts = new Map();
       room.writtenPoints = new Map();
       room.answers = new Map();
       room.answersLocked = [];
@@ -1710,7 +1733,8 @@ function handleMessage(socket, rawMessage) {
         prompt: message.prompt,
         answers: message.answers,
         answerOrder,
-        scrambledPlayerIds
+        scrambledPlayerIds,
+        writtenDrafts: []
       });
       broadcastRoom(room);
       break;
@@ -2183,6 +2207,7 @@ function handleMessage(socket, rawMessage) {
       room.quizConfig = null;
       room.question = null;
       room.answers = new Map();
+      room.writtenDrafts = new Map();
       room.answersLocked = [];
       room.allInDecisions = new Map();
       room.splitAnswers = new Map();
@@ -2499,7 +2524,10 @@ function handleMessage(socket, rawMessage) {
       if (!Number.isInteger(correctIndex) || !answerOrder.includes(correctIndex)) {
         return sendError(socket, "Invalid correct-answer reference.");
       }
-      const scrambledPlayerIds = getScrambledPlayerIds(room);
+      const scrambledPlayerIds =
+        partType === "written" || presentation === "word-match"
+          ? []
+          : getScrambledPlayerIds(room);
       room.iceyPlayerIds.clear();
        room.jinxPlayerIds?.clear();
        clearCompetitionCaptcha(room);
@@ -2518,6 +2546,7 @@ function handleMessage(socket, rawMessage) {
         scrambledPlayerIds
       };
       room.writtenResponses = new Map();
+      room.writtenDrafts = new Map();
       room.writtenPoints = new Map();
       decrementScrambleTurns(room, scrambledPlayerIds);
       room.answersLocked = [];
@@ -2561,10 +2590,8 @@ function handleMessage(socket, rawMessage) {
         ...(Number.isInteger(partIndex) ? { partIndex, partType } : {}),
         scrambledPlayerIds,
         iceyPlayerIds: [...room.iceyPlayerIds],
-        scrambledPlayers: scrambledPlayerIds.map((playerId) => ({
-          playerId,
-          remaining: Math.max(1, room.scrambleRemaining.get(playerId) || 0)
-        }))
+        scrambledPlayers: getActiveScrambles(room),
+        ...(partType === "written" ? { writtenDrafts: [] } : {})
       });
       if (room.answers.size === room.players.size) {
         revealIfReady(room);
@@ -2581,6 +2608,33 @@ function handleMessage(socket, rawMessage) {
           });
         });
       }
+      break;
+    }
+    case "written-draft": {
+      if (room.stage !== "quiz" || !room.question ||
+          room.question.partType !== "written" || room.reveal ||
+          message.questionNumber !== room.questionNumber) {
+        return sendError(socket, "There is no open written response.");
+      }
+      if (room.hostDisplay && player.host) {
+        return sendError(socket, "The host display cannot submit a written response.");
+      }
+      if (room.answers.has(player.id)) {
+        return sendError(socket, "Your answer is already locked in.");
+      }
+      if (typeof message.text !== "string" || message.text.length > 2000) {
+        return sendError(socket, "Enter a valid written draft.");
+      }
+      if (message.text.trim()) room.writtenDrafts.set(player.id, message.text);
+      else room.writtenDrafts.delete(player.id);
+      broadcast(room, {
+        type: "written-draft",
+        questionNumber: room.questionNumber,
+        playerId: player.id,
+        playerName: player.name,
+        text: message.text,
+        locked: false
+      });
       break;
     }
     case "answer": {
@@ -2701,6 +2755,19 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "That answer was removed by Split. Choose one of the remaining answers.");
       }
       room.answers.set(player.id, message.answerIndex);
+      if (room.question.partType === "written") {
+        const text = room.writtenResponses.get(player.id) || "";
+        if (text) room.writtenDrafts.set(player.id, text);
+        else room.writtenDrafts.delete(player.id);
+        broadcast(room, {
+          type: "written-draft",
+          questionNumber: room.questionNumber,
+          playerId: player.id,
+          playerName: player.name,
+          text,
+          locked: true
+        });
+      }
       const switchTargetId = room.switchRequests?.get(player.id);
       let switchApplied = false;
       if (switchTargetId && room.answers.has(switchTargetId) &&
@@ -3246,10 +3313,10 @@ function handleMessage(socket, rawMessage) {
       break;
     }
     case "skip-question": {
-      const isMindgraphHost = room.mindgraphMode && player.host;
-      if ((!room.hostDisplay || player.id !== room.hostDisplayPlayerId) &&
-          !isMindgraphHost) {
-        return sendError(socket, "Only the selected Host Display player can skip the question for everyone.");
+      const isHostDisplayController =
+        room.hostDisplay && player.id === room.hostDisplayPlayerId;
+      if (!player.host && !isHostDisplayController) {
+        return sendError(socket, "Only the host or selected Host Display player can skip the question for everyone.");
       }
       if (room.stage !== "quiz" || !room.question || room.reveal) {
         return sendError(socket, "There is no open question to skip.");

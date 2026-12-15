@@ -1,8 +1,40 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const { test } = require("node:test");
 const wordMatch = require("../js/word-match.js");
+const quizScript = fs.readFileSync("js/quiz.js", "utf8");
+
+test("networked Word Match shows only input boxes on player screens", () => {
+	assert.match(
+		quizScript,
+		/const showFullSentence = !networkPartyActive \|\| partyHostDisplay/,
+	);
+	assert.match(
+		quizScript,
+		/\.filter\(\(part\) => part\.missing \|\| showFullSentence\)/,
+	);
+});
+
+test("competition Word Match submits a wrong answer after the final failed attempt", () => {
+	assert.match(
+		quizScript,
+		/const wrongIndex = current\.a\.findIndex\(\(_, index\) => index !== current\.c\)/,
+	);
+	assert.match(
+		quizScript,
+		/No attempts remaining\. This answer is incorrect\./,
+	);
+	assert.match(
+		quizScript,
+		/if \(networkPartyActive\) \{\s*if \(!canControlPartyQuiz\) return;\s*skipNetworkQuestion\(\);/,
+	);
+	assert.match(
+		quizScript,
+		/if \(networkPartyActive && !canControlPartyQuiz\) return;/,
+	);
+});
 
 test("word match masks course terms and preserves the complete answer", () => {
 	const answer =

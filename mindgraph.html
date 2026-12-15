@@ -268,6 +268,17 @@
 							<p class="eyebrow" id="guestPartyQuestionNumber">Question 1</p>
 							<h2 id="guestPartyQuestionPrompt"></h2>
 							<section
+								class="written-live-drafts"
+								id="guestWrittenActivity"
+								hidden>
+								<h3>Everyone’s live ideas</h3>
+								<ul id="guestWrittenDraftList"></ul>
+							</section>
+							<div class="hint-box" id="guestWrittenHintBox" hidden>
+								<strong>Hint</strong>
+								<p id="guestWrittenHintText"></p>
+							</div>
+							<section
 								class="mindgraph-bounty-panel"
 								id="mindgraphBountyPanel"
 								aria-label="Active bounties"
@@ -278,6 +289,13 @@
 									<span id="guestPartyScore">0 points</span>
 									<span id="guestPartyCharge">0 charge</span>
 								</div>
+								<button
+									class="secondary-button"
+									id="guestWrittenHintButton"
+									type="button"
+									hidden>
+									Show hint
+								</button>
 								<button
 									class="secondary-button"
 									id="guestAllInButton"
@@ -295,6 +313,13 @@
 									id="guestSkipButton"
 									type="button">
 									Skip
+								</button>
+								<button
+									class="primary-button"
+									id="guestAdvanceButton"
+									type="button"
+									hidden>
+									Continue
 								</button>
 							</div>
 							<p
@@ -432,6 +457,13 @@
 									id="semanticStatus"
 									aria-live="polite"></p>
 							</div>
+							<section
+								class="written-live-drafts"
+								id="partyWrittenActivity"
+								hidden>
+								<h4>Everyone’s live ideas</h4>
+								<ul id="partyWrittenDraftList"></ul>
+							</section>
 							<div class="hint-box" id="hintBox" hidden>
 								<strong>Hint</strong>
 								<p id="hintText"></p>

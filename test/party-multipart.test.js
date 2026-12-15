@@ -7,10 +7,11 @@ const assert = require("node:assert/strict");
 const WebSocket = require("ws");
 
 function waitForMessage(socket, type, predicate = () => true, timeoutMs = 3000) {
+	const caller = new Error().stack.split("\n").slice(2, 5).join("\n");
 	return new Promise((resolve, reject) => {
 		const timeout = setTimeout(() => {
 			socket.off("message", onMessage);
-			reject(new Error(`Timed out waiting for ${type}.`));
+			reject(new Error(`Timed out waiting for ${type} from:\n${caller}`));
 		}, timeoutMs);
 		function onMessage(data) {
 			const message = JSON.parse(data.toString());
@@ -85,7 +86,7 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 	const display = await connect();
 	const displayJoined = await join(display, hosted.room.code, "Display");
 	const player = await connect();
-	await join(player, hosted.room.code, "Player");
+	const playerJoined = await join(player, hosted.room.code, "Player");
 
 	const displayEnabled = waitForMessage(host, "room-state", (message) =>
 		message.room.hostDisplayPlayerId === displayJoined.playerId,
@@ -129,12 +130,25 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 		type: "quiz-start",
 		code: hosted.room.code,
 		config: {
-			questionSequence: [0, 0],
-			questionPartSequence: [0, 1],
+			questionSequence: [0, 0, 0],
+			questionPartSequence: [0, 1, 0],
 			orderMode: "static",
 		},
 	});
 	await Promise.all(starts);
+
+	const scrambleCharges = waitForMessage(host, "room-state", (message) =>
+		message.room.players
+			.filter((member) => !member.host)
+			.every((member) => member.competitionCharge === 15),
+	);
+	send(host, {
+		type: "dev-set-competition-charge",
+		code: hosted.room.code,
+		allPlayers: true,
+		charge: 15,
+	});
+	await scrambleCharges;
 
 	const firstQuestions = [host, display, player].map((socket) =>
 		waitForMessage(socket, "question"),
@@ -151,6 +165,16 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 	});
 	const firstQuestionMessages = await Promise.all(firstQuestions);
 	assert.ok(firstQuestionMessages.every((message) => message.partIndex === 0));
+
+	const scrambleApplied = waitForMessage(player, "powerup-applied", (message) =>
+		message.powerup === "scramble",
+	);
+	send(player, {
+		type: "competition-powerup",
+		code: hosted.room.code,
+		powerup: "scramble",
+	});
+	await scrambleApplied;
 
 	const firstReveal = [host, display, player].map((socket) =>
 		waitForMessage(socket, "reveal"),
@@ -169,11 +193,11 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 	});
 	await Promise.all(firstReveal);
 
-	const nextMessages = [host, display, player].map((socket) =>
+	const advanceMessages = [host, display, player].map((socket) =>
 		waitForMessage(socket, "next-question"),
 	);
 	send(display, { type: "next-question", code: hosted.room.code });
-	await Promise.all(nextMessages);
+	await Promise.all(advanceMessages);
 
 	const writtenQuestions = [host, display, player].map((socket) =>
 		waitForMessage(socket, "question"),
@@ -195,7 +219,37 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 	const writtenQuestionMessages = await Promise.all(writtenQuestions);
 	assert.ok(writtenQuestionMessages.every((message) => message.partIndex === 1));
 	assert.ok(writtenQuestionMessages.every((message) => message.partType === "written"));
+	assert.ok(writtenQuestionMessages.every((message) => message.scrambledPlayerIds.length === 0));
+	assert.ok(
+		writtenQuestionMessages.every((message) =>
+			message.scrambledPlayers.some(
+				(scramble) =>
+					scramble.playerId === displayJoined.playerId &&
+					scramble.remaining === 3,
+			),
+		),
+	);
 	assert.ok(writtenQuestionMessages.every((message) => !("writtenPart" in message)));
+
+	const liveDrafts = [host, display, player].map((socket) =>
+		waitForMessage(socket, "written-draft"),
+	);
+	send(player, {
+		type: "written-draft",
+		code: hosted.room.code,
+		questionNumber: 1,
+		text: "The processor",
+	});
+	const draftMessages = await Promise.all(liveDrafts);
+	assert.ok(
+		draftMessages.every(
+			(message) =>
+				message.playerId === playerJoined.playerId &&
+				message.playerName === "Player" &&
+				message.text === "The processor" &&
+				message.locked === false,
+		),
+	);
 
 	const incompatiblePowerup = waitForMessage(player, "error");
 	send(player, {
@@ -208,6 +262,14 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 
 	const writtenReveal = [host, display, player].map((socket) =>
 		waitForMessage(socket, "reveal"),
+	);
+	const lockedDrafts = [host, display, player].map((socket) =>
+		waitForMessage(
+			socket,
+			"written-draft",
+			(message) =>
+				message.playerId === playerJoined.playerId && message.locked,
+		),
 	);
 	send(display, {
 		type: "answer",
@@ -223,7 +285,16 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 		answerIndex: 0,
 		writtenResponse: "Because class shaped the outcome",
 	});
+	const finalDrafts = await Promise.all(lockedDrafts);
+	assert.ok(
+		finalDrafts.every(
+			(message) =>
+				message.text === "Because class shaped the outcome" &&
+				message.playerName === "Player",
+		),
+	);
 	const reveals = await Promise.all(writtenReveal);
+	assert.ok(reveals.every((reveal) => reveal.correctAnswer === "A social class explanation"));
 	for (const reveal of reveals) {
 		const partial = reveal.answers.find(
 			(answer) => answer.playerId === displayJoined.playerId,
@@ -237,4 +308,38 @@ test("Competition Mode scores synchronized multi-part and written rounds", async
 		);
 		assert.ok(full?.correct);
 	}
+
+	const nextMessages = [host, display, player].map((socket) =>
+		waitForMessage(socket, "next-question"),
+	);
+	send(display, { type: "next-question", code: hosted.room.code });
+	await Promise.all(nextMessages);
+	const nextQuestions = [host, display, player].map((socket) =>
+		waitForMessage(socket, "question"),
+	);
+	send(display, {
+		type: "question",
+		code: hosted.room.code,
+		questionNumber: 2,
+		questionIndex: 0,
+		partIndex: 0,
+		partType: "multiple-choice",
+		answerOrder: [0, 1],
+		correctIndex: 1,
+	});
+	const nextQuestionMessages = await Promise.all(nextQuestions);
+	assert.ok(
+		nextQuestionMessages.every((message) =>
+			message.scrambledPlayerIds.includes(displayJoined.playerId),
+		),
+	);
+	assert.ok(
+		nextQuestionMessages.every((message) =>
+			message.scrambledPlayers.some(
+				(scramble) =>
+					scramble.playerId === displayJoined.playerId &&
+					scramble.remaining === 2,
+			),
+		),
+	);
 });

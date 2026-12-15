@@ -70,7 +70,11 @@ test("multi-part responses are graded and the question maximum sums each part", 
 			written,
 			"Overlapping instructions can increase throughput.",
 		),
-		{ points: 2, maxPoints: 3, correct: false },
+		{ points: 3, maxPoints: 3, correct: true },
+	);
+	assert.equal(
+		multiPart.getPartHint(written),
+		"Key ideas to consider: instruction, stage, overlap.",
 	);
 });
 

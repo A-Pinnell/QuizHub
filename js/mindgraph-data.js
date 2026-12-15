@@ -24,7 +24,12 @@
 	"use strict";
 
 	const mc = (q, a, c, hint) => ({ q, a, c, hint });
-	const written = (prompt, answer, keywords) => ({ prompt, answer, keywords });
+	const written = (prompt, answer, keywords) => ({
+		type: "written",
+		prompt,
+		answer,
+		keywords,
+	});
 	const dayWrittenQuestionBanks = {
 		"day-7": day7WrittenQuestionBank,
 		"day-8": day8WrittenQuestionBank,

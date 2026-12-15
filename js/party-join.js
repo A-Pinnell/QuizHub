@@ -83,6 +83,10 @@
   async function joinRoom(){
     error.textContent="";
     const submit=joinButton;
+    if(!window.QuizHubPartyClient){
+      error.textContent="The multiplayer connection could not load. Check your connection or disable the blocker for QuizHub, then reload.";
+      return;
+    }
     submit.disabled=true;
     const client=new window.QuizHubPartyClient();
     const roomCode=form.elements.roomCode.value.trim().toUpperCase();
@@ -138,6 +142,10 @@
     const roomCode=form.elements.roomCode.value.trim().toUpperCase();
     if(!/^[A-Z]{4}$/.test(roomCode)){
       error.textContent="Enter a four-letter room code.";
+      return;
+    }
+    if(!window.QuizHubPartyClient){
+      error.textContent="The multiplayer connection could not load. Check your connection or disable the blocker for QuizHub, then reload.";
       return;
     }
     checkRoomButton.disabled=true;
