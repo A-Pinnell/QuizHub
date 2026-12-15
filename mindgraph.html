@@ -26,7 +26,7 @@
 		<script src="./js/mindgraph-data.js" defer></script>
 		<script src="./js/quiz-music-picker.js" defer></script>
 		<script type="module" src="./js/semantic-short-answer-runtime.js"></script>
-		<script src="./js/mindgraph.js" defer></script>
+		<script src="./js/mindgraph.js?v=final-practice-60-render-2" defer></script>
 	</head>
 	<body class="mindgraph-title-screen">
 		<div class="mindgraph-shell">
@@ -100,7 +100,7 @@
 							><span aria-hidden="true">H</span>
 						</div>
 						<div class="mindgraph-beta" aria-label="Beta version">
-							V0.0.1 - COMP 2453
+							V0.0.2 - COMP 2453
 						</div>
 
 						<div class="entry-actions" id="singleplayerActions">
@@ -117,80 +117,90 @@
 								Resume journey
 							</button>
 						</div>
-						<section
-							class="mindgraph-multiplayer"
-							id="mindgraphMultiplayer"
-							aria-label="Mindgraph multiplayer">
-							<div class="multiplayer-choice" id="multiplayerChoice">
-								<button
-									class="primary-button title-action"
-									id="hostMindgraphButton"
-									type="button">
-									Host multiplayer session
-								</button>
-								<button
-									class="secondary-button title-action"
-									id="joinMindgraphButton"
-									type="button">
-									Join multiplayer session
-								</button>
-							</div>
-							<form class="multiplayer-join" id="multiplayerJoinForm" hidden>
-								<label>
-									<span>Room code</span>
-									<input
-										id="multiplayerCodeInput"
-										maxlength="4"
-										required
-										autocomplete="off"
-										placeholder="ABCD" />
-								</label>
-								<label>
-									<span>Your name</span>
-									<input
-										id="multiplayerNameInput"
-										maxlength="24"
-										required
-										autocomplete="nickname" />
-								</label>
-								<button class="primary-button" type="submit">
-									Join session
-								</button>
-								<button
-									class="secondary-button"
-									id="cancelMultiplayerJoin"
-									type="button">
-									Back
-								</button>
-							</form>
-							<div class="multiplayer-session" id="multiplayerSession" hidden>
-								<div class="session-code">
-									<span>Room code</span>
-									<strong id="multiplayerRoomCode">---- </strong>
+						<div id="mindgraphMultiplayerHome">
+							<section
+								class="mindgraph-multiplayer"
+								id="mindgraphMultiplayer"
+								aria-label="Mindgraph multiplayer">
+								<div class="multiplayer-choice" id="multiplayerChoice">
+									<button
+										class="primary-button title-action"
+										id="hostMindgraphButton"
+										type="button">
+										Host multiplayer session
+									</button>
+									<button
+										class="secondary-button title-action"
+										id="joinMindgraphButton"
+										type="button">
+										Join multiplayer session
+									</button>
 								</div>
-								<div>
-									<p class="eyebrow">Players</p>
-									<ul
-										class="session-player-list"
-										id="multiplayerPlayerList"></ul>
+								<form class="multiplayer-join" id="multiplayerJoinForm" hidden>
+									<label>
+										<span>Room code</span>
+										<input
+											id="multiplayerCodeInput"
+											maxlength="4"
+											required
+											autocomplete="off"
+											placeholder="ABCD" />
+									</label>
+									<label>
+										<span>Your name</span>
+										<input
+											id="multiplayerNameInput"
+											maxlength="24"
+											required
+											autocomplete="nickname" />
+									</label>
+									<button class="primary-button" type="submit">
+										Join session
+									</button>
+									<button
+										class="secondary-button"
+										id="cancelMultiplayerJoin"
+										type="button">
+										Back
+									</button>
+								</form>
+								<div class="multiplayer-session" id="multiplayerSession" hidden>
+									<div class="session-code">
+										<span>Room code</span>
+										<strong id="multiplayerRoomCode">---- </strong>
+									</div>
+									<div>
+										<p class="eyebrow">Players</p>
+										<ul
+											class="session-player-list"
+											id="multiplayerPlayerList"></ul>
+									</div>
+									<p
+										class="session-status"
+										id="multiplayerStatus"
+										aria-live="polite"></p>
+									<label class="controller-picker" id="controllerPicker" hidden>
+										<span>Controller account</span>
+										<select id="mindgraphControllerSelect"></select>
+									</label>
+									<button
+										class="primary-button"
+										id="startMindgraphSession"
+										type="button"
+										hidden>
+										Start Mindgraph
+									</button>
 								</div>
-								<p
-									class="session-status"
-									id="multiplayerStatus"
-									aria-live="polite"></p>
-								<label class="controller-picker" id="controllerPicker" hidden>
-									<span>Controller account</span>
-									<select id="mindgraphControllerSelect"></select>
-								</label>
-								<button
-									class="primary-button"
-									id="startMindgraphSession"
-									type="button"
-									hidden>
-									Start Mindgraph
-								</button>
-							</div>
-						</section>
+							</section>
+						</div>
+						<div
+							class="mindgraph-gold-stars"
+							id="mindgraphGoldStars"
+							aria-label="Gold stars earned"
+							hidden>
+							<span aria-hidden="true">★</span>
+							<strong id="mindgraphGoldStarCount">1</strong>
+						</div>
 					</div>
 				</section>
 
@@ -329,6 +339,12 @@
 								<div id="topicNodes"></div>
 							</div>
 							<div class="graph-controls" aria-label="Graph controls">
+								<button id="invitePlayersButton" type="button">
+									Invite players
+								</button>
+								<button id="joinGraphSessionButton" type="button">
+									Join session
+								</button>
 								<button id="zoomOutButton" type="button" aria-label="Zoom out">
 									−
 								</button>
@@ -479,7 +495,7 @@
 								<p class="eyebrow">Final practice</p>
 								<h2>The Architecture Synthesis</h2>
 							</div>
-							<span class="practice-counter" id="finalCounter">1 / 10</span>
+							<span class="practice-counter" id="finalCounter">1 / 60</span>
 						</div>
 						<div class="practice-progress">
 							<span id="finalProgressBar"></span>
@@ -537,8 +553,153 @@
 							</div>
 						</section>
 					</section>
+
+					<section
+						class="final-completion"
+						id="finalCompletion"
+						aria-labelledby="finalCompletionTitle"
+						hidden>
+						<div class="final-completion-content">
+							<p class="eyebrow">Mindgraph complete</p>
+							<h2 id="finalCompletionTitle">
+								NOW GO AND DEFEAT THE FINAL EXAM
+							</h2>
+							<div class="final-building" aria-hidden="true">
+								<svg viewBox="0 0 640 360" focusable="false">
+									<defs>
+										<linearGradient
+											id="campusFacade"
+											x1="0"
+											x2="0"
+											y1="0"
+											y2="1">
+											<stop offset="0" stop-color="#56616a" />
+											<stop offset="1" stop-color="#303941" />
+										</linearGradient>
+										<linearGradient
+											id="campusGlass"
+											x1="0"
+											x2="1"
+											y1="0"
+											y2="1">
+											<stop
+												offset="0"
+												stop-color="#b2ecf2"
+												stop-opacity=".85" />
+											<stop offset="1" stop-color="#36718a" stop-opacity=".7" />
+										</linearGradient>
+									</defs>
+									<path d="M25 62h590v254H25Z" fill="url(#campusFacade)" />
+									<path
+										d="M25 62h590"
+										fill="none"
+										stroke="#a9b5bc"
+										stroke-width="8" />
+									<path
+										d="M43 82h554M43 302h554"
+										stroke="#89969d"
+										stroke-width="3"
+										opacity=".65" />
+									<text
+										x="292"
+										y="126"
+										fill="#f3f5f6"
+										font-family="Georgia,serif"
+										font-size="48"
+										text-anchor="middle">
+										Lakehead
+									</text>
+									<text
+										x="292"
+										y="151"
+										fill="#f3f5f6"
+										font-family="Arial,sans-serif"
+										font-size="15"
+										font-weight="700"
+										letter-spacing="9"
+										text-anchor="middle">
+										UNIVERSITY
+									</text>
+									<text
+										x="520"
+										y="142"
+										fill="#e1e6e9"
+										font-family="Arial,sans-serif"
+										font-size="15"
+										text-anchor="middle">
+										Barrie STEM Hub
+									</text>
+									<g fill="url(#campusGlass)" stroke="#d4e4e9" stroke-width="5">
+										<rect x="75" y="178" width="88" height="119" />
+										<rect x="190" y="181" width="106" height="95" />
+										<rect x="318" y="181" width="94" height="95" />
+										<rect x="432" y="181" width="69" height="95" />
+										<rect x="515" y="181" width="69" height="95" />
+									</g>
+									<g stroke="#d4e4e9" stroke-width="3" opacity=".8">
+										<path
+											d="M119 178v119M75 237.5h88M243 181v95M190 228.5h106M365 181v95M318 228.5h94M466.5 181v95M432 228.5h69M549.5 181v95M515 228.5h69" />
+									</g>
+									<rect
+										x="75"
+										y="157"
+										width="88"
+										height="16"
+										fill="#172127"
+										stroke="#aebbc1"
+										stroke-width="3" />
+									<path
+										d="M75 178h88v119H75Z"
+										fill="none"
+										stroke="#d4e4e9"
+										stroke-width="5" />
+									<path
+										d="M119 178v119M75 237h88"
+										stroke="#d4e4e9"
+										stroke-width="3" />
+									<path d="M25 316h590" stroke="#a9b5bc" stroke-width="5" />
+									<path d="M0 322h640v38H0Z" fill="#10191f" />
+									<path d="M0 322h640" stroke="#9eabb1" stroke-width="4" />
+								</svg>
+							</div>
+							<p class="final-completion-score" id="finalCompletionScore"></p>
+							<div class="final-completion-actions">
+								<button
+									class="secondary-button"
+									id="retryCompletedFinalButton"
+									type="button">
+									Retry final practice
+								</button>
+								<button
+									class="primary-button"
+									id="returnToMindgraphTitleButton"
+									type="button">
+									Return to title
+								</button>
+							</div>
+						</div>
+					</section>
 				</section>
 			</main>
+			<dialog
+				class="mindgraph-party-dialog"
+				id="graphPartyDialog"
+				aria-labelledby="graphPartyDialogTitle">
+				<div class="mindgraph-party-dialog-heading">
+					<div>
+						<p class="eyebrow">Mindgraph party</p>
+						<h2 id="graphPartyDialogTitle">Join a session</h2>
+					</div>
+					<button
+						class="secondary-button"
+						id="closeGraphPartyDialog"
+						type="button"
+						aria-label="Close party dialog">
+						×
+					</button>
+				</div>
+				<div id="graphPartyDialogContent"></div>
+			</dialog>
 		</div>
 
 		<dialog class="mindgraph-dialog" id="resumeDialog">
@@ -574,30 +735,52 @@
 				<p class="eyebrow">Competition powerups</p>
 				<h2>Use a powerup</h2>
 				<div class="powerup-grid">
-					<button type="button" data-mindgraph-powerup="captcha">Captcha · 50</button>
-					<button type="button" data-mindgraph-powerup="icey">Icey · 5 / player</button>
-					<button type="button" data-mindgraph-powerup="split">Split · 10</button>
+					<button type="button" data-mindgraph-powerup="captcha">
+						Captcha · 50
+					</button>
+					<button type="button" data-mindgraph-powerup="icey">
+						Icey · 5 / player
+					</button>
+					<button type="button" data-mindgraph-powerup="split">
+						Split · 10
+					</button>
 					<button type="button" data-mindgraph-powerup="shield">
 						Shield · 10
 					</button>
-					<button type="button" data-mindgraph-powerup="scramble">Scramble · 15</button>
-					<button type="button" data-mindgraph-powerup="ghost">Ghost · 5</button>
+					<button type="button" data-mindgraph-powerup="scramble">
+						Scramble · 15
+					</button>
+					<button type="button" data-mindgraph-powerup="ghost">
+						Ghost · 5
+					</button>
 					<button type="button" data-mindgraph-powerup="streak-bonus">
 						Streak Bonus · 10
 					</button>
 					<button type="button" data-mindgraph-powerup="streak-keeper">
 						Streak Keeper · 20
 					</button>
-					<button type="button" data-mindgraph-powerup="charge-drain">Charge Drainer · 15</button>
-					<button type="button" data-mindgraph-powerup="thief">Thief · 2 / point</button>
+					<button type="button" data-mindgraph-powerup="charge-drain">
+						Charge Drainer · 15
+					</button>
+					<button type="button" data-mindgraph-powerup="thief">
+						Thief · 2 / point
+					</button>
 					<button type="button" data-mindgraph-powerup="top-thief">
 						Top Thief · 30
 					</button>
-					<button type="button" data-mindgraph-powerup="switch">Switch · 20</button>
-					<button type="button" data-mindgraph-powerup="bounty">Bounty · 10 / 20 / 50</button>
+					<button type="button" data-mindgraph-powerup="switch">
+						Switch · 20
+					</button>
+					<button type="button" data-mindgraph-powerup="bounty">
+						Bounty · 10 / 20 / 50
+					</button>
 					<button type="button" data-mindgraph-powerup="jinx">Jinx · 20</button>
-					<button type="button" data-mindgraph-powerup="copycat">Copycat · 15</button>
-					<button type="button" data-mindgraph-powerup="reveal-players">Reveal Players · 10</button>
+					<button type="button" data-mindgraph-powerup="copycat">
+						Copycat · 15
+					</button>
+					<button type="button" data-mindgraph-powerup="reveal-players">
+						Reveal Players · 10
+					</button>
 				</div>
 				<p class="dialog-error" id="mindgraphPowerupStatus" role="status"></p>
 				<div class="dialog-actions">
@@ -622,17 +805,53 @@
 				</div>
 				<div id="mindgraphBountyOptions" hidden>
 					<p>Predict the selected player's result</p>
-					<label><input type="radio" name="mindgraphBountyPrediction" value="correct" checked /> Will be correct</label>
-					<label><input type="radio" name="mindgraphBountyPrediction" value="wrong" /> Will be wrong</label>
+					<label
+						><input
+							type="radio"
+							name="mindgraphBountyPrediction"
+							value="correct"
+							checked />
+						Will be correct</label
+					>
+					<label
+						><input
+							type="radio"
+							name="mindgraphBountyPrediction"
+							value="wrong" />
+						Will be wrong</label
+					>
 					<p>Starting charge bet</p>
-					<label><input type="radio" name="mindgraphBountyStake" value="10" checked /> 10 charges</label>
-					<label><input type="radio" name="mindgraphBountyStake" value="20" /> 20 charges</label>
-					<label><input type="radio" name="mindgraphBountyStake" value="50" /> 50 charges</label>
+					<label
+						><input
+							type="radio"
+							name="mindgraphBountyStake"
+							value="10"
+							checked />
+						10 charges</label
+					>
+					<label
+						><input type="radio" name="mindgraphBountyStake" value="20" /> 20
+						charges</label
+					>
+					<label
+						><input type="radio" name="mindgraphBountyStake" value="50" /> 50
+						charges</label
+					>
 				</div>
-				<p class="dialog-error" id="mindgraphPowerupTargetStatus" role="status"></p>
+				<p
+					class="dialog-error"
+					id="mindgraphPowerupTargetStatus"
+					role="status"></p>
 				<div class="dialog-actions">
-					<button class="secondary-button" type="submit" value="cancel">Cancel</button>
-					<button class="primary-button" id="mindgraphPowerupTargetConfirm" type="button">Use powerup</button>
+					<button class="secondary-button" type="submit" value="cancel">
+						Cancel
+					</button>
+					<button
+						class="primary-button"
+						id="mindgraphPowerupTargetConfirm"
+						type="button">
+						Use powerup
+					</button>
 				</div>
 			</form>
 		</dialog>
@@ -647,7 +866,12 @@
 				<p id="mindgraphCaptchaTimer" role="timer" hidden></p>
 				<div id="mindgraphCaptchaGrid" aria-label="Captcha puzzle tiles"></div>
 				<p id="mindgraphCaptchaStatus" role="status" aria-live="polite"></p>
-				<button class="primary-button" id="mindgraphCaptchaVerify" type="button">Verify</button>
+				<button
+					class="primary-button"
+					id="mindgraphCaptchaVerify"
+					type="button">
+					Verify
+				</button>
 			</form>
 		</dialog>
 

@@ -39,4 +39,9 @@ test("archived courses stay visible in the main menu and toggle in the party lob
 	const partyLobby = fs.readFileSync("party-lobby.html", "utf8");
 	assert.match(partyLobby, /id="partyArchivedCoursesToggle"/);
 	assert.match(partyLobby, /data-archived-course hidden/);
+	assert.match(
+		partyLobby,
+		/<option value="CloudComp" data-archived-course hidden>Cloud Computing \(Archived\)<\/option>/,
+	);
+	assert.match(mainMenu, /COMP-4312 · Cloud Computing \(Archived\)/);
 });

@@ -85,6 +85,9 @@
 				}
 				document.documentElement.classList.add("native-app");
 			}
+			if (new URLSearchParams(location.search).get("fromMindgraph") === "1") {
+				document.documentElement.classList.add("mindgraph-return-arrival");
+			}
 		</script>
 		<link rel="stylesheet" href="css/title.css?v=mindgraph-v3" />
 		<link rel="stylesheet" href="css/preferences.css" />
@@ -549,7 +552,9 @@
 							<option value="SocIndi">
 								SOCI-2755 · Tech Soc Indi People Can
 							</option>
-							<option value="CloudComp">COMP-4312 · Cloud Computing</option>
+							<option value="CloudComp">
+								COMP-4312 · Cloud Computing (Archived)
+							</option>
 							<option value="DataSci">COMP-4112 · Intro Data Science</option>
 							<option value="SoftEngi">COMP-3415 · Software Engineering</option>
 							<option value="__new">Create a new course…</option>
@@ -1141,6 +1146,8 @@ Loading patch notes...</pre
 							<option value="NetHubBonus7">NetHub Track 7</option>
 							<option value="NetHubBonus8">NetHub Track 8</option>
 							<option value="NetHubBonus9">NetHub Track 9</option>
+							<option value="NetHubBonus10">NetHub Track 10</option>
+							<option value="NetHubBonus11">NetHub Track 11</option>
 							<option value="CloudComp">Cloud Computing</option>
 							<option value="DataSci">Data Science</option>
 							<option value="StatisticPractice">Statistic Practice</option>

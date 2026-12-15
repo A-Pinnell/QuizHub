@@ -53,6 +53,38 @@ test("final practice uses the graph core without stale unlock-button references"
 	assert.doesNotMatch(mindgraphScript, /finalUnlock/);
 });
 
+test("Mindgraph final practice cycles its soundtrack and plays a one-shot ending track", () => {
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+
+	assert.match(
+		mindgraphScript,
+		/function startMindgraphFinalMusic\(restart = false\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/const mindgraphFinalMusicSources = \[\s*new URL\("\.\/music\/mindgraph\/final2\.mp3"[\s\S]*?new URL\("\.\/music\/mindgraph\/final\.mp3"/,
+	);
+	assert.match(
+		mindgraphScript,
+		/mindgraphFinalMusicIndex =\s*\(mindgraphFinalMusicIndex \+ 1\) % mindgraphFinalMusicSources\.length/,
+	);
+	assert.match(
+		mindgraphScript,
+		/else if \(view === "final"\) \{\s*startMindgraphFinalMusic\(shouldAnimate\);/,
+	);
+	assert.match(mindgraphScript, /\.\/music\/mindgraph\/GAMEOVER\.mp3/);
+	assert.match(mindgraphScript, /function startMindgraphGameOverMusic\(restart = false\)/);
+	assert.match(mindgraphScript, /mindgraphQuizMusic\.loop = false;/);
+	assert.match(
+		mindgraphScript,
+		/mindgraphQuizMusicSelection === "mindgraphGameOver"[\s\S]*?mindgraphGameOverFinished = true/,
+	);
+	assert.match(
+		mindgraphScript,
+		/if \(!elements\.completionView\.hidden\) \{\s*startMindgraphGameOverMusic\(\);/,
+	);
+});
+
 test("Mindgraph questions can be skipped and audio controls reuse site preferences", () => {
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
@@ -263,6 +295,29 @@ test("written practice checks each part and animates the next part into view", (
 });
 
 test("final practice mixes multiple-choice, written, and multi-part scenarios", () => {
+	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+
+	assert.match(
+		mindgraphScript,
+		/finalResults:\s*document\.getElementById\("finalResults"\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/finalQuestionCard:\s*document\.getElementById\("finalQuestionCard"\)/,
+	);
+	assert.match(mindgraphHtml, /id="finalResults"/);
+	assert.equal(finalQuestions.length, 60);
+	assert.equal(
+		finalQuestions[0].prompt,
+		days[0].topics[0].questions[0].q,
+		"The first final question should use the mapped Mindgraph bank prompt.",
+	);
+	assert.equal(finalQuestions[0].a.length, 4);
+	assert.ok(
+		finalQuestions[0].c >= 0 &&
+			finalQuestions[0].c < finalQuestions[0].a.length,
+	);
 	assert.ok(finalQuestions.some((question) => question.type === "multiple-choice"));
 	assert.ok(finalQuestions.some((question) => question.type === "written"));
 	for (const [index, question] of finalQuestions.entries()) {
@@ -354,9 +409,12 @@ test("Mindgraph uses the requested interaction sounds", () => {
 });
 
 test("Mindgraph title music and appearance sound are wired without journey names", () => {
+	const indexHtml = fs.readFileSync("index.html", "utf8");
+	const indexScript = fs.readFileSync("js/index.js", "utf8");
 	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
 	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
 	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const titleCss = fs.readFileSync("css/title.css", "utf8");
 	const partyLobbyScript = fs.readFileSync("js/party-lobby.js", "utf8");
 
 	assert.match(mindgraphScript, /music\/mindgraph\/Title\.mp3/);
@@ -366,7 +424,14 @@ test("Mindgraph title music and appearance sound are wired without journey names
 	assert.match(mindgraphCss, /title-shine 1\.1s 1\.55s ease-out/);
 	assert.match(mindgraphScript, /function returnToQuizHub/);
 	assert.match(mindgraphScript, /mindgraph-return-transition/);
-	assert.match(mindgraphScript, /}, 1250\)/);
+	assert.match(mindgraphScript, /destination\.searchParams\.set\("fromMindgraph", "1"\)/);
+	assert.match(mindgraphScript, /}, 280\)/);
+	assert.match(mindgraphCss, /@keyframes mindgraph-return-reveal/);
+	assert.match(mindgraphCss, /clip-path: circle\(0 at 17% 50%\)/);
+	assert.match(indexHtml, /mindgraph-return-arrival/);
+	assert.match(indexScript, /returningFromMindgraph/);
+	assert.match(titleCss, /body\.menu-return-mindgraph \.menu-area/);
+	assert.match(titleCss, /html\.mindgraph-return-arrival::after/);
 	assert.doesNotMatch(mindgraphHtml, /Journey name|journeyNameInput/);
 	assert.doesNotMatch(mindgraphScript, /journeyName|partyName/);
 });
@@ -421,6 +486,26 @@ test("Mindgraph multiplayer uses a dedicated main-menu session flow", () => {
 	assert.match(mindgraphScript, /finalGraphCard/);
 	assert.match(mindgraphScript, /graphDragMoved/);
 	assert.match(mindgraphScript, /classList\.toggle\("completed"/);
+});
+
+test("joining Mindgraph from the graph opens a party dialog over the journey", () => {
+	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+
+	assert.match(mindgraphHtml, /id="joinGraphSessionButton"/);
+	assert.match(mindgraphHtml, /<dialog[\s\S]*id="graphPartyDialog"/);
+	assert.match(
+		mindgraphScript,
+		/joinGraphSessionButton\.addEventListener\("click", openGraphJoinDialog\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function openGraphJoinDialog\(\)[\s\S]*graphPartyDialog\.showModal\(\)/,
+	);
+	assert.match(
+		mindgraphScript,
+		/graphPartyDialog\.addEventListener\("close"[\s\S]*multiplayerHome\.append\(elements\.multiplayerSection\)/,
+	);
 });
 
 test("Mindgraph multiplayer shuffles answers per player and wires every Competition powerup", () => {
@@ -560,9 +645,15 @@ test("Mindgraph developer tools and quiz music rotation are available", () => {
 	assert.match(mindgraphHtml, /js\/dev\.js/);
 	assert.match(devMenuHtml, /data-dev-page="mindgraph"/);
 	assert.match(devMenuHtml, /id="devMindgraphUnlockFinal"/);
+	assert.match(devMenuHtml, /id="devMindgraphPreviewCompletion"/);
 	assert.match(devMenuHtml, /id="devMindgraphDeleteJourneys"/);
 	assert.match(devMenuHtml, /id="devMindgraphCompleteDay"/);
+	assert.match(devMenuScript, /mindgraph-preview-completion/);
 	assert.match(devMenuScript, /mindgraph-complete-day/);
+	assert.match(
+		mindgraphScript,
+		/action === "mindgraph-preview-completion"[\s\S]*?showFinalCompletion\(\{ score: 8, maxScore: 10 \}\)/,
+	);
 	assert.match(mindgraphScript, /mindgraphQuizMusic\.volume = 0\.45/);
 	assert.match(mindgraphScript, /: "rotation"/);
 	assert.doesNotMatch(mindgraphScript, /graphMusic\.volume\s*=/);
@@ -583,4 +674,50 @@ test("Cloud Computing is archived and quiz choices can scroll on short screens",
 	);
 	assert.match(titleCss, /\.quiz-options[\s\S]*?overflow-y: auto/);
 	assert.match(titleCss, /\.quiz-menu[\s\S]*?max-height: calc\(100dvh - 24px\)/);
+});
+
+test("the graph menu can host an invite lobby and the title screen shows earned stars", () => {
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+
+	assert.match(
+		mindgraphHtml,
+		/id="invitePlayersButton"[\s\S]*?>\s*Invite players/,
+	);
+	assert.match(
+		mindgraphScript,
+		/function openGraphInviteLobby\(\)[\s\S]*?hostMindgraphSession\(\)/,
+	);
+	assert.match(mindgraphHtml, /id="mindgraphGoldStars"/);
+	assert.match(mindgraphScript, /const goldStarsCookie = "quizHubMindgraphGoldStars"/);
+	assert.match(
+		mindgraphScript,
+		/function addMindgraphGoldStar\(\)[\s\S]*?Max-Age=315360000; Path=\/; SameSite=Lax/,
+	);
+});
+
+test("completing the final practice awards a star and opens the animated building screen", () => {
+	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+
+	assert.match(mindgraphScript, /addMindgraphGoldStar\(\);\s*showFinalResults\(\)/);
+	assert.match(
+		mindgraphScript,
+		/function showFinalCompletion\(progress = currentJourney\.finalProgress\)[\s\S]*?completionView\.classList\.add\("visible"\)/,
+	);
+	assert.match(mindgraphHtml, /NOW GO AND DEFEAT THE FINAL EXAM/);
+	assert.match(
+		mindgraphHtml,
+		/id="returnToMindgraphTitleButton"[\s\S]*?>\s*Return to title/,
+	);
+	assert.match(mindgraphHtml, /class="final-building"[\s\S]*?<svg/);
+	assert.match(mindgraphHtml, /Lakehead/);
+	assert.match(mindgraphHtml, /Barrie STEM Hub/);
+	assert.doesNotMatch(mindgraphHtml, /MINDGRAPH INSTITUTE/);
+	assert.match(mindgraphHtml, /M25 62h590v254H25Z/);
+	assert.match(
+		mindgraphCss,
+		/\.final-completion\.visible \.final-building[\s\S]*?final-building-rise/,
+	);
 });

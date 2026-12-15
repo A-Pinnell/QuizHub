@@ -188,6 +188,11 @@ test("developer Cover Screen preview keeps Clamshell mode unavailable", () => {
 
 test("quiz music options expose named, persistent track selections", () => {
 	const state = loadPreferences();
+	const indexHtml = readFileSync(join(__dirname, "..", "index.html"), "utf8");
+	const netHubScript = readFileSync(
+		join(__dirname, "..", "js", "net-hub.js"),
+		"utf8",
+	);
 
 	assert.deepEqual(
 		[
@@ -224,6 +229,7 @@ test("quiz music options expose named, persistent track selections", () => {
 			"NetHubBonus8",
 			"NetHubBonus9",
 			"NetHubBonus10",
+			"NetHubBonus11",
 		],
 	);
 	assert.match(
@@ -254,6 +260,18 @@ test("quiz music options expose named, persistent track selections", () => {
 	assert.equal(
 		musicOptions.find((option) => option.value === "NetHubBonus10").label,
 		"NetHub Track 10",
+	);
+	assert.equal(
+		musicOptions.find((option) => option.value === "NetHubBonus11").label,
+		"NetHub Track 11",
+	);
+	assert.match(
+		indexHtml,
+		/<option value="NetHubBonus11">NetHub Track 11<\/option>/,
+	);
+	assert.match(
+		netHubScript,
+		/\{ value: "NetHubBonus11", label: "NetHub Track 11" \}/,
 	);
 	assert.equal(
 		musicOptions.find((option) => option.value === "rotation").category,
@@ -298,6 +316,10 @@ test("quiz music options expose named, persistent track selections", () => {
 	assert.match(
 		state.preferences.resolveQuizMusic("fallback.mp3", "NetHubBonus10"),
 		/\/music\/NetHubBonus\/Net10\.mp3$/,
+	);
+	assert.match(
+		state.preferences.resolveQuizMusic("fallback.mp3", "NetHubBonus11"),
+		/\/music\/NetHubBonus\/Net11\.mp3$/,
 	);
 	assert.match(
 		state.preferences.resolveQuizMusic("fallback.mp3", "NetHubBonus9", true),
@@ -376,6 +398,7 @@ test("quiz music options expose named, persistent track selections", () => {
 			"https://quizhub.example/music/NetHub.mp3",
 			"https://quizhub.example/music/NetHubBonus/Net1.mp3",
 			"https://quizhub.example/music/NetHubBonus/Net10.mp3",
+			"https://quizhub.example/music/NetHubBonus/Net11.mp3",
 			"https://quizhub.example/music/NetHubBonus/Net2.mp3",
 			"https://quizhub.example/music/NetHubBonus/Net3.mp3",
 			"https://quizhub.example/music/NetHubBonus/Net4.mp3",
@@ -403,14 +426,31 @@ test("quiz music options expose named, persistent track selections", () => {
 
 	const verifyTrack9Alternate = (rotation) => {
 		const rotationState = loadPreferences();
-		rotationState.math.random = () =>
-			rotation === "netHubRotation" ? 0.85 : 0.92;
+		const findTrack9RandomValue = (currentSource) => {
+			for (let index = 0; index < 100; index++) {
+				const candidate = index / 100;
+				const probe = loadPreferences();
+				probe.math.random = () => candidate;
+				const track = probe.preferences.getNextQuizMusic(
+					currentSource,
+					"./music/QuizMusic.wav",
+					rotation,
+				);
+				if (track.endsWith("/music/NetHubBonus/Net9.mp3")) {
+					return candidate;
+				}
+			}
+			assert.fail(`Could not select NetHub Track 9 in ${rotation}.`);
+		};
+		rotationState.math.random = () => findTrack9RandomValue(null);
 		const firstTrack9 = rotationState.preferences.getNextQuizMusic(
 			null,
 			"./music/QuizMusic.wav",
 			rotation,
 		);
 		assert.ok(firstTrack9.endsWith("/music/NetHubBonus/Net9.mp3"));
+		rotationState.math.random = () =>
+			findTrack9RandomValue("https://quizhub.example/music/NetHubBonus/Net8.mp3");
 		const secondTrack9 = rotationState.preferences.getNextQuizMusic(
 			"https://quizhub.example/music/NetHubBonus/Net8.mp3",
 			"./music/QuizMusic.wav",

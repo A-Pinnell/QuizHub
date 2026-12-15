@@ -123,6 +123,53 @@
 		});
 	}
 
+	function startMindgraphFinalMusic(restart = false) {
+		stopTitleMusic();
+		stopGraphMusic();
+		if (
+			restart ||
+			mindgraphQuizMusicSelection !== "mindgraphFinal" ||
+			!mindgraphFinalMusicSources.includes(mindgraphQuizMusic.src)
+		) {
+			mindgraphQuizMusicSelection = "mindgraphFinal";
+			mindgraphFinalMusicIndex = 0;
+			mindgraphQuizMusic.src =
+				mindgraphFinalMusicSources[mindgraphFinalMusicIndex];
+			mindgraphQuizMusic.loop = false;
+			mindgraphQuizMusic.load();
+		}
+		if (musicIsMuted() || partyMusicSuppressed()) {
+			mindgraphQuizMusic.pause();
+			return;
+		}
+		mindgraphQuizMusic.play().catch((error) => {
+			console.warn("Could not play Mindgraph final practice music:", error);
+		});
+	}
+
+	function startMindgraphGameOverMusic(restart = false) {
+		stopTitleMusic();
+		stopGraphMusic();
+		if (
+			restart ||
+			mindgraphQuizMusicSelection !== "mindgraphGameOver" ||
+			mindgraphQuizMusic.src !== mindgraphGameOverMusicSource
+		) {
+			mindgraphQuizMusicSelection = "mindgraphGameOver";
+			mindgraphGameOverFinished = false;
+			mindgraphQuizMusic.src = mindgraphGameOverMusicSource;
+			mindgraphQuizMusic.loop = false;
+			mindgraphQuizMusic.load();
+		}
+		if (musicIsMuted() || partyMusicSuppressed() || mindgraphGameOverFinished) {
+			mindgraphQuizMusic.pause();
+			return;
+		}
+		mindgraphQuizMusic.play().catch((error) => {
+			console.warn("Could not play Mindgraph completion music:", error);
+		});
+	}
+
 	function applyMindgraphQuizMusicSelection(
 		shouldPlay,
 		reshuffle,
@@ -237,8 +284,7 @@
 	}
 
 	function startTitleMusic() {
-		if (titleMusicStarted || musicIsMuted() || partyMusicSuppressed())
-			return;
+		if (titleMusicStarted || musicIsMuted() || partyMusicSuppressed()) return;
 		titleMusicStarted = true;
 		titleMusic.play().catch((error) => {
 			titleMusicStarted = false;
@@ -254,29 +300,24 @@
 
 	function returnToQuizHub(event) {
 		event.preventDefault();
-		const destination = event.currentTarget.href;
-		const transition = document.createElement("div");
-		transition.className = "mindgraph-return-transition";
-		transition.setAttribute("aria-hidden", "true");
-		transition.innerHTML =
-			'<span class="transition-node transition-node-a"></span><span class="transition-node transition-node-b"></span><span class="transition-node transition-node-c"></span>';
-		document.body.appendChild(transition);
+		if (mindgraphReturnInProgress) return;
+		mindgraphReturnInProgress = true;
+		const destination = new URL(event.currentTarget.href);
+		destination.searchParams.set("fromMindgraph", "1");
+		createMindgraphReturnTransition();
 		stopTitleMusic();
 		stopGraphMusic();
 		stopMindgraphQuizMusic();
 		window.setTimeout(() => {
-			window.location.href = destination;
-		}, 1250);
+			window.location.href = destination.href;
+		}, 280);
 	}
 
 	function returnToMindgraphTitle(event) {
 		event.preventDefault();
-		const transition = document.createElement("div");
-		transition.className = "mindgraph-return-transition";
-		transition.setAttribute("aria-hidden", "true");
-		transition.innerHTML =
-			'<span class="transition-node transition-node-a"></span><span class="transition-node transition-node-b"></span><span class="transition-node transition-node-c"></span>';
-		document.body.appendChild(transition);
+		if (mindgraphReturnInProgress) return;
+		mindgraphReturnInProgress = true;
+		const transition = createMindgraphReturnTransition();
 		stopTitleMusic();
 		stopGraphMusic();
 		stopMindgraphQuizMusic();
@@ -310,6 +351,9 @@
 			elements.multiplayerSession.hidden = true;
 			elements.partyPill.hidden = true;
 			elements.saveButton.hidden = true;
+			elements.completionView.hidden = true;
+			elements.completionView.classList.remove("visible");
+			document.body.classList.remove("mindgraph-complete");
 			elements.scoreboard.hidden = true;
 			elements.competitionPanel.hidden = true;
 			document.body.classList.remove(
@@ -317,11 +361,25 @@
 				"mindgraph-player-quiz",
 				"mindgraph-spectator",
 			);
-			transition.remove();
 			updateMindgraphBack();
 			animateMindgraphView(elements.entryScreen);
 			startTitleMusic();
-		}, 1250);
+			transition.classList.add("revealing");
+			window.setTimeout(() => {
+				transition.remove();
+				mindgraphReturnInProgress = false;
+			}, 520);
+		}, 280);
+	}
+
+	function createMindgraphReturnTransition() {
+		const transition = document.createElement("div");
+		transition.className = "mindgraph-return-transition";
+		transition.setAttribute("aria-hidden", "true");
+		transition.innerHTML =
+			'<span class="transition-node transition-node-a"></span><span class="transition-node transition-node-b"></span><span class="transition-node transition-node-c"></span>';
+		document.body.appendChild(transition);
+		return transition;
 	}
 
 	function handleMindgraphBack(event) {
@@ -362,6 +420,18 @@
 		multiplayerPlayerList: document.getElementById("multiplayerPlayerList"),
 		multiplayerStatus: document.getElementById("multiplayerStatus"),
 		startMindgraphSession: document.getElementById("startMindgraphSession"),
+		invitePlayersButton: document.getElementById("invitePlayersButton"),
+		joinGraphSessionButton: document.getElementById("joinGraphSessionButton"),
+		multiplayerHome: document.getElementById("mindgraphMultiplayerHome"),
+		multiplayerSection: document.getElementById("mindgraphMultiplayer"),
+		graphPartyDialog: document.getElementById("graphPartyDialog"),
+		graphPartyDialogTitle: document.getElementById("graphPartyDialogTitle"),
+		graphPartyDialogContent: document.getElementById("graphPartyDialogContent"),
+		closeGraphPartyDialogButton: document.getElementById(
+			"closeGraphPartyDialog",
+		),
+		goldStars: document.getElementById("mindgraphGoldStars"),
+		goldStarCount: document.getElementById("mindgraphGoldStarCount"),
 		controllerPicker: document.getElementById("controllerPicker"),
 		controllerSelect: document.getElementById("mindgraphControllerSelect"),
 		guestSessionView: document.getElementById("guestSessionView"),
@@ -436,6 +506,7 @@
 		graphCore: document.getElementById("graphCore"),
 		finalGraphCard: document.getElementById("finalGraphCard"),
 		practiceView: document.getElementById("practiceView"),
+		finalQuestionCard: document.getElementById("finalQuestionCard"),
 		questionCard: document.getElementById("questionCard"),
 		practiceEyebrow: document.getElementById("practiceEyebrow"),
 		practiceTitle: document.getElementById("practiceTitle"),
@@ -473,6 +544,14 @@
 		finalScore: document.getElementById("finalScore"),
 		finalResultTitle: document.getElementById("finalResultTitle"),
 		finalResultText: document.getElementById("finalResultText"),
+		completionView: document.getElementById("finalCompletion"),
+		completionScore: document.getElementById("finalCompletionScore"),
+		retryCompletedFinalButton: document.getElementById(
+			"retryCompletedFinalButton",
+		),
+		returnToMindgraphTitleButton: document.getElementById(
+			"returnToMindgraphTitleButton",
+		),
 		resumeDialog: document.getElementById("resumeDialog"),
 		resumeForm: document.getElementById("resumeForm"),
 		resumeError: document.getElementById("resumeError"),
@@ -496,7 +575,36 @@
 		),
 	};
 
+	const goldStarsCookie = "quizHubMindgraphGoldStars";
+
+	function readMindgraphGoldStars() {
+		const entry = document.cookie
+			.split(";")
+			.map((cookie) => cookie.trim())
+			.find((cookie) => cookie.startsWith(`${goldStarsCookie}=`));
+		const count = Number(entry?.slice(goldStarsCookie.length + 1));
+		return Number.isSafeInteger(count) && count > 0 ? count : 0;
+	}
+
+	function updateMindgraphGoldStars() {
+		const count = readMindgraphGoldStars();
+		elements.goldStars.hidden = count === 0;
+		elements.goldStarCount.textContent = String(count);
+		elements.goldStars.setAttribute(
+			"aria-label",
+			`${count} gold ${count === 1 ? "star" : "stars"} earned`,
+		);
+	}
+
+	function addMindgraphGoldStar() {
+		const count = readMindgraphGoldStars() + 1;
+		const secure = location.protocol === "https:" ? "; Secure" : "";
+		document.cookie = `${goldStarsCookie}=${count}; Max-Age=315360000; Path=/; SameSite=Lax${secure}`;
+		updateMindgraphGoldStars();
+	}
+
 	let currentJourney = null;
+	let mindgraphReturnInProgress = false;
 	let activeDayId = null;
 	let activeTopicId = null;
 	let practiceMode = "multiple-choice";
@@ -556,6 +664,8 @@
 	let mindgraphCaptchaSubmitting = false;
 	let mindgraphCaptchaRequestPending = false;
 	let mindgraphQuizMusicSelection = null;
+	let mindgraphFinalMusicIndex = -1;
+	let mindgraphGameOverFinished = false;
 	let partyRoomSnapshot = null;
 	let partyController = false;
 	let shownSuggestionIds = new Set();
@@ -578,10 +688,35 @@
 	graphMusic.loop = true;
 	graphMusic.preload = "auto";
 
+	const mindgraphFinalMusicSources = [
+		new URL("./music/mindgraph/final2.mp3", location.href).toString(),
+		new URL("./music/mindgraph/final.mp3", location.href).toString(),
+	];
+	const mindgraphGameOverMusicSource = new URL(
+		"./music/mindgraph/GAMEOVER.mp3",
+		location.href,
+	).toString();
 	const mindgraphQuizMusic = new Audio();
 	mindgraphQuizMusic.preload = "auto";
 	mindgraphQuizMusic.volume = 0.45;
 	mindgraphQuizMusic.addEventListener("ended", () => {
+		if (mindgraphQuizMusicSelection === "mindgraphFinal") {
+			mindgraphFinalMusicIndex =
+				(mindgraphFinalMusicIndex + 1) % mindgraphFinalMusicSources.length;
+			mindgraphQuizMusic.src =
+				mindgraphFinalMusicSources[mindgraphFinalMusicIndex];
+			mindgraphQuizMusic.loop = false;
+			mindgraphQuizMusic.load();
+			if (musicIsMuted() || partyMusicSuppressed()) return;
+			mindgraphQuizMusic.play().catch((error) => {
+				console.warn("Could not continue Mindgraph final practice music:", error);
+			});
+			return;
+		}
+		if (mindgraphQuizMusicSelection === "mindgraphGameOver") {
+			mindgraphGameOverFinished = true;
+			return;
+		}
 		const preferences = window.quizHubPreferences;
 		if (
 			!preferences?.isQuizMusicRotationValue(mindgraphQuizMusicSelection) ||
@@ -807,11 +942,11 @@
 			mindgraphQuizMusic.pause();
 			return;
 		}
-		if (
-			partyQuizActive ||
-			!elements.practiceView.hidden ||
-			!elements.finalView.hidden
-		) {
+		if (!elements.completionView.hidden) {
+			startMindgraphGameOverMusic();
+		} else if (!elements.finalView.hidden) {
+			startMindgraphFinalMusic();
+		} else if (partyQuizActive || !elements.practiceView.hidden) {
 			startMindgraphQuizMusic();
 		} else if (currentJourney || partySessionStarted) {
 			startGraphMusic();
@@ -868,16 +1003,21 @@
 	}
 
 	function normalizeJourney(journey) {
+		const finalProgress =
+			journey.finalProgress?.questionCount === data.finalQuestions.length
+				? journey.finalProgress
+				: {
+						completed: false,
+						score: 0,
+						maxScore: 0,
+						questionCount: data.finalQuestions.length,
+					};
 		return {
 			id: journey.id,
 			createdAt: journey.createdAt || new Date().toISOString(),
 			updatedAt: journey.updatedAt || new Date().toISOString(),
 			topicProgress: journey.topicProgress || {},
-			finalProgress: journey.finalProgress || {
-				completed: false,
-				score: 0,
-				maxScore: 0,
-			},
+			finalProgress,
 		};
 	}
 
@@ -993,15 +1133,22 @@
 						partyRoomSnapshot?.copycatPlayerIds?.includes(partyPlayerId)) ||
 					(powerup === "scramble" && scrambleActive) ||
 					(powerup === "split" && partySplitUsed) ||
-							(powerup === "captcha" &&
-								(partyRoomSnapshot?.captchaPlayerIds?.length > 0 ||
-									captchaActive)) ||
+					(powerup === "captcha" &&
+						(partyRoomSnapshot?.captchaPlayerIds?.length > 0 ||
+							captchaActive)) ||
 					(powerup === "reveal-players" &&
 						partyRoomSnapshot?.revealPlayersActive);
 				const noTarget =
-					["icey", "ghost", "charge-drain", "thief", "switch", "jinx", "bounty"].includes(
-						powerup,
-					) && getMindgraphPowerupTargets(powerup).length === 0;
+					[
+						"icey",
+						"ghost",
+						"charge-drain",
+						"thief",
+						"switch",
+						"jinx",
+						"bounty",
+					].includes(powerup) &&
+					getMindgraphPowerupTargets(powerup).length === 0;
 				const writtenUnavailable =
 					writtenResponse &&
 					["copycat", "scramble", "split", "switch"].includes(powerup);
@@ -1038,13 +1185,20 @@
 		sendCompetitionAction("competition-powerup", {
 			powerup,
 			...(powerup === "icey" ? { targetPlayerIds } : {}),
-			...(
-				["ghost", "charge-drain", "thief", "switch", "jinx", "bounty"].includes(
-					powerup,
-				)
-					? { targetPlayerId: Array.isArray(targetPlayerIds) ? targetPlayerIds[0] : targetPlayerIds }
-					: {}
-			),
+			...([
+				"ghost",
+				"charge-drain",
+				"thief",
+				"switch",
+				"jinx",
+				"bounty",
+			].includes(powerup)
+				? {
+						targetPlayerId: Array.isArray(targetPlayerIds)
+							? targetPlayerIds[0]
+							: targetPlayerIds,
+					}
+				: {}),
 			...(powerup === "thief" ? { amount } : {}),
 			...(powerup === "bounty" ? { prediction, stake } : {}),
 		}).catch((error) => {
@@ -1080,7 +1234,9 @@
 				} else if (powerup === "thief") {
 					label.append(
 						input,
-						document.createTextNode(`${player.name} · ${player.score || 0} points`),
+						document.createTextNode(
+							`${player.name} · ${player.score || 0} points`,
+						),
 					);
 				} else if (powerup === "charge-drain") {
 					label.append(
@@ -1141,10 +1297,7 @@
 		const charge =
 			partyRoomSnapshot?.players.find((player) => player.id === partyPlayerId)
 				?.competitionCharge || 0;
-		const limit = Math.min(
-			target?.score || 0,
-			Math.floor(charge / 2),
-		);
+		const limit = Math.min(target?.score || 0, Math.floor(charge / 2));
 		elements.thiefPoints.max = String(limit);
 		elements.thiefPoints.disabled = limit === 0;
 		if (Number(elements.thiefPoints.value) > limit) {
@@ -1173,8 +1326,7 @@
 				partyRoomSnapshot?.players.find((player) => player.id === partyPlayerId)
 					?.competitionCharge || 0;
 			if (selectedTargets.length * 5 > charge) {
-				elements.powerupTargetStatus.textContent =
-					`Icey costs 5 charge per player; select at most ${Math.floor(charge / 5)}.`;
+				elements.powerupTargetStatus.textContent = `Icey costs 5 charge per player; select at most ${Math.floor(charge / 5)}.`;
 				return;
 			}
 		}
@@ -1226,9 +1378,7 @@
 		elements.powerupTargetDialog.close();
 		useMindgraphPowerup(
 			mindgraphTargetPowerup,
-			mindgraphTargetPowerup === "icey"
-				? selectedTargets
-				: selectedTargets[0],
+			mindgraphTargetPowerup === "icey" ? selectedTargets : selectedTargets[0],
 			amount,
 			prediction,
 			stake,
@@ -1249,9 +1399,7 @@
 				const target = players.find(
 					(player) => player.id === bounty.targetPlayerId,
 				);
-				const creator = players.find(
-					(player) => player.id === bounty.playerId,
-				);
+				const creator = players.find((player) => player.id === bounty.playerId);
 				const ownBet = bounty.bets?.find(
 					(bet) => bet.playerId === partyPlayerId,
 				);
@@ -1260,8 +1408,7 @@
 					0,
 				);
 				const summary = document.createElement("strong");
-				summary.textContent =
-					`${target?.name || "A player"} predicted ${bounty.prediction}.`;
+				summary.textContent = `${target?.name || "A player"} predicted ${bounty.prediction}.`;
 				const detail = document.createElement("small");
 				detail.textContent =
 					`${creator?.name || "A player"} started with ${bounty.stake} charge · ` +
@@ -1269,8 +1416,7 @@
 				card.append(summary, detail);
 				if (ownBet) {
 					const locked = document.createElement("small");
-					locked.textContent =
-						`Your bet is locked: ${ownBet.amount} charge on ${ownBet.prediction}.`;
+					locked.textContent = `Your bet is locked: ${ownBet.amount} charge on ${ownBet.prediction}.`;
 					card.appendChild(locked);
 				} else if (bounty.playerId !== partyPlayerId && !partyHost) {
 					const actions = document.createElement("div");
@@ -1288,8 +1434,7 @@
 								amount,
 							}).catch((error) => {
 								button.disabled = false;
-								elements.guestPartyStatus.textContent =
-									`Could not place bounty bet: ${error.message}`;
+								elements.guestPartyStatus.textContent = `Could not place bounty bet: ${error.message}`;
 							});
 						});
 						actions.appendChild(button);
@@ -1348,8 +1493,7 @@
 		}
 		mindgraphCaptchaRequestPending = false;
 		mindgraphCaptchaDeadline =
-			typeof message.deadline === "number" &&
-			Number.isFinite(message.deadline)
+			typeof message.deadline === "number" && Number.isFinite(message.deadline)
 				? message.deadline
 				: null;
 		if (
@@ -1365,8 +1509,7 @@
 		mindgraphCaptchaNumber = message.captchaNumber;
 		mindgraphCaptchaTiles = message.tiles.slice();
 		mindgraphCaptchaDeadline =
-			typeof message.deadline === "number" &&
-			Number.isFinite(message.deadline)
+			typeof message.deadline === "number" && Number.isFinite(message.deadline)
 				? message.deadline
 				: null;
 		elements.captchaTitle.textContent =
@@ -1377,10 +1520,9 @@
 			mindgraphCaptchaNumber === 3
 				? `Final puzzle: identify every ${message.targetSymbol} in the 4x4 grid. Similar shapes are included.`
 				: `Select every tile showing ${message.targetSymbol}.`;
-		elements.captchaStatus.textContent =
-			Number.isFinite(message.pointsLost)
-				? `Incorrect. ${message.pointsLost} points lost. Try the new puzzle.`
-				: `${message.completedCount || 0} of 3 Captchas completed.`;
+		elements.captchaStatus.textContent = Number.isFinite(message.pointsLost)
+			? `Incorrect. ${message.pointsLost} points lost. Try the new puzzle.`
+			: `${message.completedCount || 0} of 3 Captchas completed.`;
 		elements.captchaGrid.style.setProperty(
 			"--captcha-grid-columns",
 			String(Math.sqrt(mindgraphCaptchaTiles.length)),
@@ -1435,8 +1577,7 @@
 			.send({ type: "captcha-request", code: partyRoomCode })
 			.catch((error) => {
 				mindgraphCaptchaRequestPending = false;
-				elements.guestPartyStatus.textContent =
-					`Could not resume the Captcha: ${error.message}`;
+				elements.guestPartyStatus.textContent = `Could not resume the Captcha: ${error.message}`;
 			});
 	}
 
@@ -1460,8 +1601,7 @@
 			.catch((error) => {
 				mindgraphCaptchaSubmitting = false;
 				elements.captchaVerify.disabled = false;
-				elements.captchaStatus.textContent =
-					`Could not verify the Captcha: ${error.message}`;
+				elements.captchaStatus.textContent = `Could not verify the Captcha: ${error.message}`;
 			});
 	}
 
@@ -1470,20 +1610,16 @@
 			window.clearTimeout(mindgraphIceyTimer);
 			mindgraphIceyTimer = null;
 		}
-		elements.guestPartyAnswers
-			.querySelectorAll("button")
-			.forEach((button) => {
-				button.style.removeProperty("transition");
-				button.style.removeProperty("transform");
-			});
+		elements.guestPartyAnswers.querySelectorAll("button").forEach((button) => {
+			button.style.removeProperty("transition");
+			button.style.removeProperty("transform");
+		});
 	}
 
 	function startMindgraphIcey() {
 		stopMindgraphIcey();
 		const buttons = [
-			...elements.guestPartyAnswers.querySelectorAll(
-				"button:not(:disabled)",
-			),
+			...elements.guestPartyAnswers.querySelectorAll("button:not(:disabled)"),
 		];
 		if (!buttons.length) return;
 		const slide = () => {
@@ -1493,13 +1629,9 @@
 				const rotation = (Math.random() - 0.5) * 14;
 				button.style.transition =
 					"transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1)";
-				button.style.transform =
-					`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rotation.toFixed(1)}deg)`;
+				button.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rotation.toFixed(1)}deg)`;
 			});
-			mindgraphIceyTimer = window.setTimeout(
-				slide,
-				850 + Math.random() * 350,
-			);
+			mindgraphIceyTimer = window.setTimeout(slide, 850 + Math.random() * 350);
 		};
 		slide();
 	}
@@ -1794,10 +1926,15 @@
 		elements.graphView.hidden = view !== "graph";
 		elements.practiceView.hidden = view !== "practice";
 		elements.finalView.hidden = view !== "final";
+		elements.completionView.hidden = true;
+		elements.completionView.classList.remove("visible");
+		document.body.classList.remove("mindgraph-complete");
 		updateMindgraphAudioControls();
 		if (shouldAnimate) animateMindgraphView(nextView);
 		if (view === "graph") {
 			if (currentJourney || partySessionStarted) startGraphMusic();
+		} else if (view === "final") {
+			startMindgraphFinalMusic(shouldAnimate);
 		} else {
 			startMindgraphQuizMusic();
 		}
@@ -1903,7 +2040,9 @@
 			const partIndex = index % 2;
 			const part = writtenQuestion?.parts[partIndex];
 			if (!part) {
-				showToast("This Mindgraph topic has no written question at that position.");
+				showToast(
+					"This Mindgraph topic has no written question at that position.",
+				);
 				return;
 			}
 			sendCompetitionAction("mindgraph-question", {
@@ -2328,14 +2467,14 @@
 			);
 			return;
 		}
-		setView("final");
-		elements.finalResults.hidden = true;
-		elements.finalQuestionCard.hidden = false;
 		if (currentJourney.finalProgress.completed) {
-			showFinalResults();
+			showFinalCompletion();
 			if (sync) syncPartyState("final");
 			return;
 		}
+		setView("final");
+		elements.finalResults.hidden = true;
+		elements.finalQuestionCard.hidden = false;
 		finalIndex = 0;
 		finalScore = 0;
 		finalAnswers = [];
@@ -2366,8 +2505,7 @@
 		elements.finalQuestionPrompt.textContent = question.prompt;
 		elements.finalAnswerArea.replaceChildren();
 		elements.finalFeedback.hidden = true;
-		elements.finalSubmitButton.hidden =
-			question.type === "multiple-choice";
+		elements.finalSubmitButton.hidden = question.type === "multiple-choice";
 		elements.finalSubmitButton.disabled = false;
 		elements.skipFinalQuestionButton.hidden = false;
 		elements.finalNextButton.hidden = true;
@@ -2495,8 +2633,7 @@
 		let points = 0;
 		let feedback = [];
 		if (question.type === "multiple-choice") {
-			points =
-				finalAnswerOrder[finalAnswers[0]] === question.c ? 1 : 0;
+			points = finalAnswerOrder[finalAnswers[0]] === question.c ? 1 : 0;
 			feedback.push(
 				points
 					? "Correct."
@@ -2605,10 +2742,12 @@
 				completed: true,
 				score: finalScore,
 				maxScore,
+				questionCount: data.finalQuestions.length,
 			};
 			saveCurrentJourney();
 			updateProgress();
 			renderGraph();
+			addMindgraphGoldStar();
 			showFinalResults();
 			syncPartyProgress();
 			return;
@@ -2632,7 +2771,26 @@
 				: percent >= 60
 					? "Strong foundation — review the weak links"
 					: "Rebuild the map and retry";
-		elements.finalResultText.textContent = `You earned ${progress.score} of ${progress.maxScore} possible points across the five lecture days.`;
+		elements.finalResultText.textContent = ``;
+		showFinalCompletion();
+	}
+
+	function showFinalCompletion(progress = currentJourney.finalProgress) {
+		elements.graphView.hidden = true;
+		elements.practiceView.hidden = true;
+		elements.finalView.hidden = true;
+		elements.finalResults.hidden = true;
+		elements.completionScore.textContent = `You earned ${progress.score} of ${progress.maxScore} possible points.`;
+		elements.completionView.hidden = false;
+		document.body.classList.add("mindgraph-complete");
+		elements.completionView.classList.remove("visible");
+		void elements.completionView.offsetWidth;
+		elements.completionView.classList.add("visible");
+		updateMindgraphAudioControls();
+		updateMindgraphBack();
+		stopGraphMusic();
+		stopMindgraphQuizMusic();
+		startMindgraphGameOverMusic(true);
 	}
 
 	function initializeParty() {
@@ -2808,9 +2966,8 @@
 					respondents.length,
 				);
 			} else if (partyTopic && respondents.length > 0) {
-				const partyTopicQuestion = partyTopic.questions[
-					partyQuestion?.topicQuestionIndex
-				];
+				const partyTopicQuestion =
+					partyTopic.questions[partyQuestion?.topicQuestionIndex];
 				if (!partyTopicQuestion) return;
 				recordTopicQuizOutcome(
 					partyTopic,
@@ -2849,8 +3006,7 @@
 							entry.selectedIndex !== undefined,
 					)
 					.map((entry) => {
-						const playerName =
-							players.get(entry.playerId)?.name || "Player";
+						const playerName = players.get(entry.playerId)?.name || "Player";
 						return `${playerName} · ${entry.writtenPoints || 0}/3: ${entry.writtenResponse || "Skipped"}`;
 					});
 				if (partyHost) {
@@ -2869,7 +3025,7 @@
 						index === partyQuestionSelectedPosition &&
 							index !== correctPosition,
 					);
-			});
+				});
 			}
 			const ownAnswer = message.answers?.find(
 				(entry) => entry.playerId === partyPlayerId,
@@ -3022,11 +3178,13 @@
 					.join(" "),
 				jinx: `Jinxed ${target?.name || "the target"} for this question.`,
 				"reveal-players": "Reveal Players is active.",
-				scramble: "Scramble will rearrange other players' choices for three questions.",
+				scramble:
+					"Scramble will rearrange other players' choices for three questions.",
 				shield: "Shield is active against Icey or one wrong All In.",
 				split: "Split removed two incorrect answers.",
 				"streak-bonus": "Streak Bonus is active for your next correct answer.",
-				"streak-keeper": "Streak Keeper will protect your combo from one wrong answer.",
+				"streak-keeper":
+					"Streak Keeper will protect your combo from one wrong answer.",
 				switch: `Switch is locked onto ${target?.name || "the selected player"}.`,
 				thief: `Stole ${message.amount} points from ${target?.name || "the target"}.`,
 				"top-thief": "Top Thief is active for this question.",
@@ -3064,12 +3222,12 @@
 				answerPosition >= 0
 					? partyQuestion.answers[answerPosition]
 					: "skipped this question";
-			elements.guestPartyStatus.textContent =
-				`${target?.name || "That player"} chose: ${answer}`;
+			elements.guestPartyStatus.textContent = `${target?.name || "That player"} chose: ${answer}`;
 		});
 		partyConnection.on("switch-applied", (message) => {
 			const status =
-				message.playerId === partyPlayerId || message.targetPlayerId === partyPlayerId
+				message.playerId === partyPlayerId ||
+				message.targetPlayerId === partyPlayerId
 					? "Switch exchanged your answer with another player's."
 					: "A Switch powerup exchanged two answers.";
 			elements.guestPartyStatus.textContent = status;
@@ -3119,8 +3277,7 @@
 			);
 		});
 		partyConnection.on("bounty-bet-placed", (message) => {
-			elements.guestPartyStatus.textContent =
-				`Bounty bet locked: ${message.amount} charges on ${message.prediction}.`;
+			elements.guestPartyStatus.textContent = `Bounty bet locked: ${message.amount} charges on ${message.prediction}.`;
 		});
 		partyConnection.on("bounty-settled", (message) => {
 			if (Array.isArray(partyRoomSnapshot?.bounties)) {
@@ -3171,8 +3328,7 @@
 				.forEach((control) => {
 					control.disabled = true;
 				});
-			elements.guestPartyStatus.textContent =
-				`Captcha timed out. ${message.pointsLost || 0} points lost.`;
+			elements.guestPartyStatus.textContent = `Captcha timed out. ${message.pointsLost || 0} points lost.`;
 		});
 		partyConnection.on("error", (message) => {
 			if (mindgraphCaptchaRequestPending) {
@@ -3262,7 +3418,9 @@
 				animateMindgraphView(elements.guestSuggestionPanel);
 			}
 			if (message.topicComplete) {
-				const completedTopic = getTopic(message.topicId || activeTopicId)?.topic;
+				const completedTopic = getTopic(
+					message.topicId || activeTopicId,
+				)?.topic;
 				if (completedTopic) showTopicQuizInsights(completedTopic, true);
 			}
 			updateMindgraphAudioControls();
@@ -3277,8 +3435,7 @@
 			partyRoomCode = message.room.code;
 			partyPlayerId = message.playerId;
 			partyRoomSnapshot = message.room;
-			partyController =
-				message.room.hostDisplayPlayerId === message.playerId;
+			partyController = message.room.hostDisplayPlayerId === message.playerId;
 			syncPartyPermissions();
 			elements.singleplayerActions.hidden = true;
 			elements.multiplayerJoinForm.hidden = true;
@@ -3379,7 +3536,7 @@
 		elements.multiplayerStatus.textContent =
 			room.players.length >= room.capacity
 				? "This session is full."
-				: `${room.players.length} of ${room.capacity} players connected.`;
+				: `Share code ${room.code} to invite players (${room.players.length} of ${room.capacity} connected).`;
 		elements.startMindgraphSession.hidden = !partyHost;
 		elements.startMindgraphSession.disabled = room.players.length < 1;
 		elements.controllerPicker.hidden = !partyHost;
@@ -3458,9 +3615,7 @@
 				partyQuestionSkipped = false;
 				skipButton.hidden = false;
 				skipButton.disabled = false;
-				answerButtons
-					.querySelectorAll("button, textarea")
-					.forEach((button) => {
+				answerButtons.querySelectorAll("button, textarea").forEach((button) => {
 					button.disabled = false;
 				});
 				if (fullQuestionDisplay && partyQuestion.partType === "written") {
@@ -3476,7 +3631,9 @@
 		const found = message ? getTopic(message.topicId) : null;
 		const questionIndex = Math.floor(message.topicQuestionIndex / 2);
 		const partIndex = message.partIndex ?? message.topicQuestionIndex % 2;
-		return found?.topic.advanced.questions[questionIndex]?.parts[partIndex] || null;
+		return (
+			found?.topic.advanced.questions[questionIndex]?.parts[partIndex] || null
+		);
 	}
 
 	function submitPartyWrittenAnswer(input, button) {
@@ -3717,48 +3874,48 @@
 				elements.guestPartyAnswers.replaceChildren(textarea, submitButton);
 			} else {
 				elements.guestPartyAnswers.replaceChildren(
-				...message.answers.map((answer, index) => {
-					const button = document.createElement("button");
-					button.type = "button";
-					button.className = `answer-option ${answerColorClasses[index]}`;
-					button.textContent = String.fromCharCode(65 + index);
-					button.disabled = partyHost;
-					button.setAttribute("aria-label", `Answer ${button.textContent}`);
-					button.addEventListener("click", () => {
-						if (partyQuestionAnswered) return;
-						partyQuestionAnswered = true;
-						partyQuestionSelectedPosition = index;
-						elements.guestSkipButton.hidden = true;
-						button.classList.add("selected");
-						elements.guestPartyAnswers
-							.querySelectorAll("button")
-							.forEach((option) => {
-								option.disabled = true;
-							});
-						partyConnection
-							.send({
-								type: "answer",
-								code: partyRoomCode,
-								questionNumber: partyQuestionNumber,
-								answerIndex: message.answerOrder[index],
-							})
-							.catch((error) => {
-								partyQuestionAnswered = false;
-								partyQuestionSelectedPosition = -1;
-								elements.guestSkipButton.hidden = false;
-								elements.guestSkipButton.disabled = false;
-								button.classList.remove("selected");
-								elements.guestPartyAnswers
-									.querySelectorAll("button")
-									.forEach((option) => {
-										option.disabled = false;
-									});
-								showToast(error.message);
-							});
-					});
-					return button;
-				}),
-			);
+					...message.answers.map((answer, index) => {
+						const button = document.createElement("button");
+						button.type = "button";
+						button.className = `answer-option ${answerColorClasses[index]}`;
+						button.textContent = String.fromCharCode(65 + index);
+						button.disabled = partyHost;
+						button.setAttribute("aria-label", `Answer ${button.textContent}`);
+						button.addEventListener("click", () => {
+							if (partyQuestionAnswered) return;
+							partyQuestionAnswered = true;
+							partyQuestionSelectedPosition = index;
+							elements.guestSkipButton.hidden = true;
+							button.classList.add("selected");
+							elements.guestPartyAnswers
+								.querySelectorAll("button")
+								.forEach((option) => {
+									option.disabled = true;
+								});
+							partyConnection
+								.send({
+									type: "answer",
+									code: partyRoomCode,
+									questionNumber: partyQuestionNumber,
+									answerIndex: message.answerOrder[index],
+								})
+								.catch((error) => {
+									partyQuestionAnswered = false;
+									partyQuestionSelectedPosition = -1;
+									elements.guestSkipButton.hidden = false;
+									elements.guestSkipButton.disabled = false;
+									button.classList.remove("selected");
+									elements.guestPartyAnswers
+										.querySelectorAll("button")
+										.forEach((option) => {
+											option.disabled = false;
+										});
+									showToast(error.message);
+								});
+						});
+						return button;
+					}),
+				);
 			}
 		}
 		updateCompetitionPanel(partyRoomSnapshot);
@@ -3793,6 +3950,7 @@
 		elements.entryScreen.hidden = true;
 		elements.journeyScreen.hidden = false;
 		elements.journeyCode.textContent = `MG-${partyRoomCode || "PARTY"}`;
+		if (elements.graphPartyDialog.open) elements.graphPartyDialog.close();
 		elements.graphView.hidden = true;
 		elements.practiceView.hidden = true;
 		elements.finalView.hidden = true;
@@ -3809,7 +3967,12 @@
 	}
 
 	async function hostMindgraphSession() {
-		if (!window.QuizHubPartyClient) return;
+		if (!window.QuizHubPartyClient) {
+			showToast("The multiplayer connection is unavailable.");
+			elements.singleplayerActions.hidden = false;
+			elements.multiplayerChoice.hidden = false;
+			return;
+		}
 		partyMode = true;
 		partyHost = true;
 		partyConnection = new window.QuizHubPartyClient();
@@ -3824,7 +3987,55 @@
 			});
 		} catch (error) {
 			showToast(error.message);
+			partyConnection?.close();
+			partyConnection = null;
+			partyConnectionInitialized = false;
+			partyMode = false;
+			partyHost = false;
+			partyRoomCode = "";
+			partyPlayerId = "";
+			elements.partyPill.hidden = true;
+			elements.singleplayerActions.hidden = false;
+			elements.multiplayerChoice.hidden = false;
+			elements.multiplayerSession.hidden = true;
+			startTitleMusic();
 		}
+	}
+
+	function openGraphInviteLobby() {
+		if (partyMode) {
+			showToast(
+				partyHost
+					? `Share room code ${partyRoomCode} to invite players.`
+					: "Only the host can invite players to this session.",
+			);
+			return;
+		}
+		stopGraphMusic();
+		elements.journeyScreen.hidden = true;
+		elements.entryScreen.hidden = false;
+		elements.singleplayerActions.hidden = true;
+		elements.multiplayerChoice.hidden = true;
+		elements.multiplayerJoinForm.hidden = true;
+		elements.multiplayerSession.hidden = true;
+		updateMindgraphBack();
+		animateMindgraphView(elements.entryScreen);
+		void hostMindgraphSession();
+	}
+
+	function openGraphJoinDialog() {
+		if (!partyMode) {
+			elements.multiplayerChoice.hidden = true;
+			elements.multiplayerJoinForm.hidden = false;
+			elements.multiplayerSession.hidden = true;
+			elements.multiplayerStatus.textContent = "";
+		}
+		elements.graphPartyDialogTitle.textContent = partyMode
+			? "Mindgraph session"
+			: "Join a session";
+		elements.graphPartyDialogContent.append(elements.multiplayerSection);
+		elements.graphPartyDialog.showModal();
+		if (!partyMode) elements.multiplayerCodeInput.focus();
 	}
 
 	async function joinMindgraphSession(event) {
@@ -4003,6 +4214,25 @@
 			}
 			return;
 		}
+		if (action === "mindgraph-preview-completion") {
+			if (partyMode) {
+				showToast("Exit multiplayer before previewing the completion screen.");
+				refreshMindgraphDevContext(
+					"Exit multiplayer to preview the end screen.",
+				);
+				return;
+			}
+			elements.entryScreen.hidden = true;
+			elements.journeyScreen.hidden = false;
+			elements.guestSessionView.hidden = true;
+			elements.graphView.hidden = true;
+			elements.practiceView.hidden = true;
+			elements.finalView.hidden = true;
+			elements.saveButton.hidden = true;
+			showFinalCompletion({ score: 8, maxScore: 10 });
+			refreshMindgraphDevContext("Completion screen preview opened.");
+			return;
+		}
 		if (!currentJourney) {
 			refreshMindgraphDevContext("Start or resume a journey first.");
 			return;
@@ -4082,6 +4312,15 @@
 	updateMindgraphMusicToggle();
 	updateMindgraphSoundToggle();
 	updateMindgraphAudioControls();
+	updateMindgraphGoldStars();
+	elements.invitePlayersButton.addEventListener("click", openGraphInviteLobby);
+	elements.joinGraphSessionButton.addEventListener("click", openGraphJoinDialog);
+	elements.closeGraphPartyDialogButton.addEventListener("click", () => {
+		elements.graphPartyDialog.close();
+	});
+	elements.graphPartyDialog.addEventListener("close", () => {
+		elements.multiplayerHome.append(elements.multiplayerSection);
+	});
 	document
 		.getElementById("hostMindgraphButton")
 		.addEventListener("click", () => {
@@ -4309,10 +4548,29 @@
 	elements.skipFinalQuestionButton.addEventListener("click", skipFinalQuestion);
 	elements.finalNextButton.addEventListener("click", nextFinalQuestion);
 	document.getElementById("retryFinalButton").addEventListener("click", () => {
-		currentJourney.finalProgress = { completed: false, score: 0, maxScore: 0 };
+		currentJourney.finalProgress = {
+			completed: false,
+			score: 0,
+			maxScore: 0,
+			questionCount: data.finalQuestions.length,
+		};
 		saveCurrentJourney();
 		startFinal();
 	});
+	elements.retryCompletedFinalButton.addEventListener("click", () => {
+		currentJourney.finalProgress = {
+			completed: false,
+			score: 0,
+			maxScore: 0,
+			questionCount: data.finalQuestions.length,
+		};
+		saveCurrentJourney();
+		startFinal();
+	});
+	elements.returnToMindgraphTitleButton.addEventListener(
+		"click",
+		returnToMindgraphTitle,
+	);
 	document.getElementById("returnGraphButton").addEventListener("click", () => {
 		openDay(activeDayId || data.days[0].id);
 	});

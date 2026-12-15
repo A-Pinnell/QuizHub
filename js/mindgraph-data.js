@@ -986,7 +986,7 @@
 		},
 	];
 
-	const finalQuestions = [
+	const authoredFinalQuestions = [
 		{
 			type: "multiple-choice",
 			prompt: "A process repeatedly faults and spends most of its CPU time paging. Which diagnosis is most appropriate?",
@@ -1285,6 +1285,41 @@
 				}),
 			}));
 		}
+	}
+
+	const finalQuestions = [];
+	const mindgraphTopics = days.flatMap((day) => day.topics);
+	const authoredWrittenQuestions = authoredFinalQuestions.filter(
+		(question) => question.type !== "multiple-choice",
+	);
+	let authoredWrittenQuestionIndex = 0;
+	mindgraphTopics.forEach((topic, topicIndex) => {
+		const firstQuestion = topic.questions[0];
+		finalQuestions.push({
+			type: "multiple-choice",
+			prompt: firstQuestion.q,
+			a: firstQuestion.a,
+			c: firstQuestion.c,
+			hint: firstQuestion.hint,
+		});
+		if (topicIndex < 24) {
+			const secondQuestion = topic.questions[1];
+			finalQuestions.push({
+				type: "multiple-choice",
+				prompt: secondQuestion.q,
+				a: secondQuestion.a,
+				c: secondQuestion.c,
+				hint: secondQuestion.hint,
+			});
+		}
+		if ((topicIndex + 1) % 5 === 0) {
+			finalQuestions.push(
+				authoredWrittenQuestions[authoredWrittenQuestionIndex++],
+			);
+		}
+	});
+	if (finalQuestions.length !== 60) {
+		throw new Error("Mindgraph final practice must contain 60 questions.");
 	}
 
 	return { days, finalQuestions };

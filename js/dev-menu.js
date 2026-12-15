@@ -33,6 +33,9 @@
 	const mindgraphUnlockFinal = document.getElementById(
 		"devMindgraphUnlockFinal",
 	);
+	const mindgraphPreviewCompletion = document.getElementById(
+		"devMindgraphPreviewCompletion",
+	);
 	const mindgraphDeleteJourneys = document.getElementById(
 		"devMindgraphDeleteJourneys",
 	);
@@ -252,6 +255,10 @@
 	mindgraphUnlockFinal.addEventListener("click", () =>
 		sendAction("mindgraph-unlock-final"),
 	);
+	mindgraphPreviewCompletion.addEventListener("click", () => {
+		sendAction("mindgraph-preview-completion");
+		sendAction("close");
+	});
 	mindgraphDeleteJourneys.addEventListener("click", () =>
 		sendAction("mindgraph-delete-journeys"),
 	);

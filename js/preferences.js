@@ -53,6 +53,7 @@
 		NetHubBonus8: "./music/NetHubBonus/Net8.mp3",
 		NetHubBonus9: "./music/NetHubBonus/Net9.mp3",
 		NetHubBonus10: "./music/NetHubBonus/Net10.mp3",
+		NetHubBonus11: "./music/NetHubBonus/Net11.mp3",
 	};
 	const netHubTrack9Alternate = "./music/NetHubBonus/Net9_ALT.mp3";
 	const netHubTrack9PlayCounts = new Map();
@@ -108,6 +109,7 @@
 		NetHubBonus8: "NetHub Track 8",
 		NetHubBonus9: "NetHub Track 9",
 		NetHubBonus10: "NetHub Track 10",
+		NetHubBonus11: "NetHub Track 11",
 	};
 	const secretMode = storage.getItem("quizHubSecretMode") === "true";
 	const savedQuizMusic = storage.getItem("quizHubQuizMusic");

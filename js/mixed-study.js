@@ -13,7 +13,13 @@
 		SoftEngi: "Software Engineering",
 		CompGFX: "Computer Graphics",
 	};
-	const archivedCourses = new Set(["DataSci", "SoftEngi", "CompGFX", "SocIndi"]);
+	const archivedCourses = new Set([
+		"DataSci",
+		"SoftEngi",
+		"CompGFX",
+		"SocIndi",
+		"CloudComp",
+	]);
 	const sources = [
 		["CompArch", "quiz1", null, "First Slides Practice"],
 		["CompArch", "quiz2", null, "5a & 5b Practice"],

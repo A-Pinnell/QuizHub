@@ -1897,6 +1897,7 @@ function updateQuizMusicTrackName() {
 		NetHubBonus8: "NetHub Track 8",
 		NetHubBonus9: "NetHub Track 9",
 		NetHubBonus10: "NetHub Track 10",
+		NetHubBonus11: "NetHub Track 11",
 		CloudComp: "A Lone Prayer ... from Persona [QuizHub Mix]",
 		DataSci:
 			"Jellyfish Fields ... from Spongebob Squarepants - Supersponge [QuizHub Mix]",
@@ -2750,9 +2751,12 @@ window.addEventListener("pageshow", (event) => {
 const returnParams = new URLSearchParams(window.location.search);
 const returningFromSetup = returnParams.get("fromSetup") === "1";
 const returningFromWin = returnParams.get("fromWin") === "1";
-if (returningFromSetup || returningFromWin) {
+const returningFromMindgraph = returnParams.get("fromMindgraph") === "1";
+if (returningFromSetup || returningFromWin || returningFromMindgraph) {
 	const cleanUrl = new URL(window.location.href);
-	cleanUrl.searchParams.delete(returningFromSetup ? "fromSetup" : "fromWin");
+	if (returningFromSetup) cleanUrl.searchParams.delete("fromSetup");
+	if (returningFromWin) cleanUrl.searchParams.delete("fromWin");
+	if (returningFromMindgraph) cleanUrl.searchParams.delete("fromMindgraph");
 	window.history.replaceState(null, "", cleanUrl);
 }
 
@@ -2776,6 +2780,19 @@ if (returningFromSetup) {
 		document.body.classList.add("menu-visible");
 		startMenuMusic();
 	}, 1450);
+} else if (returningFromMindgraph) {
+	menuVisible = true;
+	document.body.classList.add(
+		"menu-return-mindgraph",
+		"skip-title-intro",
+		"intro-complete",
+		"menu-visible",
+	);
+	startMenuMusic(true);
+	setTimeout(() => {
+		document.body.classList.remove("menu-return-mindgraph");
+		document.documentElement.classList.remove("mindgraph-return-arrival");
+	}, 900);
 } else {
 	// Animated title entrance first; only after it finishes is the full menu revealed.
 	setTimeout(() => document.body.classList.add("intro-complete"), 1450);

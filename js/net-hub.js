@@ -155,6 +155,7 @@
 		{ value: "NetHubBonus8", label: "NetHub Track 8" },
 		{ value: "NetHubBonus9", label: "NetHub Track 9" },
 		{ value: "NetHubBonus10", label: "NetHub Track 10" },
+		{ value: "NetHubBonus11", label: "NetHub Track 11" },
 	];
 
 	function populateMusicTracks(selectedTrack = "") {

@@ -60,6 +60,10 @@ test("D1 NetHub Worker validates account names and quiz payloads", async () => {
     ...quiz,
     music: { track: "NetHubBonus10" },
   }).music.track, "NetHubBonus10");
+  assert.equal(cleanQuiz({
+    ...quiz,
+    music: { track: "NetHubBonus11" },
+  }).music.track, "NetHubBonus11");
   assert.throws(() => cleanQuiz({ ...quiz, theme: "unknown" }), /valid quiz theme/);
   assert.throws(
     () => cleanQuiz({
