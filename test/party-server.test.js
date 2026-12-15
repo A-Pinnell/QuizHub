@@ -498,8 +498,22 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   const graphReturnMessages = await Promise.all([hostGraphReturn, guestGraphReturn]);
   assert.equal(graphReturnMessages.every((message) => !message.topicComplete), true);
 
+  const mindgraphSecondGuest = await connect();
+  const secondGuestJoinedPromise = waitForMessage(mindgraphSecondGuest, "joined");
+  send(mindgraphSecondGuest, {
+    type: "join",
+    code: mindgraphHosted.room.code,
+    player: { name: "Mindgraph Guest Two", color: "#f39c12" }
+  });
+  const mindgraphSecondJoined = await secondGuestJoinedPromise;
+
   const writtenQuestionPromise = waitForMessage(
     mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 4
+  );
+  const secondWrittenQuestionPromise = waitForMessage(
+    mindgraphSecondGuest,
     "mindgraph-question",
     (message) => message.questionNumber === 4
   );
@@ -521,11 +535,13 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     correctIndex: 0
   });
   const writtenQuestion = await writtenQuestionPromise;
+  await secondWrittenQuestionPromise;
   assert.equal(writtenQuestion.partType, "written");
   assert.equal(writtenQuestion.partIndex, 0);
 
   const hostWrittenDraft = waitForMessage(mindgraphHost, "written-draft");
   const guestWrittenDraft = waitForMessage(mindgraphGuest, "written-draft");
+  const secondGuestWrittenDraft = waitForMessage(mindgraphSecondGuest, "written-draft");
   send(mindgraphGuest, {
     type: "written-draft",
     code: mindgraphHosted.room.code,
@@ -534,7 +550,8 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   });
   const mindgraphDrafts = await Promise.all([
     hostWrittenDraft,
-    guestWrittenDraft
+    guestWrittenDraft,
+    secondGuestWrittenDraft
   ]);
   assert.equal(
     mindgraphDrafts.every(
@@ -546,11 +563,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     true
   );
 
-  const writtenAnswerConfirmation = waitForMessage(
-    mindgraphGuest,
-    "answer-confirmed"
-  );
-  const writtenRevealPromise = waitForMessage(mindgraphGuest, "reveal");
+  const writtenAnswerConfirmation = waitForMessage(mindgraphGuest, "answer-confirmed");
   send(mindgraphGuest, {
     type: "answer",
     code: mindgraphHosted.room.code,
@@ -558,15 +571,40 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     answerIndex: 1,
     writtenResponse: "Register renaming."
   });
-  const [writtenConfirmation, writtenReveal] = await Promise.all([
-    writtenAnswerConfirmation,
-    writtenRevealPromise
+  const writtenConfirmation = await writtenAnswerConfirmation;
+  const hostWrittenReveal = waitForMessage(mindgraphHost, "reveal");
+  const writtenRevealPromise = waitForMessage(mindgraphGuest, "reveal");
+  const secondGuestWrittenReveal = waitForMessage(mindgraphSecondGuest, "reveal");
+  const secondWrittenAnswerConfirmation = waitForMessage(
+    mindgraphSecondGuest,
+    "answer-confirmed"
+  );
+  send(mindgraphSecondGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4,
+    answerIndex: 1,
+    writtenResponse: "Register renaming."
+  });
+  const [
+    writtenReveal,
+    secondWrongAnswerConfirmation,
+    secondWrittenRevealMessage,
+    hostWrittenRevealMessage
+  ] = await Promise.all([
+    writtenRevealPromise,
+    secondWrittenAnswerConfirmation,
+    secondGuestWrittenReveal,
+    hostWrittenReveal
   ]);
   assert.equal(writtenConfirmation.correct, false);
+  assert.equal(secondWrongAnswerConfirmation.correct, false);
   assert.equal(
     writtenReveal.correctAnswer,
     "Register renaming removes false register dependencies."
   );
+  assert.equal(hostWrittenRevealMessage.correctAnswer, writtenReveal.correctAnswer);
+  assert.equal(secondWrittenRevealMessage.correctAnswer, writtenReveal.correctAnswer);
   const writtenPlayerAnswer = writtenReveal.answers.find(
     (entry) => entry.playerId === mindgraphJoined.playerId
   );
@@ -575,6 +613,11 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     writtenPlayerAnswer.writtenResponse,
     "Register renaming."
   );
+  const secondWrittenPlayerAnswer = writtenReveal.answers.find(
+    (entry) => entry.playerId === mindgraphSecondJoined.playerId
+  );
+  assert.equal(secondWrittenPlayerAnswer.writtenPoints, 2);
+  assert.equal(secondWrittenPlayerAnswer.correct, false);
 
   const duplicateWrittenAnswer = waitForMessage(mindgraphGuest, "error");
   send(mindgraphGuest, {
@@ -588,14 +631,20 @@ test("hosted room auto-readies players, shares locked answers and handles depart
 
   const hostWrittenNext = waitForMessage(mindgraphHost, "mindgraph-next");
   const guestWrittenNext = waitForMessage(mindgraphGuest, "mindgraph-next");
+  const secondGuestWrittenNext = waitForMessage(mindgraphSecondGuest, "mindgraph-next");
   send(mindgraphHost, {
     type: "mindgraph-next",
     code: mindgraphHosted.room.code,
     questionNumber: 4
   });
-  await Promise.all([hostWrittenNext, guestWrittenNext]);
+  await Promise.all([hostWrittenNext, guestWrittenNext, secondGuestWrittenNext]);
   const secondWrittenQuestion = waitForMessage(
     mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 5
+  );
+  const secondGuestSecondWrittenQuestion = waitForMessage(
+    mindgraphSecondGuest,
     "mindgraph-question",
     (message) => message.questionNumber === 5
   );
@@ -616,12 +665,20 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     answerOrder: [0, 1, 2, 3],
     correctIndex: 0
   });
-  await secondWrittenQuestion;
+  await Promise.all([secondWrittenQuestion, secondGuestSecondWrittenQuestion]);
   const secondWrittenConfirmation = waitForMessage(
     mindgraphGuest,
     "answer-confirmed"
   );
+  const secondGuestWrittenConfirmation = waitForMessage(
+    mindgraphSecondGuest,
+    "answer-confirmed"
+  );
   const secondWrittenReveal = waitForMessage(mindgraphGuest, "reveal");
+  const secondGuestSecondWrittenReveal = waitForMessage(
+    mindgraphSecondGuest,
+    "reveal"
+  );
   send(mindgraphGuest, {
     type: "answer",
     code: mindgraphHosted.room.code,
@@ -629,11 +686,26 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     answerIndex: 0,
     writtenResponse: "Second concept consequence."
   });
-  const [secondConfirmation, secondReveal] = await Promise.all([
+  send(mindgraphSecondGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 5,
+    answerIndex: 0,
+    writtenResponse: "Second concept consequence."
+  });
+  const [
+    secondConfirmation,
+    secondReveal,
+    secondGuestConfirmation,
+    secondGuestReveal
+  ] = await Promise.all([
     secondWrittenConfirmation,
-    secondWrittenReveal
+    secondWrittenReveal,
+    secondGuestWrittenConfirmation,
+    secondGuestSecondWrittenReveal
   ]);
   assert.equal(secondConfirmation.correct, true);
+  assert.equal(secondGuestConfirmation.correct, true);
   assert.equal(
     secondReveal.answers.find(
       (entry) => entry.playerId === mindgraphJoined.playerId
@@ -656,6 +728,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   assert.equal((await writtenGraphReturn).mode, "advanced");
   mindgraphHost.close();
   mindgraphGuest.close();
+  mindgraphSecondGuest.close();
 
   const host = await connect();
   const missingRoomError = waitForMessage(host, "error");

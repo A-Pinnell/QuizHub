@@ -832,8 +832,10 @@ function isCompetitionMode(room) {
 }
 
 function canRevealRoomAnswers(room) {
+  const playersWhoAnswer = competitionPlayers(room);
   return Boolean(
-    room.question && !room.reveal && room.answers.size === room.players.size &&
+    room.question && !room.reveal && playersWhoAnswer.length > 0 &&
+    playersWhoAnswer.every((player) => room.answers.has(player.id)) &&
     (room.captchaPlayerIds?.size || 0) === 0
   );
 }
@@ -2473,9 +2475,7 @@ function handleMessage(socket, rawMessage) {
           answerKind: room.question.answerKind,
           ...(room.question.displayBits ? { displayBits: room.question.displayBits } : {})
         });
-        if (room.answers.size === room.players.size) {
-          revealIfReady(room);
-        }
+        revealIfReady(room);
         break;
       }
       const { questionNumber, questionIndex, answerOrder } = message;
@@ -2593,9 +2593,8 @@ function handleMessage(socket, rawMessage) {
         scrambledPlayers: getActiveScrambles(room),
         ...(partType === "written" ? { writtenDrafts: [] } : {})
       });
-      if (room.answers.size === room.players.size) {
-        revealIfReady(room);
-      } else if (fakePlayers.length > 0) {
+      revealIfReady(room);
+      if (!room.reveal && fakePlayers.length > 0) {
         const startingLockedCount = room.answers.size - fakePlayers.length;
         fakePlayers.forEach((fakePlayer, index) => {
           broadcast(room, {
@@ -2677,7 +2676,7 @@ function handleMessage(socket, rawMessage) {
           if (room.firstCorrectPlayerId === null) room.firstCorrectPlayerId = player.id;
         }
         room.answersLocked = [...room.answers.keys()];
-        if (room.answers.size < room.players.size) {
+        if (!canRevealRoomAnswers(room)) {
           broadcast(room, {
             type: "answer-locked",
             playerId: player.id,
