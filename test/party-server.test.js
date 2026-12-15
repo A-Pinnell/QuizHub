@@ -555,21 +555,90 @@ test("hosted room auto-readies players, shares locked answers and handles depart
     type: "answer",
     code: mindgraphHosted.room.code,
     questionNumber: 4,
-    answerIndex: 0,
-    writtenResponse: "Register renaming removes false register dependencies."
+    answerIndex: 1,
+    writtenResponse: "Register renaming."
   });
   const [writtenConfirmation, writtenReveal] = await Promise.all([
     writtenAnswerConfirmation,
     writtenRevealPromise
   ]);
-  assert.equal(writtenConfirmation.correct, true);
+  assert.equal(writtenConfirmation.correct, false);
+  assert.equal(
+    writtenReveal.correctAnswer,
+    "Register renaming removes false register dependencies."
+  );
   const writtenPlayerAnswer = writtenReveal.answers.find(
     (entry) => entry.playerId === mindgraphJoined.playerId
   );
-  assert.equal(writtenPlayerAnswer.writtenPoints, 3);
+  assert.equal(writtenPlayerAnswer.writtenPoints, 2);
   assert.equal(
     writtenPlayerAnswer.writtenResponse,
-    "Register renaming removes false register dependencies."
+    "Register renaming."
+  );
+
+  const duplicateWrittenAnswer = waitForMessage(mindgraphGuest, "error");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4,
+    answerIndex: 1,
+    writtenResponse: "Another response"
+  });
+  assert.match((await duplicateWrittenAnswer).message, /already locked in/i);
+
+  const hostWrittenNext = waitForMessage(mindgraphHost, "mindgraph-next");
+  const guestWrittenNext = waitForMessage(mindgraphGuest, "mindgraph-next");
+  send(mindgraphHost, {
+    type: "mindgraph-next",
+    code: mindgraphHosted.room.code,
+    questionNumber: 4
+  });
+  await Promise.all([hostWrittenNext, guestWrittenNext]);
+  const secondWrittenQuestion = waitForMessage(
+    mindgraphGuest,
+    "mindgraph-question",
+    (message) => message.questionNumber === 5
+  );
+  send(mindgraphHost, {
+    type: "mindgraph-question",
+    code: mindgraphHosted.room.code,
+    topicId: "os-role",
+    topicTitle: "OS Role & Services",
+    questionIndex: 1,
+    partType: "written",
+    partIndex: 1,
+    prompt: "Describe the second concept.",
+    writtenPart: {
+      answer: "Connect the second concept and its consequence.",
+      keywords: ["second", "concept", "consequence"]
+    },
+    answers: ["Full credit", "Partial credit", "Limited credit", "No credit"],
+    answerOrder: [0, 1, 2, 3],
+    correctIndex: 0
+  });
+  await secondWrittenQuestion;
+  const secondWrittenConfirmation = waitForMessage(
+    mindgraphGuest,
+    "answer-confirmed"
+  );
+  const secondWrittenReveal = waitForMessage(mindgraphGuest, "reveal");
+  send(mindgraphGuest, {
+    type: "answer",
+    code: mindgraphHosted.room.code,
+    questionNumber: 5,
+    answerIndex: 0,
+    writtenResponse: "Second concept consequence."
+  });
+  const [secondConfirmation, secondReveal] = await Promise.all([
+    secondWrittenConfirmation,
+    secondWrittenReveal
+  ]);
+  assert.equal(secondConfirmation.correct, true);
+  assert.equal(
+    secondReveal.answers.find(
+      (entry) => entry.playerId === mindgraphJoined.playerId
+    ).writtenPoints,
+    3
   );
 
   const writtenGraphReturn = waitForMessage(
@@ -579,7 +648,7 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   send(mindgraphGuest, {
     type: "mindgraph-return-to-graph",
     code: mindgraphHosted.room.code,
-    questionNumber: 4,
+    questionNumber: 5,
     topicComplete: true,
     topicId: "os-role",
     mode: "advanced"

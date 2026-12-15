@@ -629,6 +629,22 @@ test("party written practice accepts guest answers and keeps the host display re
 	assert.match(mindgraphScript, /window\.QuizHubMultiPart\.gradePart/);
 	assert.match(mindgraphScript, /writtenWrap\.hidden = !isWritten \|\| partyHost/);
 	assert.match(mindgraphScript, /getPartHint\(writtenPart\)/);
+	assert.match(
+		mindgraphScript,
+		/elements\.guestPartyAnswers\s*\.querySelectorAll\("textarea, button"\)[\s\S]*Response locked\./,
+	);
+	assert.match(
+		mindgraphScript,
+		/if \(!partyQuestion \|\| partyQuestionAnswered \|\| partyQuestionRevealed\) return;/,
+	);
+	assert.match(
+		mindgraphScript,
+		/if \(partyQuestion\?\.partType !== "written"\) \{\s*partyAdvanceTimer = window\.setTimeout/,
+	);
+	assert.match(
+		mindgraphScript,
+		/elements\.nextQuestionButton\.hidden = !isMindgraphController\(\);[\s\S]*elements\.nextQuestionButton\.disabled = false;/,
+	);
 	assert.match(mindgraphHtml, /id="guestWrittenHintButton"/);
 	assert.match(mindgraphHtml, /id="guestAdvanceButton"/);
 	assert.match(mindgraphHtml, /id="guestWrittenDraftList"/);

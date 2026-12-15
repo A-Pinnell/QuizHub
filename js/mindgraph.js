@@ -2947,6 +2947,16 @@
 			stopMindgraphIcey();
 			if (partyQuestion?.partType === "written") {
 				if (!partyHost) {
+					partyQuestionAnswered = true;
+					elements.guestPartyAnswers
+						.querySelectorAll("textarea, button")
+						.forEach((control) => {
+							control.disabled = true;
+						});
+					elements.writtenAnswer.disabled = true;
+					elements.submitAnswerButton.disabled = true;
+					elements.skipQuestionButton.hidden = true;
+					elements.guestSkipButton.hidden = true;
 					elements.guestPartyStatus.textContent =
 						"Response locked. Waiting for the other players…";
 				}
@@ -3101,6 +3111,8 @@
 			}
 			elements.nextQuestionButton.hidden = !isMindgraphController();
 			elements.guestAdvanceButton.hidden = !isMindgraphController();
+			elements.nextQuestionButton.disabled = false;
+			elements.guestAdvanceButton.disabled = false;
 			const advanceLabel =
 				partyQuestion?.topicQuestionIndex >= 19
 					? "Finish topic"
@@ -3122,10 +3134,13 @@
 			});
 			if (isMindgraphController()) {
 				window.clearTimeout(partyAdvanceTimer);
-				partyAdvanceTimer = window.setTimeout(() => {
-					partyAdvanceTimer = null;
-					advanceMindgraphPartyQuestion();
-				}, 5000);
+				partyAdvanceTimer = null;
+				if (partyQuestion?.partType !== "written") {
+					partyAdvanceTimer = window.setTimeout(() => {
+						partyAdvanceTimer = null;
+						advanceMindgraphPartyQuestion();
+					}, 5000);
+				}
 			}
 		});
 		partyConnection.on("all-in-locked", (message) => {
@@ -3851,6 +3866,7 @@
 	}
 
 	function queueMindgraphWrittenDraft(text) {
+		if (!partyQuestion || partyQuestionAnswered || partyQuestionRevealed) return;
 		const playerName =
 			partyRoomSnapshot?.players?.find(
 				(player) => player.id === partyPlayerId,
