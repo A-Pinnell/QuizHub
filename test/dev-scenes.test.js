@@ -37,6 +37,22 @@ test("Developer Menu scenes cover every root HTML page and selectable quiz", () 
 	assert.ok(sceneIds.has("win-failed"));
 	assert.ok(sceneIds.has("perfect-win"));
 	assert.ok(sceneIds.has("party-win"));
+	assert.ok(sceneIds.has("quiz:CompArch:finalNumbers"));
+	assert.equal(
+		quizCatalog.CompArch.find((quiz) => quiz.id === "formulereview")?.external,
+		"formula-review.html",
+	);
+	const partyLobbyScript = fs.readFileSync(
+		path.join(root, "js", "party-lobby.js"),
+		"utf8",
+	);
+	const formulaReviewPage = fs.readFileSync(
+		path.join(root, "formula-review.html"),
+		"utf8",
+	);
+	assert.match(partyLobbyScript, /\["formulereview","Formulereview"\]/);
+	assert.match(partyLobbyScript, /quiz==="formulereview"\?"formula-review\.html"/);
+	assert.match(formulaReviewPage, /js\/procedural-party\.js/);
 });
 
 test("Sectioned final exams use dedicated sectioned banks", () => {

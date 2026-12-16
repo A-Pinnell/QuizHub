@@ -12,7 +12,7 @@
 				"Detail how main memory allocation is controlled jointly by the OS and memory management hardware in the processor.",
 				"Main Memory Allocation: The OS kernel tracks free and allocated memory regions (via page tables/frame lists). During program load or allocation requests, the OS coordinates with hardware (MMU) to map logical process addresses into physical RAM frames.",
 				"Explain how the OS determines processor time allocation across single-processor and multi-processor computer systems.",
-				"Processor Time Allocation: The OS short-term scheduler divides CPU execution time among ready processes using scheduling algorithms (e.g., Round Robin, Priority). On multi-processor/multicore systems, load balancing assigns ready tasks across available CPU cores.",
+				"The OS short-term scheduler divides CPU execution time among ready processes using scheduling algorithms (e.g., Round Robin, Priority). On multi-processor/multicore systems, load balancing assigns ready tasks across available CPU cores.",
 			],
 			[
 				"List and define five key services provided by an operating system to application programs and users.",

@@ -51,6 +51,18 @@
 					{ id: "MultiPart", label: "Multi-Part Questions" },
 				],
 			},
+			{
+				id: "finalNumbers",
+				label: "Final Numbers Practice",
+				detail: "Mixed binary, IEEE 754, and hexadecimal practice",
+				external: "binary-quiz.html?finalNumbers=true",
+			},
+			{
+				id: "formulereview",
+				label: "Formulereview",
+				detail: "Identify, explain, and apply computer architecture formulas",
+				external: "formula-review.html",
+			},
 		],
 		CloudComp: [
 			{ id: "quiz1", label: "First Slides Practice", detail: "for Sept 24" },

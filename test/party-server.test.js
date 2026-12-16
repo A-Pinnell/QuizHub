@@ -118,6 +118,8 @@ test("hosted room auto-readies players, shares locked answers and handles depart
   await verifyPartyQuizLaunch("CloudComp", "quiz4");
   await verifyPartyQuizLaunch("CloudComp", "finalExam");
   await verifyPartyQuizLaunch("CompArch", "binary");
+  await verifyPartyQuizLaunch("CompArch", "finalNumbers");
+  await verifyPartyQuizLaunch("CompArch", "formulereview");
   await verifyPartyQuizLaunch("CompArch", "hexadecimal");
   const netHubQuizId = "123e4567-e89b-42d3-a456-426614174000";
   await verifyPartyQuizLaunch(
@@ -1855,7 +1857,7 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
   assert.equal("correctAnswer" in questionForGuest, false);
   assert.equal("correctAnswer" in questionForHost, false);
 
-  await t.test("selected Host Display players can advance binary and hexadecimal quizzes", async (t) => {
+  await t.test("selected Host Display players can advance procedural practice quizzes", async (t) => {
   const port = 20080 + Math.floor(Math.random() * 1000);
   const server = spawn(process.execPath, ["server.js"], {
     cwd: process.cwd(),
@@ -1892,7 +1894,7 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
     return socket;
   }
 
-  for (const quiz of ["binary", "hexadecimal"]) {
+  for (const quiz of ["binary", "hexadecimal", "finalNumbers", "formulereview"]) {
     const host = await connect();
     const hostedPromise = waitForMessage(host, "hosted");
     send(host, {
@@ -1943,7 +1945,9 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
     await Promise.all(launchPromises);
 
     const settings = {
-      gameType: "conversion",
+      gameType: quiz === "formulereview"
+        ? "sequence"
+        : quiz === "finalNumbers" ? "mixed" : "conversion",
       operation: "+",
       questions: 2,
       timerLimit: 0,
@@ -1964,8 +1968,28 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
     });
     await Promise.all(startPromises);
 
-    const answerKind = quiz === "binary" ? "number" : "text";
-    const correctAnswer = quiz === "binary" ? "42" : "A";
+    const answerKind = quiz === "formulereview"
+      ? "choice"
+      : quiz === "binary" ? "number"
+      : quiz === "finalNumbers"
+        ? "freeText"
+        : "text";
+    const correctAnswer = quiz === "formulereview"
+      ? "CPU Time equation"
+      : quiz === "binary" ? "42"
+      : quiz === "finalNumbers"
+        ? "01000010000000000000000000000000"
+        : "A";
+    const incorrectAnswer = quiz === "formulereview"
+      ? "MIPS Rate equation"
+      : quiz === "binary"
+        ? "43"
+        : quiz === "finalNumbers"
+          ? "00000000000000000000000000000000"
+          : "B";
+    const options = answerKind === "choice"
+      ? [correctAnswer, incorrectAnswer]
+      : undefined;
     const questionPromises = [host, displayPlayer, otherPlayer]
       .map((socket) => waitForMessage(socket, "question"));
     send(host, {
@@ -1976,9 +2000,16 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
       prompt: "Solve this party question",
       challenge: "Question 1 = ?",
       answerKind,
-      correctAnswer
+      correctAnswer,
+      ...(options ? { options } : {})
     });
-    await Promise.all(questionPromises);
+    const firstQuestions = await Promise.all(questionPromises);
+    if (quiz === "formulereview") {
+      assert.ok(firstQuestions.every((message) =>
+        JSON.stringify(message.options) === JSON.stringify(options)
+      ));
+      assert.ok(firstQuestions.every((message) => !("correctAnswer" in message)));
+    }
 
     const revealPromises = [host, displayPlayer, otherPlayer]
       .map((socket) => waitForMessage(socket, "reveal"));
@@ -1992,9 +2023,16 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
       type: "answer",
       code: hosted.room.code,
       questionNumber: 0,
-      answer: quiz === "binary" ? "43" : "B"
+      answer: quiz === "binary"
+        ? "43"
+        : incorrectAnswer
     });
-    await Promise.all(revealPromises);
+    const reveals = await Promise.all(revealPromises);
+    assert.ok(
+      reveals.every((message) =>
+        message.answers.some((answer) => answer.answer === correctAnswer && answer.correct)
+      )
+    );
 
     const nextPromises = [host, displayPlayer, otherPlayer]
       .map((socket) => waitForMessage(socket, "next-question"));
@@ -2003,6 +2041,8 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
 
     const secondQuestionPromises = [host, displayPlayer, otherPlayer]
       .map((socket) => waitForMessage(socket, "question"));
+    const secondAnswerKind = quiz === "formulereview" ? "freeText" : answerKind;
+    const secondCorrectAnswer = quiz === "formulereview" ? "2.7777777777777777" : correctAnswer;
     send(displayPlayer, {
       type: "question",
       code: hosted.room.code,
@@ -2010,11 +2050,36 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
       badge: quiz.toUpperCase(),
       prompt: "Solve this party question",
       challenge: "Question 2 = ?",
-      answerKind,
-      correctAnswer
+      answerKind: secondAnswerKind,
+      correctAnswer: secondCorrectAnswer,
+      ...(quiz === "formulereview"
+        ? { tolerance: 0.02, displayAnswer: "2.78×" }
+        : options ? { options } : {})
     });
     const secondQuestions = await Promise.all(secondQuestionPromises);
     assert.ok(secondQuestions.every((message) => message.questionNumber === 1));
+    if (quiz === "formulereview") {
+      assert.ok(secondQuestions.every((message) => !("correctAnswer" in message)));
+      const secondRevealPromises = [host, displayPlayer, otherPlayer]
+        .map((socket) => waitForMessage(socket, "reveal"));
+      send(displayPlayer, {
+        type: "answer",
+        code: hosted.room.code,
+        questionNumber: 1,
+        answer: "2.77"
+      });
+      send(otherPlayer, {
+        type: "answer",
+        code: hosted.room.code,
+        questionNumber: 1,
+        answer: "3"
+      });
+      const secondReveals = await Promise.all(secondRevealPromises);
+      assert.ok(secondReveals.every((message) => message.correctAnswer === "2.78×"));
+      assert.ok(secondReveals.every((message) =>
+        message.answers.some((answer) => answer.answer === "2.77" && answer.correct)
+      ));
+    }
   }
   });
 

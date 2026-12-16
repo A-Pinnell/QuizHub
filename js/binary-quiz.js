@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  if (new URLSearchParams(window.location.search).get("finalNumbers") === "true") return;
+
   const $ = (id) => document.getElementById(id);
   const state = {
     gameType: document.body.dataset.gameType || "conversion",

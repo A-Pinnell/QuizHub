@@ -635,6 +635,8 @@ function publicRoom(room) {
         challenge: room.question.challenge,
         badge: room.question.badge,
         answerKind: room.question.answerKind,
+        ...(room.question.options ? { options: room.question.options } : {}),
+        ...(room.question.tolerance !== undefined ? { tolerance: room.question.tolerance } : {}),
         ...(room.question.displayBits ? { displayBits: room.question.displayBits } : {})
       } : {})
     },
@@ -1138,7 +1140,7 @@ function settleBounties(room) {
       continue;
     }
     const correct = room.question.procedural
-      ? typeof selected === "string" && selected === room.question.correctAnswer
+      ? proceduralAnswersMatch(room.question, selected)
       : selected === room.question.correctIndex;
     const winningPrediction = correct ? "correct" : "wrong";
     const results = [];
@@ -1191,28 +1193,46 @@ function removePlayerBounties(room, departingPlayer) {
   room.bounties = remaining;
 }
 
+function normalizeProceduralTextAnswer(answer) {
+	const trimmed = answer.trim().replace(/^0x/i, "");
+	const binary = trimmed.match(/^(-?)([01]+)(?:\.([01]+))?$/);
+	if (binary) {
+		const integer = binary[2].replace(/^0+(?=\d)/, "");
+		const fraction = (binary[3] || "").replace(/0+$/, "");
+		const sign = binary[1] === "-" && (integer !== "0" || fraction) ? "-" : "";
+		return `${sign}${integer}${fraction ? `.${fraction}` : ""}`;
+	}
+	return trimmed.toUpperCase().replace(/^0+(?=[0-9A-F])/, "");
+}
+
+function proceduralAnswersMatch(question, answer) {
+  if (typeof answer !== "string") return false;
+  if (question.answerKind === "choice") return answer === question.correctAnswer;
+  if (question.answerKind === "binary") return answer === question.correctAnswer;
+  if (question.answerKind === "number") {
+    return Number(answer) === Number(question.correctAnswer);
+  }
+  if (question.tolerance !== undefined) {
+    const submitted = Number(answer);
+    const expected = Number(question.correctAnswer);
+    return Number.isFinite(submitted) && Number.isFinite(expected) &&
+      Math.abs(submitted - expected) <= question.tolerance;
+  }
+  return normalizeProceduralTextAnswer(answer) ===
+    normalizeProceduralTextAnswer(question.correctAnswer);
+}
+
 function revealRoomAnswers(room) {
   if (!canRevealRoomAnswers(room)) return;
   clearCompetitionCaptcha(room);
   settleBounties(room);
   const competitionRankPoints = getCompetitionRankPoints(room);
   if (room.question.procedural) {
-    const normalizeAnswer = (answer) => {
-      if (typeof answer !== "string") return "";
-      const trimmed = answer.trim();
-      if (room.question.answerKind === "binary") return trimmed;
-      if (room.question.answerKind === "number") {
-        const number = Number(trimmed);
-        return Number.isFinite(number) ? String(number) : trimmed;
-      }
-      return trimmed.toUpperCase().replace(/^0X/, "").replace(/^0+(?=[0-9A-F])/, "");
-    };
-    const correctAnswer = normalizeAnswer(room.question.correctAnswer);
     const firstCorrectPlayerId = room.firstCorrectPlayerId;
     const answerDetails = [...room.players.values()].map((member) => {
       const selected = room.answers.get(member.id);
       const answer = typeof selected === "string" ? selected : "";
-      const correct = answer !== "" && normalizeAnswer(answer) === correctAnswer;
+      const correct = answer !== "" && proceduralAnswersMatch(room.question, answer);
       const regularPoints = correct
         ? room.partyOptions.earlyPointBonus && member.id === firstCorrectPlayerId ? 3 : 1
         : 0;
@@ -1245,7 +1265,10 @@ function revealRoomAnswers(room) {
       };
     });
     room.topThiefPlayerId = null;
-    room.reveal = { correctAnswer: room.question.correctAnswer, answers: answerDetails };
+    room.reveal = {
+      correctAnswer: room.question.displayAnswer || room.question.correctAnswer,
+      answers: answerDetails
+    };
     broadcast(room, { type: "reveal", ...room.reveal });
     return;
   }
@@ -2028,12 +2051,12 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Select a valid quiz style.");
       }
       if (isCompetitionMode(room) &&
-          category === "CompArch" && ["binary", "hexadecimal", "mindgraph"].includes(quiz)) {
+          category === "CompArch" && ["binary", "finalNumbers", "formulereview", "hexadecimal", "mindgraph"].includes(quiz)) {
         room.partyOptions.competitionMode = false;
       }
       const validQuizzes = {
         Mindgraph: ["session"],
-        CompArch: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1", "binary", "hexadecimal"],
+        CompArch: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1", "binary", "finalNumbers", "formulereview", "hexadecimal"],
         CompGFX: ["test1", ...(room.excludedQuizzesEnabled ? ["lautest"] : [])],
         CloudComp: ["quiz1", "quiz2", "quiz3", "quiz4", "finalExam", "test1"],
         SocIndi: ["reviewQuiz", "textbookQuiz"],
@@ -2057,7 +2080,7 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Select a valid course and quiz.");
       }
       if (isCompetitionMode(room) &&
-          category === "CompArch" && ["binary", "hexadecimal", "mindgraph"].includes(quiz)) {
+          category === "CompArch" && ["binary", "finalNumbers", "formulereview", "hexadecimal", "mindgraph"].includes(quiz)) {
         room.partyOptions.competitionMode = false;
       }
       room.stage = "setup";
@@ -2329,6 +2352,8 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Invalid Word Match quiz presentation.");
       }
       const proceduralType = room.category === "CompArch" && room.quiz === "binary" ? "binary"
+        : room.category === "CompArch" && room.quiz === "finalNumbers" ? "finalNumbers"
+        : room.category === "CompArch" && room.quiz === "formulereview" ? "formulereview"
         : room.category === "CompArch" && room.quiz === "hexadecimal" ? "hexadecimal" : null;
       if (isCompetitionMode(room) && proceduralType) {
         return sendError(socket, "Competition Mode is only available for standard multiple-choice quizzes.");
@@ -2341,8 +2366,13 @@ function handleMessage(socket, rawMessage) {
       }
       if (proceduralType) {
         const settings = config.proceduralSettings;
-        const gameTypes = proceduralType === "binary"
-          ? ["conversion", "operation", "twos"] : ["conversion", "operation"];
+        const gameTypes = proceduralType === "formulereview"
+          ? ["sequence"]
+          : proceduralType === "binary"
+          ? ["conversion", "operation", "twos"]
+          : proceduralType === "finalNumbers"
+            ? ["mixed"]
+            : ["conversion", "operation"];
         const operations = ["+", "-", "*", "/"];
         const validQuestions = settings.questions === "endless" ||
           Number.isInteger(settings.questions) && settings.questions >= 1 && settings.questions <= maxQuizQuestions;
@@ -2415,16 +2445,34 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Only the host or selected Host Display player can advance questions.");
       }
       if (room.quizConfig.proceduralType) {
-        const { questionNumber, prompt, challenge, badge, answerKind, correctAnswer, displayBits } = message;
+        const {
+          questionNumber, prompt, challenge, badge, answerKind, correctAnswer,
+          displayBits, options, tolerance, displayAnswer
+        } = message;
+        const validChoiceOptions = answerKind === "choice" &&
+          Array.isArray(options) && options.length >= 2 && options.length <= 24 &&
+          options.every((option) => typeof option === "string" &&
+            option.trim().length > 0 && option.length <= 160) &&
+          new Set(options).size === options.length &&
+          typeof correctAnswer === "string" && options.includes(correctAnswer);
         if (!Number.isInteger(questionNumber) || questionNumber !== room.questionNumber + 1 ||
             questionNumber >= room.quizConfig.questionSequence.length ||
             room.quizConfig.questionSequence[questionNumber] !== questionNumber ||
             typeof prompt !== "string" || !prompt.trim() || prompt.length > 180 ||
             typeof challenge !== "string" || !challenge.trim() || challenge.length > 160 ||
             typeof badge !== "string" || !badge.trim() || badge.length > 48 ||
-            !["binary", "number", "text"].includes(answerKind) ||
-            typeof correctAnswer !== "string" || correctAnswer.length > 24 ||
+            !["binary", "number", "text", "freeText", "choice"].includes(answerKind) ||
+            (answerKind === "choice" ? !validChoiceOptions : options !== undefined) ||
+            typeof correctAnswer !== "string" ||
+            correctAnswer.length > (answerKind === "freeText" ? 40 : answerKind === "choice" ? 160 : 24) ||
             !correctAnswer.trim() ||
+            (answerKind === "freeText" &&
+              !/^-?[0-9A-Fa-f]+(?:\.[0-9A-Fa-f]+)?$/.test(correctAnswer.trim())) ||
+            (tolerance !== undefined &&
+              (answerKind !== "freeText" || !Number.isFinite(tolerance) || tolerance <= 0 || tolerance > 1)) ||
+            (displayAnswer !== undefined &&
+              (answerKind !== "freeText" || typeof displayAnswer !== "string" ||
+                !displayAnswer.trim() || displayAnswer.length > 40)) ||
             (displayBits !== undefined && (typeof displayBits !== "string" || !/^[01]{8}$/.test(displayBits)))) {
           return sendError(socket, "Invalid procedural quiz question.");
         }
@@ -2438,6 +2486,9 @@ function handleMessage(socket, rawMessage) {
           badge: badge.trim(),
           answerKind,
           correctAnswer: correctAnswer.trim(),
+          ...(answerKind === "choice" ? { options } : {}),
+          ...(tolerance !== undefined ? { tolerance } : {}),
+          ...(displayAnswer !== undefined ? { displayAnswer: displayAnswer.trim() } : {}),
           ...(displayBits ? { displayBits } : {})
         };
         room.answers = new Map();
@@ -2473,6 +2524,8 @@ function handleMessage(socket, rawMessage) {
           challenge: room.question.challenge,
           badge: room.question.badge,
           answerKind: room.question.answerKind,
+          ...(room.question.options ? { options: room.question.options } : {}),
+          ...(room.question.tolerance !== undefined ? { tolerance: room.question.tolerance } : {}),
           ...(room.question.displayBits ? { displayBits: room.question.displayBits } : {})
         });
         revealIfReady(room);
@@ -2656,23 +2709,25 @@ function handleMessage(socket, rawMessage) {
         return sendError(socket, "Solve the Captcha before locking in your answer.");
       }
       if (room.question.procedural) {
-        if (typeof message.answer !== "string" || message.answer.length > 24) {
+        const answerLimit = room.question.answerKind === "freeText"
+          ? 40
+          : room.question.answerKind === "choice" ? 160 : 24;
+        if (typeof message.answer !== "string" ||
+            message.answer.length > answerLimit) {
           return sendError(socket, "Enter a valid answer.");
         }
         const answer = message.answer.trim();
         if ((room.question.answerKind === "binary" && !/^[01]{8}$/.test(answer)) ||
             (room.question.answerKind === "number" && !/^\d{1,3}$/.test(answer)) ||
-            (room.question.answerKind === "text" && !/^[0-9a-fA-F]{1,6}$/.test(answer))) {
+            (room.question.answerKind === "text" && !/^[0-9a-fA-F]{1,6}$/.test(answer)) ||
+            (room.question.answerKind === "choice" && !room.question.options.includes(answer)) ||
+            (room.question.answerKind === "freeText" &&
+              (answer.length > 40 || !/^(?:0x)?-?[0-9A-Fa-f]+(?:\.[0-9A-Fa-f]+)?$/i.test(answer)))) {
           return sendError(socket, "Enter an answer in the requested format.");
         }
         room.answers.set(player.id, answer);
         room.activity.set(player.id, "answered");
-        if (room.question.answerKind === "binary"
-            ? answer === room.question.correctAnswer
-            : room.question.answerKind === "number"
-              ? Number(answer) === Number(room.question.correctAnswer)
-              : answer.toUpperCase().replace(/^0X/, "").replace(/^0+(?=[0-9A-F])/, "") ===
-                room.question.correctAnswer.toUpperCase().replace(/^0X/, "").replace(/^0+(?=[0-9A-F])/, "")) {
+        if (proceduralAnswersMatch(room.question, answer)) {
           if (room.firstCorrectPlayerId === null) room.firstCorrectPlayerId = player.id;
         }
         room.answersLocked = [...room.answers.keys()];

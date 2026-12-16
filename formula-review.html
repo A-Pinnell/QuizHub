@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<link rel="icon" type="image/png" href="assets/icon.png" />
+		<title>Formulereview</title>
+		<link rel="stylesheet" href="./css/binary-quiz.css" />
+		<link rel="stylesheet" href="./css/formula-review.css" />
+		<link rel="stylesheet" href="./css/party-notifications.css?v=party-score-fade" />
+		<script src="./js/party-config.js?v=nethub-d1-v1" defer></script>
+		<script src="./js/party-client.js?v=join-leave-notices" defer></script>
+		<script src="./js/procedural-party.js?v=party-score-fade" defer></script>
+	</head>
+	<body>
+		<main id="app">
+			<section id="setupScreen" class="screen">
+				<div class="panel setup-panel">
+					<div class="brand">
+						<div class="brand-mark">FR</div>
+						<div>
+							<p class="eyebrow">COMPUTER ARCHITECTURE</p>
+							<h1>Formulereview</h1>
+						</div>
+					</div>
+					<div class="formula-intro">
+						<p>
+							Review all 12 formulas from CPU performance, pipelining,
+							time-sharing, and parallel processing.
+						</p>
+						<ol>
+							<li>Identify the formula from the dropdown.</li>
+							<li>Match every element from left to right.</li>
+							<li>Solve each practice question before moving on.</li>
+						</ol>
+						<p class="formula-intro-note">
+							Multiple-choice answers lock after one selection. Calculation answers can be retried.
+						</p>
+					</div>
+					<div class="setup-actions">
+						<button class="secondary-button" id="exitSetup" type="button">
+							Exit to Menu
+						</button>
+						<button class="start-button" id="startButton" type="button">
+							Start Review <span>→</span>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="gameScreen" class="screen hidden">
+				<div class="game-shell">
+					<header class="game-header">
+						<button class="small-button" id="menuButton" type="button">
+							☰ Menu
+						</button>
+						<div class="game-title">FORMULEREVIEW</div>
+						<div class="header-stats">
+							<div><small>Score</small><strong id="score">0</strong></div>
+							<div>
+								<small>Formula</small><strong id="formulaNumber">1 / 12</strong>
+							</div>
+						</div>
+					</header>
+					<div class="game-content">
+						<div class="problem-panel">
+							<div class="operation-badge" id="stageBadge">IDENTIFY FORMULA</div>
+							<div
+								class="formula-expression"
+								id="formulaExpression"
+								aria-label="Formula"></div>
+							<h2 class="formula-step-title" id="stepTitle"></h2>
+							<div id="stepContent" class="formula-step-content"></div>
+							<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+						</div>
+						<aside class="side-panel">
+							<div class="stat-card">
+								<span>Correct steps</span><strong id="correctSteps">0</strong>
+							</div>
+							<div class="stat-card">
+								<span>Incorrect attempts</span><strong id="incorrectAttempts">0</strong>
+							</div>
+							<div class="stat-card">
+								<span>Current stage</span><strong id="stageProgress">—</strong>
+							</div>
+							<button
+								class="side-button danger hidden"
+								id="partyNextButton"
+								type="button">
+								Next Step
+							</button>
+						</aside>
+					</div>
+				</div>
+			</section>
+
+			<section id="resultsScreen" class="screen hidden">
+				<div class="panel results-panel">
+					<p class="eyebrow">REVIEW COMPLETE</p>
+					<h1>Formulereview Complete</h1>
+					<div class="big-score">
+						<span id="finalScore">0</span><small>POINTS</small>
+					</div>
+					<div class="results-grid">
+						<div><span>Formulas reviewed</span><strong id="finalFormulas">0</strong></div>
+						<div><span>Correct steps</span><strong id="finalCorrectSteps">0</strong></div>
+						<div><span>Incorrect attempts</span><strong id="finalIncorrectAttempts">0</strong></div>
+					</div>
+					<div class="results-actions">
+						<button class="secondary-button" id="resultsMenuButton" type="button">
+							Exit to Menu
+						</button>
+						<button class="start-button" id="againButton" type="button">
+							Review Again <span>↻</span>
+						</button>
+					</div>
+				</div>
+			</section>
+		</main>
+		<script src="./js/formula-review-bank.js" defer></script>
+		<script src="./js/formula-review.js" defer></script>
+	</body>
+</html>

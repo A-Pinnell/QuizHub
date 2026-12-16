@@ -51,6 +51,8 @@
       ["finalExam","Final Exam Practice"],
       ["test1","Midterm Practice"],
       ["binary","Binary Quiz"],
+      ["finalNumbers","Final Numbers Practice"],
+      ["formulereview","Formulereview"],
       ["hexadecimal","Hexadecimal Quiz"]
     ],
     CompGFX:[["test1","Midterm Practice"]],
@@ -424,7 +426,7 @@
       showPlayerScores:true,showLockedAnswers:false,earlyPointBonus:true,competitionMode:false
     };
     const compatible=quizModeSelect.value==="mixed" ||
-      !(categorySelect.value==="CompArch"&&["binary","hexadecimal"].includes(quizSelect.value));
+      !(categorySelect.value==="CompArch"&&["binary","finalNumbers","formulereview","hexadecimal"].includes(quizSelect.value));
     showScoresInput.checked=options.showPlayerScores;
     showLockedAnswersInput.checked=options.showLockedAnswers===true;
     earlyBonusInput.checked=options.earlyPointBonus;
@@ -459,6 +461,8 @@
     sessionStorage.setItem("quizHubPartyPlayers",JSON.stringify(players));
     sessionStorage.setItem("quizHubPartyProfile",JSON.stringify(savedProfile||{}));
     const target=new URL(
+      category==="CompArch"&&quiz==="finalNumbers"?"binary-quiz.html?finalNumbers=true":
+      category==="CompArch"&&quiz==="formulereview"?"formula-review.html":
       category==="CompArch"&&quiz==="binary"?"binary-quiz.html":
       category==="CompArch"&&quiz==="hexadecimal"?"hexadecimal-quiz.html":"quiz.html",
       location.href
@@ -648,7 +652,7 @@
     if(!room || !isHost || room.stage!=="lobby") return;
     try{
       const compatible=quizModeSelect.value==="mixed" ||
-        !(categorySelect.value==="CompArch"&&["binary","hexadecimal"].includes(quizSelect.value));
+        !(categorySelect.value==="CompArch"&&["binary","finalNumbers","formulereview","hexadecimal"].includes(quizSelect.value));
       await client.send({
         type:"party-options",
         code,
