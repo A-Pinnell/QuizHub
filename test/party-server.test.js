@@ -5,6 +5,7 @@ const { once } = require("node:events");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const WebSocket = require("ws");
+const { formulas: formulaReviewFormulas } = require("../js/formula-review-bank.js");
 
 function waitForMessage(socket, type, predicate = () => true, timeoutMs = 3000) {
   const caller = new Error().stack.split("\n").slice(2, 5).join("\n");
@@ -1944,6 +1945,7 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
     });
     await Promise.all(launchPromises);
 
+    const formulaReviewOrder = formulaReviewFormulas.map((formula) => formula.id);
     const settings = {
       gameType: quiz === "formulereview"
         ? "sequence"
@@ -1953,6 +1955,9 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
       timerLimit: 0,
       guide: false,
       decimal: false,
+      ...(quiz === "formulereview"
+        ? { formulaOrder: formulaReviewOrder }
+        : {}),
       ...(quiz === "hexadecimal" ? { conversionMode: "b2h", hexGuide: false } : {})
     };
     const startPromises = [host, displayPlayer, otherPlayer]
@@ -1966,7 +1971,13 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
         questionSequence: [0, 1]
       }
     });
-    await Promise.all(startPromises);
+    const started = await Promise.all(startPromises);
+    if (quiz === "formulereview") {
+      assert.ok(started.every((message) =>
+        JSON.stringify(message.config.proceduralSettings.formulaOrder) ===
+        JSON.stringify(formulaReviewOrder)
+      ));
+    }
 
     const answerKind = quiz === "formulereview"
       ? "choice"

@@ -11,6 +11,7 @@ const {
   timingSafeEqual
 } = require("node:crypto");
 const { WebSocket, WebSocketServer } = require("ws");
+const { formulas: formulaReviewFormulas } = require("./js/formula-review-bank.js");
 const mixedStudy = require("./js/mixed-study.js");
 const multiPart = require("./js/multi-part.js");
 
@@ -21,6 +22,7 @@ const roomLifetimeMs = 2 * 60 * 60 * 1000;
 const playerHandoffGraceMs = 60 * 1000;
 const maxRoomPlayers = 50;
 const maxQuizQuestions = 5000;
+const formulaReviewFormulaIds = new Set(formulaReviewFormulas.map((formula) => formula.id));
 const testCaptchaTimeoutMs =
   process.env.NODE_ENV === "test"
     ? Number(process.env.QUIZHUB_TEST_CAPTCHA_TIMEOUT_MS)
@@ -2378,8 +2380,14 @@ function handleMessage(socket, rawMessage) {
           Number.isInteger(settings.questions) && settings.questions >= 1 && settings.questions <= maxQuizQuestions;
         const validTimer = settings.timerLimit === 0 ||
           Number.isInteger(settings.timerLimit) && settings.timerLimit >= 1 && settings.timerLimit <= 60;
+        const validFormulaOrder = proceduralType !== "formulereview" ||
+          Array.isArray(settings.formulaOrder) &&
+          settings.formulaOrder.length === formulaReviewFormulaIds.size &&
+          new Set(settings.formulaOrder).size === formulaReviewFormulaIds.size &&
+          settings.formulaOrder.every((formulaId) => formulaReviewFormulaIds.has(formulaId));
         const validSettings = gameTypes.includes(settings.gameType) &&
           operations.includes(settings.operation) && validQuestions && validTimer &&
+          validFormulaOrder &&
           typeof settings.guide === "boolean" && typeof settings.decimal === "boolean" &&
           (proceduralType !== "hexadecimal" ||
             (["b2h", "h2d", "d2h", "h2b"].includes(settings.conversionMode) &&

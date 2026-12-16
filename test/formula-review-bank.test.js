@@ -2,9 +2,9 @@
 
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { formulas } = require("../js/formula-review-bank.js");
+const { formulas, shuffleFormulas } = require("../js/formula-review-bank.js");
 
-test("Formulereview includes the complete ordered set of computer architecture formulas", () => {
+test("Formulereview includes all computer architecture formulas and valid practice data", () => {
 	assert.equal(formulas.length, 12);
 	assert.equal(new Set(formulas.map((formula) => formula.id)).size, formulas.length);
 	assert.equal(new Set(formulas.map((formula) => formula.name)).size, formulas.length);
@@ -26,5 +26,17 @@ test("Formulereview includes the complete ordered set of computer architecture f
 	assert.deepEqual(
 		formulas.at(-1).questions.map((question) => question.answer),
 		[10, 4],
+	);
+});
+
+test("Formulereview shuffles all formulas while retaining each formula once", () => {
+	const shuffled = shuffleFormulas(() => 0);
+	assert.notDeepEqual(
+		shuffled.map((formula) => formula.id),
+		formulas.map((formula) => formula.id),
+	);
+	assert.deepEqual(
+		new Set(shuffled.map((formula) => formula.id)),
+		new Set(formulas.map((formula) => formula.id)),
 	);
 });

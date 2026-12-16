@@ -2,11 +2,12 @@
 	"use strict";
 
 	const $ = (id) => document.getElementById(id);
-	const { formulas } = window.QuizHubFormulaReview;
+	const { formulas, shuffleFormulas } = window.QuizHubFormulaReview;
 	const definitions = [
 		...new Set(formulas.flatMap((formula) => formula.symbols.map((item) => item.meaning))),
 	];
 	const state = {
+		formulaOrder: [...formulas],
 		formulaIndex: 0,
 		phase: "identify",
 		symbolIndex: 0,
@@ -17,24 +18,29 @@
 		incorrectAttempts: 0,
 		awaitingContinue: false,
 	};
-	const partyRounds = formulas.flatMap((formula, formulaIndex) => [
-		{ formulaIndex, phase: "identify" },
-		...formula.symbols.map((_, symbolIndex) => ({
-			formulaIndex,
-			phase: "elements",
-			symbolIndex,
-		})),
-		...formula.questions.map((_, questionIndex) => ({
-			formulaIndex,
-			phase: "questions",
-			questionIndex,
-		})),
-	]);
+	let partyRounds = [];
 	let party = null;
 
 	function currentFormula() {
-		return formulas[state.formulaIndex];
+		return state.formulaOrder[state.formulaIndex];
 	}
+
+	function rebuildPartyRounds() {
+		partyRounds = state.formulaOrder.flatMap((formula, formulaIndex) => [
+			{ formulaIndex, phase: "identify" },
+			...formula.symbols.map((_, symbolIndex) => ({
+				formulaIndex,
+				phase: "elements",
+				symbolIndex,
+			})),
+			...formula.questions.map((_, questionIndex) => ({
+				formulaIndex,
+				phase: "questions",
+				questionIndex,
+			})),
+		]);
+	}
+	rebuildPartyRounds();
 
 	function show(screenId) {
 		["setupScreen", "gameScreen", "resultsScreen"].forEach((id) => {
@@ -454,6 +460,8 @@
 	}
 
 	function startReview() {
+		state.formulaOrder = shuffleFormulas();
+		rebuildPartyRounds();
 		if (party) {
 			party.start({
 				gameType: "sequence",
@@ -462,6 +470,7 @@
 				timerLimit: 0,
 				guide: false,
 				decimal: false,
+				formulaOrder: state.formulaOrder.map((formula) => formula.id),
 			});
 			return;
 		}
@@ -474,6 +483,18 @@
 		state.incorrectAttempts = 0;
 		show("gameScreen");
 		renderStage();
+	}
+
+	function applyPartySettings(settings) {
+		const formulaById = new Map(formulas.map((formula) => [formula.id, formula]));
+		const formulaOrder = settings.formulaOrder;
+		if (!Array.isArray(formulaOrder) || formulaOrder.length !== formulas.length ||
+			new Set(formulaOrder).size !== formulas.length ||
+			!formulaOrder.every((formulaId) => formulaById.has(formulaId))) {
+			throw new Error("The party received an invalid Formulereview formula order.");
+		}
+		state.formulaOrder = formulaOrder.map((formulaId) => formulaById.get(formulaId));
+		rebuildPartyRounds();
 	}
 
 	function exitToMenu() {
@@ -490,7 +511,7 @@
 
 	party = window.QuizHubProceduralParty.attach({
 		kind: "formulereview",
-		applySettings: () => {},
+		applySettings: applyPartySettings,
 		beginGame: () => show("gameScreen"),
 		createQuestion: createPartyQuestion,
 		finishGame: showResults,
