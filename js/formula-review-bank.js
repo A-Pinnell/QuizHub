@@ -410,6 +410,210 @@
 		},
 	];
 
+	const questionsPerFormula = 5;
+
+	function createPracticeQuestion(prompt, answer, unit, explanation, tolerance = 0) {
+		const displayValue = tolerance ? answer.toFixed(2) : String(answer);
+		const suffix = unit === "%" || unit === "×" ? unit : ` ${unit}`;
+		return {
+			prompt,
+			answer,
+			...(tolerance ? { tolerance } : {}),
+			displayAnswer: `${displayValue}${suffix}`,
+			explanation,
+		};
+	}
+
+	function generatePracticeQuestions(formula) {
+		const q = createPracticeQuestion;
+		switch (formula.id) {
+			case "cpu-time":
+				return [
+					[4, 2, 1],
+					[6, 3, 0.5],
+					[8, 2, 1.5],
+					[10, 4, 1],
+					[12, 3, 2],
+				].map(([instructions, cpi, cycleNs]) =>
+					q(
+						`A program executes ${instructions} instructions at ${cpi} cycles per instruction. With a ${cycleNs} ns clock cycle, what is its CPU time in ns?`,
+						instructions * cpi * cycleNs,
+						"ns",
+						`${instructions} × ${cpi} × ${cycleNs} ns = ${instructions * cpi * cycleNs} ns.`,
+					),
+				);
+			case "mips-rate":
+				return [
+					[500, 0.4],
+					[800, 0.5],
+					[1000, 0.7],
+					[2000, 0.25],
+					[2500, 0.6],
+				].map(([frequencyMHz, ipc]) =>
+					q(
+						`A processor runs at ${frequencyMHz} MHz with an IPC of ${ipc}. What is its MIPS rate?`,
+						frequencyMHz * ipc,
+						"MIPS",
+						`${frequencyMHz} MHz × ${ipc} instructions per cycle = ${frequencyMHz * ipc} MIPS.`,
+					),
+				);
+			case "sequential-time":
+				return [
+					[3, 4],
+					[4, 5],
+					[6, 3],
+					[8, 6],
+					[10, 4],
+				].map(([instructions, stages]) =>
+					q(
+						`How many cycles are needed sequentially for n = ${instructions} instructions and k = ${stages} stages?`,
+						instructions * stages,
+						"cycles",
+						`T_sequential = ${instructions} × ${stages} = ${instructions * stages} cycles.`,
+					),
+				);
+			case "ideal-pipeline-time":
+				return [
+					[3, 4],
+					[4, 7],
+					[5, 10],
+					[6, 8],
+					[8, 12],
+				].map(([stages, instructions]) =>
+					q(
+						`An ideal ${stages}-stage pipeline executes ${instructions} instructions. How many clock cycles does it take?`,
+						stages + instructions - 1,
+						"cycles",
+						`T_pipeline = ${stages} + ${instructions} − 1 = ${stages + instructions - 1} cycles.`,
+					),
+				);
+			case "ideal-pipeline-speedup":
+				return [
+					[3, 3],
+					[4, 5],
+					[6, 4],
+					[8, 5],
+					[10, 6],
+				].map(([instructions, stages]) => {
+					const answer = (instructions * stages) / (stages + instructions - 1);
+					return q(
+						`For n = ${instructions} instructions and k = ${stages} stages, what is the ideal pipeline speedup? Round to two decimal places.`,
+						answer,
+						"×",
+						`S = (${instructions} × ${stages}) / (${stages} + ${instructions} − 1) ≈ ${answer.toFixed(2)}×.`,
+						0.02,
+					);
+				});
+			case "maximum-pipeline-speedup":
+				return [2, 3, 4, 6, 8].map((stages) =>
+					q(
+						`As the instruction count grows without limit, what is the maximum ideal speedup of a ${stages}-stage pipeline?`,
+						stages,
+						"×",
+						`The theoretical speedup limit is k, so it is ${stages}×.`,
+					),
+				);
+			case "stalled-pipeline-time":
+				return [
+					[3, 3, 1],
+					[4, 5, 2],
+					[6, 3, 3],
+					[8, 4, 2],
+					[10, 6, 4],
+				].map(([instructions, stages, stalls]) => {
+					const answer = stages + instructions - 1 + stalls;
+					return q(
+						`A ${stages}-stage pipeline executes ${instructions} instructions with ${stalls} stall cycles. What is the total execution time?`,
+						answer,
+						"cycles",
+						`(${stages} + ${instructions} − 1) + ${stalls} = ${answer} cycles.`,
+					);
+				});
+			case "stalled-speedup":
+				return [
+					[3, 3, 1],
+					[4, 5, 2],
+					[6, 4, 2],
+					[8, 5, 3],
+					[10, 6, 4],
+				].map(([instructions, stages, stalls]) => {
+					const answer = (instructions * stages) / (stages + instructions - 1 + stalls);
+					return q(
+						`For n = ${instructions}, k = ${stages}, and d_stall = ${stalls}, what is the speedup with stalls? Round to two decimal places.`,
+						answer,
+						"×",
+						`S_stalled = (${instructions} × ${stages}) / ((${stages} + ${instructions} − 1) + ${stalls}) ≈ ${answer.toFixed(2)}×.`,
+						0.02,
+					);
+				});
+			case "time-sharing-speed":
+				return [2, 4, 5, 8, 10].map((users) => {
+					const answer = 100 / users;
+					return q(
+						`At 100% processor capacity, ${users} users share the system equally. What percentage of total speed does each user receive?`,
+						answer,
+						"%",
+						`Each user receives 100% / ${users} = ${answer}% of the total capacity.`,
+					);
+				});
+			case "parallel-speedup-ratio":
+				return [
+					[2, 60, 30],
+					[4, 100, 40],
+					[6, 120, 40],
+					[8, 100, 25],
+					[10, 150, 30],
+				].map(([cores, singleCoreSeconds, parallelSeconds]) => {
+					const answer = singleCoreSeconds / parallelSeconds;
+					return q(
+						`A program takes ${singleCoreSeconds} seconds on one core and ${parallelSeconds} seconds on ${cores} cores. What is its speedup?`,
+						answer,
+						"×",
+						`Speedup = ${singleCoreSeconds} / ${parallelSeconds} = ${answer}×.`,
+					);
+				});
+			case "amdahl-speedup":
+				return [
+					[0.1, 2],
+					[0.2, 4],
+					[0.25, 5],
+					[0.3, 6],
+					[0.4, 8],
+				].map(([sequentialFraction, cores]) => {
+					const answer = 1 / (sequentialFraction + (1 - sequentialFraction) / cores);
+					const percentage = sequentialFraction * 100;
+					return q(
+						`A program is ${percentage}% sequential and runs on ${cores} cores. What speedup does Amdahl's Law predict? Round to two decimal places.`,
+						answer,
+						"×",
+						`S(${cores}) = 1 / (${sequentialFraction} + ${(1 - sequentialFraction).toFixed(2)} / ${cores}) ≈ ${answer.toFixed(2)}×.`,
+						0.02,
+					);
+				});
+			case "amdahl-maximum-speedup":
+				return [0.1, 0.2, 0.25, 0.4, 0.5].map((sequentialFraction) => {
+					const answer = 1 / sequentialFraction;
+					const percentage = sequentialFraction * 100;
+					return q(
+						`If ${percentage}% of a program is sequential, what is its maximum theoretical speedup?`,
+						answer,
+						"×",
+						`S_max = 1 / ${sequentialFraction} = ${answer}×.`,
+					);
+				});
+			default:
+				return [];
+		}
+	}
+
+	const practiceQuestions = new Map(
+		formulas.map((formula) => [formula.id, generatePracticeQuestions(formula)]),
+	);
+
+	function getPracticeQuestions(formulaId) {
+		return practiceQuestions.get(formulaId) || [];
+	}
+
 	function getFormulaById(id) {
 		return formulas.find((formula) => formula.id === id) || null;
 	}
@@ -426,5 +630,11 @@
 		return shuffled;
 	}
 
-	return { formulas, getFormulaById, shuffleFormulas };
+	return {
+		formulas,
+		getFormulaById,
+		getPracticeQuestions,
+		questionsPerFormula,
+		shuffleFormulas,
+	};
 });

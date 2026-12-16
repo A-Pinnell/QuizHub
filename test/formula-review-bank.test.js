@@ -2,7 +2,12 @@
 
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { formulas, shuffleFormulas } = require("../js/formula-review-bank.js");
+const {
+	formulas,
+	getPracticeQuestions,
+	questionsPerFormula,
+	shuffleFormulas,
+} = require("../js/formula-review-bank.js");
 
 test("Formulereview includes all computer architecture formulas and valid practice data", () => {
 	assert.equal(formulas.length, 12);
@@ -27,6 +32,24 @@ test("Formulereview includes all computer architecture formulas and valid practi
 		formulas.at(-1).questions.map((question) => question.answer),
 		[10, 4],
 	);
+});
+
+test("Questions-only Formulereview provides five distinct calculations for every formula", () => {
+	for (const formula of formulas) {
+		const questions = getPracticeQuestions(formula.id);
+		assert.equal(questions.length, questionsPerFormula, formula.name);
+		assert.equal(
+			new Set(questions.map((question) => question.prompt)).size,
+			questionsPerFormula,
+			`${formula.name} has duplicate practice questions.`,
+		);
+		assert.ok(questions.every((question) =>
+			Number.isFinite(question.answer) &&
+			question.prompt &&
+			question.displayAnswer &&
+			question.explanation
+		));
+	}
 });
 
 test("Formulereview shuffles all formulas while retaining each formula once", () => {

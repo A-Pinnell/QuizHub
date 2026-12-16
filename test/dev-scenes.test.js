@@ -55,6 +55,19 @@ test("Developer Menu scenes cover every root HTML page and selectable quiz", () 
 	assert.match(formulaReviewPage, /js\/procedural-party\.js/);
 });
 
+test("Only the host publishes a new procedural question after a party advances", () => {
+	const proceduralParty = fs.readFileSync(
+		path.join(root, "js", "procedural-party.js"),
+		"utf8",
+	);
+	const nextQuestionHandler = proceduralParty.match(
+		/client\.on\("next-question", \(\) => \{([\s\S]*?)\n    \}\);/,
+	);
+	assert.ok(nextQuestionHandler);
+	assert.match(nextQuestionHandler[1], /if \(isHost\)/);
+	assert.doesNotMatch(nextQuestionHandler[1], /hostDisplayPlayerId/);
+});
+
 test("Sectioned final exams use dedicated sectioned banks", () => {
 	const questionBankContext = { window: {} };
 	vm.runInNewContext(

@@ -2,13 +2,19 @@
 	"use strict";
 
 	const $ = (id) => document.getElementById(id);
-	const { formulas, shuffleFormulas } = window.QuizHubFormulaReview;
+	const {
+		formulas,
+		getPracticeQuestions,
+		questionsPerFormula,
+		shuffleFormulas,
+	} = window.QuizHubFormulaReview;
 	const definitions = [
 		...new Set(formulas.flatMap((formula) => formula.symbols.map((item) => item.meaning))),
 	];
 	const state = {
 		formulaOrder: [...formulas],
 		formulaIndex: 0,
+		reviewMode: "full",
 		phase: "identify",
 		symbolIndex: 0,
 		questionIndex: 0,
@@ -25,20 +31,34 @@
 		return state.formulaOrder[state.formulaIndex];
 	}
 
+	function currentQuestions() {
+		return state.reviewMode === "questions-only"
+			? getPracticeQuestions(currentFormula().id)
+			: currentFormula().questions;
+	}
+
 	function rebuildPartyRounds() {
-		partyRounds = state.formulaOrder.flatMap((formula, formulaIndex) => [
-			{ formulaIndex, phase: "identify" },
-			...formula.symbols.map((_, symbolIndex) => ({
-				formulaIndex,
-				phase: "elements",
-				symbolIndex,
-			})),
-			...formula.questions.map((_, questionIndex) => ({
-				formulaIndex,
-				phase: "questions",
-				questionIndex,
-			})),
-		]);
+		partyRounds = state.formulaOrder.flatMap((formula, formulaIndex) =>
+			state.reviewMode === "questions-only"
+				? getPracticeQuestions(formula.id).map((_, questionIndex) => ({
+						formulaIndex,
+						phase: "questions",
+						questionIndex,
+					}))
+				: [
+						{ formulaIndex, phase: "identify" },
+						...formula.symbols.map((_, symbolIndex) => ({
+							formulaIndex,
+							phase: "elements",
+							symbolIndex,
+						})),
+						...formula.questions.map((_, questionIndex) => ({
+							formulaIndex,
+							phase: "questions",
+							questionIndex,
+						})),
+					],
+		);
 	}
 	rebuildPartyRounds();
 
@@ -200,10 +220,11 @@
 
 	function renderPracticeQuestion() {
 		const formula = currentFormula();
-		const question = formula.questions[state.questionIndex];
+		const questions = currentQuestions();
+		const question = questions[state.questionIndex];
 		setStage(
 			"questions",
-			`${state.questionIndex + 1} / ${formula.questions.length}`,
+			`${state.questionIndex + 1} / ${questions.length}`,
 		);
 		$("stepTitle").textContent = "Apply the formula";
 		const form = document.createElement("form");
@@ -310,7 +331,7 @@
 				correctAnswer: element.meaning,
 			};
 		}
-		const question = formula.questions[round.questionIndex];
+		const question = currentQuestions()[round.questionIndex];
 		return {
 			...base,
 			prompt: question.prompt,
@@ -325,13 +346,14 @@
 		const round = partyRound();
 		if (!round) return;
 		const formula = currentFormula();
+		const questions = currentQuestions();
 		$("stepContent").replaceChildren();
 		$("feedback").textContent = "";
 		$("feedback").className = "feedback";
 		$("stageBadge").textContent = question.badge;
 		$("stageProgress").textContent = `${round.phase === "identify" ? "ID" : round.phase === "elements"
 			? `${round.symbolIndex + 1} / ${formula.symbols.length}`
-			: `${round.questionIndex + 1} / ${formula.questions.length}`}`;
+			: `${round.questionIndex + 1} / ${questions.length}`}`;
 		renderHeader();
 		$("stepTitle").textContent = question.prompt;
 		const challenge = document.createElement("p");
@@ -364,6 +386,7 @@
 				if (select.value) party.sendAnswer(select.value);
 			});
 			$("stepContent").appendChild(form);
+			disableHostDisplayAnswering();
 			return;
 		}
 
@@ -379,6 +402,7 @@
 				list.appendChild(button);
 			});
 			$("stepContent").appendChild(list);
+			disableHostDisplayAnswering();
 			return;
 		}
 
@@ -400,6 +424,18 @@
 			if (input.value && Number.isFinite(Number(input.value))) party.sendAnswer(input.value);
 		});
 		$("stepContent").appendChild(form);
+		disableHostDisplayAnswering();
+	}
+
+	function disableHostDisplayAnswering() {
+		if (!party?.isHostDisplay) return;
+		$("stepContent").querySelectorAll("button, select, input").forEach((control) => {
+			control.disabled = true;
+		});
+		const note = document.createElement("p");
+		note.className = "formula-answer-hint";
+		note.textContent = "The selected player answers on their device.";
+		$("stepContent").appendChild(note);
 	}
 
 	function lockPartyAnswer() {
@@ -439,13 +475,14 @@
 			}
 		} else {
 			state.questionIndex += 1;
-			if (state.questionIndex >= formula.questions.length) {
+			if (state.questionIndex >= currentQuestions().length) {
 				state.formulaIndex += 1;
 				if (state.formulaIndex >= formulas.length) {
 					showResults();
 					return;
 				}
-				state.phase = "identify";
+				state.phase = state.reviewMode === "questions-only" ? "questions" : "identify";
+				state.questionIndex = 0;
 			}
 		}
 		renderStage();
@@ -460,11 +497,13 @@
 	}
 
 	function startReview() {
+		state.reviewMode = $("reviewMode").value;
 		state.formulaOrder = shuffleFormulas();
 		rebuildPartyRounds();
 		if (party) {
 			party.start({
 				gameType: "sequence",
+				reviewMode: state.reviewMode,
 				operation: "+",
 				questions: partyRounds.length,
 				timerLimit: 0,
@@ -475,7 +514,7 @@
 			return;
 		}
 		state.formulaIndex = 0;
-		state.phase = "identify";
+		state.phase = state.reviewMode === "questions-only" ? "questions" : "identify";
 		state.symbolIndex = 0;
 		state.questionIndex = 0;
 		state.score = 0;
@@ -488,11 +527,13 @@
 	function applyPartySettings(settings) {
 		const formulaById = new Map(formulas.map((formula) => [formula.id, formula]));
 		const formulaOrder = settings.formulaOrder;
-		if (!Array.isArray(formulaOrder) || formulaOrder.length !== formulas.length ||
+		if (!["full", "questions-only"].includes(settings.reviewMode) ||
+			!Array.isArray(formulaOrder) || formulaOrder.length !== formulas.length ||
 			new Set(formulaOrder).size !== formulas.length ||
 			!formulaOrder.every((formulaId) => formulaById.has(formulaId))) {
-			throw new Error("The party received an invalid Formulereview formula order.");
+			throw new Error("The party received invalid Formulereview settings.");
 		}
+		state.reviewMode = settings.reviewMode;
 		state.formulaOrder = formulaOrder.map((formulaId) => formulaById.get(formulaId));
 		rebuildPartyRounds();
 	}
@@ -511,6 +552,7 @@
 
 	party = window.QuizHubProceduralParty.attach({
 		kind: "formulereview",
+		showHostDisplayQuestion: true,
 		applySettings: applyPartySettings,
 		beginGame: () => show("gameScreen"),
 		createQuestion: createPartyQuestion,
@@ -523,6 +565,7 @@
 	});
 	if (party) {
 		$("againButton").hidden = true;
+		$("reviewMode").disabled = !party.isHost;
 		$("partyNextButton").addEventListener("click", () => {
 			$("partyNextButton").hidden = true;
 			$("partyNextButton").classList.add("hidden");

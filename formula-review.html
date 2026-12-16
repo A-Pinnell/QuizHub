@@ -12,7 +12,7 @@
 		<link rel="stylesheet" href="./css/party-notifications.css?v=party-score-fade" />
 		<script src="./js/party-config.js?v=nethub-d1-v1" defer></script>
 		<script src="./js/party-client.js?v=join-leave-notices" defer></script>
-		<script src="./js/procedural-party.js?v=party-score-fade" defer></script>
+		<script src="./js/procedural-party.js?v=host-display-question-refresh-v3" defer></script>
 	</head>
 	<body>
 		<main id="app">
@@ -38,6 +38,13 @@
 						<p class="formula-intro-note">
 							Multiple-choice answers lock after one selection. Calculation answers can be retried.
 						</p>
+					</div>
+					<div class="formula-mode-picker">
+						<label for="reviewMode">Practice mode</label>
+						<select class="formula-select" id="reviewMode">
+							<option value="full">Full review — identify formulas and elements</option>
+							<option value="questions-only">Questions only — 5 questions per formula</option>
+						</select>
 					</div>
 					<div class="setup-actions">
 						<button class="secondary-button" id="exitSetup" type="button">
@@ -119,7 +126,7 @@
 				</div>
 			</section>
 		</main>
-		<script src="./js/formula-review-bank.js?v=random-formula-order-v1" defer></script>
-		<script src="./js/formula-review.js?v=random-formula-order-v1" defer></script>
+		<script src="./js/formula-review-bank.js?v=questions-only-mode-v1" defer></script>
+		<script src="./js/formula-review.js?v=questions-only-mode-v1" defer></script>
 	</body>
 </html>

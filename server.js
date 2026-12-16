@@ -11,7 +11,10 @@ const {
   timingSafeEqual
 } = require("node:crypto");
 const { WebSocket, WebSocketServer } = require("ws");
-const { formulas: formulaReviewFormulas } = require("./js/formula-review-bank.js");
+const {
+  formulas: formulaReviewFormulas,
+  questionsPerFormula: formulaReviewQuestionsPerFormula
+} = require("./js/formula-review-bank.js");
 const mixedStudy = require("./js/mixed-study.js");
 const multiPart = require("./js/multi-part.js");
 
@@ -23,6 +26,12 @@ const playerHandoffGraceMs = 60 * 1000;
 const maxRoomPlayers = 50;
 const maxQuizQuestions = 5000;
 const formulaReviewFormulaIds = new Set(formulaReviewFormulas.map((formula) => formula.id));
+const formulaReviewFullRoundCount = formulaReviewFormulas.reduce(
+  (count, formula) => count + 1 + formula.symbols.length + formula.questions.length,
+  0
+);
+const formulaReviewQuestionsOnlyRoundCount =
+  formulaReviewFormulas.length * formulaReviewQuestionsPerFormula;
 const testCaptchaTimeoutMs =
   process.env.NODE_ENV === "test"
     ? Number(process.env.QUIZHUB_TEST_CAPTCHA_TIMEOUT_MS)
@@ -2385,9 +2394,14 @@ function handleMessage(socket, rawMessage) {
           settings.formulaOrder.length === formulaReviewFormulaIds.size &&
           new Set(settings.formulaOrder).size === formulaReviewFormulaIds.size &&
           settings.formulaOrder.every((formulaId) => formulaReviewFormulaIds.has(formulaId));
+        const validFormulaReviewMode = proceduralType !== "formulereview" ||
+          ["full", "questions-only"].includes(settings.reviewMode) &&
+          settings.questions === (settings.reviewMode === "full"
+            ? formulaReviewFullRoundCount
+            : formulaReviewQuestionsOnlyRoundCount);
         const validSettings = gameTypes.includes(settings.gameType) &&
           operations.includes(settings.operation) && validQuestions && validTimer &&
-          validFormulaOrder &&
+          validFormulaOrder && validFormulaReviewMode &&
           typeof settings.guide === "boolean" && typeof settings.decimal === "boolean" &&
           (proceduralType !== "hexadecimal" ||
             (["b2h", "h2d", "d2h", "h2b"].includes(settings.conversionMode) &&

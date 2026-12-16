@@ -1895,7 +1895,13 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
     return socket;
   }
 
-  for (const quiz of ["binary", "hexadecimal", "finalNumbers", "formulereview"]) {
+  for (const { quiz, reviewMode } of [
+    { quiz: "binary" },
+    { quiz: "hexadecimal" },
+    { quiz: "finalNumbers" },
+    { quiz: "formulereview", reviewMode: "full" },
+    { quiz: "formulereview", reviewMode: "questions-only" }
+  ]) {
     const host = await connect();
     const hostedPromise = waitForMessage(host, "hosted");
     send(host, {
@@ -1951,12 +1957,14 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
         ? "sequence"
         : quiz === "finalNumbers" ? "mixed" : "conversion",
       operation: "+",
-      questions: 2,
+      questions: quiz === "formulereview"
+        ? reviewMode === "full" ? 75 : 60
+        : 2,
       timerLimit: 0,
       guide: false,
       decimal: false,
       ...(quiz === "formulereview"
-        ? { formulaOrder: formulaReviewOrder }
+        ? { formulaOrder: formulaReviewOrder, reviewMode }
         : {}),
       ...(quiz === "hexadecimal" ? { conversionMode: "b2h", hexGuide: false } : {})
     };
@@ -1968,7 +1976,7 @@ test("procedural party quizzes track activity and reveal submitted answers", asy
       config: {
         proceduralType: quiz,
         proceduralSettings: settings,
-        questionSequence: [0, 1]
+        questionSequence: Array.from({ length: settings.questions }, (_, index) => index)
       }
     });
     const started = await Promise.all(startPromises);

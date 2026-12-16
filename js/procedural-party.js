@@ -234,7 +234,8 @@
         playerId: player.id,
         status: hostDisplay && player.host ? "answered" : "thinking"
       })));
-      if (!(isHost && localQuestionNumber === message.questionNumber)) {
+      if (!(isHost && localQuestionNumber === message.questionNumber) ||
+          hostDisplay && options.showHostDisplayQuestion) {
         options.setQuestionNumber(message.questionNumber);
         options.renderQuestion(message);
       }
@@ -255,7 +256,8 @@
     });
     client.on("reveal", renderReveal);
     client.on("next-question", () => {
-      if (isHost || playerId === hostDisplayPlayerId) {
+      // The selected Host Display player may advance, but only the host publishes the next question.
+      if (isHost) {
         sendQuestion(currentQuestionNumber + 1).catch((error) => showServerError(error.message));
       }
     });
