@@ -7,7 +7,7 @@
 		if (file === "index.html" || !file) return "index";
 		if (file === "quiz.html") return "quiz";
 		if (file === "party-lobby.html") return "party-lobby";
-		if (file === "mindgraph.html") return "mindgraph";
+		if (file.endsWith("/mindgraph/mindgraph.html") || file === "mindgraph.html") return "mindgraph";
 		return "other";
 	})();
 	const menuUrl = new URL("./dev-menu.html", location.href);

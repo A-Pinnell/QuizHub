@@ -9,6 +9,131 @@ const vm = require("node:vm");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
+test("quiz creator uses a prompt-only wizard and has no model or AI service calls", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const script = fs.readFileSync("js/net-hub.js", "utf8");
+  const creatorStart = html.indexOf('id="netHubCreateModal"');
+  const creatorEnd = html.indexOf('id="netHubBrowseModal"', creatorStart);
+  const creator = html.slice(creatorStart, creatorEnd);
+
+  assert.match(creator, /data-create-step-button="0"/);
+  assert.match(creator, /data-create-step-button="1"/);
+  assert.match(creator, /data-create-step-button="2"/);
+  assert.match(creator, /id="netHubBuildPrompt"/);
+  assert.match(creator, /id="netHubCopyPrompt"/);
+  assert.match(creator, /QuizHub makes no AI calls/);
+  assert.match(creator, /id="netHubPdfFiles"/);
+  assert.match(creator, /id="netHubQuestions"/);
+  assert.doesNotMatch(creator, /netHubDownloadModel|netHubGenerateQuestions|netHubOpenAiKey|netHubOpenAiConsent|Qwen2\.5|OpenAI/);
+  assert.doesNotMatch(html, /netHubModelDownloadStatus|netHubModelDownloadProgress/);
+  assert.match(script, /async function buildPromptFromSources/);
+  assert.match(script, /extractPdfText/);
+  assert.match(creator, /Paste a literal array only/);
+  assert.doesNotMatch(script, /Qwen2\.5|onnx-community|loadLocalTextGenerator|generateQuestionsWithLocalModel|generateQuestionsWithOpenAI|api\.openai\.com|LanguageModel/);
+
+  const packageBuilder = fs.readFileSync("scripts/create-offline-package.js", "utf8");
+  const desktopMain = fs.readFileSync("electron-main.cjs", "utf8");
+  const androidInstaller = fs.readFileSync(
+    "android/app/src/main/java/com/apinnell/quizhub/OfflineContentPlugin.java",
+    "utf8",
+  );
+  const releaseWorkflow = fs.readFileSync(".github/workflows/release-apps.yml", "utf8");
+  assert.doesNotMatch(packageBuilder, /ondevice-model|prepare-local-model|Qwen2\.5/);
+  assert.doesNotMatch(desktopMain, /ondevice-model|model_q4\.onnx/);
+  assert.doesNotMatch(androidInstaller, /ondevice-model|model_q4\.onnx/);
+  assert.doesNotMatch(releaseWorkflow, /ondevice-model\.zip/);
+  assert.match(desktopMain, /registerOfflineProtocol/);
+  assert.match(html, /"file:", "quizhub-offline:"/);
+  const menuStyles = fs.readFileSync("css/title.css", "utf8");
+  assert.match(
+    menuStyles,
+    /html\.offline-mode\s+\.menu-action-create\s*\{\s*display:\s*none\s*!important;/,
+  );
+});
+
+test("prompt builder extracts local sources without making network or AI calls", async () => {
+  const script = fs.readFileSync("js/net-hub.js", "utf8");
+  const builderStart = script.indexOf("\tasync function buildPromptFromSources(");
+  const builderEnd = script.indexOf("\tfunction updatePrompt()", builderStart);
+  assert.notEqual(builderStart, -1);
+  assert.notEqual(builderEnd, -1);
+  const builder = script.slice(builderStart, builderEnd);
+  const sourceFile = { name: "lecture.pdf" };
+  const extractedFiles = [];
+  let networkCalls = 0;
+  const context = {
+    buildPromptButton: { disabled: false },
+    pdfStatus: { textContent: "" },
+    createStatus: { textContent: "" },
+    sourceTextInput: { value: "Study notes" },
+    pdfFilesInput: { files: [sourceFile] },
+    copyPromptButton: { disabled: true },
+    extractedPdfText: "",
+    normalizeSourceText: (text) => String(text || "").trim(),
+    filterSlideMetadata: (text) => text,
+    extractPdfText: async (file) => {
+      extractedFiles.push(file);
+      return "PDF concepts";
+    },
+    updatePrompt() {},
+    fetch() {
+      networkCalls += 1;
+      throw new Error("Unexpected network request.");
+    },
+  };
+  vm.runInNewContext(
+    builder + "\nglobalThis.buildPromptFromSources = buildPromptFromSources;",
+    context,
+  );
+
+  await context.buildPromptFromSources();
+  assert.equal(context.extractedPdfText, "Study notes\n\nPDF concepts");
+  assert.equal(context.copyPromptButton.disabled, false);
+  assert.equal(context.buildPromptButton.disabled, false);
+  assert.equal(extractedFiles[0].name, sourceFile.name);
+  assert.equal(networkCalls, 0);
+  assert.match(context.pdfStatus.textContent, /QuizHub made no AI calls/);
+});
+
+test("slide source cleanup removes presentation headers but preserves concept explanations", () => {
+  const script = fs.readFileSync("js/net-hub.js", "utf8");
+  const helperStart = script.indexOf("\tfunction normalizeSourceText(");
+  const helperEnd = script.indexOf("\tasync function extractPdfText(", helperStart);
+  assert.notEqual(helperStart, -1);
+  assert.notEqual(helperEnd, -1);
+  const context = {};
+  vm.runInNewContext(
+    `${script.slice(helperStart, helperEnd)}\n` +
+      "globalThis.filterSlideMetadata = filterSlideMetadata;\n" +
+      "",
+    context,
+  );
+  const source = [
+    "=== SLIDE 1 ===",
+    "Week 8 – DevOps & CI/CD Foundations in the Cloud | Page 1",
+    "DevOps & CI/CD Foundations in the Cloud",
+    "Slide 1 – DevOps & CI/CD Foundations in the Cloud",
+    "Based on the supplied 25-slide lecture presentation.",
+    "DevOps brings development and operations teams together to improve collaboration and shared responsibility.",
+    "=== SLIDE 2 ===",
+    "Week 8 – DevOps & CI/CD Foundations in the Cloud | Page 2",
+    "DevOps & CI/CD Foundations in the Cloud",
+    "These notes explain the concepts presented in the slides in paragraph form.",
+    "Continuous integration merges and tests small changes frequently so problems are discovered earlier.",
+    "=== SLIDE 3 ===",
+    "DevOps & CI/CD Foundations in the Cloud",
+    "Slide 3 – What is DevOps?",
+    "A team can use Infrastructure as Code to make cloud configuration repeatable.",
+  ].join("\n");
+  const filtered = context.filterSlideMetadata(source);
+
+  assert.doesNotMatch(filtered, /Week 8|Page 1|Slide 1|Based on the supplied|These notes explain/);
+  assert.doesNotMatch(filtered, /DevOps & CI\/CD Foundations in the Cloud/);
+  assert.match(filtered, /DevOps brings development and operations teams together/);
+  assert.match(filtered, /Continuous integration merges and tests small changes/);
+  assert.match(filtered, /Infrastructure as Code/);
+});
+
 test("NetHub accounts, uploads, ownership, updates, deletes, and persisted quizzes", async (t) => {
   const port = 19000 + Math.floor(Math.random() * 1000);
   const dataDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "quizhub-nethub-"));

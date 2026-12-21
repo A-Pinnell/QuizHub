@@ -1,6 +1,6 @@
 "use strict";
 
-const { app, BrowserWindow, dialog, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, dialog, ipcMain, net, protocol, shell } = require("electron");
 const fs = require("node:fs/promises");
 const fsSync = require("node:fs");
 const path = require("node:path");
@@ -12,6 +12,19 @@ const { pipeline } = require("node:stream/promises");
 
 const siteUrl = new URL("https://a-pinnell.github.io/QuizHub/");
 siteUrl.searchParams.set("quizhubApp", "desktop");
+const offlineProtocolScheme = "quizhub-offline";
+const offlineOrigin = `${offlineProtocolScheme}://app`;
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: offlineProtocolScheme,
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true
+    }
+  }
+]);
 const offlineDirectory = path.join(app.getPath("userData"), "offline-content");
 const offlineArchive = path.join(app.getPath("userData"), "offline-site.zip");
 const runFile = promisify(execFile);
@@ -61,6 +74,7 @@ function isTrustedSender(senderFrame) {
   try {
     const senderUrl = new URL(senderFrame.url);
     if (senderUrl.origin === siteUrl.origin) return true;
+    if (senderUrl.origin === offlineOrigin) return true;
     if (senderUrl.protocol !== "file:") return false;
     const senderPath = path.resolve(fileURLToPath(senderUrl));
     return senderPath.startsWith(`${offlineDirectory}${path.sep}`);
@@ -69,24 +83,41 @@ function isTrustedSender(senderFrame) {
   }
 }
 
+function registerOfflineProtocol() {
+  protocol.handle(offlineProtocolScheme, async (request) => {
+    const url = new URL(request.url);
+    if (url.host !== "app") return new Response("Not found", { status: 404 });
+
+    let relativePath;
+    try {
+      relativePath = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+    } catch {
+      return new Response("Invalid path", { status: 400 });
+    }
+    if (!relativePath || relativePath.endsWith("/")) {
+      relativePath = path.join(relativePath, "index.html");
+    }
+    const filePath = path.resolve(offlineDirectory, relativePath);
+    if (!filePath.startsWith(`${offlineDirectory}${path.sep}`)) {
+      return new Response("Not found", { status: 404 });
+    }
+
+    try {
+      await fs.access(filePath);
+      return net.fetch(pathToFileURL(filePath).href);
+    } catch (error) {
+      if (error.code === "ENOENT") {
+        return new Response("Not found", { status: 404 });
+      }
+      throw error;
+    }
+  });
+}
+
 async function downloadOffline(event) {
   const release = await getLatestRelease();
   const asset = release.assets?.find((item) => item.name === "offline-site.zip");
   if (!asset) throw new Error("The latest release does not include offline-site.zip.");
-
-  const response = await fetch(asset.browser_download_url, {
-    headers: { "User-Agent": "QuizHub-Desktop" },
-    signal: AbortSignal.timeout(15 * 60 * 1000)
-  });
-  if (!response.ok || !response.body) throw new Error(`Download failed (${response.status}).`);
-
-  const total = Number(response.headers.get("content-length")) || asset.size || 0;
-  const source = Readable.fromWeb(response.body);
-  let received = 0;
-  source.on("data", (chunk) => {
-    received += chunk.length;
-    event.sender.send("offline:download-progress", { phase: "download", received, total });
-  });
 
   const pendingDirectory = `${offlineDirectory}.pending`;
   const oldDirectory = `${offlineDirectory}.old`;
@@ -95,15 +126,41 @@ async function downloadOffline(event) {
   try {
     await fs.rm(pendingDirectory, { recursive: true, force: true });
     await fs.rm(offlineArchive, { force: true });
-    await pipeline(source, fsSync.createWriteStream(offlineArchive));
+    let received = 0;
+    const total = asset.size || 0;
+    const downloadAsset = async (releaseAsset, destination) => {
+      const response = await fetch(releaseAsset.browser_download_url, {
+        headers: { "User-Agent": "QuizHub-Desktop" },
+        signal: AbortSignal.timeout(45 * 60 * 1000)
+      });
+      if (!response.ok || !response.body) {
+        throw new Error(`Download failed (${response.status}) for ${releaseAsset.name}.`);
+      }
+      const source = Readable.fromWeb(response.body);
+      source.on("data", (chunk) => {
+        received += chunk.length;
+        event.sender.send("offline:download-progress", {
+          phase: "download",
+          received,
+          total
+        });
+      });
+      await pipeline(source, fsSync.createWriteStream(destination));
+    };
+    const validateArchivePaths = async (archive, label) => {
+      const { stdout } = await runFile("tar", ["-tf", archive], {
+        maxBuffer: 10 * 1024 * 1024
+      });
+      const entries = stdout.split(/\r?\n/).filter(Boolean);
+      if (entries.some((entry) =>
+        path.isAbsolute(entry) || entry.split(/[\\/]/).includes("..")
+      )) {
+        throw new Error(`The ${label} contains an unsafe file path.`);
+      }
+    };
 
-    const { stdout } = await runFile("tar", ["-tf", offlineArchive], { maxBuffer: 10 * 1024 * 1024 });
-    const entries = stdout.split(/\r?\n/).filter(Boolean);
-    if (entries.some((entry) =>
-      path.isAbsolute(entry) || entry.split(/[\\/]/).includes("..")
-    )) {
-      throw new Error("The offline package contains an unsafe file path.");
-    }
+    await downloadAsset(asset, offlineArchive);
+    await validateArchivePaths(offlineArchive, "offline package");
 
     await fs.mkdir(pendingDirectory, { recursive: true });
     event.sender.send("offline:download-progress", { phase: "extract" });
@@ -191,7 +248,8 @@ function createWindow() {
     }
   });
 
-  const installedIndex = path.join(offlineDirectory, "index.html");
+  const installedIndex = `${offlineOrigin}/index.html`;
+  const installedIndexFile = path.join(offlineDirectory, "index.html");
   window.webContents.setWindowOpenHandler(({ url }) => {
     openExternalUrl(url);
     return { action: "deny" };
@@ -200,7 +258,9 @@ function createWindow() {
   window.webContents.on("will-navigate", (event, rawUrl) => {
     const url = new URL(rawUrl);
     let isOfflinePage = false;
-    if (url.protocol === "file:") {
+    if (url.protocol === `${offlineProtocolScheme}:` && url.host === "app") {
+      isOfflinePage = true;
+    } else if (url.protocol === "file:") {
       try {
         isOfflinePage = path.resolve(fileURLToPath(url))
           .startsWith(`${offlineDirectory}${path.sep}`);
@@ -233,7 +293,7 @@ function createWindow() {
           console.info(
             `Hosted QuizHub navigation failed (${errorDescription}); loading installed offline content.`
           );
-          await window.loadFile(installedIndex);
+          await window.loadURL(installedIndex);
         } catch (error) {
           console.error("Unable to fall back to installed offline content:", error);
         }
@@ -260,8 +320,8 @@ function createWindow() {
     }
 
     try {
-      await fs.access(installedIndex);
-      await window.loadFile(installedIndex);
+      await fs.access(installedIndexFile);
+      await window.loadURL(installedIndex);
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
       dialog.showErrorBox(
@@ -281,6 +341,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  registerOfflineProtocol();
   registerOfflineHandlers();
   createWindow();
   app.on("activate", () => {

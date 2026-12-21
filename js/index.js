@@ -128,35 +128,11 @@ const menuMusic = new Audio(resolveAssetUrl("music/MenuMusic.wav"));
 const normalMenuMusicSource = resolveAssetUrl("music/MenuMusic.wav");
 const specialMenuMusicSource = resolveAssetUrl("music/SpecialMenu.wav");
 const stressMenuMusicSource = resolveAssetUrl("music/StressMenu.mp3");
+const tranquillMenuMusicSource = resolveAssetUrl("music/peace.mp3");
 const secretMenuMusicSource = resolveAssetUrl("secret/HUB.wav");
 const createMenuMusicSource = resolveAssetUrl("music/BonusTrack.wav");
 const netHubMenuMusicSource = resolveAssetUrl("music/NetHub.mp3");
 let activeMenuTheme = "";
-const stressMenuDates = new Set([
-	"2026-10-20",
-	"2026-10-21",
-	"2026-10-22",
-	"2026-12-02",
-	"2026-12-14",
-	"2026-12-16",
-]);
-const specialMenuMusicDates = new Set([
-	"2026-10-12",
-	"2026-10-13",
-	"2026-10-14",
-	"2026-10-15",
-	"2026-10-16",
-	"2026-10-17",
-	"2026-10-18",
-	"2026-10-19",
-	"2026-12-06",
-	"2026-12-07",
-	"2026-12-08",
-	"2026-12-09",
-	"2026-12-10",
-	"2026-12-11",
-	"2026-12-12",
-]);
 const quizMusicPreview = document.getElementById("quizMusicPreview");
 const quizPreviewMusic = new Audio();
 quizPreviewMusic.loop = true;
@@ -174,36 +150,16 @@ function getMenuMusicSource(date = new Date()) {
 		return netHubMenuMusicSource;
 	}
 	if (activeMenuTheme === "create") return createMenuMusicSource;
-	if (isStressMenuDate(date)) return stressMenuMusicSource;
+	const menuTheme = window.quizHubMenuThemes?.getTheme(date);
+	if (menuTheme === "tranquill") return tranquillMenuMusicSource;
+	if (menuTheme === "stress") return stressMenuMusicSource;
 	if (window.quizHubPreferences.secretMode) return secretMenuMusicSource;
-	return isSpecialMenuMusicDate(date)
+	return menuTheme === "special"
 		? specialMenuMusicSource
 		: normalMenuMusicSource;
 }
-function isStressMenuDate(date = new Date()) {
-	const localDate = [
-		date.getFullYear(),
-		String(date.getMonth() + 1).padStart(2, "0"),
-		String(date.getDate()).padStart(2, "0"),
-	].join("-");
-	return stressMenuDates.has(localDate);
-}
-function isSpecialMenuMusicDate(date = new Date()) {
-	const localDate = [
-		date.getFullYear(),
-		String(date.getMonth() + 1).padStart(2, "0"),
-		String(date.getDate()).padStart(2, "0"),
-	].join("-");
-	return specialMenuMusicDates.has(localDate);
-}
 function updateSpecialMenuTheme(date = new Date()) {
-	const override = localStorage.getItem("quizHubSpecialEventMode");
-	document.body.classList.toggle("stress-menu-fire", isStressMenuDate(date));
-	document.body.classList.toggle(
-		"special-menu-night",
-		override === "true" ||
-			(override !== "false" && isSpecialMenuMusicDate(date)),
-	);
+	window.quizHubMenuThemes?.update(date);
 }
 function scheduleMenuMusicDateRefresh() {
 	const now = new Date();
@@ -374,6 +330,9 @@ document.addEventListener("pointerdown", () => startMenuMusic());
 document.addEventListener("touchstart", () => startMenuMusic(), {
 	passive: true,
 });
+document
+	.getElementById("mindgraphModalLaunch")
+	?.addEventListener("click", launchMindgraph);
 updateMusicToggle();
 updateQuizMusicPreview();
 
@@ -386,7 +345,7 @@ document.addEventListener("keydown", (event) => {
 	setMusicMuted(muted);
 });
 
-const welcomeText = "Let's Get Started!";
+const welcomeText = "See you next semester!";
 const menuDate = document.getElementById("menuDate");
 const menuTime = document.getElementById("menuTime");
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
@@ -526,6 +485,8 @@ function renderQuizOptions(course) {
 		});
 		container.appendChild(button);
 	});
+	document.getElementById("mindgraphModalLaunch").hidden =
+		course !== "CompArch" || partyModeActive;
 }
 
 function preloadQuiz(category, quiz, mixedSources = null) {
@@ -627,7 +588,7 @@ function launchMindgraph() {
 		'<span class="transition-node transition-node-a"></span><span class="transition-node transition-node-b"></span><span class="transition-node transition-node-c"></span>';
 	document.body.appendChild(transition);
 	window.setTimeout(() => {
-		window.location.href = "mindgraph.html";
+		window.location.href = "mindgraph/mindgraph.html";
 	}, 1250);
 }
 
@@ -709,6 +670,7 @@ function closeQuizMenu() {
 	modal.setAttribute("aria-hidden", "true");
 	document.getElementById("mixedStudyOptions").hidden = true;
 	document.querySelector(".quiz-options").hidden = false;
+	document.getElementById("mindgraphModalLaunch").hidden = true;
 	selectedCourse = "";
 	quizMenuTrigger = null;
 	if (returnFocus?.isConnected) returnFocus.focus();
@@ -845,10 +807,6 @@ document.querySelectorAll(".course-card").forEach((card) => {
 		}
 	});
 });
-
-document
-	.getElementById("mindgraphLaunch")
-	?.addEventListener("click", launchMindgraph);
 
 const partyModeModal = document.getElementById("partyModeModal");
 const partyNoConnectionModal = document.getElementById(
@@ -1786,6 +1744,8 @@ function updateOfflineTestMode(enabled) {
 window.addEventListener("quizhub:dev-menu-context-request", (event) => {
 	event.detail.specialEvent =
 		document.body.classList.contains("special-menu-night");
+	event.detail.menuTheme =
+		window.quizHubMenuThemes?.getOverride() || "default";
 	event.detail.offlineTestMode = window.quizHubOfflineTestMode;
 	event.detail.slowLoading = slowLoadingEnabled;
 	event.detail.showLoadingPercentage = showLoadingPercentage;
@@ -1796,6 +1756,12 @@ window.addEventListener("quizhub:dev-menu-action", (event) => {
 		updateSpecialMenuTheme();
 		window.quizHubDevMenu.updateContext({
 			specialEvent: event.detail.value,
+		});
+	} else if (event.detail.action === "menu-theme") {
+		window.quizHubMenuThemes?.setOverride(event.detail.value);
+		startMenuMusic();
+		window.quizHubDevMenu.updateContext({
+			menuTheme: window.quizHubMenuThemes?.getOverride() || "default",
 		});
 	} else if (event.detail.action === "offline-test") {
 		updateOfflineTestMode(event.detail.value);
@@ -2783,16 +2749,11 @@ if (returningFromSetup) {
 } else if (returningFromMindgraph) {
 	menuVisible = true;
 	document.body.classList.add(
-		"menu-return-mindgraph",
 		"skip-title-intro",
 		"intro-complete",
 		"menu-visible",
 	);
-	startMenuMusic(true);
-	setTimeout(() => {
-		document.body.classList.remove("menu-return-mindgraph");
-		document.documentElement.classList.remove("mindgraph-return-arrival");
-	}, 900);
+	startMenuMusic();
 } else {
 	// Animated title entrance first; only after it finishes is the full menu revealed.
 	setTimeout(() => document.body.classList.add("intro-complete"), 1450);

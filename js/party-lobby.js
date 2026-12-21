@@ -577,7 +577,7 @@
       option.hidden=!showArchived;
     });
     if(!showArchived&&categorySelect.selectedOptions[0]?.hasAttribute("data-archived-course")){
-      categorySelect.value="CompArch";
+      categorySelect.value="NetHub";
       renderQuizOptions();
       updateLaunchAvailability();
     }

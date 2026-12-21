@@ -27,7 +27,7 @@ import org.json.JSONObject;
 public class OfflineContentPlugin extends Plugin {
     private static final String RELEASE_API =
         "https://api.github.com/repos/A-Pinnell/QuizHub/releases/latest";
-    private static final long MAX_EXTRACTED_BYTES = 1024L * 1024L * 1024L;
+    private static final long MAX_EXTRACTED_BYTES = 3L * 1024L * 1024L * 1024L;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @PluginMethod
@@ -79,10 +79,15 @@ public class OfflineContentPlugin extends Plugin {
             File previous = new File(getContext().getFilesDir(), "offline-content.previous");
             try {
                 JSONObject release = fetchLatestRelease();
-                String assetUrl = findOfflineAsset(release);
-                downloadArchive(assetUrl, archive);
+                JSONObject siteAsset = findReleaseAsset(release, "offline-site.zip");
+                long totalDownloadSize = siteAsset.getLong("size");
+                downloadArchive(
+                    siteAsset.getString("browser_download_url"),
+                    archive,
+                    0,
+                    totalDownloadSize);
                 emitProgress("extract", 0, 0);
-                extractArchive(archive, pending);
+                extractArchive(archive, pending, true, 0);
                 JSONObject metadata = readMetadata(new File(pending, "version.json"));
                 if (!release.getString("tag_name").equals(metadata.getString("version"))) {
                     throw new IOException("Downloaded offline version does not match the release.");
@@ -124,21 +129,23 @@ public class OfflineContentPlugin extends Plugin {
         }
     }
 
-    private String findOfflineAsset(JSONObject release) throws Exception {
+    private JSONObject findReleaseAsset(JSONObject release, String assetName) throws Exception {
         JSONArray assets = release.getJSONArray("assets");
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.getJSONObject(i);
-            if ("offline-site.zip".equals(asset.optString("name"))) {
-                return asset.getString("browser_download_url");
-            }
+            if (assetName.equals(asset.optString("name"))) return asset;
         }
-        throw new IOException("Latest release does not include offline-site.zip.");
+        throw new IOException("Latest release does not include " + assetName + ".");
     }
 
-    private void downloadArchive(String sourceUrl, File archive) throws Exception {
+    private long downloadArchive(
+        String sourceUrl,
+        File archive,
+        long receivedBefore,
+        long total
+    ) throws Exception {
         HttpURLConnection connection = openConnection(sourceUrl);
         connection.setInstanceFollowRedirects(true);
-        int total = connection.getContentLength();
         if (connection.getResponseCode() < 200 || connection.getResponseCode() >= 300) {
             throw new IOException("Offline download failed with HTTP " + connection.getResponseCode());
         }
@@ -150,18 +157,26 @@ public class OfflineContentPlugin extends Plugin {
             while ((count = input.read(buffer)) != -1) {
                 output.write(buffer, 0, count);
                 received += count;
-                emitProgress("download", received, total);
+                emitProgress("download", receivedBefore + received, total);
             }
+            return receivedBefore + received;
         } finally {
             connection.disconnect();
         }
     }
 
-    private void extractArchive(File archive, File destination) throws Exception {
-        deleteTree(destination);
-        if (!destination.mkdirs()) throw new IOException("Unable to create offline directory.");
+    private long extractArchive(
+        File archive,
+        File destination,
+        boolean clearDestination,
+        long previouslyExtractedBytes
+    ) throws Exception {
+        if (clearDestination) deleteTree(destination);
+        if (!destination.mkdirs() && !destination.isDirectory()) {
+            throw new IOException("Unable to create offline directory.");
+        }
         String root = destination.getCanonicalPath() + File.separator;
-        long totalBytes = 0;
+        long totalBytes = previouslyExtractedBytes;
         int entries = 0;
         try (ZipInputStream input =
                  new ZipInputStream(new BufferedInputStream(new FileInputStream(archive)))) {
@@ -187,7 +202,7 @@ public class OfflineContentPlugin extends Plugin {
                         while ((count = input.read(buffer)) != -1) {
                             totalBytes += count;
                             if (totalBytes > MAX_EXTRACTED_BYTES) {
-                                throw new IOException("Offline package exceeds the 1 GB safety limit.");
+                                throw new IOException("Offline package exceeds the 3 GB safety limit.");
                             }
                             output.write(buffer, 0, count);
                         }
@@ -196,6 +211,7 @@ public class OfflineContentPlugin extends Plugin {
                 input.closeEntry();
             }
         }
+        return totalBytes;
     }
 
     private void replaceOfflineDirectory(File pending, File target, File previous) throws IOException {

@@ -3,7 +3,7 @@
 
 	function needsArchivedQuestionBank() {
 		const params = new URLSearchParams(window.location.search);
-		const archivedCourses = new Set(["CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
+		const archivedCourses = new Set(["CompArch", "CloudComp", "CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
 		const category = params.get("category");
 		if (archivedCourses.has(category)) return true;
 		if (category !== "MixedStudy") return false;

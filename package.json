@@ -20,6 +20,7 @@
     "nethub:migrate:remote": "wrangler --config cloudflare/wrangler.jsonc d1 migrations apply quizhub-nethub --remote"
   },
   "dependencies": {
+    "pdfjs-dist": "^6.5.438",
     "ws": "^8.18.3"
   },
   "devDependencies": {

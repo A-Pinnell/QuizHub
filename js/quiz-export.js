@@ -494,7 +494,7 @@
 		let archivedBankPromise;
 		let activeTab = "quizhub";
 		let netHubLoaded = false;
-		const archivedCourseIds = new Set(["CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
+		const archivedCourseIds = new Set(["CompArch", "CloudComp", "CompGFX", "DataSci", "SoftEngi", "SocIndi"]);
 
 		function loadQuestionBank() {
 			if (windowObject.questionBank) return Promise.resolve(windowObject.questionBank);
@@ -704,6 +704,14 @@
 					});
 					list.appendChild(section);
 				});
+				if (available === 0) {
+					const empty = document.createElement("p");
+					empty.className = "quiz-export-empty";
+					empty.textContent = archived
+						? "No archived course question banks available."
+						: "No Active Courses";
+					list.appendChild(empty);
+				}
 				status.textContent = archived
 					? `${available} archived course question banks available.`
 					: `${available} QuizHub question banks available.`;

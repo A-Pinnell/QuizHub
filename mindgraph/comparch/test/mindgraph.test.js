@@ -4,17 +4,17 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const { test } = require("node:test");
-const { getPartHint } = require("../js/multi-part.js");
+const { getPartHint } = require("../../../js/multi-part.js");
 
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync("js/questionBank.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-mcq-banks.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-day7-written.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-day8-written.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-day9-written.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-day10-written.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-day11-written.js", "utf8"), context);
-vm.runInNewContext(fs.readFileSync("js/mindgraph-data.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-mcq-banks.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-day7-written.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-day8-written.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-day9-written.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-day10-written.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-day11-written.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("mindgraph/comparch/js/mindgraph-data.js", "utf8"), context);
 const { days, finalQuestions } = context.window.QuizHubMindgraphData;
 const day7WrittenQuestionBank = context.window.QuizHubMindgraphDay7Written;
 const day8WrittenQuestionBank = context.window.QuizHubMindgraphDay8Written;
@@ -30,8 +30,8 @@ test("Mindgraph contains the five lecture-day graph and thirty topics", () => {
 });
 
 test("completed days are omitted from the center connection graph", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 
 	assert.match(
 		mindgraphScript,
@@ -46,8 +46,8 @@ test("completed days are omitted from the center connection graph", () => {
 });
 
 test("final practice uses the graph core without stale unlock-button references", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphHtml, /id="graphCore"/);
 	assert.doesNotMatch(mindgraphHtml, /id="finalUnlock"/);
@@ -55,7 +55,7 @@ test("final practice uses the graph core without stale unlock-button references"
 });
 
 test("Mindgraph final practice cycles its soundtrack and plays a one-shot ending track", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(
 		mindgraphScript,
@@ -63,7 +63,7 @@ test("Mindgraph final practice cycles its soundtrack and plays a one-shot ending
 	);
 	assert.match(
 		mindgraphScript,
-		/const mindgraphFinalMusicSources = \[\s*new URL\("\.\/music\/mindgraph\/final2\.mp3"[\s\S]*?new URL\("\.\/music\/mindgraph\/final\.mp3"/,
+		/const mindgraphFinalMusicSources = \[\s*new URL\("\.\.\/music\/mindgraph\/final2\.mp3"[\s\S]*?new URL\("\.\.\/music\/mindgraph\/final\.mp3"/,
 	);
 	assert.match(
 		mindgraphScript,
@@ -73,7 +73,7 @@ test("Mindgraph final practice cycles its soundtrack and plays a one-shot ending
 		mindgraphScript,
 		/else if \(view === "final"\) \{\s*startMindgraphFinalMusic\(shouldAnimate\);/,
 	);
-	assert.match(mindgraphScript, /\.\/music\/mindgraph\/GAMEOVER\.mp3/);
+	assert.match(mindgraphScript, /\.\.\/music\/mindgraph\/GAMEOVER\.mp3/);
 	assert.match(mindgraphScript, /function startMindgraphGameOverMusic\(restart = false\)/);
 	assert.match(mindgraphScript, /mindgraphQuizMusic\.loop = false;/);
 	assert.match(
@@ -87,8 +87,8 @@ test("Mindgraph final practice cycles its soundtrack and plays a one-shot ending
 });
 
 test("Mindgraph questions can be skipped and audio controls reuse site preferences", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphHtml, /id="skipQuestionButton"/);
 	assert.match(mindgraphHtml, /id="skipFinalQuestionButton"/);
@@ -107,7 +107,7 @@ test("Mindgraph questions can be skipped and audio controls reuse site preferenc
 });
 
 test("solo multiple-choice selections are confirmed immediately", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphScript, /elements\.submitAnswerButton\.hidden = !isAdvanced/);
 	assert.match(
@@ -125,7 +125,7 @@ test("solo multiple-choice selections are confirmed immediately", () => {
 });
 
 test("the assigned host display controller gets the graph and only the host display plays music", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(
 		mindgraphScript,
@@ -158,7 +158,7 @@ test("the assigned host display controller gets the graph and only the host disp
 });
 
 test("host display controller room updates do not reset its active practice view", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const roomStateHandlerStart = mindgraphScript.indexOf(
 		'partyConnection.on("room-state", (message) => {',
 	);
@@ -184,7 +184,7 @@ test("host display controller room updates do not reset its active practice view
 });
 
 test("every topic has multiple-choice, hint, and advanced written practice", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
 	assert.match(mindgraphHtml, /js\/questionBank\.js/);
 	assert.match(mindgraphHtml, /js\/mindgraph-mcq-banks\.js/);
 	assert.match(mindgraphHtml, /js\/mindgraph-day7-written\.js/);
@@ -193,33 +193,33 @@ test("every topic has multiple-choice, hint, and advanced written practice", () 
 	assert.match(mindgraphHtml, /js\/mindgraph-day10-written\.js/);
 	assert.match(mindgraphHtml, /js\/mindgraph-day11-written\.js/);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-day7-written.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-day7-written.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Day 7 written questions must load before Mindgraph data",
 	);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-day8-written.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-day8-written.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Day 8 written questions must load before Mindgraph data",
 	);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-day9-written.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-day9-written.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Day 9 written questions must load before Mindgraph data",
 	);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-day10-written.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-day10-written.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Day 10 written questions must load before Mindgraph data",
 	);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-day11-written.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-day11-written.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Day 11 written questions must load before Mindgraph data",
 	);
 	assert.ok(
-		mindgraphHtml.indexOf("js/mindgraph-mcq-banks.js") <
-			mindgraphHtml.indexOf("js/mindgraph-data.js"),
+		mindgraphHtml.indexOf("./comparch/js/mindgraph-mcq-banks.js") <
+			mindgraphHtml.indexOf("./comparch/js/mindgraph-data.js"),
 		"Lecture MCQs must load before Mindgraph data",
 	);
 	assert.equal(Object.keys(mindgraphMcqBanks).length, 30);
@@ -290,8 +290,8 @@ test("every topic has multiple-choice, hint, and advanced written practice", () 
 });
 
 test("topic debrief reports concept strengths and review areas for solo and party quizzes", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphHtml, /id="topicInsightsDialog"/);
 	assert.match(mindgraphHtml, /id="topicInsightsBest"/);
@@ -313,9 +313,9 @@ test("topic debrief reports concept strengths and review areas for solo and part
 });
 
 test("written practice checks each part and animates the next part into view", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
 
 	assert.match(mindgraphScript, /function skipAdvancedPart\(found\)/);
 	assert.match(mindgraphScript, /advancedAnsweredParts\+\+/);
@@ -327,8 +327,8 @@ test("written practice checks each part and animates the next part into view", (
 });
 
 test("final practice mixes multiple-choice, written, and multi-part scenarios", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(
 		mindgraphScript,
@@ -363,20 +363,20 @@ test("final practice mixes multiple-choice, written, and multi-part scenarios", 
 	}
 });
 
-test("main menu exposes a dedicated Mindgraph launch with its own transition", () => {
+test("main menu exposes a dedicated Mindgraph launch in the quiz popup with its own transition", () => {
 	const indexHtml = fs.readFileSync("index.html", "utf8");
 	const indexScript = fs.readFileSync("js/index.js", "utf8");
 	const titleCss = fs.readFileSync("css/title.css", "utf8");
 
-	assert.match(indexHtml, /id="mindgraphLaunch"/);
+	assert.match(indexHtml, /id="mindgraphModalLaunch"/);
 	assert.match(indexScript, /function launchMindgraph/);
 	assert.match(indexScript, /mindgraph-launch-transition/);
 	assert.match(titleCss, /@font-face[\s\S]*?font-family: "Repgam"/);
 });
 
 test("journeys use their code without a password requirement", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphHtml, /Resume journey/);
 	assert.match(mindgraphHtml, /Journey code/);
@@ -388,9 +388,9 @@ test("journeys use their code without a password requirement", () => {
 });
 
 test("title action buttons use Repgam and a selection glitch", () => {
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphCss, /\.title-action[\s\S]*font-family: "Repgam"/);
 	assert.match(mindgraphCss, /\.title-action\.primary-button:hover\s*\{\s*transform: none;/);
@@ -403,9 +403,9 @@ test("title action buttons use Repgam and a selection glitch", () => {
 });
 
 test("the title screen hides the header contents but keeps the QuizHub back link", () => {
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(mindgraphHtml, /<body class="mindgraph-title-screen">/);
 	assert.match(mindgraphHtml, /class="mindgraph-back"[\s\S]*?id="mindgraphBack"/);
@@ -416,8 +416,8 @@ test("the title screen hides the header contents but keeps the QuizHub back link
 
 test("Mindgraph uses the requested interaction sounds", () => {
 	const indexScript = fs.readFileSync("js/index.js", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 
 	assert.match(indexScript, /sfx\/mindgraph\/HS_SE_002\.wav/);
 	assert.match(mindgraphScript, /HS_SE_010\.wav/);
@@ -443,9 +443,9 @@ test("Mindgraph uses the requested interaction sounds", () => {
 test("Mindgraph title music and appearance sound are wired without journey names", () => {
 	const indexHtml = fs.readFileSync("index.html", "utf8");
 	const indexScript = fs.readFileSync("js/index.js", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 	const titleCss = fs.readFileSync("css/title.css", "utf8");
 	const partyLobbyScript = fs.readFileSync("js/party-lobby.js", "utf8");
 
@@ -460,20 +460,20 @@ test("Mindgraph title music and appearance sound are wired without journey names
 	assert.match(mindgraphScript, /}, 280\)/);
 	assert.match(mindgraphCss, /@keyframes mindgraph-return-reveal/);
 	assert.match(mindgraphCss, /clip-path: circle\(0 at 17% 50%\)/);
-	assert.match(indexHtml, /mindgraph-return-arrival/);
 	assert.match(indexScript, /returningFromMindgraph/);
-	assert.match(titleCss, /body\.menu-return-mindgraph \.menu-area/);
-	assert.match(titleCss, /html\.mindgraph-return-arrival::after/);
+	assert.doesNotMatch(indexHtml, /mindgraph-return-arrival/);
+	assert.doesNotMatch(indexScript, /menu-return-mindgraph/);
+	assert.doesNotMatch(titleCss, /mindgraph-menu-return|mindgraph-menu-arrival|menu-return-mindgraph|mindgraph-return-arrival/);
 	assert.doesNotMatch(mindgraphHtml, /Journey name|journeyNameInput/);
 	assert.doesNotMatch(mindgraphScript, /journeyName|partyName/);
 });
 
 test("Mindgraph multiplayer uses a dedicated main-menu session flow", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
 	const partyJoinScript = fs.readFileSync("js/party-join.js", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 
 	assert.match(mindgraphHtml, /id="hostMindgraphButton"/);
 	assert.match(mindgraphHtml, /id="joinMindgraphButton"/);
@@ -491,7 +491,7 @@ test("Mindgraph multiplayer uses a dedicated main-menu session flow", () => {
 	assert.match(mindgraphScript, /host-display-options/);
 	assert.match(mindgraphScript, /renderScoreboard/);
 	assert.match(mindgraphScript, /partySuggestions\.hidden = !partySessionStarted \|\| !partyHost/);
-	assert.match(mindgraphScript, /None — host controls directly/);
+	assert.match(mindgraphScript, /None ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â host controls directly/);
 	assert.match(mindgraphScript, /mindgraph-controller/);
 	assert.match(mindgraphScript, /guestSuggestionPanel\.hidden = true/);
 	assert.match(mindgraphScript, /journeyCode\.textContent = `MG-\$\{partyRoomCode \|\| "PARTY"\}`/);
@@ -521,8 +521,8 @@ test("Mindgraph multiplayer uses a dedicated main-menu session flow", () => {
 });
 
 test("Mindgraph multiplayer shuffles answers per player and wires every Competition powerup", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
 	const powerups = [
 		"captcha",
@@ -565,8 +565,8 @@ test("Mindgraph multiplayer shuffles answers per player and wires every Competit
 });
 
 test("Mindgraph power announcements and All In behavior match Competition mode", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
 
 	assert.match(
@@ -596,8 +596,8 @@ test("Mindgraph power announcements and All In behavior match Competition mode",
 });
 
 test("Mindgraph multiplayer has immediate feedback and synchronized quiz exit", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
 
 	assert.match(mindgraphHtml, /id="singleplayerActions"/);
@@ -617,14 +617,14 @@ test("Mindgraph multiplayer has immediate feedback and synchronized quiz exit", 
 });
 
 test("party written practice accepts guest answers and keeps the host display read-only", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const quizScript = fs.readFileSync("js/quiz.js", "utf8");
 	const serverScript = fs.readFileSync("server.js", "utf8");
 
 	assert.ok(
 		mindgraphHtml.indexOf("js/multi-part.js") <
-			mindgraphHtml.indexOf("js/mindgraph.js"),
+			mindgraphHtml.indexOf("./mindgraph.js"),
 	);
 	assert.match(
 		mindgraphScript,
@@ -696,7 +696,7 @@ test("party written practice accepts guest answers and keeps the host display re
 });
 
 test("the host display shows full answer text while player controllers use letter choices", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 
 	assert.match(
 		mindgraphScript,
@@ -713,8 +713,8 @@ test("the host display shows full answer text while player controllers use lette
 });
 
 test("Mindgraph title elements orbit and multiplayer music stays off for guests", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
 
 	assert.match(mindgraphCss, /animation: title-constellation-spin/);
 	assert.match(mindgraphCss, /animation: title-node-orbit/);
@@ -734,8 +734,8 @@ test("Mindgraph title elements orbit and multiplayer music stays off for guests"
 });
 
 test("Mindgraph developer tools and quiz music rotation are available", () => {
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
 	const devMenuHtml = fs.readFileSync("dev-menu.html", "utf8");
 	const devMenuScript = fs.readFileSync("js/dev-menu.js", "utf8");
 
@@ -774,8 +774,8 @@ test("Cloud Computing is archived and quiz choices can scroll on short screens",
 });
 
 test("the graph menu can host an invite lobby and the title screen shows earned stars", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
 
 	assert.match(
 		mindgraphHtml,
@@ -795,7 +795,7 @@ test("the graph menu can host an invite lobby and the title screen shows earned 
 		/function openGraphPartyDialog\(\)[\s\S]*graphPartyDialog\.showModal\(\)/,
 	);
 	assert.match(
-		fs.readFileSync("css/mindgraph.css", "utf8"),
+		fs.readFileSync("mindgraph/mindgraph.css", "utf8"),
 		/\.mindgraph-party-dialog\s*\{[^}]*animation: mindgraph-party-dialog-enter 110ms/,
 	);
 	const graphInviteFlow = mindgraphScript.match(
@@ -823,9 +823,9 @@ test("the graph menu can host an invite lobby and the title screen shows earned 
 });
 
 test("completing the final practice awards a star and opens the animated building screen", () => {
-	const mindgraphScript = fs.readFileSync("js/mindgraph.js", "utf8");
-	const mindgraphCss = fs.readFileSync("css/mindgraph.css", "utf8");
-	const mindgraphHtml = fs.readFileSync("mindgraph.html", "utf8");
+	const mindgraphScript = fs.readFileSync("mindgraph/mindgraph.js", "utf8");
+	const mindgraphCss = fs.readFileSync("mindgraph/mindgraph.css", "utf8");
+	const mindgraphHtml = fs.readFileSync("mindgraph/mindgraph.html", "utf8");
 
 	assert.match(mindgraphScript, /addMindgraphGoldStar\(\);\s*showFinalResults\(\)/);
 	assert.match(

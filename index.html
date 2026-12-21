@@ -36,7 +36,7 @@
 				((isQuizHubAndroidApp &&
 					["localhost", "127.0.0.1"].includes(location.hostname)) ||
 					(/Electron\//.test(navigator.userAgent) &&
-						location.protocol === "file:")),
+						["file:", "quizhub-offline:"].includes(location.protocol))),
 			);
 			window.quizHubNativeApp = isQuizHubNativeApp;
 			window.quizHubNativeOfflineApp = isQuizHubOfflineApp;
@@ -85,21 +85,20 @@
 				}
 				document.documentElement.classList.add("native-app");
 			}
-			if (new URLSearchParams(location.search).get("fromMindgraph") === "1") {
-				document.documentElement.classList.add("mindgraph-return-arrival");
-			}
 		</script>
 		<link rel="stylesheet" href="css/title.css?v=mindgraph-v3" />
+		<link rel="stylesheet" href="css/themes/menu-themes.css" />
 		<link rel="stylesheet" href="css/preferences.css" />
 		<link rel="stylesheet" href="css/offline-app.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/dev.css" />
 		<link
 			rel="stylesheet"
-			href="css/net-hub.css?v=nethub-responsive-menus-v3" />
+			href="css/net-hub.css?v=nethub-ai-background-v3" />
 		<script src="./js/audio-focus.js" defer></script>
 		<script src="./js/offline-app.js" defer></script>
 		<script src="./js/load-preferences.js"></script>
+		<script src="./js/themes/menu-themes.js" defer></script>
 		<script src="./js/dev-scenes.js" defer></script>
 		<script src="./js/dev.js" defer></script>
 		<script src="./js/party-config.js?v=nethub-d1-v1" defer></script>
@@ -109,7 +108,7 @@
 		<script
 			src="./js/net-hub-storage.js?v=user-made-remove-music"
 			defer></script>
-		<script src="./js/net-hub.js?v=nethub-track-collections-v1" defer></script>
+		<script src="./js/net-hub.js?v=nethub-ai-background-v6" defer></script>
 		<script src="./js/quiz-export.js?v=nethub-d1-v1" defer></script>
 		<script src="./js/active-presence.js" defer></script>
 	</head>
@@ -232,6 +231,20 @@
 					<span class="fire-flame"></span><span class="fire-flame"></span>
 					<span class="fire-flame"></span><span class="fire-flame"></span>
 				</div>
+				<div class="tranquill-overlay" aria-hidden="true">
+					<span class="rose-petal petal-1"></span>
+					<span class="rose-petal petal-2"></span>
+					<span class="rose-petal petal-3"></span>
+					<span class="rose-petal petal-4"></span>
+					<span class="rose-petal petal-5"></span>
+					<span class="rose-petal petal-6"></span>
+					<span class="rose-petal petal-7"></span>
+					<span class="rose-petal petal-8"></span>
+					<span class="rose-petal petal-9"></span>
+					<span class="rose-petal petal-10"></span>
+					<span class="rose-petal petal-11"></span>
+					<span class="rose-petal petal-12"></span>
+				</div>
 				<div class="menu-datetime" aria-label="Current date and time">
 					<span class="clock-icon" aria-hidden="true"></span>
 					<div class="menu-datetime-values">
@@ -283,33 +296,12 @@
 					<div class="menu-viewport">
 						<div class="menu-track" id="menuTrack">
 							<section class="menu" aria-label="Quiz courses page 1">
-								<div class="course-card-stack">
-									<button
-										class="card course-card"
-										data-course="CompArch"
-										data-label="false"
-										data-label-content="UPDATED!">
-										<div class="card-content">
-											<h2>COMP-2453</h2>
-											<p>Intro Comp Arch</p>
-										</div>
-									</button>
-									<button
-										class="mindgraph-launch"
-										id="mindgraphLaunch"
-										type="button"
-										aria-label="Launch The Mindgraph">
-										<span class="mindgraph-launch-mark" aria-hidden="true"
-											>M</span
-										>
-										<span>
-											<strong>MINDGRAPH</strong>
-											<small>A New Experience</small>
-										</span>
-										<span class="mindgraph-launch-arrow" aria-hidden="true"
-											>→</span
-										>
-									</button>
+								<div class="no-active-courses" role="status">
+									<span class="no-active-courses-mark" aria-hidden="true"
+										>◆</span
+									>
+									<h2>No Active Courses</h2>
+									<p>See you next semester!</p>
 								</div>
 							</section>
 							<section class="menu" aria-label="Quiz courses page 2">
@@ -325,7 +317,7 @@
 									class="card course-card menu-action-nethub"
 									data-net-hub-action="browse">
 									<div class="card-content">
-										<h2>NetHub</h2>
+										<h2>🌐 NetHub</h2>
 										<p>The world of quizzes!</p>
 									</div>
 								</button>
@@ -336,7 +328,7 @@
 									aria-haspopup="dialog"
 									aria-controls="archivedCoursesModal">
 									<div class="card-content">
-										<h2>Archived Courses</h2>
+										<h2>🕮 Archives</h2>
 										<p>Courses no longer being updated</p>
 									</div>
 								</button>
@@ -529,175 +521,363 @@
 					aria-label="Close quiz creator">
 					&times;
 				</button>
-				<div class="quiz-menu-kicker">QUIZ CREATOR</div>
-				<h2 id="netHubCreateTitle">Create a Quiz</h2>
-				<p>
-					Choose a course and style, ask an AI to make your questions, then
-					paste the JavaScript array here.
-				</p>
-				<form id="netHubCreateForm">
-					<label class="net-hub-field"
-						>Quiz title
-						<input
-							id="netHubQuizTitle"
-							maxlength="64"
-							required
-							placeholder="e.g. Intro to networking" />
-					</label>
-					<label class="net-hub-field"
-						>Course
-						<select id="netHubCourse" required>
-							<option value="CompArch">COMP-2453 · Intro Comp Arch</option>
-							<option value="CompGFX">COMP-4471 · Computer Graphics</option>
-							<option value="SocIndi">
-								SOCI-2755 · Tech Soc Indi People Can
-							</option>
-							<option value="CloudComp">
-								COMP-4312 · Cloud Computing (Archived)
-							</option>
-							<option value="DataSci">COMP-4112 · Intro Data Science</option>
-							<option value="SoftEngi">COMP-3415 · Software Engineering</option>
-							<option value="__new">Create a new course…</option>
-						</select>
-					</label>
-					<label class="net-hub-field" id="netHubNewCourseField" hidden
-						>New course name
-						<input
-							id="netHubNewCourseName"
-							maxlength="64"
-							placeholder="e.g. Biology 101" />
-					</label>
-					<fieldset class="net-hub-theme-field">
-						<legend>Quiz theme</legend>
-						<label
-							><input type="radio" name="netHubTheme" value="quizhub" checked />
-							QuizHub Style</label
-						>
-						<label
-							><input type="radio" name="netHubTheme" value="ai-model" /> AI
-							Model Style</label
-						>
-						<label
-							><input type="radio" name="netHubTheme" value="blended" /> Blended
-							Style</label
-						>
-						<label
-							><input type="radio" name="netHubTheme" value="default" /> Default
-							course theme</label
-						>
-					</fieldset>
-					<fieldset class="net-hub-music-field">
-						<legend>Quiz music</legend>
-						<label class="net-hub-field" for="netHubMusicCollection">
-							Choose a track collection
-							<select id="netHubMusicCollection">
-								<option value="quizhub">QuizHub Tracks</option>
-								<option value="nethub">NetHub Tracks</option>
-							</select>
-						</label>
-						<label class="net-hub-field" for="netHubMusicTrack">
-							Choose a track
-							<select id="netHubMusicTrack"></select>
-						</label>
-						<label class="net-hub-field" for="netHubMusicFile">
-							Or upload your own MP3 or WAV
-							<input
-								id="netHubMusicFile"
-								type="file"
-								accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" />
-							<small
-								>Local NetHub only: MP3/WAV up to 10 MB. Hosted quizzes use
-								QuizHub or NetHub tracks.</small
-							>
-						</label>
-						<div class="net-hub-music-preview-row">
+				<div class="quiz-menu-kicker">NETHUB QUIZ BUILDER</div>
+				<div class="net-hub-create-heading">
+					<div>
+						<h2 id="netHubCreateTitle">Create a Quiz</h2>
+						<p>
+							Build a prompt on this device, use an AI tool of your choice,
+							then review and publish the questions here.
+						</p>
+					</div>
+					<div class="net-hub-local-only-note">
+						<span aria-hidden="true">LOCAL</span>
+						No model downloads or AI calls
+					</div>
+				</div>
+				<ol class="net-hub-create-stepper" aria-label="Quiz creation steps">
+					<li>
+						<button
+							type="button"
+							data-create-step-button="0"
+							aria-current="step">
+							<span>01</span> Quiz setup
+						</button>
+					</li>
+					<li>
+						<button type="button" data-create-step-button="1">
+							<span>02</span> Source &amp; prompt
+						</button>
+					</li>
+					<li>
+						<button type="button" data-create-step-button="2">
+							<span>03</span> Review &amp; upload
+						</button>
+					</li>
+				</ol>
+				<p
+					class="net-hub-status net-hub-create-status"
+					id="netHubCreateStatus"
+					role="status"
+					aria-live="polite"></p>
+				<form id="netHubCreateForm" novalidate>
+					<section
+						class="net-hub-create-step"
+						data-create-step="0"
+						aria-labelledby="netHubSetupHeading">
+						<div class="net-hub-create-step-heading">
+							<span>STEP 01</span>
+							<h3 id="netHubSetupHeading">Set up your quiz</h3>
+							<p>Choose a title, course, and question style.</p>
+						</div>
+						<div class="net-hub-create-grid">
+							<label class="net-hub-field"
+								>Quiz title
+								<input
+									id="netHubQuizTitle"
+									maxlength="64"
+									required
+									placeholder="e.g. Intro to networking" />
+							</label>
+							<label class="net-hub-field"
+								>Course
+								<select id="netHubCourse" required>
+									<option value="CompGFX">COMP-4471 · Computer Graphics</option>
+									<option value="SocIndi">
+										SOCI-2755 · Tech Soc Indi People Can
+									</option>
+									<option value="CloudComp">COMP-4312 · Cloud Computing</option>
+									<option value="DataSci">COMP-4112 · Intro Data Science</option>
+									<option value="SoftEngi">
+										COMP-3415 · Software Engineering
+									</option>
+									<option value="__new">Create a new course…</option>
+								</select>
+							</label>
+							<label class="net-hub-field" id="netHubNewCourseField" hidden
+								>New course name
+								<input
+									id="netHubNewCourseName"
+									maxlength="64"
+									placeholder="e.g. Biology 101" />
+							</label>
+							<label class="net-hub-field" for="netHubQuestionCount">
+								Number of questions
+								<input
+									id="netHubQuestionCount"
+									type="number"
+									min="5"
+									max="100"
+									value="12"
+									required />
+								<small>Choose between 5 and 100 questions.</small>
+							</label>
+						</div>
+						<div class="net-hub-create-options">
+							<label class="net-hub-checkbox">
+								<input id="netHubCoverAllNotes" type="checkbox" />
+								<span>
+									<strong>Cover all my notes</strong>
+									<small
+										>Ask your chosen AI to cover key concepts throughout the
+										source; the question-count limit is ignored.</small
+									>
+								</span>
+							</label>
+							<label class="net-hub-checkbox">
+								<input id="netHubTrickyQuestions" type="checkbox" checked />
+								<span>
+									<strong>Tricky questions</strong>
+									<small
+										>Keep correct answers from being identifiable by length or
+										content volume.</small
+									>
+								</span>
+							</label>
+							<label class="net-hub-checkbox">
+								<input id="netHubShortAnswer" type="checkbox" />
+								<span>
+									<strong>Allow short-answer questions</strong>
+									<small
+										>Players can choose written answers or a mix of written and
+										multiple choice when they play.</small
+									>
+								</span>
+							</label>
+						</div>
+						<div class="net-hub-create-nav">
+							<span></span>
+							<button
+								class="net-hub-primary"
+								type="button"
+								data-create-goto="1">
+								Continue to source
+							</button>
+						</div>
+					</section>
+
+					<section
+						class="net-hub-create-step"
+						data-create-step="1"
+						aria-labelledby="netHubSourceHeading"
+						hidden>
+						<div class="net-hub-create-step-heading">
+							<span>STEP 02</span>
+							<h3 id="netHubSourceHeading">Add source &amp; build your prompt</h3>
+							<p>
+								Choose notes or PDFs. QuizHub extracts and assembles the prompt
+								locally; it never sends your source to an AI service.
+							</p>
+						</div>
+						<section class="net-hub-pdf-section">
+							<label class="net-hub-field" for="netHubPdfFiles">
+								Add PDFs
+								<input
+									id="netHubPdfFiles"
+									type="file"
+									accept=".pdf,application/pdf"
+									multiple />
+								<small>PDF files up to 25 MB each. Files stay on this device.</small>
+							</label>
+							<label class="net-hub-field" for="netHubSourceText">
+								Paste notes
+								<textarea
+									id="netHubSourceText"
+									rows="7"
+									placeholder="Paste lecture notes, textbook sections, or study guide text..."></textarea>
+							</label>
+							<div class="net-hub-prompt-actions">
+								<button
+									class="net-hub-primary"
+									id="netHubBuildPrompt"
+									type="button">
+									Build prompt from source
+								</button>
+								<span
+									class="net-hub-pdf-status"
+									id="netHubPdfStatus"
+									role="status"
+									aria-live="polite"></span>
+							</div>
+						</section>
+						<div class="net-hub-prompt-preview">
+							<div>
+								<h4>Your AI prompt</h4>
+								<p>
+									Copy this into any AI tool yourself, then paste its question
+									array into the next step. QuizHub makes no AI calls.
+								</p>
+							</div>
+							<textarea
+								id="netHubPrompt"
+								readonly
+								rows="10"
+								aria-label="Prompt to use with an external AI tool"></textarea>
 							<button
 								class="net-hub-secondary"
-								id="netHubMusicPreview"
-								type="button">
-								Preview music
+								id="netHubCopyPrompt"
+								type="button"
+								disabled>
+								Copy prompt
 							</button>
-							<span
-								class="net-hub-music-status"
-								id="netHubMusicStatus"
-								role="status"
-								aria-live="polite"></span>
 						</div>
-					</fieldset>
-					<label class="net-hub-checkbox">
-						<input id="netHubShortAnswer" type="checkbox" />
-						<span
-							><strong>Allow short-answer questions</strong
-							><small
-								>Players can choose written answers or a mix of written and
-								multiple choice when they play.</small
-							></span
-						>
-					</label>
-					<section class="net-hub-prompt-section">
-						<h3>1. Give this prompt to an AI</h3>
-						<p>
-							The prompt includes the selected course, theme, and short-answer
-							setting.
-						</p>
-						<textarea id="netHubPrompt" readonly rows="12"></textarea>
-						<button
-							class="net-hub-secondary"
-							id="netHubCopyPrompt"
-							type="button">
-							Copy AI prompt
-						</button>
+						<div class="net-hub-create-nav">
+							<button
+								class="net-hub-secondary"
+								type="button"
+								data-create-goto="0">
+								Back
+							</button>
+							<button
+								class="net-hub-primary"
+								type="button"
+								data-create-goto="2">
+								Continue to questions
+							</button>
+						</div>
 					</section>
-					<label class="net-hub-field" for="netHubQuestions"
-						>2. Paste the JavaScript question array
-						<textarea
-							id="netHubQuestions"
-							required
-							rows="12"
-							spellcheck="false"
-							placeholder='[{ q: "...", a: ["...", "...", "...", "..."], c: 0 }]'></textarea>
-						<small
-							>Paste a literal array only. The app checks its structure and
-							never runs the pasted JavaScript. Questions may also use
-							<code>i</code> or <code>image</code> for an image path and
-							<code>interaction</code> metadata such as a mesh table.</small
-						>
-					</label>
-					<fieldset class="net-hub-account-fields">
-						<legend>3. Upload to your account</legend>
-						<p>
-							Use an existing username and 4-digit password, or choose new ones
-							to create an account. There is no password recovery.
-						</p>
-						<label class="net-hub-field"
-							>Username
-							<input
-								id="netHubUsername"
+
+					<section
+						class="net-hub-create-step"
+						data-create-step="2"
+						aria-labelledby="netHubReviewHeading"
+						hidden>
+						<div class="net-hub-create-step-heading">
+							<span>STEP 03</span>
+							<h3 id="netHubReviewHeading">Review &amp; publish</h3>
+							<p>Paste your questions, customize the quiz, and upload it.</p>
+						</div>
+						<label class="net-hub-field" for="netHubQuestions">
+							Question array
+							<textarea
+								id="netHubQuestions"
 								required
-								minlength="3"
-								maxlength="20"
-								autocomplete="username"
-								pattern="[A-Za-z0-9_\-]{3,20}" />
+								rows="12"
+								spellcheck="false"
+								placeholder='[{ q: "...", a: ["...", "...", "...", "..."], c: 0 }]'></textarea>
+							<small
+								>Paste a literal array only. QuizHub checks its structure and
+								never runs pasted JavaScript. Questions may include image paths
+								or interaction metadata.</small
+							>
 						</label>
-						<label class="net-hub-field"
-							>4-digit password
-							<input
-								id="netHubPin"
-								required
-								inputmode="numeric"
-								autocomplete="current-password"
-								pattern="[0-9]{4}"
-								maxlength="4" />
-						</label>
-					</fieldset>
-					<p
-						class="net-hub-status"
-						id="netHubCreateStatus"
-						role="status"
-						aria-live="polite"></p>
-					<button class="net-hub-primary" id="netHubUploadButton" type="submit">
-						Upload to NetHub
-					</button>
+						<section class="net-hub-works-section">
+							<h4>Look &amp; sound</h4>
+							<fieldset class="net-hub-theme-field">
+								<legend>Quiz theme</legend>
+								<label
+									><input
+										type="radio"
+										name="netHubTheme"
+										value="quizhub"
+										checked />
+									QuizHub Style</label
+								>
+								<label
+									><input
+										type="radio"
+										name="netHubTheme"
+										value="ai-model" />
+									AI Model Style</label
+								>
+								<label
+									><input type="radio" name="netHubTheme" value="blended" />
+									Blended Style</label
+								>
+								<label
+									><input type="radio" name="netHubTheme" value="default" />
+									Default course theme</label
+								>
+							</fieldset>
+							<fieldset class="net-hub-music-field">
+								<legend>Quiz music</legend>
+								<label class="net-hub-field" for="netHubMusicCollection">
+									Choose a track collection
+									<select id="netHubMusicCollection">
+										<option value="quizhub">QuizHub Tracks</option>
+										<option value="nethub">NetHub Tracks</option>
+									</select>
+								</label>
+								<label class="net-hub-field" for="netHubMusicTrack">
+									Choose a track
+									<select id="netHubMusicTrack"></select>
+								</label>
+								<label class="net-hub-field" for="netHubMusicFile">
+									Or upload your own MP3 or WAV
+									<input
+										id="netHubMusicFile"
+										type="file"
+										accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" />
+									<small
+										>Local NetHub only: MP3/WAV up to 10 MB. Hosted quizzes use
+										QuizHub or NetHub tracks.</small
+									>
+								</label>
+								<div class="net-hub-music-preview-row">
+									<button
+										class="net-hub-secondary"
+										id="netHubMusicPreview"
+										type="button">
+										Preview music
+									</button>
+									<span
+										class="net-hub-music-status"
+										id="netHubMusicStatus"
+										role="status"
+										aria-live="polite"></span>
+								</div>
+							</fieldset>
+							<label class="net-hub-field" for="netHubDescription">
+								Quiz description
+								<textarea
+									id="netHubDescription"
+									maxlength="240"
+									rows="3"
+									placeholder="Describe what players will review in this quiz."></textarea>
+							</label>
+						</section>
+						<fieldset class="net-hub-account-fields">
+							<legend>NetHub account</legend>
+							<p>
+								Use an existing username and 4-digit password, or choose new
+								ones to create an account. There is no password recovery.
+							</p>
+							<label class="net-hub-field"
+								>Username
+								<input
+									id="netHubUsername"
+									required
+									minlength="3"
+									maxlength="20"
+									autocomplete="username"
+									pattern="[A-Za-z0-9_\-]{3,20}" />
+							</label>
+							<label class="net-hub-field"
+								>4-digit password
+								<input
+									id="netHubPin"
+									required
+									inputmode="numeric"
+									autocomplete="current-password"
+									pattern="[0-9]{4}"
+									maxlength="4" />
+							</label>
+						</fieldset>
+						<div class="net-hub-create-nav">
+							<button
+								class="net-hub-secondary"
+								type="button"
+								data-create-goto="1">
+								Back
+							</button>
+							<button
+								class="net-hub-primary"
+								id="netHubUploadButton"
+								type="submit">
+								Upload to NetHub
+							</button>
+						</div>
+					</section>
 				</form>
 			</section>
 		</div>
@@ -839,34 +1019,52 @@
 
 		<div class="quiz-modal" id="quizModal" aria-hidden="true">
 			<div class="quiz-modal-backdrop" data-close-quiz-menu></div>
-			<div
-				class="quiz-menu"
-				role="dialog"
-				aria-modal="true"
-				aria-labelledby="quizMenuTitle">
-				<button
-					class="quiz-menu-close"
-					type="button"
-					data-close-quiz-menu
-					aria-label="Close quiz menu">
-					&times;
-				</button>
-				<div class="quiz-menu-kicker" id="quizMenuCourse">Quiz Picker</div>
-				<h2 id="quizMenuTitle">Choose an Option</h2>
-				<p>Select which quiz you would like to take.</p>
-				<div class="quiz-options"></div>
-				<section class="mixed-study-options" id="mixedStudyOptions" hidden>
-					<p>Choose one or more question banks or review sets.</p>
-					<div class="mixed-source-list" id="mixedStudySources"></div>
-					<p
-						class="mixed-study-error"
-						id="mixedStudyError"
-						role="status"
-						aria-live="polite"></p>
-					<button class="mixed-study-start" id="mixedStudyStart" type="button">
-						START MIXED STUDY
+			<div class="quiz-menu-stack">
+				<div
+					class="quiz-menu"
+					role="dialog"
+					aria-modal="true"
+					aria-labelledby="quizMenuTitle">
+					<button
+						class="quiz-menu-close"
+						type="button"
+						data-close-quiz-menu
+						aria-label="Close quiz menu">
+						&times;
 					</button>
-				</section>
+					<div class="quiz-menu-kicker" id="quizMenuCourse">Quiz Picker</div>
+					<h2 id="quizMenuTitle">Choose an Option</h2>
+					<p>Select which quiz you would like to take.</p>
+					<div class="quiz-options"></div>
+					<section class="mixed-study-options" id="mixedStudyOptions" hidden>
+						<p>Choose one or more question banks or review sets.</p>
+						<div class="mixed-source-list" id="mixedStudySources"></div>
+						<p
+							class="mixed-study-error"
+							id="mixedStudyError"
+							role="status"
+							aria-live="polite"></p>
+						<button
+							class="mixed-study-start"
+							id="mixedStudyStart"
+							type="button">
+							START MIXED STUDY
+						</button>
+					</section>
+				</div>
+				<button
+					class="mindgraph-launch mindgraph-modal-launch"
+					id="mindgraphModalLaunch"
+					type="button"
+					aria-label="Launch The Mindgraph"
+					hidden>
+					<span class="mindgraph-launch-mark" aria-hidden="true">M</span>
+					<span>
+						<strong>COMP2453 Final - MINDGRAPH (experimental)</strong>
+						<small>A more detailed exploration of notes</small>
+					</span>
+					<span class="mindgraph-launch-arrow" aria-hidden="true">→</span>
+				</button>
 			</div>
 		</div>
 
@@ -894,6 +1092,13 @@
 					longer being updated.
 				</p>
 				<div class="archived-courses-grid">
+					<button
+						class="archived-course-card"
+						type="button"
+						data-course="CompArch">
+						<h3>COMP-2453</h3>
+						<span>Intro Comp Arch</span>
+					</button>
 					<button
 						class="archived-course-card"
 						type="button"
@@ -1193,7 +1398,7 @@ Loading patch notes...</pre
 					<span
 						><strong>Skip loading animation</strong
 						><small
-							>Skip the “Let's Get Started!” transition when opening a
+							>Skip the “See you next semester!” transition when opening a
 							quiz.</small
 						></span
 					>
@@ -1326,9 +1531,7 @@ Loading patch notes...</pre
 						Get QuizHub as a standalone application. The initial download will
 						be the online version, but once booted up with an internet
 						connection, you have the option to download the offline version for
-						use without an internet connection. The offline version is about 321
-						MB to download and needs about 380 MB of storage after installation,
-						plus temporary space while it installs.
+						use without an internet connection.
 					</p>
 					<div class="download-app-actions">
 						<button
@@ -1411,9 +1614,8 @@ Loading patch notes...</pre
 				<div class="quiz-menu-kicker">PLAY WITHOUT INTERNET</div>
 				<h2 id="offlineAppTitle">QuizHub Offline</h2>
 				<p>
-					Download the full experience, including all music and media. The
-					download is about 321 MB and needs about 380 MB of storage after
-					installation, plus temporary space while it installs.
+					Download the full game, including its music and media, to play without
+					an internet connection.
 				</p>
 				<p>Live party games will still require an internet connection.</p>
 				<button

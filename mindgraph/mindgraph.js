@@ -112,8 +112,8 @@
 		if (mindgraphQuizMusicSelection !== selection || !mindgraphQuizMusic.src) {
 			mindgraphQuizMusicSelection = selection;
 			mindgraphQuizMusic.src = preferences
-				? preferences.resolveQuizMusic("./music/QuizMusic.wav", selection)
-				: new URL("./music/QuizMusic.wav", location.href).toString();
+				? preferences.resolveQuizMusic("../music/QuizMusic.wav", selection)
+				: new URL("../music/QuizMusic.wav", location.href).toString();
 			mindgraphQuizMusic.loop =
 				!preferences?.isQuizMusicRotationValue(selection);
 			mindgraphQuizMusic.load();
@@ -184,16 +184,16 @@
 			reshuffle && preferences
 				? preferences.getNextQuizMusic(
 						mindgraphQuizMusic.currentSrc || mindgraphQuizMusic.src,
-						"./music/QuizMusic.wav",
+						"../music/QuizMusic.wav",
 						effectiveSelection,
 					)
 				: preferences
 					? preferences.resolveQuizMusic(
-							"./music/QuizMusic.wav",
+							"../music/QuizMusic.wav",
 							effectiveSelection,
 							useAlternateTrack9,
 						)
-					: new URL("./music/QuizMusic.wav", location.href).toString();
+					: new URL("../music/QuizMusic.wav", location.href).toString();
 		mindgraphQuizMusic.loop =
 			!preferences?.isQuizMusicRotationValue(effectiveSelection);
 		mindgraphQuizMusic.load();
@@ -734,11 +734,11 @@
 	graphMusic.preload = "auto";
 
 	const mindgraphFinalMusicSources = [
-		new URL("./music/mindgraph/final2.mp3", location.href).toString(),
-		new URL("./music/mindgraph/final.mp3", location.href).toString(),
+		new URL("../music/mindgraph/final2.mp3", location.href).toString(),
+		new URL("../music/mindgraph/final.mp3", location.href).toString(),
 	];
 	const mindgraphGameOverMusicSource = new URL(
-		"./music/mindgraph/GAMEOVER.mp3",
+		"../music/mindgraph/GAMEOVER.mp3",
 		location.href,
 	).toString();
 	const mindgraphQuizMusic = new Audio();
@@ -772,7 +772,7 @@
 		}
 		mindgraphQuizMusic.src = preferences.getNextQuizMusic(
 			mindgraphQuizMusic.currentSrc,
-			"./music/QuizMusic.wav",
+			"../music/QuizMusic.wav",
 			mindgraphQuizMusicSelection,
 		);
 		mindgraphQuizMusic.load();

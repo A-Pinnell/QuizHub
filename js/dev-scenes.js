@@ -177,7 +177,7 @@
 		{
 			id: "mindgraph",
 			label: "The Mindgraph",
-			href: "mindgraph.html",
+			href: "mindgraph/mindgraph.html",
 		},
 		{ id: "party-join", label: "Party Join Screen", href: "party-join.html" },
 		{ id: "party-lobby", label: "Party Lobby", href: "party-lobby.html" },

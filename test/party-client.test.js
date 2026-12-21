@@ -167,7 +167,7 @@ async function connectWithAdBlocker(blocked) {
 
 test("party client uses the hosted party server when site configuration is unavailable", async () => {
 	const url = await connectFromPage({
-		href: "https://a-pinnell.github.io/QuizHub/mindgraph.html",
+		href: "https://a-pinnell.github.io/QuizHub/mindgraph/mindgraph.html",
 		hostname: "a-pinnell.github.io",
 	});
 
@@ -176,7 +176,7 @@ test("party client uses the hosted party server when site configuration is unava
 
 test("party client keeps local development on its own server", async () => {
 	const url = await connectFromPage({
-		href: "http://localhost:3000/mindgraph.html",
+		href: "http://localhost:3000/mindgraph/mindgraph.html",
 		hostname: "localhost",
 	});
 
@@ -185,7 +185,7 @@ test("party client keeps local development on its own server", async () => {
 
 test("party client keeps native apps on the hosted party server", async () => {
 	const url = await connectFromPage({
-		href: "http://localhost/mindgraph.html",
+		href: "http://localhost/mindgraph/mindgraph.html",
 		hostname: "localhost",
 		isNativeApp: true,
 	});

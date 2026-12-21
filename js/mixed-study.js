@@ -14,6 +14,7 @@
 		CompGFX: "Computer Graphics",
 	};
 	const archivedCourses = new Set([
+		"CompArch",
 		"DataSci",
 		"SoftEngi",
 		"CompGFX",

@@ -7,6 +7,7 @@
 	const sceneSelect = document.getElementById("devSceneSelect");
 	const openScene = document.getElementById("devOpenScene");
 	const specialEvent = document.getElementById("devSpecialEvent");
+	const menuTheme = document.getElementById("devMenuTheme");
 	const offlineTest = document.getElementById("devOfflineTest");
 	const slowLoading = document.getElementById("devSlowLoading");
 	const showLoadingPercentage = document.getElementById(
@@ -78,6 +79,7 @@
 				sceneSelect.value = selectedScene;
 		}
 		if ("specialEvent" in context) specialEvent.checked = context.specialEvent;
+		if ("menuTheme" in context) menuTheme.value = context.menuTheme || "default";
 		if ("offlineTestMode" in context)
 			offlineTest.checked = context.offlineTestMode;
 		if ("slowLoading" in context)
@@ -167,6 +169,9 @@
 	);
 	specialEvent.addEventListener("change", () =>
 		sendAction("special-event", { value: specialEvent.checked }),
+	);
+	menuTheme.addEventListener("change", () =>
+		sendAction("menu-theme", { value: menuTheme.value }),
 	);
 	offlineTest.addEventListener("change", () =>
 		sendAction("offline-test", { value: offlineTest.checked }),
