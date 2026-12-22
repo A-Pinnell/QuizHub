@@ -160,10 +160,113 @@
 		sfxStyle: sfxStyles.includes(storage.getItem("quizHubSfxStyle"))
 			? storage.getItem("quizHubSfxStyle")
 			: "default",
+		musicVolume: getSavedVolume("quizHubMusicVolume"),
+		soundVolume: getSavedVolume("quizHubSoundVolume"),
 	};
 
 	let puristAudioContext = null;
 	const puristRoutedMedia = new Map();
+	const mediaVolumeDescriptor = Object.getOwnPropertyDescriptor(
+		window.HTMLMediaElement.prototype,
+		"volume",
+	);
+	const mediaVolumeBase = new WeakMap();
+	const activeMediaVolumes = new Set();
+	const mediaVolumeListeners = new WeakSet();
+
+	function getSavedVolume(key) {
+		const saved = storage.getItem(key);
+		const volume = saved === null ? 1 : Number(saved);
+		return Number.isFinite(volume) && volume >= 0 && volume <= 1
+			? volume
+			: 1;
+	}
+
+	function getMediaVolumePreference(media) {
+		const source = media.currentSrc || media.src || "";
+		let path = source;
+		try {
+			path = new URL(source, window.location.href).pathname.toLowerCase();
+		} catch (error) {
+			console.warn("Could not inspect media source for volume control:", error);
+		}
+		return /(?:^|\/)sfx\//.test(path) ||
+			/\/secret\/(?:started|loading)\.mp3$/.test(path)
+			? preferences.soundVolume
+			: preferences.musicVolume;
+	}
+
+	function applyMediaVolume(media) {
+		if (!mediaVolumeDescriptor || !mediaVolumeBase.has(media)) return;
+		mediaVolumeDescriptor.set.call(
+			media,
+			mediaVolumeBase.get(media) *
+				(puristRoutedMedia.has(media)
+					? 1
+					: getMediaVolumePreference(media)),
+		);
+	}
+
+	function trackMediaVolume(media) {
+		if (!mediaVolumeDescriptor) return;
+		if (!mediaVolumeBase.has(media)) {
+			mediaVolumeBase.set(media, mediaVolumeDescriptor.get.call(media));
+		}
+		if (!media.paused && !media.ended) activeMediaVolumes.add(media);
+		if (mediaVolumeListeners.has(media)) return;
+		mediaVolumeListeners.add(media);
+		media.addEventListener("play", () => {
+			activeMediaVolumes.add(media);
+			applyMediaVolume(media);
+		});
+		const removeActiveMedia = () => activeMediaVolumes.delete(media);
+		media.addEventListener("pause", removeActiveMedia);
+		media.addEventListener("ended", removeActiveMedia);
+	}
+
+	function applyActiveMediaVolumes() {
+		activeMediaVolumes.forEach((media) => {
+			if (media.paused || media.ended) {
+				activeMediaVolumes.delete(media);
+				return;
+			}
+			applyMediaVolume(media);
+		});
+	}
+
+	if (
+		mediaVolumeDescriptor?.configurable &&
+		mediaVolumeDescriptor.get &&
+		mediaVolumeDescriptor.set
+	) {
+		Object.defineProperty(window.HTMLMediaElement.prototype, "volume", {
+			...mediaVolumeDescriptor,
+			get() {
+				return mediaVolumeBase.has(this)
+					? mediaVolumeBase.get(this)
+					: mediaVolumeDescriptor.get.call(this);
+			},
+			set(value) {
+				mediaVolumeDescriptor.set.call(this, value);
+				mediaVolumeBase.set(
+					this,
+					mediaVolumeDescriptor.get.call(this),
+				);
+				trackMediaVolume(this);
+				applyMediaVolume(this);
+			},
+		});
+		const nativeCloneNode = window.HTMLMediaElement.prototype.cloneNode;
+		window.HTMLMediaElement.prototype.cloneNode = function (...args) {
+			const clone = nativeCloneNode.apply(this, args);
+			if (mediaVolumeBase.has(this)) {
+				mediaVolumeBase.set(clone, mediaVolumeBase.get(this));
+				trackMediaVolume(clone);
+				applyMediaVolume(clone);
+			}
+			return clone;
+		};
+	}
 
 	function getPuristAudioContext() {
 		if (puristAudioContext) return puristAudioContext;
@@ -191,8 +294,16 @@
 		const now = puristAudioContext?.currentTime ?? 0;
 		puristRoutedMedia.forEach(({ dry, loFi }) => {
 			const puristEnabled = preferences.dsPuristMode;
-			dry.gain.setTargetAtTime(puristEnabled ? 0 : 1, now, 0.015);
-			loFi.gain.setTargetAtTime(puristEnabled ? 1 : 0, now, 0.015);
+			dry.gain.setTargetAtTime(
+				puristEnabled ? 0 : preferences.soundVolume,
+				now,
+				0.015,
+			);
+			loFi.gain.setTargetAtTime(
+				puristEnabled ? preferences.soundVolume : 0,
+				now,
+				0.015,
+			);
 		});
 	}
 
@@ -244,6 +355,7 @@
 			quantizer.connect(loFi);
 			loFi.connect(context.destination);
 			puristRoutedMedia.set(media, { dry, loFi });
+			applyMediaVolume(media);
 			media.addEventListener(
 				"ended",
 				() => {
@@ -260,6 +372,8 @@
 
 	const nativeMediaPlay = window.HTMLMediaElement.prototype.play;
 	window.HTMLMediaElement.prototype.play = function (...args) {
+		trackMediaVolume(this);
+		applyMediaVolume(this);
 		if (root.classList.contains("ds-purist-mode")) routePuristMedia(this);
 		return nativeMediaPlay.apply(this, args);
 	};
@@ -284,6 +398,7 @@
 			"--quiz-text-scale",
 			String(textSizeScales[preferences.textSize]),
 		);
+		applyActiveMediaVolumes();
 	}
 
 	function update(name, value) {
@@ -347,6 +462,17 @@
 		} else if (name === "sfxStyle" && sfxStyles.includes(value)) {
 			preferences.sfxStyle = value;
 			storage.setItem("quizHubSfxStyle", value);
+		} else if (name === "musicVolume" || name === "soundVolume") {
+			if (
+				typeof value !== "number" ||
+				!Number.isFinite(value) ||
+				value < 0 ||
+				value > 1
+			) {
+				throw new TypeError(`Invalid QuizHub preference: ${name}`);
+			}
+			preferences[name] = value;
+			storage.setItem(storageKey(name), String(value));
 		} else {
 			throw new TypeError(`Invalid QuizHub preference: ${name}`);
 		}
@@ -388,6 +514,8 @@
 			"quizHubSfxStyle",
 			"quizHubMuted",
 			"quizHubMusicMuted",
+			"quizHubMusicVolume",
+			"quizHubSoundVolume",
 		].forEach((key) => storage.removeItem(key));
 		preferences.motionMode = "default";
 		preferences.answerSide = "right";
@@ -400,6 +528,8 @@
 		preferences.textSize = "default";
 		preferences.quizTheme = "default";
 		preferences.sfxStyle = "default";
+		preferences.musicVolume = 1;
+		preferences.soundVolume = 1;
 		apply();
 		window.dispatchEvent(
 			new CustomEvent("quizhub:preferenceschange", {
@@ -453,6 +583,12 @@
 		},
 		get sfxStyle() {
 			return preferences.sfxStyle;
+		},
+		get musicVolume() {
+			return preferences.musicVolume;
+		},
+		get soundVolume() {
+			return preferences.soundVolume;
 		},
 		get soundMuted() {
 			return storage.getItem(storageKey("soundMuted")) === "true";
@@ -629,6 +765,12 @@
 		},
 		setMusicMuted(value) {
 			update("musicMuted", value);
+		},
+		setMusicVolume(value) {
+			update("musicVolume", value);
+		},
+		setSoundVolume(value) {
+			update("soundVolume", value);
 		},
 		reset,
 	};

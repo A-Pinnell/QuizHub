@@ -30,7 +30,7 @@
   messageElement.textContent = message;
   messageElement.dataset.message = message;
 
-  if (localStorage.getItem("quizHubMuted") !== "true") {
+  if (window.quizHubPreferences.soundVolume > 0) {
     const AudioContextType = window.AudioContext || window.webkitAudioContext;
     if (AudioContextType) {
       const context = new AudioContextType();
@@ -41,7 +41,7 @@
       const source = context.createBufferSource();
       const gain = context.createGain();
       source.buffer = buffer;
-      gain.gain.value = 0.12;
+      gain.gain.value = 0.12 * window.quizHubPreferences.soundVolume;
       source.connect(gain);
       gain.connect(context.destination);
       source.addEventListener("ended", () => {

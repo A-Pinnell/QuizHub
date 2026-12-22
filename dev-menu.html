@@ -81,23 +81,18 @@
 							</div>
 							<output id="devActiveUsers" aria-live="polite">Checking…</output>
 						</div>
-						<label class="dev-menu-row" for="devSpecialEvent">
-							<div>
-								<strong>Special event visuals</strong>
-								<small>Force the seasonal main-menu appearance</small>
-							</div>
-							<input id="devSpecialEvent" type="checkbox" />
-						</label>
+
 						<label class="dev-menu-row" for="devMenuTheme">
 							<div>
 								<strong>Main menu theme</strong>
-								<small>Preview the automatic or tranquill menu</small>
+								<small>Preview automatic, seasonal, and event themes</small>
 							</div>
 							<select id="devMenuTheme" aria-label="Main menu theme">
 								<option value="default">Automatic</option>
 								<option value="special">Special</option>
 								<option value="stress">Stress</option>
 								<option value="tranquill">Tranquill</option>
+								<option value="winter-v2">Winter V2</option>
 							</select>
 						</label>
 						<label class="dev-menu-row" for="devOfflineTest">
@@ -126,16 +121,31 @@
 					</section>
 
 					<section class="dev-page-controls" data-dev-page="quiz" hidden>
-						<section class="dev-menu-competition-charge" id="devCompetitionChargeSection" hidden>
+						<section
+							class="dev-menu-competition-charge"
+							id="devCompetitionChargeSection"
+							hidden>
 							<label class="dev-menu-row" for="devCompetitionCharge">
 								<div>
 									<strong>All players’ competition charge</strong>
 									<small>Set every player’s powerup bar to 0–100 charges</small>
 								</div>
-								<input id="devCompetitionCharge" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" />
+								<input
+									id="devCompetitionCharge"
+									type="number"
+									min="0"
+									max="100"
+									step="1"
+									value="0"
+									inputmode="numeric" />
 							</label>
 							<div class="dev-menu-actions">
-								<button class="dev-menu-action" id="devSetCompetitionCharge" type="button">Set charge</button>
+								<button
+									class="dev-menu-action"
+									id="devSetCompetitionCharge"
+									type="button">
+									Set charge
+								</button>
 							</div>
 						</section>
 						<div class="dev-menu-actions">
@@ -194,7 +204,10 @@
 						<label class="dev-menu-row" for="devMindgraphDay">
 							<div>
 								<strong>Complete a lecture day</strong>
-								<small>Mark every multiple-choice topic on the selected day complete</small>
+								<small
+									>Mark every multiple-choice topic on the selected day
+									complete</small
+								>
 							</div>
 							<select id="devMindgraphDay">
 								<option value="day-7">Day 7</option>

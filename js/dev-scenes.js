@@ -164,6 +164,10 @@
 			{ id: "quiz1", label: "Lectures 1–6 Practice", detail: "for Oct 8" },
 			{ id: "quiz2", label: "Lectures 6-7 Practice", detail: "for Nov 12" },
 		],
+		Assemb: [{ id: "Assembtest", label: "Test", detail: "for testing" }],
+		AlgebraI: [{ id: "Algebratest", label: "Test", detail: "for testing" }],
+		TopicAI: [{ id: "TopicAItest", label: "Test", detail: "for testing" }],
+		GameProg: [{ id: "GameProgtest", label: "Test", detail: "for testing" }],
 	};
 	const categoryNames = {
 		CompArch: "Computer Architecture",
@@ -172,6 +176,11 @@
 		CompGFX: "Computer Graphics",
 		DataSci: "Data Science",
 		SoftEngi: "Software Engineering",
+		Assemb: "Intro Assembly Lang & Op Sys",
+		AlgebraI: "Linear Algebra I",
+		TopicAI: "Topics Artificial Intelligence",
+		GameProg: "Game Programming",
+		Criminal: "Introduction to Criminology",
 	};
 	const pageScenes = [
 		{

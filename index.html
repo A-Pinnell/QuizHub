@@ -92,9 +92,7 @@
 		<link rel="stylesheet" href="css/offline-app.css" />
 		<link rel="stylesheet" href="css/cover-screen.css" />
 		<link rel="stylesheet" href="css/dev.css" />
-		<link
-			rel="stylesheet"
-			href="css/net-hub.css?v=nethub-ai-background-v3" />
+		<link rel="stylesheet" href="css/net-hub.css?v=nethub-ai-background-v3" />
 		<script src="./js/audio-focus.js" defer></script>
 		<script src="./js/offline-app.js" defer></script>
 		<script src="./js/load-preferences.js"></script>
@@ -113,22 +111,6 @@
 		<script src="./js/active-presence.js" defer></script>
 	</head>
 	<body>
-		<button
-			class="sound-toggle"
-			id="soundToggle"
-			type="button"
-			aria-label="Mute sounds"
-			aria-pressed="false">
-			🔊
-		</button>
-		<button
-			class="music-toggle"
-			id="musicToggle"
-			type="button"
-			aria-label="Mute music"
-			aria-pressed="false">
-			♫
-		</button>
 		<button
 			class="options-toggle"
 			id="optionsToggle"
@@ -245,6 +227,32 @@
 					<span class="rose-petal petal-11"></span>
 					<span class="rose-petal petal-12"></span>
 				</div>
+				<div class="winter-v2-overlay" aria-hidden="true">
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+					<span class="winter-snowflake"></span>
+				</div>
 				<div class="menu-datetime" aria-label="Current date and time">
 					<span class="clock-icon" aria-hidden="true"></span>
 					<div class="menu-datetime-values">
@@ -254,11 +262,6 @@
 				</div>
 				<header>
 					<div class="title-wrap">
-						<div class="university">
-							<span id="universityName"
-								>Lakehead University - Barrie STEM Hub</span
-							><span class="diamond"></span>
-						</div>
 						<h1 aria-label="Lakehead STEM Hub">
 							<span class="stem-letter">Q</span
 							><span class="stem-letter">U</span
@@ -270,7 +273,7 @@
 							><span class="stem-letter">b</span
 							><span class="stem-letter">!</span>
 						</h1>
-						<div class="tagline">Version 3.4.1</div>
+						<div class="tagline">Version 4.0.0</div>
 						<a
 							class="textbook-library-link"
 							id="textbookLibraryLink"
@@ -295,7 +298,39 @@
 					</button>
 					<div class="menu-viewport">
 						<div class="menu-track" id="menuTrack">
-							<section class="menu" aria-label="Quiz courses page 1">
+							<section
+								class="menu menu-courses"
+								aria-label="Quiz courses page 1">
+								<button class="card course-card" data-course="Assemb">
+									<div class="card-content">
+										<h2>COMP 2476</h2>
+										<p>Intro Assembly Lang & Op Sys</p>
+									</div>
+								</button>
+								<button class="card course-card" data-course="AlgebraI">
+									<div class="card-content">
+										<h2>MATH 2255</h2>
+										<p>Linear Algebra I</p>
+									</div>
+								</button>
+								<button class="card course-card" data-course="TopicAI">
+									<div class="card-content">
+										<h2>COMP 4475</h2>
+										<p>Topics Artifical Intelligence</p>
+									</div>
+								</button>
+								<button class="card course-card" data-course="GameProg">
+									<div class="card-content">
+										<h2>COMP 4478</h2>
+										<p>Game Programming</p>
+									</div>
+								</button>
+								<button class="card course-card" data-course="Criminal">
+									<div class="card-content">
+										<h2>CRIM 1010</h2>
+										<p>Introduction to Criminology</p>
+									</div>
+								</button>
 								<div class="no-active-courses" role="status">
 									<span class="no-active-courses-mark" aria-hidden="true"
 										>◆</span
@@ -526,13 +561,9 @@
 					<div>
 						<h2 id="netHubCreateTitle">Create a Quiz</h2>
 						<p>
-							Build a prompt on this device, use an AI tool of your choice,
-							then review and publish the questions here.
+							Build a prompt on this device, use an AI tool of your choice, then
+							review and publish the questions here.
 						</p>
-					</div>
-					<div class="net-hub-local-only-note">
-						<span aria-hidden="true">LOCAL</span>
-						No model downloads or AI calls
 					</div>
 				</div>
 				<ol class="net-hub-create-stepper" aria-label="Quiz creation steps">
@@ -587,7 +618,9 @@
 										SOCI-2755 · Tech Soc Indi People Can
 									</option>
 									<option value="CloudComp">COMP-4312 · Cloud Computing</option>
-									<option value="DataSci">COMP-4112 · Intro Data Science</option>
+									<option value="DataSci">
+										COMP-4112 · Intro Data Science
+									</option>
 									<option value="SoftEngi">
 										COMP-3415 · Software Engineering
 									</option>
@@ -663,7 +696,9 @@
 						hidden>
 						<div class="net-hub-create-step-heading">
 							<span>STEP 02</span>
-							<h3 id="netHubSourceHeading">Add source &amp; build your prompt</h3>
+							<h3 id="netHubSourceHeading">
+								Add source &amp; build your prompt
+							</h3>
 							<p>
 								Choose notes or PDFs. QuizHub extracts and assembles the prompt
 								locally; it never sends your source to an AI service.
@@ -677,7 +712,9 @@
 									type="file"
 									accept=".pdf,application/pdf"
 									multiple />
-								<small>PDF files up to 25 MB each. Files stay on this device.</small>
+								<small
+									>PDF files up to 25 MB each. Files stay on this device.</small
+								>
 							</label>
 							<label class="net-hub-field" for="netHubSourceText">
 								Paste notes
@@ -774,11 +811,8 @@
 									QuizHub Style</label
 								>
 								<label
-									><input
-										type="radio"
-										name="netHubTheme"
-										value="ai-model" />
-									AI Model Style</label
+									><input type="radio" name="netHubTheme" value="ai-model" /> AI
+									Model Style</label
 								>
 								<label
 									><input type="radio" name="netHubTheme" value="blended" />
@@ -1215,71 +1249,8 @@ Loading patch notes...</pre
 								type an answer and press Enter to submit. Escape ends the quiz.
 							</dd>
 						</div>
-						<div>
-							<dt>Sound</dt>
-							<dd>M toggles sound effects and music.</dd>
-						</div>
 					</dl>
 				</section>
-				<fieldset class="setting-group quiz-theme-setting">
-					<legend>Global quiz theme</legend>
-					<figure class="quiz-theme-preview">
-						<img
-							id="quizThemePreviewImage"
-							src="./assets/quiz-theme-default.png"
-							alt="Preview of the course's default quiz style" />
-						<figcaption id="quizThemePreviewCaption">
-							Default course themes
-						</figcaption>
-					</figure>
-					<div class="quiz-theme-options">
-						<label class="setting-radio"
-							><input type="radio" name="quizTheme" value="default" /><span
-								>Default</span
-							></label
-						>
-						<label class="setting-radio"
-							><input type="radio" name="quizTheme" value="quizhub" /><span
-								>QuizHub Style</span
-							></label
-						>
-						<label class="setting-radio"
-							><input type="radio" name="quizTheme" value="ai-model" /><span
-								>AI Model Style</span
-							></label
-						>
-						<label class="setting-radio"
-							><input type="radio" name="quizTheme" value="blended" /><span
-								>Blended Style</span
-							></label
-						>
-					</div>
-				</fieldset>
-				<fieldset class="setting-group sfx-style-setting">
-					<legend>Sound effects style</legend>
-					<div class="sfx-style-options">
-						<label class="setting-radio"
-							><input type="radio" name="sfxStyle" value="default" /><span
-								>Default</span
-							></label
-						>
-						<label class="setting-radio"
-							><input type="radio" name="sfxStyle" value="quizhub" /><span
-								>QuizHub Style</span
-							></label
-						>
-						<label class="setting-radio"
-							><input type="radio" name="sfxStyle" value="ps2" /><span
-								>PS2 Style</span
-							></label
-						>
-					</div>
-					<small class="setting-description"
-						>Default uses PS2 effects in Computer Graphics and QuizHub effects
-						elsewhere. PS2 Style uses available PS2 effects in every quiz. This
-						setting is separate from quiz themes and the mute toggle.</small
-					>
-				</fieldset>
 				<fieldset class="setting-group motion-setting">
 					<legend>Motion</legend>
 					<label class="motion-slider-label" for="motionModeSlider"
@@ -1379,20 +1350,41 @@ Loading patch notes...</pre
 						id="quizMusicTrackName"
 						aria-live="polite"></small>
 				</div>
-				<label class="setting-choice">
-					<input id="soundMutedSetting" type="checkbox" />
-					<span
-						><strong>Mute sounds</strong
-						><small>Turn off sound effects.</small></span
-					>
-				</label>
-				<label class="setting-choice">
-					<input id="musicMutedSetting" type="checkbox" />
-					<span
-						><strong>Mute music</strong
-						><small>Turn off background music.</small></span
-					>
-				</label>
+				<fieldset class="setting-group audio-volume-setting">
+					<legend>Audio volume</legend>
+					<div class="audio-volume-control">
+						<label class="audio-volume-label" for="musicVolumeSetting">
+							<span>Music</span>
+							<output id="musicVolumeValue" for="musicVolumeSetting"
+								>100%</output
+							>
+						</label>
+						<input
+							class="audio-volume-slider"
+							id="musicVolumeSetting"
+							type="range"
+							min="0"
+							max="100"
+							step="1"
+							value="100" />
+					</div>
+					<div class="audio-volume-control">
+						<label class="audio-volume-label" for="soundVolumeSetting">
+							<span>Sound effects</span>
+							<output id="soundVolumeValue" for="soundVolumeSetting"
+								>100%</output
+							>
+						</label>
+						<input
+							class="audio-volume-slider"
+							id="soundVolumeSetting"
+							type="range"
+							min="0"
+							max="100"
+							step="1"
+							value="100" />
+					</div>
+				</fieldset>
 				<label class="setting-choice">
 					<input id="disableLoadingSetting" type="checkbox" />
 					<span

@@ -61,7 +61,7 @@ const partyHostDisplay = hostDisplayEnabled && partyHost;
 let hostDisplayPlayerId = params.get("hostDisplayPlayer") || "";
 const hostDisplayMusicAllowed = !hostDisplayEnabled || partyHost;
 const soundCache = {};
-let soundsMuted = localStorage.getItem("quizHubMuted") === "true";
+const soundsMuted = false;
 let activeHighlightSound = null;
 Object.entries(soundFiles).forEach(([name, path]) => {
 	const sound = new Audio(path);
@@ -138,25 +138,7 @@ document.addEventListener("pointerdown", (event) => {
 	}
 });
 
-const soundToggle = document.getElementById("soundToggle");
-function updateSoundToggle() {
-	soundToggle.textContent = soundsMuted ? "🔇" : "🔊";
-	soundToggle.setAttribute(
-		"aria-label",
-		soundsMuted ? "Unmute sounds" : "Mute sounds",
-	);
-	soundToggle.setAttribute("aria-pressed", String(soundsMuted));
-}
-soundToggle.addEventListener("click", () => {
-	soundsMuted = !soundsMuted;
-	localStorage.setItem("quizHubMuted", String(soundsMuted));
-	unlockQuizAudio();
-	updateSoundToggle();
-});
-updateSoundToggle();
-
-let musicMuted = localStorage.getItem("quizHubMusicMuted") === "true";
-const musicToggle = document.getElementById("musicToggle");
+const musicMuted = false;
 const requestedMusicCategory = canonicalCategory(
 	new URLSearchParams(location.search).get("category"),
 );
@@ -231,21 +213,21 @@ let hostDisplayMusicLocalSelection = null;
 let lautestLoopContext = null;
 const lautestLoopBuffers = new Map();
 let lautestLoopSource = null;
+let lautestLoopGain = null;
 let lautestLoopSourceUrl = "";
 let lautestLoopGeneration = 0;
 quizMusic.loop =
 	!quizMusicIntroMainSource &&
 	(Boolean(netHubQuizMusic) || !window.quizHubPreferences.isQuizMusicRotation);
 quizMusic.volume = 0.45 * (netHubQuizMusic?.upload ? 10 ** (-12 / 20) : 1);
-function updateMusicToggle() {
-	musicToggle.textContent = musicMuted ? "♫̸" : "♫";
-	musicToggle.disabled = false;
-	musicToggle.setAttribute(
-		"aria-label",
-		musicMuted ? "Unmute music" : "Mute music",
+window.addEventListener("quizhub:preferenceschange", () => {
+	if (!lautestLoopGain || !lautestLoopContext) return;
+	lautestLoopGain.gain.setTargetAtTime(
+		quizMusic.volume * window.quizHubPreferences.musicVolume,
+		lautestLoopContext.currentTime,
+		0.02,
 	);
-	musicToggle.setAttribute("aria-pressed", String(musicMuted));
-}
+});
 function applyQuizMusicSelection(
 	shouldPlay,
 	reshuffle,
@@ -515,7 +497,8 @@ async function startLautestLoopingMusic() {
 		const gain = lautestLoopContext.createGain();
 		source.buffer = buffer;
 		source.loop = true;
-		gain.gain.value = quizMusic.volume;
+		gain.gain.value =
+			quizMusic.volume * window.quizHubPreferences.musicVolume;
 		source.connect(gain);
 		gain.connect(lautestLoopContext.destination);
 		const offset = quizMusic.paused
@@ -523,6 +506,7 @@ async function startLautestLoopingMusic() {
 			: quizMusic.currentTime % buffer.duration;
 		source.start(0, offset);
 		lautestLoopSource = source;
+		lautestLoopGain = gain;
 		lautestLoopSourceUrl = sourceUrl;
 		quizMusic.pause();
 		quizMusicPending = false;
@@ -540,6 +524,7 @@ function stopLautestLoopingMusic() {
 	if (lautestLoopSource) {
 		lautestLoopSource.stop();
 		lautestLoopSource = null;
+		lautestLoopGain = null;
 		lautestLoopSourceUrl = "";
 	}
 	quizMusic.pause();
@@ -581,19 +566,6 @@ function startStatisticsPracticeMusic() {
 	quizMusic.load();
 	startQuizMusic();
 }
-musicToggle.addEventListener("click", () => {
-	musicMuted = !musicMuted;
-	localStorage.setItem("quizHubMusicMuted", String(musicMuted));
-	unlockQuizAudio();
-	if (musicMuted) {
-		if (forceStaticQuestionOrder) stopLautestLoopingMusic();
-		else quizMusic.pause();
-	} else {
-		startQuizMusic();
-	}
-	updateMusicToggle();
-});
-updateMusicToggle();
 startQuizMusic();
 document.addEventListener("pointerdown", unlockQuizAudio, { capture: true });
 document.addEventListener("touchstart", unlockQuizAudio, {
@@ -8523,32 +8495,6 @@ answersEl.addEventListener("pointerover", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-	if (event.key.toLowerCase() === "m" && event.target.tagName !== "INPUT") {
-		event.preventDefault();
-		if (forceStaticQuestionOrder) {
-			soundsMuted = !soundsMuted;
-			localStorage.setItem("quizHubMuted", String(soundsMuted));
-			updateSoundToggle();
-			return;
-		}
-		if (!hostDisplayMusicAllowed) {
-			soundsMuted = !soundsMuted;
-			localStorage.setItem("quizHubMuted", String(soundsMuted));
-			updateSoundToggle();
-			return;
-		}
-		const muted = !(soundsMuted && musicMuted);
-		soundsMuted = muted;
-		musicMuted = muted;
-		localStorage.setItem("quizHubMuted", String(muted));
-		localStorage.setItem("quizHubMusicMuted", String(muted));
-		if (muted) quizMusic.pause();
-		else if (quizStarted) startQuizMusic();
-		updateSoundToggle();
-		updateMusicToggle();
-		return;
-	}
-
 	if (event.key === "Escape" && !quizStarted && !quizEnded) {
 		event.preventDefault();
 		exitSetup();

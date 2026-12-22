@@ -303,7 +303,10 @@
       const o = audioContext.createOscillator(), g = audioContext.createGain();
       o.type = type;
       o.frequency.value = freq;
-      g.gain.setValueAtTime(.045, audioContext.currentTime);
+      g.gain.setValueAtTime(
+        .045 * window.quizHubPreferences.soundVolume,
+        audioContext.currentTime
+      );
       g.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
       o.connect(g);
       g.connect(audioContext.destination);

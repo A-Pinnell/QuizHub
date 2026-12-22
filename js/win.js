@@ -14,22 +14,10 @@ window.addEventListener("load", function(){
   "use strict";
   if(shouldShowSecretIntro) return;
 
-  let soundsMuted=localStorage.getItem("quizHubMuted")==="true";
-  let musicMuted=localStorage.getItem("quizHubMusicMuted")==="true";
+  const soundsMuted=false;
+  const musicMuted=false;
   let resultMusic=null;
 
-  const soundToggle=document.getElementById("soundToggle");
-  const musicToggle=document.getElementById("musicToggle");
-  function updateSoundToggle(){
-    soundToggle.textContent=soundsMuted?"🔇":"🔊";
-    soundToggle.setAttribute("aria-label",soundsMuted?"Unmute sounds":"Mute sounds");
-    soundToggle.setAttribute("aria-pressed",String(soundsMuted));
-  }
-  function updateMusicToggle(){
-    musicToggle.textContent=musicMuted?"♫̸":"♫";
-    musicToggle.setAttribute("aria-label",musicMuted?"Unmute music":"Mute music");
-    musicToggle.setAttribute("aria-pressed",String(musicMuted));
-  }
   function playResultMusic(){
     if(musicMuted || !resultMusic) return;
     resultMusic.play().catch((error)=>{
@@ -38,34 +26,6 @@ window.addEventListener("load", function(){
       }
     });
   }
-  soundToggle.addEventListener("click",function(){
-    soundsMuted=!soundsMuted;
-    localStorage.setItem("quizHubMuted",String(soundsMuted));
-    updateSoundToggle();
-  });
-  updateSoundToggle();
-  musicToggle.addEventListener("click",function(){
-    musicMuted=!musicMuted;
-    localStorage.setItem("quizHubMusicMuted",String(musicMuted));
-    if(musicMuted) resultMusic?.pause();
-    else playResultMusic();
-    updateMusicToggle();
-  });
-  updateMusicToggle();
-
-  document.addEventListener("keydown",function(event){
-    if(event.key.toLowerCase()!=="m" || event.target.tagName==="INPUT") return;
-    event.preventDefault();
-    soundsMuted=!(soundsMuted && localStorage.getItem("quizHubMusicMuted")==="true");
-    musicMuted=soundsMuted;
-    localStorage.setItem("quizHubMuted",String(soundsMuted));
-    localStorage.setItem("quizHubMusicMuted",String(soundsMuted));
-    updateSoundToggle();
-    if(musicMuted) resultMusic?.pause();
-    else playResultMusic();
-    updateMusicToggle();
-  });
-
   const highlightSoundPath="sfx/highlight.wav";
   let activeHighlightSound=null;
   document.addEventListener("pointerover",function(event){

@@ -90,12 +90,12 @@ body {
 	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
 }
 .quiz-music-cycle {
-	left: 114px;
+	left: 14px;
 }
 body.host-display-player #quizMusicCycle {
 	top: 14px !important;
 	right: auto !important;
-	left: 114px !important;
+	left: 14px !important;
 }
 .music-toggle:hover {
 	background: #fff;
@@ -2514,7 +2514,8 @@ body.compgfx-mode .table-answer-submit {
 		bottom: 48px;
 	}
 	.quiz-music-cycle {
-		right: 114px;
+		right: 14px;
+		left: auto;
 	}
 }
 @media (max-height: 650px) and (min-width: 761px) {
@@ -2601,7 +2602,8 @@ body.host-display-active .music-toggle {
 	right: 64px;
 }
 body.host-display-active .quiz-music-cycle {
-	right: 114px;
+	right: 14px;
+	left: auto;
 }
 body.host-display-active .course-code,
 body.host-display-active .softengi-sidebar,
@@ -3401,7 +3403,7 @@ body.softengi-mode .music-toggle {
 	right: 64px;
 }
 body.softengi-mode .quiz-music-cycle {
-	right: 110px;
+	right: 18px;
 }
 @keyframes softengiBubbleIn {
 	from {
@@ -3586,7 +3588,7 @@ body.softengi-mode .quiz-music-cycle {
 		right: 52px;
 	}
 	body.softengi-mode .quiz-music-cycle {
-		right: 92px;
+		right: 12px;
 	}
 }
 
@@ -4652,7 +4654,8 @@ body.mixed-study-mode .answer.incorrect {
 		z-index: 120;
 	}
 	body .quiz-music-cycle {
-		right: 114px;
+		right: 14px;
+		left: auto;
 	}
 	body .music-toggle {
 		position: fixed;
@@ -4663,7 +4666,7 @@ body.mixed-study-mode .answer.incorrect {
 		z-index: 120;
 	}
 	body:has(#quizSetup[hidden]) .quiz-music-cycle {
-		right: 114px;
+		right: 14px;
 	}
 	body:not(.softengi-mode):not(.compgfx-mode)
 		.quiz-page:has(#quizSetup[hidden]) {
@@ -4813,13 +4816,14 @@ body.mixed-study-mode .answer.incorrect {
 		z-index: 120;
 	}
 	body:has(#quizSetup[hidden]) .quiz-music-cycle {
-		right: 114px;
+		right: 14px;
+		left: auto;
 	}
 }
 
 @media (max-width: 760px) {
 	body.host-display-active .quiz-music-cycle {
-		right: 114px;
+		right: 14px;
 	}
 	body.softengi-mode .quiz-page:has(.quiz-setup:not([hidden])) {
 		grid-template-columns: minmax(0, 1fr);
@@ -4951,7 +4955,7 @@ body.mixed-study-mode .answer.incorrect {
 		right: 122px;
 	}
 	body.softengi-mode .quiz-music-cycle {
-		right: 226px;
+		right: 18px;
 	}
 }
 
@@ -12296,7 +12300,7 @@ body.host-display-player #quizMusicCycle {
 	top: 14px !important;
 	right: auto !important;
 	bottom: auto !important;
-	left: 114px !important;
+	left: 14px !important;
 	z-index: 10001 !important;
 	display: grid !important;
 	visibility: visible !important;

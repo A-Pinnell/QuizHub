@@ -31,7 +31,7 @@ const soundFiles = {
 };
 
 const soundCache = {};
-let soundsMuted = localStorage.getItem("quizHubMuted") === "true";
+const soundsMuted = false;
 let activeHighlightSound = null;
 Object.entries(soundFiles).forEach(([name, path]) => {
 	const sound = new Audio(path);
@@ -98,37 +98,13 @@ document.addEventListener("pointerdown", (event) => {
 	}
 });
 
-const soundToggle = document.getElementById("soundToggle");
-function updateSoundToggle() {
-	soundToggle.textContent = soundsMuted ? "🔇" : "🔊";
-	soundToggle.setAttribute(
-		"aria-label",
-		soundsMuted ? "Unmute sounds" : "Mute sounds",
-	);
-	soundToggle.setAttribute("aria-pressed", String(soundsMuted));
-}
-function setSoundsMuted(muted) {
-	soundsMuted = Boolean(muted);
-	window.quizHubPreferences.setSoundMuted(soundsMuted);
-	updateSoundToggle();
-	if (!soundsMuted) tryPlayDSTitleSound();
-}
-window.addEventListener("quizhub:preferenceschange", (event) => {
-	soundsMuted = event.detail.soundMuted;
-	updateSoundToggle();
-});
-soundToggle.addEventListener("click", () => {
-	setSoundsMuted(!soundsMuted);
-});
-updateSoundToggle();
-
-let musicMuted = localStorage.getItem("quizHubMusicMuted") === "true";
-const musicToggle = document.getElementById("musicToggle");
+const musicMuted = false;
 const menuMusic = new Audio(resolveAssetUrl("music/MenuMusic.wav"));
 const normalMenuMusicSource = resolveAssetUrl("music/MenuMusic.wav");
 const specialMenuMusicSource = resolveAssetUrl("music/SpecialMenu.wav");
 const stressMenuMusicSource = resolveAssetUrl("music/StressMenu.mp3");
 const tranquillMenuMusicSource = resolveAssetUrl("music/peace.mp3");
+const winterV2MenuMusicSource = resolveAssetUrl("music/v2Menu.wav");
 const secretMenuMusicSource = resolveAssetUrl("secret/HUB.wav");
 const createMenuMusicSource = resolveAssetUrl("music/BonusTrack.wav");
 const netHubMenuMusicSource = resolveAssetUrl("music/NetHub.mp3");
@@ -152,6 +128,7 @@ function getMenuMusicSource(date = new Date()) {
 	if (activeMenuTheme === "create") return createMenuMusicSource;
 	const menuTheme = window.quizHubMenuThemes?.getTheme(date);
 	if (menuTheme === "tranquill") return tranquillMenuMusicSource;
+	if (menuTheme === "winter-v2") return winterV2MenuMusicSource;
 	if (menuTheme === "stress") return stressMenuMusicSource;
 	if (window.quizHubPreferences.secretMode) return secretMenuMusicSource;
 	return menuTheme === "special"
@@ -175,27 +152,6 @@ function scheduleMenuMusicDateRefresh() {
 	}, nextMidnight.getTime() - now.getTime());
 }
 updateSpecialMenuTheme();
-function updateMusicToggle() {
-	musicToggle.textContent = musicMuted ? "♫̸" : "♫";
-	musicToggle.setAttribute(
-		"aria-label",
-		musicMuted ? "Unmute music" : "Mute music",
-	);
-	musicToggle.setAttribute("aria-pressed", String(musicMuted));
-}
-function setMusicMuted(muted) {
-	musicMuted = Boolean(muted);
-	window.quizHubPreferences.setMusicMuted(musicMuted);
-	if (musicMuted) {
-		menuMusic.pause();
-		quizPreviewMusic.pause();
-	} else if (quizPreviewPlaying) {
-		startQuizMusicPreview();
-	} else {
-		startMenuMusic();
-	}
-	updateMusicToggle();
-}
 function updateQuizMusicPreview() {
 	quizMusicPreview.textContent = quizPreviewPlaying ? "■" : "▶";
 	quizMusicPreview.setAttribute(
@@ -315,9 +271,6 @@ window.addEventListener("quizhub:menuthemechange", (event) => {
 	startMenuMusic();
 });
 scheduleMenuMusicDateRefresh();
-musicToggle.addEventListener("click", () => {
-	setMusicMuted(!musicMuted);
-});
 quizMusicPreview.addEventListener("click", () => {
 	if (quizPreviewPlaying) stopQuizMusicPreview();
 	else {
@@ -333,17 +286,7 @@ document.addEventListener("touchstart", () => startMenuMusic(), {
 document
 	.getElementById("mindgraphModalLaunch")
 	?.addEventListener("click", launchMindgraph);
-updateMusicToggle();
 updateQuizMusicPreview();
-
-document.addEventListener("keydown", (event) => {
-	if (event.key.toLowerCase() !== "m" || event.target.tagName === "INPUT")
-		return;
-	event.preventDefault();
-	const muted = !(soundsMuted && musicMuted);
-	setSoundsMuted(muted);
-	setMusicMuted(muted);
-});
 
 const welcomeText = "See you next semester!";
 const menuDate = document.getElementById("menuDate");
@@ -1700,8 +1643,10 @@ const quizMusicSetting = document.getElementById("quizMusicSetting");
 const quizMusicTrackName = document.getElementById("quizMusicTrackName");
 const textSizeSetting = document.getElementById("textSizeSetting");
 const secretQuizMusicOption = document.getElementById("secretQuizMusicOption");
-const soundMutedSetting = document.getElementById("soundMutedSetting");
-const musicMutedSetting = document.getElementById("musicMutedSetting");
+const musicVolumeSetting = document.getElementById("musicVolumeSetting");
+const musicVolumeValue = document.getElementById("musicVolumeValue");
+const soundVolumeSetting = document.getElementById("soundVolumeSetting");
+const soundVolumeValue = document.getElementById("soundVolumeValue");
 const disableLoadingSetting = document.getElementById("disableLoadingSetting");
 const highContrastSetting = document.getElementById("highContrastSetting");
 const secretModeSetting = document.getElementById("secretModeSetting");
@@ -1744,8 +1689,7 @@ function updateOfflineTestMode(enabled) {
 window.addEventListener("quizhub:dev-menu-context-request", (event) => {
 	event.detail.specialEvent =
 		document.body.classList.contains("special-menu-night");
-	event.detail.menuTheme =
-		window.quizHubMenuThemes?.getOverride() || "default";
+	event.detail.menuTheme = window.quizHubMenuThemes?.getOverride() || "default";
 	event.detail.offlineTestMode = window.quizHubOfflineTestMode;
 	event.detail.slowLoading = slowLoadingEnabled;
 	event.detail.showLoadingPercentage = showLoadingPercentage;
@@ -1804,33 +1748,6 @@ window.addEventListener("resize", () => {
 });
 const motionModeNames = ["default", "minimal", "reduced"];
 const motionModeLabels = ["Default", "Minimal", "Reduced"];
-const quizThemeDetails = {
-	default: {
-		caption: "Default course themes",
-		image: "./assets/quiz-theme-default.png",
-		alt: "Preview of a course's default quiz style",
-	},
-	quizhub: {
-		caption: "QuizHub Style · the standard look for other courses",
-		image: "./assets/quiz-theme-quizhub.png",
-		alt: "Preview of the standard QuizHub quiz style",
-	},
-	"ai-model": {
-		caption: "AI Model Style · Software Engineering",
-		image: "./assets/quiz-theme-ai-model.png",
-		alt: "Preview of the AI Model quiz style",
-	},
-	blended: {
-		caption: "Blended Style · Computer Graphics",
-		image: "./assets/quiz-theme-blended.png",
-		alt: "Preview of the Blended quiz style",
-	},
-};
-const quizThemePreviewImage = document.getElementById("quizThemePreviewImage");
-const quizThemePreviewCaption = document.getElementById(
-	"quizThemePreviewCaption",
-);
-const sfxStyleRadios = document.querySelectorAll('input[name="sfxStyle"]');
 let settingsTrigger = null;
 let secretUnlockProgress = 0;
 let secretUnlockSoundPlayed = false;
@@ -1897,15 +1814,14 @@ function syncSettings() {
 	quizMusicSetting.value = window.quizHubPreferences.quizMusic;
 	updateQuizMusicTrackName();
 	textSizeSetting.value = window.quizHubPreferences.textSize;
-	document.querySelectorAll('input[name="quizTheme"]').forEach((input) => {
-		input.checked = input.value === window.quizHubPreferences.quizTheme;
-	});
-	sfxStyleRadios.forEach((input) => {
-		input.checked = input.value === window.quizHubPreferences.sfxStyle;
-	});
-	updateQuizThemePreview(window.quizHubPreferences.quizTheme);
-	soundMutedSetting.checked = window.quizHubPreferences.soundMuted;
-	musicMutedSetting.checked = window.quizHubPreferences.musicMuted;
+	musicVolumeSetting.value = String(
+		Math.round(window.quizHubPreferences.musicVolume * 100),
+	);
+	musicVolumeValue.value = `${musicVolumeSetting.value}%`;
+	soundVolumeSetting.value = String(
+		Math.round(window.quizHubPreferences.soundVolume * 100),
+	);
+	soundVolumeValue.value = `${soundVolumeSetting.value}%`;
 	disableLoadingSetting.checked =
 		window.quizHubPreferences.disableLoadingAnimation;
 	highContrastSetting.checked = window.quizHubPreferences.highContrast;
@@ -1929,13 +1845,6 @@ function syncClamshellModeSetting() {
 
 clamshellDisabledMedia.addEventListener("change", syncClamshellModeSetting);
 window.addEventListener("quizhub:display-modechange", syncClamshellModeSetting);
-
-function updateQuizThemePreview(theme) {
-	const details = quizThemeDetails[theme] || quizThemeDetails.default;
-	quizThemePreviewImage.src = details.image;
-	quizThemePreviewImage.alt = details.alt;
-	quizThemePreviewCaption.textContent = details.caption;
-}
 
 function closeSettings() {
 	secretUnlockProgress = 0;
@@ -2003,25 +1912,17 @@ quizMusicSetting.addEventListener("change", () => {
 textSizeSetting.addEventListener("change", () => {
 	window.quizHubPreferences.setTextSize(textSizeSetting.value);
 });
-document.querySelectorAll('input[name="quizTheme"]').forEach((input) => {
-	input.addEventListener("change", () => {
-		if (!input.checked) return;
-		window.quizHubPreferences.setQuizTheme(input.value);
-		updateQuizThemePreview(input.value);
-	});
+musicVolumeSetting.addEventListener("input", () => {
+	window.quizHubPreferences.setMusicVolume(
+		Number(musicVolumeSetting.value) / 100,
+	);
+	musicVolumeValue.value = `${musicVolumeSetting.value}%`;
 });
-sfxStyleRadios.forEach((input) => {
-	input.addEventListener("change", () => {
-		if (!input.checked) return;
-		window.quizHubPreferences.setSfxStyle(input.value);
-		playSound("highlight", "CompGFX", true);
-	});
-});
-soundMutedSetting.addEventListener("change", () => {
-	setSoundsMuted(soundMutedSetting.checked);
-});
-musicMutedSetting.addEventListener("change", () => {
-	setMusicMuted(musicMutedSetting.checked);
+soundVolumeSetting.addEventListener("input", () => {
+	window.quizHubPreferences.setSoundVolume(
+		Number(soundVolumeSetting.value) / 100,
+	);
+	soundVolumeValue.value = `${soundVolumeSetting.value}%`;
 });
 disableLoadingSetting.addEventListener("change", () => {
 	window.quizHubPreferences.setDisableLoadingAnimation(
@@ -2048,8 +1949,6 @@ clamshellModeSetting.addEventListener("change", () => {
 });
 resetSettingsButton.addEventListener("click", () => {
 	window.quizHubPreferences.reset();
-	setSoundsMuted(false);
-	setMusicMuted(false);
 	updateBranding();
 	secretModeUnlocked = false;
 	secretModeSettingRow.hidden = true;
@@ -2086,6 +1985,10 @@ textbookLibraryLink.addEventListener("click", (event) => {
 });
 
 patchnotesContent.textContent = `
+Version 4.0.0
+- WELCOME TO MARK II - New menu, new courses, and more!
+- Simplified options, now featuring music and soundfx volume sliders
+
 Version 3.4.0
 - IN BETA : A new mode called Mindgraph has been added to Computer Arch, this is a new kind of practice to truely test your knowledge before the final exam
 - Cloud Computing has been moved to archived courses
@@ -2624,10 +2527,27 @@ function updateBranding() {
 		});
 		titleLetters.push(dsTitle);
 	}
+	const winterV2Mark = document.createElement("span");
+	winterV2Mark.className = "winter-v2-mark";
+	winterV2Mark.setAttribute("aria-hidden", "true");
+	winterV2Mark.addEventListener("animationstart", (event) => {
+		if (event.animationName === "winterMarkEntrance") {
+			playSound("mindgraphLaunch");
+		}
+	});
+	const winterV2M = document.createElement("span");
+	winterV2M.className = "winter-v2-mark-m";
+	winterV2M.textContent = "M";
+	const winterV2Numeral = document.createElement("span");
+	winterV2Numeral.className = "winter-v2-mark-ii";
+	winterV2Numeral.textContent = "II";
+	const winterV2Ark = document.createElement("span");
+	winterV2Ark.className = "winter-v2-mark-ark";
+	winterV2Ark.textContent = "ARK";
+	winterV2Mark.append(winterV2M, winterV2Numeral, winterV2Ark);
+	titleLetters.push(winterV2Mark);
 	stemTitle.replaceChildren(...titleLetters);
-	universityName.textContent = secretMode
-		? "???"
-		: "Lakehead University - Barrie STEM Hub";
+
 	stemTitle.setAttribute(
 		"aria-label",
 		secretMode ? "Hub?" : clamshellMode ? "Quiz Hub DS" : "Lakehead STEM Hub",

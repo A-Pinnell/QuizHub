@@ -62,30 +62,11 @@ window.addEventListener("load", function(){
   let spotlightMotionStarted = false;
   const spotlights = [...document.querySelectorAll(".aurora")];
 
-  const soundToggle = document.getElementById("soundToggle");
-  let soundsMuted = localStorage.getItem("quizHubMuted") === "true";
   const perfectTrack = document.getElementById("perfectTrack");
   perfectTrack.loop = false;
   perfectTrack.volume = 0.8;
   const winSound = new Audio("sfx/Win.wav");
   winSound.preload = "auto";
-
-  function updateSoundToggle(){
-    soundToggle.textContent = soundsMuted ? "🔇" : "🔊";
-    soundToggle.setAttribute("aria-label", soundsMuted ? "Unmute sounds" : "Mute sounds");
-    soundToggle.setAttribute("aria-pressed", String(soundsMuted));
-  }
-
-  soundToggle.addEventListener("click", function(){
-    soundsMuted = !soundsMuted;
-    localStorage.setItem("quizHubMuted", String(soundsMuted));
-    perfectTrack.muted = soundsMuted;
-    winSound.muted = soundsMuted;
-    updateSoundToggle();
-  });
-  perfectTrack.muted = soundsMuted;
-  winSound.muted = soundsMuted;
-  updateSoundToggle();
 
   function appendConfetti(){
     const fragment = document.createDocumentFragment();
@@ -259,7 +240,7 @@ window.addEventListener("load", function(){
   });
   title.lastElementChild.addEventListener("animationend", function(event){
     if(event.animationName !== "letterIn") return;
-    if(!soundsMuted) winSound.play().catch((error) => {
+    winSound.play().catch((error) => {
       console.warn("Could not play the perfect-run win sound:", error);
     });
     actions.classList.add("actions-visible");

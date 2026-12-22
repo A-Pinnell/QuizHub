@@ -9,6 +9,58 @@ const preferencesScript = readFileSync(
 	"utf8",
 );
 const clamshellDisabledQuery = "(max-width: 720px) and (max-height: 748px)";
+const nativeVolumes = new WeakMap();
+
+class TestMediaElement {
+	constructor(src) {
+		this.src = src;
+		this.currentSrc = src;
+		this.paused = true;
+		this.ended = false;
+		this.listeners = new Map();
+		nativeVolumes.set(this, 1);
+	}
+
+	addEventListener(type, listener) {
+		const listeners = this.listeners.get(type) || [];
+		listeners.push(listener);
+		this.listeners.set(type, listeners);
+	}
+
+	dispatch(type) {
+		this.listeners.get(type)?.forEach((listener) => listener());
+	}
+
+	play() {
+		this.paused = false;
+		this.dispatch("play");
+		return Promise.resolve();
+	}
+
+	pause() {
+		this.paused = true;
+		this.dispatch("pause");
+	}
+
+	cloneNode() {
+		const clone = new TestMediaElement(this.src);
+		nativeVolumes.set(clone, nativeVolumes.get(this));
+		return clone;
+	}
+}
+
+Object.defineProperty(TestMediaElement.prototype, "volume", {
+	configurable: true,
+	get() {
+		return nativeVolumes.get(this);
+	},
+	set(value) {
+		if (!Number.isFinite(value) || value < 0 || value > 1) {
+			throw new RangeError("Volume must be between 0 and 1.");
+		}
+		nativeVolumes.set(this, value);
+	},
+});
 
 function loadPreferences({
 	disabled = false,
@@ -59,7 +111,7 @@ function loadPreferences({
 				reloadCount += 1;
 			},
 		},
-		HTMLMediaElement: { prototype: { play() {} } },
+		HTMLMediaElement: TestMediaElement,
 		dispatchEvent() {},
 	};
 	const document = {
@@ -101,6 +153,8 @@ function loadPreferences({
 		preferences: window.quizHubPreferences,
 		reloadCount: () => reloadCount,
 		values,
+		createMedia: (src) => new TestMediaElement(src),
+		nativeVolume: (media) => nativeVolumes.get(media),
 	};
 }
 
@@ -184,6 +238,38 @@ test("developer Cover Screen preview keeps Clamshell mode unavailable", () => {
 	assert.equal(state.preferences.clamshellModeAvailable, false);
 	assert.equal(state.preferences.clamshellMode, false);
 	assert.equal(state.values.get("quizHubClamshellMode"), "false");
+});
+
+test("music and sound volume scale separately, persist, and reset", () => {
+	const state = loadPreferences();
+	const music = state.createMedia("https://quizhub.example/music/menu.wav");
+	const effect = state.createMedia("https://quizhub.example/sfx/select.wav");
+	music.play();
+	effect.play();
+	music.volume = 0.45;
+	effect.volume = 0.5;
+
+	state.preferences.setMusicVolume(0.4);
+	state.preferences.setSoundVolume(0.2);
+	assert.ok(Math.abs(state.nativeVolume(music) - 0.18) < 1e-10);
+	assert.ok(Math.abs(state.nativeVolume(effect) - 0.1) < 1e-10);
+	assert.equal(music.volume, 0.45);
+	assert.equal(effect.volume, 0.5);
+	assert.equal(state.values.get("quizHubMusicVolume"), "0.4");
+	assert.equal(state.values.get("quizHubSoundVolume"), "0.2");
+
+	const clone = music.cloneNode();
+	assert.ok(Math.abs(state.nativeVolume(clone) - 0.18) < 1e-10);
+	assert.throws(
+		() => state.preferences.setMusicVolume(1.1),
+		/Invalid QuizHub preference: musicVolume/,
+	);
+
+	state.preferences.reset();
+	assert.equal(state.nativeVolume(music), 0.45);
+	assert.equal(state.nativeVolume(effect), 0.5);
+	assert.equal(state.values.has("quizHubMusicVolume"), false);
+	assert.equal(state.values.has("quizHubSoundVolume"), false);
 });
 
 test("quiz music options expose named, persistent track selections", () => {

@@ -28,7 +28,15 @@
 	]);
 	const tranquillStart = "2026-12-16";
 	const tranquillEnd = "2027-01-05";
-	const validOverrides = new Set(["", "default", "special", "stress", "tranquill"]);
+	const winterV2Start = "2027-01-06";
+	const validOverrides = new Set([
+		"",
+		"default",
+		"special",
+		"stress",
+		"tranquill",
+		"winter-v2",
+	]);
 
 	function localDate(date) {
 		return [
@@ -69,7 +77,7 @@
 		) {
 			return "special";
 		}
-		return "default";
+		return currentDate >= winterV2Start ? "winter-v2" : "default";
 	}
 
 	function update(date = new Date()) {
@@ -77,6 +85,7 @@
 		document.body.classList.toggle("stress-menu-fire", theme === "stress");
 		document.body.classList.toggle("special-menu-night", theme === "special");
 		document.body.classList.toggle("tranquill-menu-theme", theme === "tranquill");
+		document.body.classList.toggle("winter-v2-menu-theme", theme === "winter-v2");
 		document.body.dataset.menuTheme = theme;
 	}
 
